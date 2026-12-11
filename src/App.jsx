@@ -30,7 +30,9 @@ export default function App() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [profile, setProfile] = useState(null);
-
+const [adminName, setAdminName] = useState("");
+const [adminEmail, setAdminEmail] = useState("");
+const [adminPassword, setAdminPassword] = useState("");
   const [materials, setMaterials] = useState([]);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("School");
@@ -175,6 +177,44 @@ export default function App() {
       setLoading(false);
     }
   }
+
+async function createAdmin(e) {
+  e.preventDefault();
+
+  if (profile?.role !== "owner") {
+    setMessage("केवल Owner Admin बना सकता है।");
+    return;
+  }
+
+  setLoading(true);
+  setMessage("");
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "create-admin",
+      {
+        body: {
+          name: adminName,
+          email: adminEmail,
+          password: adminPassword
+        }
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    setMessage("Admin account सफलतापूर्वक बन गया!");
+
+    setAdminName("");
+    setAdminEmail("");
+    setAdminPassword("");
+  } catch (err) {
+    setMessage(err.message || "Admin बनाने में समस्या हुई।");
+  } finally {
+    setLoading(false);
+  }
+}
 
   async function uploadMaterial(e) {
     e.preventDefault();
@@ -516,8 +556,50 @@ export default function App() {
                   <div>
                     <h3>Owner Access Active</h3>
                     <p>
-                      Admin Management का अगला चरण यहाँ जोड़ा जाएगा।
-                    </p>
+                      </p>
+                   
+<form onSubmit={createAdmin} className="category-card">
+  <h3>➕ Create New Admin</h3>
+
+  <label>Admin Full Name</label>
+  <input
+    className="auth-input"
+    required
+    value={adminName}
+    onChange={e => setAdminName(e.target.value)}
+    placeholder="Enter admin name"
+  />
+
+  <label>Admin Email</label>
+  <input
+    className="auth-input"
+    type="email"
+    required
+    value={adminEmail}
+    onChange={e => setAdminEmail(e.target.value)}
+    placeholder="Enter admin email"
+  />
+
+  <label>Temporary Password</label>
+  <input
+    className="auth-input"
+    type="password"
+    required
+    minLength={8}
+    value={adminPassword}
+    onChange={e => setAdminPassword(e.target.value)}
+    placeholder="Minimum 8 characters"
+  />
+
+  <button
+    className="primary-btn"
+    type="submit"
+    disabled={loading}
+  >
+    {loading ? "Creating Admin..." : "Create Admin"}
+  </button>
+</form>
+
                   </div>
                 </section>
               )}
