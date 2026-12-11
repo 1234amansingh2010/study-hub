@@ -201,7 +201,20 @@ async function createAdmin(e) {
       }
     );
 
-    if (error) throw error;
+    if (error) {
+  let details = error.message || "Unknown error";
+
+  if (error.context) {
+    try {
+      const response = await error.context.json();
+      details = response.error || response.message || JSON.stringify(response);
+    } catch {
+      details = error.message || "Could not read server error";
+    }
+  }
+
+  throw new Error(details);
+}
     if (data?.error) throw new Error(data.error);
 
     setMessage("Admin account सफलतापूर्वक बन गया!");
