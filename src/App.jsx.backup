@@ -1,0 +1,589 @@
+import React, { useState, useEffect } from "react";
+import { supabase } from "./lib/supabase";
+import {
+  GraduationCap, ShieldCheck, Crown, Lock,
+  UploadCloud, FileText, Trash2, LogOut,
+  BookOpen, LayoutDashboard, Search, Loader2
+} from "lucide-react";
+import "./index.css";
+
+const exams = ["School", "JEE", "NEET", "UPSC"];
+const classes = [
+  "Class 6", "Class 7", "Class 8", "Class 9",
+  "Class 10", "Class 11", "Class 12"
+];
+
+export default function App() {
+  const [dark, setDark] = useState(true);
+  const [portal, setPortal] = useState("student");
+  const [mode, setMode] = useState("login");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [board, setBoard] = useState("UP Board");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [profile, setProfile] = useState(null);
+
+  const [materials, setMaterials] = useState([]);
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("School");
+  const [selectedClass, setSelectedClass] = useState("Class 10");
+  const [subject, setSubject] = useState("");
+  const [selectedBoard, setSelectedBoard] = useState("UP Board");
+  const [premium, setPremium] = useState(false);
+  const [pdf, setPdf] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [query, setQuery] = useState("");
+
+  async function loadProfile(user) {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id,full_name,role,board")
+      .eq("id", user.id)
+      .single();
+
+    if (error || !data) {
+      await supabase.auth.signOut();
+      setMessage("Profile नहीं मिला।");
+      return;
+    }
+    setProfile(data);
+  }
+
+  async function refreshMaterials() {
+    const { data, error } = await supabase
+      .from("materials")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
+    setMaterials(data || []);
+  }
+
+  useEffect(() => {
+    let mounted = true;
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (mounted && data.session) {
+        loadProfile(data.session.user);
+      }
+    });
+
+    const { data: listener } =
+      supabase.auth.onAuthStateChange((event, session) => {
+        if (!mounted) return;
+        if (event === "SIGNED_OUT") {
+          setProfile(null);
+          setMaterials([]);
+        }
+        if (event === "SIGNED_IN" && session) {
+          setTimeout(() => loadProfile(session.user), 0);
+        }
+      });
+
+    return () => {
+      mounted = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (profile) refreshMaterials();
+  }, [profile]);
+
+  async function handleAuth(e) {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      if (mode === "register") {
+        if (portal !== "student") {
+          throw new Error("केवल Student Registration कर सकता है।");
+        }
+
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: name, board }
+          }
+        });
+        if (error) throw error;
+
+        setMessage(data.session
+          ? "Student Registration सफल!"
+          : "Registration सफल। Email Verification करके Login करें।");
+      } else {
+        const { data, error } =
+          await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        const { data: p, error: pe } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", data.user.id)
+          .single();
+
+        if (pe || !p || p.role !== portal) {
+          await supabase.auth.signOut();
+          throw new Error("Access Denied: गलत Login Portal या अधिकार।");
+        }
+        setMessage("Login सफल!");
+      }
+    } catch (err) {
+      setMessage(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function uploadMaterial(e) {
+    e.preventDefault();
+    if (!pdf) return setMessage("पहले PDF File चुनें।");
+    if (pdf.type !== "application/pdf") {
+      return setMessage("केवल PDF फाइल स्वीकार है।");
+    }
+    if (pdf.size > 50 * 1024 * 1024) {
+      return setMessage("PDF का आकार 50 MB से कम होना चाहिए।");
+    }
+
+    setUploading(true);
+    setMessage("");
+
+    const safeName = pdf.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = `${profile.id}/${Date.now()}-${safeName}`;
+
+    try {
+      const { error: uploadError } = await supabase.storage
+        .from("study-materials")
+        .upload(path, pdf, {
+          contentType: "application/pdf",
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { error: dbError } = await supabase
+        .from("materials")
+        .insert({
+          title,
+          description: subject,
+          board: category === "School" ? selectedBoard : null,
+          class_name: category === "School" ? selectedClass : null,
+          subject: category === "School" ? subject : category,
+          exam: category === "School" ? null : category,
+          file_url: path,
+          is_premium: premium
+        });
+
+      if (dbError) {
+        await supabase.storage.from("study-materials").remove([path]);
+        throw dbError;
+      }
+
+      setTitle("");
+      setSubject("");
+      setPdf(null);
+      setPremium(false);
+      e.target.reset();
+      setMessage("PDF सफलतापूर्वक Upload हो गई!");
+      await refreshMaterials();
+    } catch (err) {
+      setMessage(err.message);
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function deleteMaterial(item) {
+    if (!window.confirm(`क्या "${item.title}" Delete करना चाहते हैं?`)) return;
+
+    const { error } = await supabase
+      .from("materials")
+      .delete()
+      .eq("id", item.id);
+
+    if (error) return setMessage(error.message);
+
+    const { error: storageError } = await supabase.storage
+      .from("study-materials")
+      .remove([item.file_url]);
+
+    if (storageError) {
+      setMessage("Record हट गया, लेकिन PDF Storage से हटाने में समस्या हुई: " + storageError.message);
+    } else {
+      setMessage("Material Delete हो गया।");
+    }
+    await refreshMaterials();
+  }
+
+  async function openMaterial(item) {
+    const { data, error } = await supabase.storage
+      .from("study-materials")
+      .createSignedUrl(item.file_url, 60);
+
+    if (error) return setMessage(error.message);
+    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+  }
+
+  async function logout() {
+    await supabase.auth.signOut();
+    setProfile(null);
+    setEmail("");
+    setPassword("");
+    setMessage("आप Logout हो गए हैं।");
+  }
+
+  const filtered = materials.filter(m =>
+    (m.title || "").toLowerCase().includes(query.toLowerCase())
+  );
+const [studentSection, setStudentSection] = useState("UP Board");
+const [studentClass, setStudentClass] = useState("Class 10");
+
+const studentMaterials = materials.filter(m => {
+  if (studentSection === "UP Board" ||
+      studentSection === "CBSE") {
+    return m.board === studentSection &&
+      m.class_name === studentClass;
+  }
+
+  if (studentSection === "Class 10 Special") {
+    return m.class_name === "Class 10";
+  }
+
+  if (studentSection === "Class 12 Special") {
+    return m.class_name === "Class 12";
+  }
+
+  return m.exam === studentSection;
+});
+  if (profile) {
+    const staff = ["owner", "admin"].includes(profile.role);
+
+    return (
+      <div className={dark ? "app dark" : "app light"}>
+        <header className="navbar">
+          <div className="brand">
+            <div className="brand-icon"><GraduationCap/></div>
+            <div><h2>STUDY <span>HUB</span></h2>
+              <small>{profile.role.toUpperCase()} PANEL</small></div>
+          </div>
+          <button className="icon-btn" onClick={() => setDark(!dark)}>
+            {dark ? "☀️" : "🌙"}
+          </button>
+        </header>
+
+        <main>
+          <section className="hero">
+            <div className="hero-content">
+              <div className="welcome">✦ SECURE CONTROL CENTER</div>
+              <h1>Welcome, <span>{profile.role === "owner" ? "Owner" : profile.role === "admin" ? "Admin" : "Student"}</span></h1>
+              <p>STUDY HUB Learning Management System</p>
+            </div>
+          </section>
+
+          {staff ? (
+            <>
+              <section className="quick-stats">
+                <div><BookOpen/><span><b>{materials.length}</b><small>Total Materials</small></span></div>
+                <div><Crown/><span><b>{materials.filter(m => m.is_premium).length}</b><small>Premium PDFs</small></span></div>
+                <div><FileText/><span><b>{materials.filter(m => !m.is_premium).length}</b><small>Free PDFs</small></span></div>
+              </section>
+
+              <section className="section-area">
+                <div className="section-heading">
+                  <div><span className="eyebrow">CONTENT MANAGEMENT</span>
+                    <h2>Upload Study Material</h2></div>
+                  <UploadCloud/>
+                </div>
+
+                <form className="category-card upload-form" onSubmit={uploadMaterial}>
+                  <label>Material Title *</label>
+                  <input className="auth-input" required value={title}
+                    onChange={e => setTitle(e.target.value)}
+                    placeholder="जैसे: Physics Chapter 1 Notes"/>
+
+                  <label>Category *</label>
+                  <select className="auth-input" value={category}
+                    onChange={e => setCategory(e.target.value)}>
+                    {exams.map(x => <option key={x}>{x}</option>)}
+                  </select>
+
+                  {category === "School" && <>
+                    <label>Board *</label>
+                    <select className="auth-input" value={selectedBoard}
+                      onChange={e => setSelectedBoard(e.target.value)}>
+                      <option>UP Board</option>
+                      <option>CBSE</option>
+                    </select>
+                    <label>Class *</label>
+                    <select className="auth-input" value={selectedClass}
+                      onChange={e => setSelectedClass(e.target.value)}>
+                      {classes.map(x => <option key={x}>{x}</option>)}
+                    </select>
+                    <label>Subject *</label>
+                    <input className="auth-input" required value={subject}
+                      onChange={e => setSubject(e.target.value)}
+                      placeholder="जैसे: Physics, Maths, Hindi"/>
+                  </>}
+
+                  <label className="file-picker">
+                    <UploadCloud size={24}/>
+                    <span>{pdf ? pdf.name : "Choose PDF File (Maximum 50 MB)"}</span>
+                    <input type="file" accept="application/pdf"
+                      onChange={e => setPdf(e.target.files?.[0] || null)}/>
+                  </label>
+
+                  <label className="premium-check">
+                    <input type="checkbox" checked={premium}
+                      onChange={e => setPremium(e.target.checked)}/>
+                    <Crown size={18}/> Premium Material
+                  </label>
+
+                  <button className="primary-btn" disabled={uploading}
+                    style={{width:"100%",justifyContent:"center"}}>
+                    {uploading ? <Loader2 className="spin"/> : <UploadCloud/>}
+                    {uploading ? "Uploading..." : "Upload Material"}
+                  </button>
+                </form>
+              </section>
+
+              {profile.role === "owner" && (
+                <section className="premium-banner">
+                  <ShieldCheck size={30}/>
+                  <div>
+                    <h3>Owner Access Active</h3>
+                    <p>Admin Management का अगला चरण यहाँ जोड़ा जाएगा।</p>
+                  </div>
+                </section>
+              )}
+            </>
+          const [studentSection, setStudentSection] = useState("UP Board");
+const [studentClass, setStudentClass] = useState("Class 10");
+
+const studentMaterials = materials.filter(m => {
+  if (m.is_premium) return true;
+
+  if (studentSection === "UP Board" || studentSection === "CBSE") {
+    return m.board === studentSection &&
+      m.class_name === studentClass;
+  }
+
+  if (studentSection === "Class 10 Special") {
+    return m.class_name === "Class 10";
+  }
+
+  if (studentSection === "Class 12 Special") {
+    return m.class_name === "Class 12";
+  }
+
+  return m.exam === studentSection;
+});
+
+          
+  <h2>Study Materials</h2><section className="section-area">
+
+  <div className="section-heading">
+    <div>
+      <span className="eyebrow">STUDENT LEARNING SPACE</span>
+      <h2>My Study Dashboard</h2>
+      <p>आपकी सफलता की शुरुआत यहाँ से!</p>
+    </div>
+    <GraduationCap size={32}/>
+  </div>
+
+  <div className="student-welcome">
+    <h2>Welcome, {profile.full_name || "Student"} 👋</h2>
+    <p>आज कुछ नया सीखें और अपने सपनों को पूरा करें।</p>
+  </div>
+
+  <h3>Explore Study Sections</h3>
+
+  <div className="student-grid">
+    {[
+      "UP Board",
+      "CBSE",
+      "Class 10 Special",
+      "Class 12 Special",
+      "JEE",
+      "NEET",
+      "UPSC"
+    ].map((item, index) => (
+      <button
+        key={item}
+        className={
+          studentSection === item
+            ? "student-card selected"
+            : "student-card"
+        }
+        onClick={() => setStudentSection(item)}
+      >
+        <span className="student-emoji">
+          {["📘","📗","🎯","🏆","⚙️","🧬","🏛️"][index]}
+        </span>
+        <b>{item}</b>
+        <small>Study Materials</small>
+      </button>
+    ))}
+  </div>
+
+  {(studentSection === "UP Board" ||
+    studentSection === "CBSE") && (
+    <>
+      <h3>Select Your Class</h3>
+      <div className="class-grid">
+        {classes.map(c => (
+          <button
+            key={c}
+            className={
+              studentClass === c ? "class-btn active" : "class-btn"
+            }
+            onClick={() => setStudentClass(c)}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+    </>
+  )}
+
+  <div className="section-heading">
+    <div>
+      <span className="eyebrow">YOUR LIBRARY</span>
+      <h2>{studentSection} Materials</h2>
+    </div>
+    <BookOpen size={27}/>
+  </div>
+
+  <div className="search-box">
+    <Search/>
+    <input
+      placeholder="Search notes, PDF, subject..."
+      value={query}
+      onChange={e => setQuery(e.target.value)}
+    />
+  </div>
+
+  <div className="material-list">
+    {studentMaterials
+      .filter(m =>
+        (m.title || "").toLowerCase()
+          .includes(query.toLowerCase())
+      )
+      .map(item => (
+        <article className="material-item" key={item.id}>
+          <FileText size={25}/>
+
+          <div className="material-info">
+            <b>{item.title}</b>
+            <small>
+              {item.board || item.exam || ""}
+              {" • "}
+              {item.class_name || item.subject || ""}
+            </small>
+
+            <span className={
+              item.is_premium ? "premium-label" : "free-label"
+            }>
+              {item.is_premium ? "🔒 PREMIUM" : "✓ FREE"}
+            </span>
+          </div>
+
+          {item.is_premium ? (
+            <button className="locked-btn" disabled>
+              <Lock size={16}/> Locked
+            </button>
+          ) : (
+            <button
+              className="icon-btn"
+              onClick={() => openMaterial(item)}
+            >
+              View PDF
+            </button>
+          )}
+        </article>
+      ))}
+
+    {studentMaterials.filter(m =>
+      (m.title || "").toLowerCase()
+        .includes(query.toLowerCase())
+    ).length === 0 && (
+      <p className="empty">
+        अभी इस Section में कोई Material उपलब्ध नहीं है।
+      </p>
+    )}
+  </div>
+
+</section>
+
+
+  return (
+    <div className={dark ? "app dark" : "app light"}>
+      <header className="navbar">
+        <div className="brand">
+          <div className="brand-icon"><GraduationCap/></div>
+          <div><h2>STUDY <span>HUB</span></h2>
+            <small>LEARN • GROW • SUCCEED</small></div>
+        </div>
+        <button className="icon-btn" onClick={() => setDark(!dark)}>
+          {dark ? "☀️" : "🌙"}
+        </button>
+      </header>
+      <main>
+        <section className="hero">
+          <div className="hero-content">
+            <div className="welcome">✦ YOUR LEARNING DESTINATION</div>
+            <h1>Welcome to <span>STUDY HUB</span></h1>
+            <p>आपकी पढ़ाई, आपकी सफलता!</p>
+          </div>
+        </section>
+
+          <h2>Study Materials</h2><section className="section-area">
+          <h2>{mode === "login" ? "Login Account" : "Create Account"}</h2>
+          <div className="filters">
+            {["student", "admin", "owner"].map(r => (
+              <button key={r} className={portal === r ? "filter active" : "filter"}
+                onClick={() => {setPortal(r);setMode("login");setMessage("");}}>
+                {r.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <form className="category-card" onSubmit={handleAuth}>
+            {mode === "register" && <>
+              <label>Full Name</label>
+              <input className="auth-input" required value={name}
+                onChange={e => setName(e.target.value)}/>
+              <label>Board</label>
+              <select className="auth-input" value={board}
+                onChange={e => setBoard(e.target.value)}>
+                <option>UP Board</option><option>CBSE</option>
+              </select>
+            </>}
+            <label>Email Address</label>
+            <input className="auth-input" type="email" required
+              value={email} onChange={e => setEmail(e.target.value)}/>
+            <label>Password</label>
+            <input className="auth-input" type="password" required minLength={6}
+              value={password} onChange={e => setPassword(e.target.value)}/>
+            <button className="primary-btn" disabled={loading}>
+              {loading ? "Please wait..." : mode === "login" ? "Login Now" : "Register"}
+            </button>
+          </form>
+          {portal === "student" && (
+            <button className="open-btn" onClick={() =>
+              setMode(mode === "login" ? "register" : "login")}>
+              {mode === "login" ? "New Student? Register" : "Already registered? Login"}
+            </button>
+          )}
+          {message && <p className="status-message">{message}</p>}
+        </section>
+      </main>
+    </div>
+  );
+}
+
