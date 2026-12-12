@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { supabase } from "./lib/supabase";
+import { translations } from "./translations";
 import {
   GraduationCap, ShieldCheck, Crown, Lock,
   UploadCloud, FileText, Trash2, BookOpen,
@@ -20,6 +21,17 @@ const sections = [
 ];
 
 export default function App() {
+  const [language, setLanguage] = useState(
+    () => localStorage.getItem("studyhub-language") || "hi"
+  );
+
+  const t = (key) =>
+    translations[language]?.[key] || translations.en[key] || key;
+
+  useEffect(() => {
+    localStorage.setItem("studyhub-language", language);
+  }, [language]);
+
   const [dark, setDark] = useState(true);
   const [portal, setPortal] = useState("student");
   const [mode, setMode] = useState("login");
@@ -445,7 +457,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
     setProfile(null);
     setEmail("");
     setPassword("");
-    setMessage("आप Logout हो गए हैं।");
+    setMessage(language === "hi" ? "आप Logout हो गए हैं।" : "You have logged out.");
   }
 
   const studentMaterials = materials.filter((m) => {
@@ -493,12 +505,18 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
           <div>
             <button
               className="icon-btn"
+              onClick={() => setLanguage(language === "hi" ? "en" : "hi")}
+            >
+              {language === "hi" ? "English" : "हिन्दी"}
+            </button>
+            <button
+              className="icon-btn"
               onClick={() => setDark(!dark)}
             >
               {dark ? "☀️" : "🌙"}
             </button>
             <button className="icon-btn" onClick={logout}>
-              <span>Logout</span>
+              <span>{t("logout")}</span>
             </button>
           </div>
         </header>
@@ -507,10 +525,10 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
           <section className="hero">
             <div className="hero-content">
               <div className="welcome">
-                ✦ SECURE CONTROL CENTER
+                ✦ {t("secureCenter")}
               </div>
               <h1>
-                Welcome,{" "}
+                {t("welcome")},{" "}
                 <span>
                   {profile.role === "owner"
                     ? "Owner"
@@ -519,7 +537,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                     : "Student"}
                 </span>
               </h1>
-              <p>STUDY HUB Learning Management System</p>
+              <p>STUDY HUB {t("learningSystem")}</p>
             </div>
           </section>
 
@@ -530,7 +548,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   <BookOpen />
                   <span>
                     <b>{materials.length}</b>
-                    <small>Total Materials</small>
+                    <small>{t("totalMaterials")}</small>
                   </span>
                 </div>
 
@@ -538,7 +556,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   <Crown />
                   <span>
                     <b>{materials.filter(m => m.is_premium).length}</b>
-                    <small>Premium PDFs</small>
+                    <small>{t("premiumPDFs")}</small>
                   </span>
                 </div>
 
@@ -546,7 +564,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   <FileText />
                   <span>
                     <b>{materials.filter(m => !m.is_premium).length}</b>
-                    <small>Free PDFs</small>
+                    <small>{t("freePDFs")}</small>
                   </span>
                 </div>
               </section>
@@ -554,8 +572,8 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               <section className="section-area">
                 <div className="section-heading">
                   <div>
-                    <span className="eyebrow">CONTENT MANAGEMENT</span>
-                    <h2>Upload Study Material</h2>
+                    <span className="eyebrow">{t("contentManagement")}</span>
+                    <h2>{t("uploadMaterial")}</h2>
                   </div>
                   <UploadCloud />
                 </div>
@@ -564,7 +582,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   className="category-card upload-form"
                   onSubmit={uploadMaterial}
                 >
-                  <label>Material Title *</label>
+                  <label>{t("materialTitle")} *</label>
                   <input
                     className="auth-input"
                     required
@@ -573,7 +591,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                     placeholder="जैसे: Physics Chapter 1 Notes"
                   />
 
-                  <label>Category *</label>
+                  <label>{t("category")} *</label>
                   <select
                     className="auth-input"
                     value={category}
@@ -586,7 +604,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
 
                   {category === "School" && (
                     <>
-                      <label>Board *</label>
+                      <label>{t("board")} *</label>
                       <select
                         className="auth-input"
                         value={selectedBoard}
@@ -596,7 +614,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         <option>CBSE</option>
                       </select>
 
-                      <label>Class *</label>
+                      <label>{t("class")} *</label>
                       <select
                         className="auth-input"
                         value={selectedClass}
@@ -607,7 +625,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         ))}
                       </select>
 
-                      <label>Subject *</label>
+                      <label>{t("subject")} *</label>
                       <input
                         className="auth-input"
                         required
@@ -623,7 +641,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                     <span>
                       {pdf
                         ? pdf.name
-                        : "Choose PDF File (Maximum 50 MB)"}
+                        : t("choosePDF")}
                     </span>
                     <input
                       type="file"
@@ -641,7 +659,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                       onChange={e => setPremium(e.target.checked)}
                     />
                     <Crown size={18} />
-                    Premium Material
+                    {t("premiumMaterial")}
                   </label>
 
                   <button
@@ -655,7 +673,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                     {uploading
                       ? <Loader2 className="spin" />
                       : <UploadCloud />}
-                    {uploading ? "Uploading..." : "Upload Material"}
+                    {uploading ? t("uploading") : t("upload")}
                   </button>
                 </form>
               </section>
@@ -664,33 +682,33 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                 <section className="premium-banner">
                   <ShieldCheck size={30} />
                   <div>
-                    <h3>Owner Access Active</h3>
+                    <h3>{t("ownerActive")}</h3>
                     <p>
                       </p>
                    
 <form onSubmit={createAdmin} className="category-card">
-  <h3>➕ Create New Admin</h3>
+  <h3>➕ {t("createAdmin")}</h3>
 
-  <label>Admin Full Name</label>
+  <label>{t("adminName")}</label>
   <input
     className="auth-input"
     required
     value={adminName}
     onChange={e => setAdminName(e.target.value)}
-    placeholder="Enter admin name"
+    placeholder={t("adminName")}
   />
 
-  <label>Admin Email</label>
+  <label>{t("adminEmail")}</label>
   <input
     className="auth-input"
     type="email"
     required
     value={adminEmail}
     onChange={e => setAdminEmail(e.target.value)}
-    placeholder="Enter admin email"
+    placeholder={t("adminEmail")}
   />
 
-  <label>Temporary Password</label>
+  <label>{t("temporaryPassword")}</label>
   <input
     className="auth-input"
     type="password"
@@ -698,7 +716,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
     minLength={8}
     value={adminPassword}
     onChange={e => setAdminPassword(e.target.value)}
-    placeholder="Minimum 8 characters"
+    placeholder={language === "hi" ? "कम से कम 8 अक्षर" : "Minimum 8 characters"}
   />
 
   <button
@@ -706,12 +724,12 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
     type="submit"
     disabled={loading}
   >
-    {loading ? "Creating Admin..." : "Create Admin"}
+    {loading ? t("creatingAdmin") : t("createAdmin")}
   </button>
 </form>
 
 <div className="category-card">
-  <h3>👥 Admin Management</h3>
+  <h3>👥 {t("adminManagement")}</h3>
 
   <button
     type="button"
@@ -719,19 +737,19 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
     onClick={loadAdmins}
     disabled={adminLoading}
   >
-    {adminLoading ? "Loading..." : "View All Admins"}
+    {adminLoading ? t("loading") : t("viewAdmins")}
   </button>
 
   {admins.length === 0 && !adminLoading && (
-    <p>Admin list देखने के लिए ऊपर बटन दबाएँ।</p>
+    <p>{t("noAdmin")}</p>
   )}
 
   {admins.map((admin) => (
     <div key={admin.id} className="category-card">
       <h4>{admin.full_name || "Admin"}</h4>
-      <p>Email: {admin.email || "उपलब्ध नहीं"}</p>
+      <p>Email: {admin.email || t("available")}</p>
       <p>ID: {admin.id}</p>
-      <p>Created: {admin.created_at ? new Date(admin.created_at).toLocaleDateString() : "उपलब्ध नहीं"}</p>
+      <p>{t("created")}: {admin.created_at ? new Date(admin.created_at).toLocaleDateString() : "उपलब्ध नहीं"}</p>
 
       <label>
         <input
@@ -746,7 +764,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
             )
           }
         />
-        Upload Study Material
+        {t("uploadPermission")}
       </label>
 
       <br />
@@ -764,7 +782,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
             )
           }
         />
-        Delete Study Material
+        {t("deletePermission")}
       </label>
 
       <br />
@@ -775,7 +793,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
         disabled={adminLoading}
         onClick={() => deleteAdmin(admin.id)}
       >
-        Delete Admin
+        {t("deleteAdmin")}
       </button>
     </div>
   ))}
@@ -787,7 +805,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
 
               <section className="section-area">
                 <div className="section-heading">
-                  <h2>Manage Materials</h2>
+                  <h2>{t("manageMaterials")}</h2>
                   <BookOpen />
                 </div>
 
@@ -804,7 +822,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         </small>
                         {profile?.role === "owner" && item.created_at && (
                           <small>
-                            Uploaded: {new Date(item.created_at).toLocaleString("en-IN", {
+                            {t("uploaded")}: {new Date(item.created_at).toLocaleString("en-IN", {
                               timeZone: "Asia/Kolkata",
                               day: "2-digit",
                               month: "short",
@@ -827,7 +845,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
 
                   {materials.length === 0 && (
                     <p className="empty">
-                      अभी कोई Material Upload नहीं हुआ है।
+                      {t("noMaterials")}
                     </p>
                   )}
                 </div>
@@ -838,24 +856,24 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               <div className="section-heading">
                 <div>
                   <span className="eyebrow">
-                    STUDENT LEARNING SPACE
+                    {t("studentSpace")}
                   </span>
-                  <h2>My Study Dashboard</h2>
-                  <p>आपकी सफलता की शुरुआत यहाँ से!</p>
+                  <h2>{t("myDashboard")}</h2>
+                  <p>{t("successStart")}</p>
                 </div>
                 <GraduationCap size={32} />
               </div>
 
               <div className="student-welcome">
                 <h2>
-                  Welcome, {profile.full_name || "Student"} 👋
+                  {t("welcome")}, {profile.full_name || t("student")} 👋
                 </h2>
                 <p>
-                  आज कुछ नया सीखें और अपने सपनों को पूरा करें।
+                  {language === "hi" ? "आज कुछ नया सीखें और अपने सपनों को पूरा करें।" : "Learn something new today and achieve your dreams."}
                 </p>
               </div>
 
-              <h3>Explore Study Sections</h3>
+              <h3>{t("exploreSections")}</h3>
 
               <div className="student-grid">
                 {sections.map((item, index) => (
@@ -872,7 +890,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                       {["📘", "📗", "🎯", "🏆", "⚙️", "🧬", "🏛️"][index]}
                     </span>
                     <b>{item}</b>
-                    <small>Study Materials</small>
+                    <small>{t("studyMaterials")}</small>
                   </button>
                 ))}
               </div>
@@ -880,7 +898,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               {(studentSection === "UP Board" ||
                 studentSection === "CBSE") && (
                 <>
-                  <h3>Select Your Class</h3>
+                  <h3>{t("selectClass")}</h3>
                   <div className="class-grid">
                     {classes.map(c => (
                       <button
@@ -901,8 +919,8 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
 
               <div className="section-heading">
                 <div>
-                  <span className="eyebrow">YOUR LIBRARY</span>
-                  <h2>{studentSection} Materials</h2>
+                  <span className="eyebrow">{t("yourLibrary")}</span>
+                  <h2>{studentSection} {t("studyMaterials")}</h2>
                 </div>
                 <BookOpen size={27} />
               </div>
@@ -910,7 +928,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               <div className="search-box">
                 <Search />
                 <input
-                  placeholder="Search notes, PDF, subject..."
+                  placeholder={t("search")}
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                 />
@@ -937,21 +955,21 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         }
                       >
                         {item.is_premium
-                          ? "🔒 PREMIUM"
-                          : "✓ FREE"}
+                          ? t("premium")
+                          : t("free")}
                       </span>
                     </div>
 
                     {item.is_premium ? (
                       <button className="locked-btn" disabled>
-                        <Lock size={16} /> Locked
+                        <Lock size={16} /> {t("locked")}
                       </button>
                     ) : (
                       <button
                         className="icon-btn"
                         onClick={() => openMaterial(item)}
                       >
-                        View PDF
+                        {t("viewPDF")}
                       </button>
                     )}
                   </article>
@@ -959,7 +977,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
 
                 {studentMaterials.length === 0 && (
                   <p className="empty">
-                    अभी इस Section में कोई Material उपलब्ध नहीं है।
+                    {t("noSectionMaterial")}
                   </p>
                 )}
               </div>
@@ -987,32 +1005,40 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
           </div>
         </div>
 
-        <button
-          className="icon-btn"
-          onClick={() => setDark(!dark)}
-        >
-          {dark ? "☀️" : "🌙"}
-        </button>
+        <div>
+          <button
+            className="icon-btn"
+            onClick={() => setLanguage(language === "hi" ? "en" : "hi")}
+          >
+            {language === "hi" ? "English" : "हिन्दी"}
+          </button>
+          <button
+            className="icon-btn"
+            onClick={() => setDark(!dark)}
+          >
+            {dark ? "☀️" : "🌙"}
+          </button>
+        </div>
       </header>
 
       <main>
         <section className="hero">
           <div className="hero-content">
             <div className="welcome">
-              ✦ YOUR LEARNING DESTINATION
+              {language === "hi" ? "✦ आपकी सीखने की मंजिल" : "✦ YOUR LEARNING DESTINATION"}
             </div>
             <h1>
-              Welcome to <span>STUDY HUB</span>
+              {t("welcomeTo")}
             </h1>
-            <p>आपकी पढ़ाई, आपकी सफलता!</p>
+            <p>{t("yourStudySuccess")}</p>
           </div>
         </section>
 
         <section className="section-area">
           <h2>
             {mode === "login"
-              ? "Login Account"
-              : "Create Account"}
+              ? t("loginAccount")
+              : t("createAccount")}
           </h2>
 
           <div className="filters">
@@ -1028,7 +1054,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   setMessage("");
                 }}
               >
-                {r.toUpperCase()}
+                {t(r)}
               </button>
             ))}
           </div>
@@ -1039,7 +1065,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
           >
             {mode === "register" && (
               <>
-                <label>Full Name</label>
+                <label>{t("fullName")}</label>
                 <input
                   className="auth-input"
                   required
@@ -1047,7 +1073,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   onChange={e => setName(e.target.value)}
                 />
 
-                <label>Board</label>
+                <label>{t("board")}</label>
                 <select
                   className="auth-input"
                   value={board}
@@ -1059,7 +1085,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               </>
             )}
 
-            <label>Email Address</label>
+            <label>{t("email")}</label>
             <input
               className="auth-input"
               type="email"
@@ -1068,7 +1094,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               onChange={e => setEmail(e.target.value)}
             />
 
-            <label>Password</label>
+            <label>{t("password")}</label>
             <input
               className="auth-input"
               type="password"
@@ -1083,10 +1109,10 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               disabled={loading}
             >
               {loading
-                ? "Please wait..."
+                ? t("pleaseWait")
                 : mode === "login"
-                ? "Login Now"
-                : "Register"}
+                ? t("loginNow")
+                : t("register")}
             </button>
           </form>
 
@@ -1100,8 +1126,8 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               }
             >
               {mode === "login"
-                ? "New Student? Register"
-                : "Already registered? Login"}
+                ? t("newStudent")
+                : t("alreadyRegistered")}
             </button>
           )}
 
