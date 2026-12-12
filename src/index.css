@@ -350,3 +350,112 @@ footer small{font-size:9px}
     min-height: 36px;
   }
 }
+
+/* ===== PREMIUM GOLDEN IMAGE PREVIEW ===== */
+.premium-image-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #d6a83f !important;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #21123f, #32145b, #17102c) !important;
+  box-shadow: 0 0 15px #bd8b3150, inset 0 0 18px #a855f720;
+  overflow: hidden;
+}
+
+.premium-image-preview {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  max-height: 270px;
+  overflow: hidden;
+  border: 2px solid #e8bd58;
+  border-radius: 14px;
+  background: radial-gradient(circle, #7546a5, #21123f);
+  box-shadow: 0 0 18px #e8bd5860;
+}
+
+.premium-image-preview img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  filter: blur(12px) brightness(.65) saturate(1.5);
+  transform: scale(1.08);
+}
+
+.preview-placeholder {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  color: #f5d477;
+}
+
+.preview-crown,
+.preview-unlock {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+}
+
+.preview-crown {
+  top: 12px;
+  left: 12px;
+  color: #2b1740;
+  background: linear-gradient(135deg, #fff0a8, #d69b27);
+  box-shadow: 0 0 14px #f5c75b90;
+}
+
+.preview-unlock {
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: linear-gradient(90deg, #7c3aed, #c026d3);
+  border: 1px solid #f4d27a;
+  white-space: nowrap;
+  box-shadow: 0 0 18px #c084fc90;
+}
+
+.premium-image-card .material-info {
+  flex: 1;
+  min-width: 130px;
+  color: white;
+}
+
+.premium-image-card .material-info small {
+  color: #d8c9f3;
+}
+
+.premium-image-card .locked-btn {
+  background: linear-gradient(135deg, #e9c15d, #a66b13);
+  color: #28143d;
+  font-weight: 900;
+  border: 1px solid #ffe69a;
+  box-shadow: 0 0 12px #e9c15d65;
+}
+
+.premium-image-card .locked-btn:active {
+  transform: scale(.97);
+}
+
+@media (max-width: 600px) {
+  .premium-image-preview {
+    min-height: 160px;
+  }
+
+  .premium-image-preview img {
+    height: 190px;
+  }
+
+  .premium-image-card {
+    padding: 10px;
+  }
+}
+/* ===== END PREMIUM IMAGE PREVIEW ===== */

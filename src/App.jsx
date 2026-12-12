@@ -191,6 +191,7 @@ const [grantAllPremium, setGrantAllPremium] = useState(false);
 const [premiumAccessLoading, setPremiumAccessLoading] = useState(false);
 const [studentSearch, setStudentSearch] = useState("");
   const [materials, setMaterials] = useState([]);
+const [previewUrls, setPreviewUrls] = useState({});
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("School");
   const [selectedClass, setSelectedClass] = useState("Class 10");
@@ -639,17 +640,21 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     e.preventDefault();
 
     if (!pdf) {
-      setMessage("पहले PDF File चुनें।");
+      setMessage("पहले PDF या Image चुनें।");
       return;
     }
 
-    if (pdf.type !== "application/pdf") {
-      setMessage("केवल PDF फाइल स्वीकार है।");
+    const isPDF = pdf.type === "application/pdf";
+    const isImage = ["image/jpeg", "image/png", "image/webp"].includes(pdf.type);
+
+    if (!isPDF && !isImage) {
+      setMessage("केवल PDF, JPG, PNG और WEBP स्वीकार हैं।");
       return;
     }
 
-    if (pdf.size > 50 * 1024 * 1024) {
-      setMessage("PDF का आकार 50 MB से कम होना चाहिए।");
+    const maxSize = isPDF ? 50 * 1024 * 1024 : 15 * 1024 * 1024;
+    if (pdf.size > maxSize) {
+      setMessage(isPDF ? "PDF का आकार 50 MB से कम होना चाहिए।" : "Image का आकार 15 MB से कम होना चाहिए।");
       return;
     }
 
@@ -657,50 +662,87 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     setMessage("");
 
     const safeName = pdf.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const path = `${profile.id}/${Date.now()}-${safeName}`;
+    const timestamp = Date.now();
+    const path = `${profile.id}/${timestamp}-${safeName}`;
+    let previewPath = null;
+    const uploadedPaths = [];
 
     try {
       const { error: uploadError } = await supabase.storage
         .from("study-materials")
-        .upload(path, pdf, {
-          contentType: "application/pdf",
-          upsert: false
-        });
+        .upload(path, pdf, { contentType: pdf.type, upsert: false });
 
       if (uploadError) throw uploadError;
+      uploadedPaths.push(path);
 
-      const { error: dbError } = await supabase
-        .from("materials")
-        .insert({
-          title,
-          description: subject,
-          board: category === "School" ? selectedBoard : null,
-          class_name: category === "School" ? selectedClass : null,
-          medium: selectedMedium,
-          subject: subject,
-          exam: category === "School" ? null : category,
-          material_type: materialType,
-          file_url: path,
-          is_premium: premium
+      if (isImage && premium) {
+        const bitmap = await createImageBitmap(pdf);
+        const scale = Math.min(1, 360 / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+
+        const context = canvas.getContext("2d");
+        if (!context) {
+          bitmap.close();
+          throw new Error("Preview तैयार नहीं हो पाया।");
+        }
+
+        context.fillStyle = "#211536";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.filter = "blur(26px)";
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        context.filter = "none";
+        bitmap.close();
+
+        const previewBlob = await new Promise((resolve, reject) => {
+          canvas.toBlob(
+            blob => blob ? resolve(blob) : reject(new Error("Preview बनाने में समस्या हुई।")),
+            "image/webp",
+            0.65
+          );
         });
 
-      if (dbError) {
-        await supabase.storage
+        previewPath = `${profile.id}/${timestamp}-preview.webp`;
+        const { error: previewError } = await supabase.storage
           .from("study-materials")
-          .remove([path]);
+          .upload(previewPath, previewBlob, {
+            contentType: "image/webp",
+            upsert: false
+          });
 
-        throw dbError;
+        if (previewError) throw previewError;
+        uploadedPaths.push(previewPath);
       }
+
+      const { error: dbError } = await supabase.from("materials").insert({
+        title,
+        description: subject,
+        board: category === "School" ? selectedBoard : null,
+        class_name: category === "School" ? selectedClass : null,
+        medium: selectedMedium,
+        subject,
+        exam: category === "School" ? null : category,
+        material_type: materialType,
+        file_url: path,
+        file_type: pdf.type,
+        preview_file_url: previewPath,
+        is_premium: premium
+      });
+
+      if (dbError) throw dbError;
 
       setTitle("");
       setSubject("");
       setPdf(null);
       setPremium(false);
       e.target.reset();
-
-      setMessage("PDF सफलतापूर्वक Upload हो गई!");
+      setMessage(isPDF ? "PDF सफलतापूर्वक Upload हो गई!" : "Image सफलतापूर्वक Upload हो गई!");
       await refreshMaterials();
     } catch (err) {
+      if (uploadedPaths.length) {
+        await supabase.storage.from("study-materials").remove(uploadedPaths);
+      }
       setMessage(err.message || "Upload असफल रहा।");
     } finally {
       setUploading(false);
@@ -722,9 +764,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       return;
     }
 
+    const filesToRemove = [item.file_url, item.preview_file_url].filter(Boolean);
     const { error: storageError } = await supabase.storage
       .from("study-materials")
-      .remove([item.file_url]);
+      .remove(filesToRemove);
 
     if (storageError) {
       setMessage(
@@ -743,12 +786,20 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       .from("study-materials")
       .createSignedUrl(item.file_url, 60);
 
-    if (error) {
-      setMessage(error.message);
+    if (error || !data?.signedUrl) {
+      setMessage(
+        item.is_premium
+          ? "यह Premium Material है। इसे खोलने के लिए Premium Access आवश्यक है।"
+          : (error?.message || "Material खोलने में समस्या हुई।")
+      );
       return;
     }
 
-    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+    const opened = window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+
+    if (!opened) {
+      setMessage("Browser ने नया tab खोलने से रोका। कृपया pop-ups की अनुमति दें।");
+    }
   }
 
   async function logout() {
@@ -791,6 +842,31 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   const visibleStudentMaterials = studentMaterials.filter(
     item => Boolean(item.is_premium) === (studentAccessType === "Premium")
   );
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadPreviewUrls() {
+      const premiumImages = materials.filter(item =>
+        item.is_premium &&
+        item.preview_file_url &&
+        ((item.file_type || "").startsWith("image/") ||
+          /\.(png|jpe?g|webp)$/i.test(item.file_url || ""))
+      );
+
+      const entries = await Promise.all(premiumImages.map(async item => {
+        const { data, error } = await supabase.storage
+          .from("study-materials")
+          .createSignedUrl(item.preview_file_url, 600);
+        return error || !data ? null : [item.id, data.signedUrl];
+      }));
+
+      if (active) setPreviewUrls(Object.fromEntries(entries.filter(Boolean)));
+    }
+
+    loadPreviewUrls();
+    return () => { active = false; };
+  }, [materials]);
 
   if (profile) {
     return (
@@ -982,11 +1058,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <span>
                       {pdf
                         ? pdf.name
-                        : t("choosePDF")}
+                        : "PDF या Image चुनें / Choose PDF or Image"}
                     </span>
                     <input
                       type="file"
-                      accept="application/pdf"
+                      accept="application/pdf,image/jpeg,image/png,image/webp"
                       onChange={e =>
                         setPdf(e.target.files?.[0] || null)
                       }
@@ -1590,43 +1666,44 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
 
               <div className="material-list">
-                {visibleStudentMaterials.map(item => (
-                  <article className="material-item" key={item.id}>
-                    <FileText size={25} />
+                {visibleStudentMaterials.map(item => {
+                  const isImage = (item.file_type || "").startsWith("image/") ||
+                    /\.(png|jpe?g|webp)$/i.test(item.file_url || "");
+                  const isPremiumImage = item.is_premium && isImage && item.preview_file_url;
 
-                    <div className="material-info">
-                      <b>{item.title}</b>
-                      <small>
-                        {item.board || item.exam || ""}
-                        {" • "}
-                        {item.class_name || item.subject || ""}
-                      </small>
+                  return (
+                    <article className={isPremiumImage ? "material-item premium-image-card" : "material-item"} key={item.id}>
+                      {isPremiumImage ? (
+                        <div className="premium-image-preview">
+                          {previewUrls[item.id]
+                            ? <img src={previewUrls[item.id]} alt="Blurred Premium Preview" />
+                            : <div className="preview-placeholder"><Lock size={34} /></div>}
+                          <span className="preview-crown">👑 PREMIUM</span>
+                          <span className="preview-unlock">🔒 UNLOCK PREMIUM</span>
+                        </div>
+                      ) : <FileText size={25} />}
 
-                      <span
-                        className={
-                          item.is_premium
-                            ? "premium-label"
-                            : "free-label"
-                        }
+                      <div className="material-info">
+                        <b>{item.title}</b>
+                        <small>{item.board || item.exam || ""} {" • "} {item.class_name || item.subject || ""}</small>
+                        <span className={item.is_premium ? "premium-label" : "free-label"}>
+                          {item.is_premium ? t("premium") : t("free")}
+                        </span>
+                      </div>
+
+                      <button
+                        className={item.is_premium && profile?.role !== "owner" ? "locked-btn" : "icon-btn"}
+                        onClick={() => openMaterial(item)}
                       >
-                        {item.is_premium
-                          ? t("premium")
-                          : t("free")}
-                      </span>
-                    </div>
-
-                    <button
-                      className={item.is_premium ? "locked-btn" : "icon-btn"}
-                      onClick={() => openMaterial(item)}
-                    >
-                      {item.is_premium ? (
-                        <><Lock size={16} /> Premium PDF देखें</>
-                      ) : (
-                        t("viewPDF")
-                      )}
-                    </button>
-                  </article>
-                ))}
+                        {item.is_premium && profile?.role === "owner"
+                          ? "VIEW ORIGINAL"
+                          : item.is_premium
+                            ? <><Lock size={16} /> UNLOCK PREMIUM</>
+                            : isImage ? "Image देखें" : t("viewPDF")}
+                      </button>
+                    </article>
+                  );
+                })}
 
                 {visibleStudentMaterials.length === 0 && (
                   <p className="empty">
