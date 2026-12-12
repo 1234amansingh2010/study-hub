@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import "./index.css";
 
-const exams = ["School", "JEE", "NEET", "NDA", "CUET", "UPSC"];
+const exams = ["School", "JEE", "JEE Main", "JEE Advanced", "NEET", "NDA", "CUET", "UPSC"];
 
 const classes = [
   "Class 6", "Class 7", "Class 8", "Class 9",
@@ -17,8 +17,42 @@ const classes = [
 
 const sections = [
   "UP Board", "CBSE", "Class 10 Special",
-  "Class 12 Special", "JEE", "NEET", "NDA", "CUET", "UPSC"
+  "Class 12 Special", "JEE", "JEE Main", "JEE Advanced", "NEET", "NDA", "CUET", "UPSC"
 ];
+
+const mediums = ["Hindi", "English"];
+
+const materialTypes = [
+  "Notes",
+  "Formula Sheet",
+  "Definition Sheet",
+  "Short Notes",
+  "Diagrams",
+  "Important Theory",
+  "Practice Sheet",
+  "Mind Maps",
+  "Important Questions",
+  "Revision Sheets"
+];
+
+const examSubjects = {
+  "JEE": ["Physics", "Chemistry", "Mathematics"],
+  "JEE Main": ["Physics", "Chemistry", "Mathematics"],
+  "JEE Advanced": ["Physics", "Chemistry", "Mathematics"],
+  "NEET": ["Physics", "Chemistry", "Botany", "Zoology"],
+  "NDA": ["Mathematics", "English", "Physics", "Chemistry", "General Science", "History", "Geography", "Current Affairs"],
+  "CUET": ["Hindi", "English", "General Aptitude Test", "Physics", "Chemistry", "Mathematics", "Biology", "Accountancy", "Business Studies", "Economics", "History", "Geography", "Political Science", "Computer Science"],
+  "UPSC": ["History", "Geography", "Polity", "Economy", "Science and Technology", "Environment", "Current Affairs"]
+};
+
+const schoolSubjects = [
+  "Hindi", "English", "Mathematics", "Science",
+  "Social Science", "Physics", "Chemistry", "Biology",
+  "Accountancy", "Business Studies", "Economics",
+  "History", "Geography", "Political Science",
+  "Computer Science", "Sanskrit"
+];
+
 
 export default function App() {
   const [language, setLanguage] = useState(
@@ -62,6 +96,12 @@ const [studentSearch, setStudentSearch] = useState("");
   const [category, setCategory] = useState("School");
   const [selectedClass, setSelectedClass] = useState("Class 10");
   const [subject, setSubject] = useState("");
+  const [selectedMedium, setSelectedMedium] = useState("Hindi");
+  const [materialType, setMaterialType] = useState("Notes");
+  const [studentMedium, setStudentMedium] = useState("Hindi");
+  const [studentSubject, setStudentSubject] = useState("");
+  const [studentMaterialType, setStudentMaterialType] = useState("");
+
   const [selectedBoard, setSelectedBoard] = useState("UP Board");
   const [premium, setPremium] = useState(false);
   const [pdf, setPdf] = useState(null);
@@ -610,24 +650,26 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
   }
 
   const studentMaterials = materials.filter((m) => {
-    if (studentSection === "UP Board" ||
-        studentSection === "CBSE") {
-      return (
-        m.board === studentSection &&
-        m.class_name === studentClass
-      );
+    if (studentSection === "UP Board" || studentSection === "CBSE") {
+      if (m.board !== studentSection || m.class_name !== studentClass) {
+        return false;
+      }
+      if (["Class 10", "Class 11", "Class 12"].includes(studentClass)) {
+        if (m.medium && m.medium !== studentMedium) return false;
+      }
+    } else if (studentSection === "Class 10 Special") {
+      if (m.class_name !== "Class 10") return false;
+    } else if (studentSection === "Class 12 Special") {
+      if (m.class_name !== "Class 12") return false;
+    } else if (m.exam !== studentSection) {
+      return false;
     }
 
-    if (studentSection === "Class 10 Special") {
-      return m.class_name === "Class 10";
+    if (studentSubject && m.subject !== studentSubject) return false;
+    if (studentMaterialType && (m.material_type || "Notes") !== studentMaterialType) {
+      return false;
     }
 
-    if (studentSection === "Class 12 Special") {
-      return m.class_name === "Class 12";
-    }
-
-    return m.exam === studentSection;
-  }).filter((m) => {
     const searchText = [
       m.title || "",
       m.subject || "",
@@ -775,13 +817,47 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                       </select>
 
                       <label>{t("subject")} *</label>
-                      <input
+                      <select
                         className="auth-input"
                         required
                         value={subject}
                         onChange={e => setSubject(e.target.value)}
-                        placeholder="जैसे: Physics, Maths, Hindi"
-                      />
+                      >
+                        <option value="">Subject चुनें</option>
+                        {(category === "School"
+                          ? schoolSubjects
+                          : examSubjects[category] || []
+                        ).map(x => (
+                          <option key={x} value={x}>{x}</option>
+                        ))}
+                      </select>
+
+                      {category === "School" &&
+                        ["Class 10", "Class 11", "Class 12"].includes(selectedClass) && (
+                          <>
+                            <label>Medium *</label>
+                            <select
+                              className="auth-input"
+                              value={selectedMedium}
+                              onChange={e => setSelectedMedium(e.target.value)}
+                            >
+                              {mediums.map(x => (
+                                <option key={x} value={x}>{x}</option>
+                              ))}
+                            </select>
+
+                            <label>Material Type *</label>
+                            <select
+                              className="auth-input"
+                              value={materialType}
+                              onChange={e => setMaterialType(e.target.value)}
+                            >
+                              {materialTypes.map(x => (
+                                <option key={x} value={x}>{x}</option>
+                              ))}
+                            </select>
+                          </>
+                        )}
                     </>
                   )}
 
@@ -1075,8 +1151,14 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         <small>
                           {item.board || item.exam || ""}
                           {" • "}
-                          {item.class_name || item.subject || ""}
+                          {item.class_name || ""}
+                          {item.medium ? ` • ${item.medium}` : ""}
+                          {item.subject ? ` • ${item.subject}` : ""}
+                          {` • ${item.material_type || "Notes"}`}
                         </small>
+                        <span className={item.is_premium ? "premium-label" : "free-label"}>
+                          {item.is_premium ? t("premium") : t("free")}
+                        </span>
                         {profile?.role === "owner" && item.created_at && (
                           <small>
                             {t("uploaded")}: {new Date(item.created_at).toLocaleString("en-IN", {
@@ -1141,7 +1223,12 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         ? "student-card selected"
                         : "student-card"
                     }
-                    onClick={() => setStudentSection(item)}
+                    onClick={() => {
+                      setStudentSection(item);
+                      setStudentSubject("");
+                      setStudentMaterialType("");
+                      setQuery("");
+                    }}
                   >
                     <span className="student-emoji">
                       {["📘", "📗", "🎯", "🏆", "⚙️", "🧬", "🏛️"][index]}
@@ -1165,9 +1252,104 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                             ? "class-btn active"
                             : "class-btn"
                         }
-                        onClick={() => setStudentClass(c)}
+                        onClick={() => {
+                          setStudentClass(c);
+                          setStudentSubject("");
+                          setStudentMaterialType("");
+                          setQuery("");
+                        }}
                       >
                         {c}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {(studentSection === "UP Board" ||
+                studentSection === "CBSE") && (
+                <>
+                  {["Class 10", "Class 11", "Class 12"].includes(studentClass) && (
+                    <>
+                      <h3>Medium / माध्यम</h3>
+                      <div className="class-grid">
+                        {mediums.map(m => (
+                          <button
+                            key={m}
+                            className={studentMedium === m ? "class-btn active" : "class-btn"}
+                            onClick={() => {
+                              setStudentMedium(m);
+                              setStudentSubject("");
+                              setStudentMaterialType("");
+                            }}
+                          >
+                            {m}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+
+                  <h3>Subject / विषय चुनें</h3>
+                  <div className="student-grid">
+                    {schoolSubjects.map(sub => (
+                      <button
+                        key={sub}
+                        className={studentSubject === sub ? "student-card selected" : "student-card"}
+                        onClick={() => {
+                          setStudentSubject(sub);
+                          setStudentMaterialType("");
+                        }}
+                      >
+                        <span className="student-emoji">📚</span>
+                        <b>{sub}</b>
+                        <small>Study Materials</small>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {studentSection !== "UP Board" &&
+                studentSection !== "CBSE" && (
+                  <>
+                    <h3>Subject / विषय चुनें</h3>
+                    <div className="student-grid">
+                      {(examSubjects[studentSection] || []).map(sub => (
+                        <button
+                          key={sub}
+                          className={studentSubject === sub ? "student-card selected" : "student-card"}
+                          onClick={() => {
+                            setStudentSubject(sub);
+                            setStudentMaterialType("");
+                          }}
+                        >
+                          <span className="student-emoji">📚</span>
+                          <b>{sub}</b>
+                          <small>Study Materials</small>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+              {studentSubject && (
+                <>
+                  <h3>Study Material Type</h3>
+                  <div className="class-grid">
+                    {(studentSection === "UP Board" ||
+                      studentSection === "CBSE")
+                      ? materialTypes
+                      : ["Notes", ...materialTypes.filter(x => x !== "Notes")]
+                    .map(type => (
+                      <button
+                        key={type}
+                        className={studentMaterialType === type ? "class-btn active" : "class-btn"}
+                        onClick={() => setStudentMaterialType(
+                          studentMaterialType === type ? "" : type
+                        )}
+                      >
+                        {type}
                       </button>
                     ))}
                   </div>
@@ -1217,18 +1399,16 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                       </span>
                     </div>
 
-                    {item.is_premium ? (
-                      <button className="locked-btn" disabled>
-                        <Lock size={16} /> {t("locked")}
-                      </button>
-                    ) : (
-                      <button
-                        className="icon-btn"
-                        onClick={() => openMaterial(item)}
-                      >
-                        {t("viewPDF")}
-                      </button>
-                    )}
+                    <button
+                      className={item.is_premium ? "locked-btn" : "icon-btn"}
+                      onClick={() => openMaterial(item)}
+                    >
+                      {item.is_premium ? (
+                        <><Lock size={16} /> Premium PDF देखें</>
+                      ) : (
+                        t("viewPDF")
+                      )}
+                    </button>
                   </article>
                 ))}
 
