@@ -802,6 +802,19 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                           {" • "}
                           {item.class_name || item.subject || ""}
                         </small>
+                        {profile?.role === "owner" && item.created_at && (
+                          <small>
+                            Uploaded: {new Date(item.created_at).toLocaleString("en-IN", {
+                              timeZone: "Asia/Kolkata",
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                              hour: "2-digit",
+                              minute: "2-digit",
+                              hour12: true
+                            })} IST
+                          </small>
+                        )}
                       </div>
                       <button
                         className="icon-btn"
