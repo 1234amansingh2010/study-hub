@@ -101,6 +101,7 @@ const [studentSearch, setStudentSearch] = useState("");
   const [studentMedium, setStudentMedium] = useState("Hindi");
   const [studentSubject, setStudentSubject] = useState("");
   const [studentMaterialType, setStudentMaterialType] = useState("");
+  const [studentStep, setStudentStep] = useState("section");
 
   const [selectedBoard, setSelectedBoard] = useState("UP Board");
   const [premium, setPremium] = useState(false);
@@ -1212,6 +1213,28 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                 </p>
               </div>
 
+              {studentStep !== "section" && (
+                <button
+                  className="primary-btn"
+                  type="button"
+                  onClick={() => {
+                    if (studentStep === "class") setStudentStep("section");
+                    else if (studentStep === "subject") {
+                      setStudentStep(
+                        studentSection === "UP Board" || studentSection === "CBSE"
+                          ? "class"
+                          : "section"
+                      );
+                    } else if (studentStep === "materials") setStudentStep("subject");
+                    else if (studentStep === "pdfs") setStudentStep("materials");
+                  }}
+                >
+                  ← Back
+                </button>
+              )}
+
+              {studentStep === "section" && (
+              <>
               <h3>{t("exploreSections")}</h3>
 
               <div className="student-grid">
@@ -1228,6 +1251,11 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                       setStudentSubject("");
                       setStudentMaterialType("");
                       setQuery("");
+                      setStudentStep(
+                        item === "UP Board" || item === "CBSE"
+                          ? "class"
+                          : "subject"
+                      );
                     }}
                   >
                     <span className="student-emoji">
@@ -1238,8 +1266,11 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   </button>
                 ))}
               </div>
+              </>
+              )}
 
-              {(studentSection === "UP Board" ||
+              {studentStep === "class" &&
+               (studentSection === "UP Board" ||
                 studentSection === "CBSE") && (
                 <>
                   <h3>{t("selectClass")}</h3>
@@ -1257,6 +1288,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                           setStudentSubject("");
                           setStudentMaterialType("");
                           setQuery("");
+                          setStudentStep("subject");
                         }}
                       >
                         {c}
@@ -1266,7 +1298,8 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                 </>
               )}
 
-              {(studentSection === "UP Board" ||
+              {studentStep === "subject" &&
+               (studentSection === "UP Board" ||
                 studentSection === "CBSE") && (
                 <>
                   {["Class 10", "Class 11", "Class 12"].includes(studentClass) && (
@@ -1299,6 +1332,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         onClick={() => {
                           setStudentSubject(sub);
                           setStudentMaterialType("");
+                          setStudentStep("materials");
                         }}
                       >
                         <span className="student-emoji">📚</span>
@@ -1310,7 +1344,8 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                 </>
               )}
 
-              {studentSection !== "UP Board" &&
+              {studentStep === "subject" &&
+               studentSection !== "UP Board" &&
                 studentSection !== "CBSE" && (
                   <>
                     <h3>Subject / विषय चुनें</h3>
@@ -1322,6 +1357,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                           onClick={() => {
                             setStudentSubject(sub);
                             setStudentMaterialType("");
+                            setStudentStep("materials");
                           }}
                         >
                           <span className="student-emoji">📚</span>
@@ -1333,21 +1369,21 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   </>
                 )}
 
-              {studentSubject && (
+              {studentStep === "materials" && studentSubject && (
                 <>
                   <h3>Study Material Type</h3>
                   <div className="class-grid">
-                    {(studentSection === "UP Board" ||
-                      studentSection === "CBSE")
+                    {(studentSection === "UP Board" || studentSection === "CBSE"
                       ? materialTypes
                       : ["Notes", ...materialTypes.filter(x => x !== "Notes")]
-                    .map(type => (
+                    ).map(type => (
                       <button
                         key={type}
                         className={studentMaterialType === type ? "class-btn active" : "class-btn"}
-                        onClick={() => setStudentMaterialType(
-                          studentMaterialType === type ? "" : type
-                        )}
+                        onClick={() => {
+                          setStudentMaterialType(type);
+                          setStudentStep("pdfs");
+                        }}
                       >
                         {type}
                       </button>
@@ -1356,6 +1392,8 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                 </>
               )}
 
+              {studentStep === "pdfs" && (
+                <>
               <div className="section-heading">
                 <div>
                   <span className="eyebrow">{t("yourLibrary")}</span>
@@ -1418,6 +1456,8 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   </p>
                 )}
               </div>
+                </>
+              )}
             </section>
           )}
 
