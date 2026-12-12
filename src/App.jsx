@@ -294,6 +294,38 @@ async function deleteAdmin(id) {
   }
 }
 
+
+async function updateAdminPermissions(id, can_upload, can_delete) {
+  if (profile?.role !== "owner") return;
+
+  setAdminLoading(true);
+  setMessage("");
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "manage-admins",
+      {
+        body: {
+          action: "update_permissions",
+          id,
+          can_upload,
+          can_delete,
+        },
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    setMessage("Admin Permissions अपडेट हो गईं।");
+    await loadAdmins();
+  } catch (err) {
+    setMessage(err.message || "Permission अपडेट नहीं हुई।");
+  } finally {
+    setAdminLoading(false);
+  }
+}
+
   async function uploadMaterial(e) {
     e.preventDefault();
 
@@ -697,6 +729,45 @@ async function deleteAdmin(id) {
   {admins.map((admin) => (
     <div key={admin.id} className="category-card">
       <h4>{admin.full_name || "Admin"}</h4>
+      <p>Email: {admin.email || "उपलब्ध नहीं"}</p>
+      <p>ID: {admin.id}</p>
+      <p>Created: {admin.created_at ? new Date(admin.created_at).toLocaleDateString() : "उपलब्ध नहीं"}</p>
+
+      <label>
+        <input
+          type="checkbox"
+          checked={admin.can_upload ?? true}
+          disabled={adminLoading}
+          onChange={(e) =>
+            updateAdminPermissions(
+              admin.id,
+              e.target.checked,
+              admin.can_delete ?? true
+            )
+          }
+        />
+        Upload Study Material
+      </label>
+
+      <br />
+
+      <label>
+        <input
+          type="checkbox"
+          checked={admin.can_delete ?? true}
+          disabled={adminLoading}
+          onChange={(e) =>
+            updateAdminPermissions(
+              admin.id,
+              admin.can_upload ?? true,
+              e.target.checked
+            )
+          }
+        />
+        Delete Study Material
+      </label>
+
+      <br />
 
       <button
         type="button"
