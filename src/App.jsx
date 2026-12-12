@@ -154,6 +154,7 @@ const schoolSubjects = [
 
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
   const [language, setLanguage] = useState(
     () => localStorage.getItem("studyhub-language") || "hi"
   );
@@ -164,6 +165,12 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem("studyhub-language", language);
   }, [language]);
+
+  useEffect(() => {
+    const splashTimer = setTimeout(() => setShowSplash(false), 2400);
+    return () => clearTimeout(splashTimer);
+  }, []);
+
 
   const [dark, setDark] = useState(true);
   const [portal, setPortal] = useState("student");
@@ -192,6 +199,13 @@ const [premiumAccessLoading, setPremiumAccessLoading] = useState(false);
 const [studentSearch, setStudentSearch] = useState("");
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
+
+const [editingMaterialId, setEditingMaterialId] = useState(null);
+const [originalPriceInput, setOriginalPriceInput] = useState("");
+const [discountPriceInput, setDiscountPriceInput] = useState("");
+const [priceIsPremium, setPriceIsPremium] = useState(true);
+const [priceSaving, setPriceSaving] = useState(false);
+
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("School");
   const [selectedClass, setSelectedClass] = useState("Class 10");
@@ -216,6 +230,7 @@ const [previewUrls, setPreviewUrls] = useState({});
 
 
   const [query, setQuery] = useState("");
+  const [adminMaterialQuery, setAdminMaterialQuery] = useState("");
   const [studentSection, setStudentSection] = useState("UP Board");
   const [studentClass, setStudentClass] = useState("Class 10");
 
@@ -235,6 +250,20 @@ const [previewUrls, setPreviewUrls] = useState({});
       setProfile(null);
       setMessage("Profile नहीं मिला।");
       return;
+    }
+
+    const expectedPortal = new URLSearchParams(window.location.search).get("auth_portal");
+
+    if (expectedPortal === "student" && data.role !== "student") {
+      await supabase.auth.signOut();
+      setProfile(null);
+      setMessage("Access Denied: Student Portal में केवल Student Login कर सकता है।");
+      window.history.replaceState({}, document.title, window.location.pathname);
+      return;
+    }
+
+    if (expectedPortal === "student") {
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
 
     setProfile(data);
@@ -306,30 +335,39 @@ const [previewUrls, setPreviewUrls] = useState({});
     setMessage("");
 
     try {
-      if (mode === "register") {
-        if (portal !== "student") {
-          throw new Error("केवल Student Registration कर सकता है।");
+      if (portal === "student") {
+        const options = {
+          shouldCreateUser: mode === "register",
+          emailRedirectTo: `${window.location.origin}/?auth_portal=student`
+        };
+
+        if (mode === "register") {
+          if (!name.trim()) {
+            throw new Error("कृपया अपना नाम भरें।");
+          }
+          options.data = {
+            full_name: name.trim(),
+            board: board
+          };
         }
 
-        const { data, error } = await supabase.auth.signUp({
+        const { error } = await supabase.auth.signInWithOtp({
           email,
-          password,
-          options: {
-            data: {
-              full_name: name,
-              board: board
-            }
-          }
+          options
         });
 
         if (error) throw error;
 
         setMessage(
-          data.session
-            ? "Student Registration सफल!"
-            : "Registration सफल। Email Verification करके Login करें।"
+          mode === "register"
+            ? "Registration Link आपके Email पर भेज दिया गया है। Email खोलकर Link पर क्लिक करें।"
+            : "Login Link आपके Email पर भेज दिया गया है। Email खोलकर Link पर क्लिक करें।"
         );
       } else {
+        if (mode === "register") {
+          throw new Error("केवल Student Registration कर सकता है।");
+        }
+
         const { data, error } =
           await supabase.auth.signInWithPassword({
             email,
@@ -749,6 +787,50 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     }
   }
 
+
+  async function saveMaterialPrice(item) {
+    if (profile?.role !== "owner") {
+      setMessage("केवल Owner कीमत बदल सकता है।");
+      return;
+    }
+
+    const original = originalPriceInput.trim() === "" ? null : Number(originalPriceInput);
+    const discount = discountPriceInput.trim() === "" ? null : Number(discountPriceInput);
+
+    if (priceIsPremium) {
+      if (original === null || !Number.isFinite(original) || original <= 0) {
+        setMessage("Premium Material के लिए सही Original Price डालें।");
+        return;
+      }
+      if (discount !== null && (!Number.isFinite(discount) || discount < 0 || discount > original)) {
+        setMessage("Discount Price, Original Price से अधिक नहीं हो सकती।");
+        return;
+      }
+    }
+
+    setPriceSaving(true);
+    try {
+      const { error } = await supabase
+        .from("materials")
+        .update({
+          original_price: priceIsPremium ? original : null,
+          discount_price: priceIsPremium ? discount : null,
+          is_premium: priceIsPremium
+        })
+        .eq("id", item.id);
+
+      if (error) throw error;
+
+      setMessage("Material की कीमत सफलतापूर्वक Update हो गई।");
+      setEditingMaterialId(null);
+      await refreshMaterials();
+    } catch (err) {
+      setMessage(err.message || "कीमत Update नहीं हो सकी।");
+    } finally {
+      setPriceSaving(false);
+    }
+  }
+
   async function deleteMaterial(item) {
     if (!window.confirm(`क्या "${item.title}" Delete करना चाहते हैं?`)) {
       return;
@@ -843,6 +925,20 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     item => Boolean(item.is_premium) === (studentAccessType === "Premium")
   );
 
+  const adminSearchMatches = materials.filter((m) => {
+    const searchText = [
+      m.title, m.board, m.exam, m.class_name, m.medium,
+      m.subject, m.material_type, m.description,
+      m.is_premium ? "premium subscription paid" : "free"
+    ].filter(Boolean).join(" ").toLowerCase();
+
+    return searchText.includes(adminMaterialQuery.trim().toLowerCase());
+  });
+
+  const adminSearchSuggestions = adminMaterialQuery.trim()
+    ? adminSearchMatches.slice(0, 6)
+    : [];
+
   useEffect(() => {
     let active = true;
 
@@ -867,6 +963,21 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     loadPreviewUrls();
     return () => { active = false; };
   }, [materials]);
+
+
+
+  if (showSplash) {
+    return (
+      <div className="golden-splash">
+        <div className="splash-glow" />
+        <img src="/icons/icon-512.png" alt="STUDY HUB Logo" />
+        <h1>STUDY <span>HUB</span></h1>
+        <p>LEARN • GROW • SUCCEED</p>
+        <div className="splash-loader"><span /></div>
+        <small>YOUR PREMIUM LEARNING DESTINATION</small>
+      </div>
+    );
+  }
 
   if (profile) {
     return (
@@ -1355,8 +1466,47 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <BookOpen />
                 </div>
 
+                <div className="search-box admin-material-search">
+                  <Search />
+                  <input
+                    value={adminMaterialQuery}
+                    onChange={e => setAdminMaterialQuery(e.target.value)}
+                    placeholder="Search all materials: Title, Subject, Board, Exam..."
+                  />
+                  {adminMaterialQuery && (
+                    <button type="button" onClick={() => setAdminMaterialQuery("")}>
+                      Clear
+                    </button>
+                  )}
+                </div>
+
+                {adminSearchSuggestions.length > 0 && (
+                  <div className="admin-search-suggestions">
+                    {adminSearchSuggestions.map(item => (
+                      <button
+                        type="button"
+                        key={item.id}
+                        onClick={() => setAdminMaterialQuery(item.title || "")}
+                      >
+                        <span>{item.title}</span>
+                        <small>
+                          {item.subject || item.exam || item.board || ""}
+                          {" • "}
+                          {item.is_premium ? "👑 Premium" : "Free"}
+                        </small>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div className="section-heading">
+                  <small>
+                    Showing {adminSearchMatches.length} of {materials.length} materials
+                  </small>
+                </div>
+
                 <div className="material-list">
-                  {materials.map(item => (
+                  {adminSearchMatches.map(item => (
                     <article className="material-item" key={item.id}>
                       <FileText size={24} />
                       <div className="material-info">
@@ -1395,6 +1545,90 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         <FileText size={17} />
                         View PDF
                       </button>
+                      {profile?.role === "owner" && (
+                        <div className="owner-price-editor">
+                          <div className="price-current">
+                            <b>{item.is_premium ? "Premium" : "Free"}</b>
+                            {item.is_premium && (
+                              <span>
+                                ₹{item.discount_price ?? item.original_price ?? "Price not set"}
+                                {item.discount_price != null && item.original_price != null && (
+                                  <del> ₹{item.original_price}</del>
+                                )}
+                              </span>
+                            )}
+                          </div>
+                          {editingMaterialId === item.id ? (
+                            <div className="price-edit-fields">
+                              <label>
+                                Access Type
+                                <select
+                                  value={priceIsPremium ? "premium" : "free"}
+                                  onChange={(e) => setPriceIsPremium(e.target.value === "premium")}
+                                >
+                                  <option value="premium">Premium</option>
+                                  <option value="free">Free</option>
+                                </select>
+                              </label>
+                              {priceIsPremium && (
+                                <>
+                                  <label>
+                                    Original Price (₹)
+                                    <input
+                                      type="number"
+                                      min="0.01"
+                                      step="0.01"
+                                      value={originalPriceInput}
+                                      onChange={(e) => setOriginalPriceInput(e.target.value)}
+                                      placeholder="जैसे 499"
+                                    />
+                                  </label>
+                                  <label>
+                                    Discount Price (₹)
+                                    <input
+                                      type="number"
+                                      min="0"
+                                      step="0.01"
+                                      value={discountPriceInput}
+                                      onChange={(e) => setDiscountPriceInput(e.target.value)}
+                                      placeholder="जैसे 199"
+                                    />
+                                  </label>
+                                </>
+                              )}
+                              <button
+                                type="button"
+                                className="primary-btn"
+                                disabled={priceSaving}
+                                onClick={() => saveMaterialPrice(item)}
+                              >
+                                {priceSaving ? "Saving..." : "Save Price"}
+                              </button>
+                              <button
+                                type="button"
+                                className="icon-btn"
+                                disabled={priceSaving}
+                                onClick={() => setEditingMaterialId(null)}
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              className="icon-btn"
+                              onClick={() => {
+                                setEditingMaterialId(item.id);
+                                setPriceIsPremium(Boolean(item.is_premium));
+                                setOriginalPriceInput(item.original_price ?? "");
+                                setDiscountPriceInput(item.discount_price ?? "");
+                              }}
+                            >
+                              Edit Price
+                            </button>
+                          )}
+                        </div>
+                      )}
                       <button
                         type="button"
                         className="icon-btn"
@@ -1826,15 +2060,19 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               onChange={e => setEmail(e.target.value)}
             />
 
-            <label>{t("password")}</label>
-            <input
-              className="auth-input"
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-            />
+            {portal !== "student" && (
+              <>
+                <label>{t("password")}</label>
+                <input
+                  className="auth-input"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                />
+              </>
+            )}
 
             <button
               className="primary-btn"
@@ -1842,9 +2080,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             >
               {loading
                 ? t("pleaseWait")
-                : mode === "login"
-                ? t("loginNow")
-                : t("register")}
+                : portal === "student"
+                ? mode === "login" ? "Send Magic Login Link" : "Send Registration Link"
+                : t("loginNow")}
             </button>
           </form>
 
