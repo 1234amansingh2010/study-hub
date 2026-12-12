@@ -47,6 +47,16 @@ const [adminEmail, setAdminEmail] = useState("");
 const [adminPassword, setAdminPassword] = useState("");
 const [admins, setAdmins] = useState([]);
 const [adminLoading, setAdminLoading] = useState(false);
+
+// Premium Access Management
+const [students, setStudents] = useState([]);
+const [premiumMaterials, setPremiumMaterials] = useState([]);
+const [premiumGrants, setPremiumGrants] = useState([]);
+const [selectedStudentId, setSelectedStudentId] = useState("");
+const [selectedMaterialId, setSelectedMaterialId] = useState("");
+const [grantAllPremium, setGrantAllPremium] = useState(false);
+const [premiumAccessLoading, setPremiumAccessLoading] = useState(false);
+const [studentSearch, setStudentSearch] = useState("");
   const [materials, setMaterials] = useState([]);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("School");
@@ -129,7 +139,17 @@ const [adminLoading, setAdminLoading] = useState(false);
   }, []);
 
   useEffect(() => {
-    if (profile) refreshMaterials();
+    if (profile) {
+      refreshMaterials();
+
+      if (profile.role === "student") {
+        loadMyPremiumGrants();
+      } else {
+        setPremiumGrants([]);
+      }
+    } else {
+      setPremiumGrants([]);
+    }
   }, [profile]);
 
   async function handleAuth(e) {
@@ -337,6 +357,135 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
     setAdminLoading(false);
   }
 }
+
+
+  async function loadMyPremiumGrants() {
+    if (!profile?.id || profile.role !== "student") return;
+
+    const { data, error } = await supabase
+      .from("premium_access_grants")
+      .select("id,material_id,grant_all_premium")
+      .eq("user_id", profile.id);
+
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
+
+    setPremiumGrants(data || []);
+  }
+
+  async function loadPremiumAccessData() {
+    if (profile?.role !== "owner") return;
+
+    setPremiumAccessLoading(true);
+    setMessage("");
+
+    try {
+      const [studentsResult, materialsResult, grantsResult] =
+        await Promise.all([
+          supabase
+            .from("profiles")
+            .select("id,full_name,board,created_at")
+            .eq("role", "student")
+            .order("full_name"),
+
+          supabase
+            .from("materials")
+            .select("id,title,board,class_name,subject")
+            .eq("is_premium", true)
+            .order("title"),
+
+          supabase
+            .from("premium_access_grants")
+            .select("id,user_id,material_id,grant_all_premium,created_at")
+        ]);
+
+      if (studentsResult.error) throw studentsResult.error;
+      if (materialsResult.error) throw materialsResult.error;
+      if (grantsResult.error) throw grantsResult.error;
+
+      setStudents(studentsResult.data || []);
+      setPremiumMaterials(materialsResult.data || []);
+      setPremiumGrants(grantsResult.data || []);
+
+    } catch (err) {
+      setMessage(err.message || "Premium Access Data लोड नहीं हुआ।");
+    } finally {
+      setPremiumAccessLoading(false);
+    }
+  }
+
+  async function grantPremiumAccess() {
+    if (profile?.role !== "owner") return;
+
+    if (!selectedStudentId) {
+      setMessage("पहले Student चुनें।");
+      return;
+    }
+
+    if (!grantAllPremium && !selectedMaterialId) {
+      setMessage("पहले Premium Material चुनें।");
+      return;
+    }
+
+    setPremiumAccessLoading(true);
+    setMessage("");
+
+    try {
+      const { error } = await supabase
+        .from("premium_access_grants")
+        .insert({
+          user_id: selectedStudentId,
+          material_id: grantAllPremium ? null : selectedMaterialId,
+          grant_all_premium: grantAllPremium,
+          created_by: profile.id
+        });
+
+      if (error) {
+        if (error.code === "23505") {
+          throw new Error("इस Student को यह Access पहले से मिला हुआ है।");
+        }
+        throw error;
+      }
+
+      setMessage("Premium Access सफलतापूर्वक दिया गया!");
+      await loadPremiumAccessData();
+
+    } catch (err) {
+      setMessage(err.message || "Access देने में समस्या हुई।");
+    } finally {
+      setPremiumAccessLoading(false);
+    }
+  }
+
+  async function revokePremiumAccess(grantId) {
+    if (profile?.role !== "owner") return;
+
+    if (!window.confirm("क्या आप यह Premium Access हटाना चाहते हैं?")) {
+      return;
+    }
+
+    setPremiumAccessLoading(true);
+    setMessage("");
+
+    try {
+      const { error } = await supabase
+        .from("premium_access_grants")
+        .delete()
+        .eq("id", grantId);
+
+      if (error) throw error;
+
+      setMessage("Premium Access हटा दिया गया।");
+      await loadPremiumAccessData();
+
+    } catch (err) {
+      setMessage(err.message || "Access हटाने में समस्या हुई।");
+    } finally {
+      setPremiumAccessLoading(false);
+    }
+  }
 
   async function uploadMaterial(e) {
     e.preventDefault();
@@ -797,6 +946,114 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
       </button>
     </div>
   ))}
+</div>
+
+<div className="category-card">
+  <h3>🔐 Premium Access Management</h3>
+  <p>किसी Student को एक PDF या सभी Premium PDFs का Access दें।</p>
+
+  <button
+    type="button"
+    className="primary-btn"
+    onClick={loadPremiumAccessData}
+    disabled={premiumAccessLoading}
+  >
+    {premiumAccessLoading ? "Loading..." : "Load Students & Access"}
+  </button>
+
+  <label>Search Student</label>
+  <input
+    className="auth-input"
+    value={studentSearch}
+    onChange={e => setStudentSearch(e.target.value)}
+    placeholder="Student का नाम या ID खोजें"
+  />
+
+  <label>Select Student</label>
+  <select
+    className="auth-input"
+    value={selectedStudentId}
+    onChange={e => setSelectedStudentId(e.target.value)}
+  >
+    <option value="">-- Student चुनें --</option>
+    {students
+      .filter(s =>
+        (s.full_name || "").toLowerCase().includes(studentSearch.toLowerCase()) ||
+        s.id.toLowerCase().includes(studentSearch.toLowerCase())
+      )
+      .map(s => (
+        <option key={s.id} value={s.id}>
+          {(s.full_name || "Student") + " | " + (s.board || "Board N/A") + " | " + s.id.slice(0, 8)}
+        </option>
+      ))}
+  </select>
+
+  <label>
+    <input
+      type="checkbox"
+      checked={grantAllPremium}
+      onChange={e => setGrantAllPremium(e.target.checked)}
+    />
+    सभी Premium Materials का Access दें
+  </label>
+
+  {!grantAllPremium && (
+    <>
+      <label>Select Premium Material</label>
+      <select
+        className="auth-input"
+        value={selectedMaterialId}
+        onChange={e => setSelectedMaterialId(e.target.value)}
+      >
+        <option value="">-- Material चुनें --</option>
+        {premiumMaterials.map(m => (
+          <option key={m.id} value={m.id}>
+            {m.title} | {m.board || m.class_name || ""}
+          </option>
+        ))}
+      </select>
+    </>
+  )}
+
+  <button
+    type="button"
+    className="primary-btn"
+    onClick={grantPremiumAccess}
+    disabled={premiumAccessLoading}
+  >
+    Grant Premium Access
+  </button>
+
+  <h3>📋 Current Access Grants</h3>
+
+  {premiumGrants.length === 0 && (
+    <p>अभी कोई Premium Access Grant नहीं है।</p>
+  )}
+
+  {premiumGrants.map(g => {
+    const student = students.find(s => s.id === g.user_id);
+    const material = premiumMaterials.find(m => m.id === g.material_id);
+
+    return (
+      <div className="category-card" key={g.id}>
+        <b>{student?.full_name || "Student"}</b>
+        <p>
+          {g.grant_all_premium
+            ? "All Premium Materials"
+            : material?.title || "Premium Material"}
+        </p>
+        <small>Student ID: {g.user_id.slice(0, 8)}</small>
+        <button
+          type="button"
+          className="primary-btn"
+          onClick={() => revokePremiumAccess(g.id)}
+          disabled={premiumAccessLoading}
+        >
+          Revoke Access
+        </button>
+      </div>
+    );
+  })}
 </div>
 
                   </div>
