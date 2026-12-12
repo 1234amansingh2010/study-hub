@@ -33,6 +33,8 @@ export default function App() {
 const [adminName, setAdminName] = useState("");
 const [adminEmail, setAdminEmail] = useState("");
 const [adminPassword, setAdminPassword] = useState("");
+const [admins, setAdmins] = useState([]);
+const [adminLoading, setAdminLoading] = useState(false);
   const [materials, setMaterials] = useState([]);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("School");
@@ -212,6 +214,62 @@ async function createAdmin(e) {
       details = error.message || "Could not read server error";
     }
   }
+async function loadAdmins() {
+  setAdminLoading(true);
+  setMessage("");
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "manage-admins",
+      { body: { action: "list" } }
+    );
+
+    if (error) {
+      const details = error.context
+        ? await error.context.json().catch(() => ({}))
+        : {};
+      throw new Error(details.error || error.message);
+    }
+
+    if (data?.error) throw new Error(data.error);
+
+    setAdmins(data.admins || []);
+  } catch (err) {
+    setMessage(err.message || "Admin list नहीं मिली।");
+  } finally {
+    setAdminLoading(false);
+  }
+}
+
+async function deleteAdmin(id) {
+  if (!window.confirm("क्या आप इस Admin को हटाना चाहते हैं?")) return;
+
+  setAdminLoading(true);
+  setMessage("");
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "manage-admins",
+      { body: { action: "delete", id } }
+    );
+
+    if (error) {
+      const details = error.context
+        ? await error.context.json().catch(() => ({}))
+        : {};
+      throw new Error(details.error || error.message);
+    }
+
+    if (data?.error) throw new Error(data.error);
+
+    setMessage("Admin सफलतापूर्वक हटाया गया।");
+    await loadAdmins();
+  } catch (err) {
+    setMessage(err.message || "Admin हटाने में समस्या हुई।");
+  } finally {
+    setAdminLoading(false);
+  }
+}
 
   throw new Error(details);
 }
@@ -229,6 +287,62 @@ async function createAdmin(e) {
   }
 }
 
+async function loadAdmins() {
+  setAdminLoading(true);
+  setMessage("");
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "manage-admins",
+      { body: { action: "list" } }
+    );
+
+    if (error) {
+      const details = error.context
+        ? await error.context.json().catch(() => ({}))
+        : {};
+      throw new Error(details.error || error.message);
+    }
+
+    if (data?.error) throw new Error(data.error);
+
+    setAdmins(data.admins || []);
+  } catch (err) {
+    setMessage(err.message || "Admin list नहीं मिली।");
+  } finally {
+    setAdminLoading(false);
+  }
+}
+
+async function deleteAdmin(id) {
+  if (!window.confirm("क्या आप इस Admin को हटाना चाहते हैं?")) return;
+
+  setAdminLoading(true);
+  setMessage("");
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "manage-admins",
+      { body: { action: "delete", id } }
+    );
+
+    if (error) {
+      const details = error.context
+        ? await error.context.json().catch(() => ({}))
+        : {};
+      throw new Error(details.error || error.message);
+    }
+
+    if (data?.error) throw new Error(data.error);
+
+    setMessage("Admin सफलतापूर्वक हटाया गया।");
+    await loadAdmins();
+  } catch (err) {
+    setMessage(err.message || "Admin हटाने में समस्या हुई।");
+  } finally {
+    setAdminLoading(false);
+  }
+}
   async function uploadMaterial(e) {
     e.preventDefault();
 
@@ -612,6 +726,38 @@ async function createAdmin(e) {
     {loading ? "Creating Admin..." : "Create Admin"}
   </button>
 </form>
+
+<div className="category-card">
+  <h3>👥 Admin Management</h3>
+
+  <button
+    type="button"
+    className="primary-btn"
+    onClick={loadAdmins}
+    disabled={adminLoading}
+  >
+    {adminLoading ? "Loading..." : "View All Admins"}
+  </button>
+
+  {admins.length === 0 && !adminLoading && (
+    <p>Admin list देखने के लिए ऊपर बटन दबाएँ।</p>
+  )}
+
+  {admins.map((admin) => (
+    <div key={admin.id} className="category-card">
+      <h4>{admin.full_name || "Admin"}</h4>
+
+      <button
+        type="button"
+        className="primary-btn"
+        disabled={adminLoading}
+        onClick={() => deleteAdmin(admin.id)}
+      >
+        Delete Admin
+      </button>
+    </div>
+  ))}
+</div>
 
                   </div>
                 </section>
