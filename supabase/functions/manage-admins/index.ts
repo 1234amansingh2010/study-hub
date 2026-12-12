@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
 
           const { data: permission } = await supabase
             .from("admin_permissions")
-            .select("can_upload, can_delete")
+            .select("can_upload, can_delete, can_view_premium")
             .eq("admin_id", admin.id)
             .maybeSingle();
 
@@ -95,6 +95,7 @@ Deno.serve(async (req) => {
               : "Active",
             can_upload: permission?.can_upload ?? true,
             can_delete: permission?.can_delete ?? true,
+            can_view_premium: permission?.can_view_premium ?? false,
           };
         })
       );
@@ -104,12 +105,13 @@ Deno.serve(async (req) => {
 
     // UPDATE ADMIN PERMISSIONS
     if (body.action === "update_permissions") {
-      const { id, can_upload, can_delete } = body;
+      const { id, can_upload, can_delete, can_view_premium } = body;
 
       if (
         typeof id !== "string" ||
         typeof can_upload !== "boolean" ||
-        typeof can_delete !== "boolean"
+        typeof can_delete !== "boolean" ||
+        typeof can_view_premium !== "boolean"
       ) {
         return json({ error: "Invalid permission details" }, 400);
       }
@@ -130,6 +132,7 @@ Deno.serve(async (req) => {
           admin_id: id,
           can_upload,
           can_delete,
+          can_view_premium,
           updated_at: new Date().toISOString(),
         });
 
