@@ -102,6 +102,7 @@ const [studentSearch, setStudentSearch] = useState("");
   const [studentSubject, setStudentSubject] = useState("");
   const [studentMaterialType, setStudentMaterialType] = useState("");
   const [studentStep, setStudentStep] = useState("section");
+  const [studentAccessType, setStudentAccessType] = useState("Free");
 
   const [selectedBoard, setSelectedBoard] = useState("UP Board");
   const [premium, setPremium] = useState(false);
@@ -569,8 +570,12 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
           description: subject,
           board: category === "School" ? selectedBoard : null,
           class_name: category === "School" ? selectedClass : null,
-          subject: category === "School" ? subject : category,
+          medium: category === "School" &&
+            ["Class 10", "Class 11", "Class 12"].includes(selectedClass)
+              ? selectedMedium : null,
+          subject: subject,
           exam: category === "School" ? null : category,
+          material_type: materialType,
           file_url: path,
           is_premium: premium
         });
@@ -680,6 +685,10 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
     return searchText.includes(query.toLowerCase());
   });
 
+  const visibleStudentMaterials = studentMaterials.filter(
+    item => Boolean(item.is_premium) === (studentAccessType === "Premium")
+  );
+
   if (profile) {
     return (
       <div className={dark ? "app dark" : "app light"}>
@@ -787,7 +796,10 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   <select
                     className="auth-input"
                     value={category}
-                    onChange={e => setCategory(e.target.value)}
+                    onChange={e => {
+                      setCategory(e.target.value);
+                      setSubject("");
+                    }}
                   >
                     {exams.map(x => (
                       <option key={x}>{x}</option>
@@ -816,51 +828,51 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                           <option key={x}>{x}</option>
                         ))}
                       </select>
-
-                      <label>{t("subject")} *</label>
-                      <select
-                        className="auth-input"
-                        required
-                        value={subject}
-                        onChange={e => setSubject(e.target.value)}
-                      >
-                        <option value="">Subject चुनें</option>
-                        {(category === "School"
-                          ? schoolSubjects
-                          : examSubjects[category] || []
-                        ).map(x => (
-                          <option key={x} value={x}>{x}</option>
-                        ))}
-                      </select>
-
-                      {category === "School" &&
-                        ["Class 10", "Class 11", "Class 12"].includes(selectedClass) && (
-                          <>
-                            <label>Medium *</label>
-                            <select
-                              className="auth-input"
-                              value={selectedMedium}
-                              onChange={e => setSelectedMedium(e.target.value)}
-                            >
-                              {mediums.map(x => (
-                                <option key={x} value={x}>{x}</option>
-                              ))}
-                            </select>
-
-                            <label>Material Type *</label>
-                            <select
-                              className="auth-input"
-                              value={materialType}
-                              onChange={e => setMaterialType(e.target.value)}
-                            >
-                              {materialTypes.map(x => (
-                                <option key={x} value={x}>{x}</option>
-                              ))}
-                            </select>
-                          </>
-                        )}
                     </>
                   )}
+
+                  <label>{t("subject")} *</label>
+                  <select
+                    className="auth-input"
+                    required
+                    value={subject}
+                    onChange={e => setSubject(e.target.value)}
+                  >
+                    <option value="">Subject चुनें</option>
+                    {(category === "School"
+                      ? schoolSubjects
+                      : examSubjects[category] || []
+                    ).map(x => (
+                      <option key={x} value={x}>{x}</option>
+                    ))}
+                  </select>
+
+                  {category === "School" &&
+                    ["Class 10", "Class 11", "Class 12"].includes(selectedClass) && (
+                      <>
+                        <label>Medium *</label>
+                        <select
+                          className="auth-input"
+                          value={selectedMedium}
+                          onChange={e => setSelectedMedium(e.target.value)}
+                        >
+                          {mediums.map(x => (
+                            <option key={x} value={x}>{x}</option>
+                          ))}
+                        </select>
+                      </>
+                    )}
+
+                  <label>Material Type *</label>
+                  <select
+                    className="auth-input"
+                    value={materialType}
+                    onChange={e => setMaterialType(e.target.value)}
+                  >
+                    {materialTypes.map(x => (
+                      <option key={x} value={x}>{x}</option>
+                    ))}
+                  </select>
 
                   <label className="file-picker">
                     <UploadCloud size={24} />
@@ -1382,6 +1394,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         className={studentMaterialType === type ? "class-btn active" : "class-btn"}
                         onClick={() => {
                           setStudentMaterialType(type);
+                          setStudentAccessType("Free");
                           setStudentStep("pdfs");
                         }}
                       >
@@ -1394,6 +1407,23 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
 
               {studentStep === "pdfs" && (
                 <>
+              <div className="class-grid" style={{ marginBottom: 18 }}>
+                <button
+                  type="button"
+                  className={studentAccessType === "Free" ? "class-btn active" : "class-btn"}
+                  onClick={() => setStudentAccessType("Free")}
+                >
+                  Free Materials
+                </button>
+                <button
+                  type="button"
+                  className={studentAccessType === "Premium" ? "class-btn active" : "class-btn"}
+                  onClick={() => setStudentAccessType("Premium")}
+                >
+                  👑 Premium Materials
+                </button>
+              </div>
+
               <div className="section-heading">
                 <div>
                   <span className="eyebrow">{t("yourLibrary")}</span>
@@ -1412,7 +1442,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
               </div>
 
               <div className="material-list">
-                {studentMaterials.map(item => (
+                {visibleStudentMaterials.map(item => (
                   <article className="material-item" key={item.id}>
                     <FileText size={25} />
 
@@ -1450,7 +1480,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                   </article>
                 ))}
 
-                {studentMaterials.length === 0 && (
+                {visibleStudentMaterials.length === 0 && (
                   <p className="empty">
                     {t("noSectionMaterial")}
                   </p>
