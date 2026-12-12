@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import "./index.css";
 
-const exams = ["School", "JEE", "NEET", "UPSC"];
+const exams = ["School", "JEE", "NEET", "NDA", "CUET", "UPSC"];
 
 const classes = [
   "Class 6", "Class 7", "Class 8", "Class 9",
@@ -17,7 +17,7 @@ const classes = [
 
 const sections = [
   "UP Board", "CBSE", "Class 10 Special",
-  "Class 12 Special", "JEE", "NEET", "UPSC"
+  "Class 12 Special", "JEE", "NEET", "NDA", "CUET", "UPSC"
 ];
 
 export default function App() {
