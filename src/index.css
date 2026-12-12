@@ -324,3 +324,29 @@ footer small{font-size:9px}
   color: #202b40;
 }
 
+
+/* Mobile Navbar Language Button Fix */
+@media (max-width: 600px) {
+  .navbar {
+    height: auto;
+    min-height: 67px;
+    padding: 10px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .nav-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .icon-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 9px 10px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+}
