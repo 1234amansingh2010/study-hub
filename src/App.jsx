@@ -369,7 +369,7 @@ async function deleteAdmin(id) {
 }
 
 
-async function updateAdminPermissions(id, can_upload, can_delete) {
+async function updateAdminPermissions(id, can_upload, can_delete, can_view_premium) {
   if (profile?.role !== "owner") return;
 
   setAdminLoading(true);
@@ -384,6 +384,7 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
           id,
           can_upload,
           can_delete,
+          can_view_premium,
         },
       }
     );
@@ -998,7 +999,8 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
             updateAdminPermissions(
               admin.id,
               e.target.checked,
-              admin.can_delete ?? true
+              admin.can_delete ?? true,
+              admin.can_view_premium ?? false
             )
           }
         />
@@ -1016,11 +1018,31 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
             updateAdminPermissions(
               admin.id,
               admin.can_upload ?? true,
-              e.target.checked
+              e.target.checked,
+              admin.can_view_premium ?? false
             )
           }
         />
         {t("deletePermission")}
+      </label>
+
+      <br />
+
+      <label>
+        <input
+          type="checkbox"
+          checked={admin.can_view_premium ?? false}
+          disabled={adminLoading}
+          onChange={(e) =>
+            updateAdminPermissions(
+              admin.id,
+              admin.can_upload ?? true,
+              admin.can_delete ?? true,
+              e.target.checked
+            )
+          }
+        />
+        Allow Admin to View Premium PDFs
       </label>
 
       <br />
@@ -1187,6 +1209,16 @@ async function updateAdminPermissions(id, can_upload, can_delete) {
                         )}
                       </div>
                       <button
+                        type="button"
+                        className="icon-btn"
+                        onClick={() => openMaterial(item)}
+                        title="View PDF"
+                      >
+                        <FileText size={17} />
+                        View PDF
+                      </button>
+                      <button
+                        type="button"
                         className="icon-btn"
                         onClick={() => deleteMaterial(item)}
                       >
