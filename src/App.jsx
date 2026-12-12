@@ -204,79 +204,19 @@ async function createAdmin(e) {
     );
 
     if (error) {
-  let details = error.message || "Unknown error";
-
-  if (error.context) {
-    try {
-      const response = await error.context.json();
-      details = response.error || response.message || JSON.stringify(response);
-    } catch {
-      details = error.message || "Could not read server error";
-    }
-  }
-async function loadAdmins() {
-  setAdminLoading(true);
-  setMessage("");
-
-  try {
-    const { data, error } = await supabase.functions.invoke(
-      "manage-admins",
-      { body: { action: "list" } }
-    );
-
-    if (error) {
-      const details = error.context
-        ? await error.context.json().catch(() => ({}))
-        : {};
-      throw new Error(details.error || error.message);
+      let details = error.message || "Unknown error";
+      if (error.context) {
+        try {
+          const response = await error.context.json();
+          details = response.error || response.message || JSON.stringify(response);
+        } catch {}
+      }
+      throw new Error(details);
     }
 
-    if (data?.error) throw new Error(data.error);
-
-    setAdmins(data.admins || []);
-  } catch (err) {
-    setMessage(err.message || "Admin list नहीं मिली।");
-  } finally {
-    setAdminLoading(false);
-  }
-}
-
-async function deleteAdmin(id) {
-  if (!window.confirm("क्या आप इस Admin को हटाना चाहते हैं?")) return;
-
-  setAdminLoading(true);
-  setMessage("");
-
-  try {
-    const { data, error } = await supabase.functions.invoke(
-      "manage-admins",
-      { body: { action: "delete", id } }
-    );
-
-    if (error) {
-      const details = error.context
-        ? await error.context.json().catch(() => ({}))
-        : {};
-      throw new Error(details.error || error.message);
-    }
-
-    if (data?.error) throw new Error(data.error);
-
-    setMessage("Admin सफलतापूर्वक हटाया गया।");
-    await loadAdmins();
-  } catch (err) {
-    setMessage(err.message || "Admin हटाने में समस्या हुई।");
-  } finally {
-    setAdminLoading(false);
-  }
-}
-
-  throw new Error(details);
-}
     if (data?.error) throw new Error(data.error);
 
     setMessage("Admin account सफलतापूर्वक बन गया!");
-
     setAdminName("");
     setAdminEmail("");
     setAdminPassword("");
@@ -288,6 +228,8 @@ async function deleteAdmin(id) {
 }
 
 async function loadAdmins() {
+  if (profile?.role !== "owner") return;
+
   setAdminLoading(true);
   setMessage("");
 
@@ -298,14 +240,17 @@ async function loadAdmins() {
     );
 
     if (error) {
-      const details = error.context
-        ? await error.context.json().catch(() => ({}))
-        : {};
-      throw new Error(details.error || error.message);
+      let details = error.message || "Unknown error";
+      if (error.context) {
+        try {
+          const response = await error.context.json();
+          details = response.error || response.message || JSON.stringify(response);
+        } catch {}
+      }
+      throw new Error(details);
     }
 
     if (data?.error) throw new Error(data.error);
-
     setAdmins(data.admins || []);
   } catch (err) {
     setMessage(err.message || "Admin list नहीं मिली।");
@@ -315,6 +260,7 @@ async function loadAdmins() {
 }
 
 async function deleteAdmin(id) {
+  if (profile?.role !== "owner") return;
   if (!window.confirm("क्या आप इस Admin को हटाना चाहते हैं?")) return;
 
   setAdminLoading(true);
@@ -327,10 +273,14 @@ async function deleteAdmin(id) {
     );
 
     if (error) {
-      const details = error.context
-        ? await error.context.json().catch(() => ({}))
-        : {};
-      throw new Error(details.error || error.message);
+      let details = error.message || "Unknown error";
+      if (error.context) {
+        try {
+          const response = await error.context.json();
+          details = response.error || response.message || JSON.stringify(response);
+        } catch {}
+      }
+      throw new Error(details);
     }
 
     if (data?.error) throw new Error(data.error);
@@ -343,6 +293,7 @@ async function deleteAdmin(id) {
     setAdminLoading(false);
   }
 }
+
   async function uploadMaterial(e) {
     e.preventDefault();
 
