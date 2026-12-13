@@ -382,7 +382,14 @@ const [priceSaving, setPriceSaving] = useState(false);
           setMessage("Registration सफल! अपने Email पर आए Verification Link को खोलकर Account Verify करें।");
         } else {
           const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-          if (error) throw error;
+          if (error) {
+            console.error("STUDENT LOGIN ERROR:", {
+              message: error.message,
+              code: error.code,
+              status: error.status
+            });
+            throw new Error(`Login Error [${error.code || error.status || "UNKNOWN"}]: ${error.message}`);
+          }
 
           const { data: p, error: pe } = await supabase
             .from("profiles").select("role").eq("id", data.user.id).single();
