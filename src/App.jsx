@@ -364,42 +364,27 @@ const [priceSaving, setPriceSaving] = useState(false);
 
     try {
       if (portal === "student") {
-        if (mode === "register") {
-          if (!name.trim()) throw new Error("कृपया अपना नाम भरें।");
-          if (password.length < 8) throw new Error("Password कम से कम 8 अक्षरों का होना चाहिए।");
-          if (password !== confirmPassword) throw new Error("दोनों Password एक जैसे नहीं हैं।");
-
-          const { error } = await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-              emailRedirectTo: `${window.location.origin}/?auth_portal=student`,
-              data: { full_name: name.trim(), board: board }
-            }
-          });
-
-          if (error) throw error;
-          setMessage("Registration सफल! अपने Email पर आए Verification Link को खोलकर Account Verify करें।");
-        } else {
-          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-          if (error) {
-            console.error("STUDENT LOGIN ERROR:", {
-              message: error.message,
-              code: error.code,
-              status: error.status
-            });
-            throw new Error(`Login Error [${error.code || error.status || "UNKNOWN"}]: ${error.message}`);
-          }
-
-          const { data: p, error: pe } = await supabase
-            .from("profiles").select("role").eq("id", data.user.id).single();
-
-          if (pe || !p || p.role !== "student") {
-            await supabase.auth.signOut();
-            throw new Error("Access Denied: यह Student Account नहीं है।");
-          }
-          setMessage("Login सफल!");
+        if (mode === "register" && !name.trim()) {
+          throw new Error("कृपया अपना नाम भरें।");
         }
+
+        const options = {
+          shouldCreateUser: mode === "register",
+          emailRedirectTo: `${window.location.origin}/?auth_portal=student`
+        };
+
+        if (mode === "register") {
+          options.data = { full_name: name.trim(), board };
+        }
+
+        const { error } = await supabase.auth.signInWithOtp({ email, options });
+        if (error) throw error;
+
+        setMessage(
+          mode === "register"
+            ? "Registration Link आपके Email पर भेज दिया गया है। Email खोलकर Link पर क्लिक करें।"
+            : "Login Link आपके Email पर भेज दिया गया है। Email खोलकर Link पर क्लिक करें।"
+        );
       } else {
         if (mode === "register") throw new Error("केवल Student Registration कर सकता है।");
 
@@ -2090,26 +2075,16 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               onChange={e => setEmail(e.target.value)}
             />
 
-            <label>{t("password")}</label>
-            <input
-              className="auth-input"
-              type="password"
-              required
-              minLength={portal === "student" && mode === "register" ? 8 : 6}
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-            />
-
-            {portal === "student" && mode === "register" && (
+            {portal !== "student" && (
               <>
-                <label>Confirm Password (दोबारा Password लिखें)</label>
+                <label>{t("password")}</label>
                 <input
                   className="auth-input"
                   type="password"
                   required
-                  minLength={8}
-                  value={confirmPassword}
-                  onChange={e => setConfirmPassword(e.target.value)}
+                  minLength={6}
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
                 />
               </>
             )}
