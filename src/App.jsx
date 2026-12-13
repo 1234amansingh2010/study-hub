@@ -134,6 +134,33 @@ const materialTypesByExam = {
 
 
 
+
+function getMaterialVisual(type = "Notes") {
+  const name = String(type).toLowerCase();
+  const rules = [
+    [["mind map"], ["🧠", "gold"]],
+    [["definition"], ["📖", "purple"]],
+    [["formula"], ["📐", "cyan"]],
+    [["diagram"], ["🖼️", "pink"]],
+    [["short notes", "quick revision"], ["📝", "emerald"]],
+    [["practice sheet", "practice set", "dpp", "worksheet"], ["✍️", "orange"]],
+    [["important theory", "important concept"], ["⭐", "red"]],
+    [["law sheet", "articles and acts"], ["⚖️", "blue"]],
+    [["previous year", "pyq"], ["🎯", "violet"]],
+    [["numerical", "solved problem"], ["🔢", "indigo"]],
+    [["revision"], ["🔄", "green"]],
+    [["mcq", "question", "mock test", "sample paper", "model paper", "guess paper"], ["❓", "orange"]],
+    [["flow chart", "chart", "table"], ["📊", "blue"]],
+    [["reaction"], ["🧪", "purple"]],
+    [["essay", "answer writing"], ["✍️", "emerald"]],
+    [["notes"], ["📚", "gold"]]
+  ];
+  for (const [words, visual] of rules) {
+    if (words.some(word => name.includes(word))) return { emoji: visual[0], tone: visual[1] };
+  }
+  return { emoji: "📘", tone: "gold" };
+}
+
 const examSubjects = {
   "JEE": ["Physics", "Chemistry", "Mathematics"],
   "JEE Main": ["Physics", "Chemistry", "Mathematics"],
@@ -177,6 +204,7 @@ export default function App() {
   const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [name, setName] = useState("");
   const [board, setBoard] = useState("UP Board");
   const [message, setMessage] = useState("");
@@ -336,59 +364,48 @@ const [priceSaving, setPriceSaving] = useState(false);
 
     try {
       if (portal === "student") {
-        const options = {
-          shouldCreateUser: mode === "register",
-          emailRedirectTo: `${window.location.origin}/?auth_portal=student`
-        };
-
         if (mode === "register") {
-          if (!name.trim()) {
-            throw new Error("कृपया अपना नाम भरें।");
-          }
-          options.data = {
-            full_name: name.trim(),
-            board: board
-          };
-        }
+          if (!name.trim()) throw new Error("कृपया अपना नाम भरें।");
+          if (password.length < 8) throw new Error("Password कम से कम 8 अक्षरों का होना चाहिए।");
+          if (password !== confirmPassword) throw new Error("दोनों Password एक जैसे नहीं हैं।");
 
-        const { error } = await supabase.auth.signInWithOtp({
-          email,
-          options
-        });
-
-        if (error) throw error;
-
-        setMessage(
-          mode === "register"
-            ? "Registration Link आपके Email पर भेज दिया गया है। Email खोलकर Link पर क्लिक करें।"
-            : "Login Link आपके Email पर भेज दिया गया है। Email खोलकर Link पर क्लिक करें।"
-        );
-      } else {
-        if (mode === "register") {
-          throw new Error("केवल Student Registration कर सकता है।");
-        }
-
-        const { data, error } =
-          await supabase.auth.signInWithPassword({
+          const { error } = await supabase.auth.signUp({
             email,
-            password
+            password,
+            options: {
+              emailRedirectTo: `${window.location.origin}/?auth_portal=student`,
+              data: { full_name: name.trim(), board: board }
+            }
           });
 
+          if (error) throw error;
+          setMessage("Registration सफल! अपने Email पर आए Verification Link को खोलकर Account Verify करें।");
+        } else {
+          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+
+          const { data: p, error: pe } = await supabase
+            .from("profiles").select("role").eq("id", data.user.id).single();
+
+          if (pe || !p || p.role !== "student") {
+            await supabase.auth.signOut();
+            throw new Error("Access Denied: यह Student Account नहीं है।");
+          }
+          setMessage("Login सफल!");
+        }
+      } else {
+        if (mode === "register") throw new Error("केवल Student Registration कर सकता है।");
+
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
 
         const { data: p, error: pe } = await supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", data.user.id)
-          .single();
+          .from("profiles").select("role").eq("id", data.user.id).single();
 
         if (pe || !p || p.role !== portal) {
           await supabase.auth.signOut();
-          throw new Error(
-            "Access Denied: गलत Login Portal या अधिकार।"
-          );
+          throw new Error("Access Denied: गलत Login Portal या अधिकार।");
         }
-
         setMessage("Login सफल!");
       }
     } catch (err) {
@@ -1846,19 +1863,23 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <>
                   <h3>Study Material Type</h3>
                   <div className="class-grid">
-                    {(materialTypesByExam[studentSection] || materialTypesByExam.School).map(type => (
-                      <button
-                        key={type}
-                        className={studentMaterialType === type ? "class-btn active" : "class-btn"}
-                        onClick={() => {
-                          setStudentMaterialType(type);
-                          setStudentAccessType("Free");
-                          setStudentStep("pdfs");
-                        }}
-                      >
-                        {type}
-                      </button>
-                    ))}
+                    {(materialTypesByExam[studentSection] || materialTypesByExam.School).map(type => {
+                      const visual = getMaterialVisual(type);
+                      return (
+                        <button
+                          key={type}
+                          className={`material-type-card tone-${visual.tone}${studentMaterialType === type ? " selected" : ""}`}
+                          onClick={() => {
+                            setStudentMaterialType(type);
+                            setStudentAccessType("Free");
+                            setStudentStep("pdfs");
+                          }}
+                        >
+                          <span className="material-type-emoji">{visual.emoji}</span>
+                          <b>{type}</b>
+                        </button>
+                      );
+                    })}
                   </div>
                 </>
               )}
@@ -1904,9 +1925,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   const isImage = (item.file_type || "").startsWith("image/") ||
                     /\.(png|jpe?g|webp)$/i.test(item.file_url || "");
                   const isPremiumImage = item.is_premium && isImage && item.preview_file_url;
+                  const visual = getMaterialVisual(item.material_type || item.type || item.title || "Notes");
 
                   return (
-                    <article className={isPremiumImage ? "material-item premium-image-card" : "material-item"} key={item.id}>
+                    <article className={`material-item student-material-card tone-${visual.tone}${isPremiumImage ? " premium-image-card" : ""}`} key={item.id}>
                       {isPremiumImage ? (
                         <div className="premium-image-preview">
                           {previewUrls[item.id]
@@ -1918,6 +1940,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       ) : <FileText size={25} />}
 
                       <div className="material-info">
+<span className="material-type-emoji">{visual.emoji}</span>
                         <b>{item.title}</b>
                         <small>{item.board || item.exam || ""} {" • "} {item.class_name || item.subject || ""}</small>
                         <span className={item.is_premium ? "premium-label" : "free-label"}>
@@ -2060,16 +2083,26 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               onChange={e => setEmail(e.target.value)}
             />
 
-            {portal !== "student" && (
+            <label>{t("password")}</label>
+            <input
+              className="auth-input"
+              type="password"
+              required
+              minLength={portal === "student" && mode === "register" ? 8 : 6}
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+            />
+
+            {portal === "student" && mode === "register" && (
               <>
-                <label>{t("password")}</label>
+                <label>Confirm Password (दोबारा Password लिखें)</label>
                 <input
                   className="auth-input"
                   type="password"
                   required
-                  minLength={6}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  minLength={8}
+                  value={confirmPassword}
+                  onChange={e => setConfirmPassword(e.target.value)}
                 />
               </>
             )}
@@ -2081,7 +2114,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               {loading
                 ? t("pleaseWait")
                 : portal === "student"
-                ? mode === "login" ? "Send Magic Login Link" : "Send Registration Link"
+                ? mode === "login" ? "Student Login" : "Create Student Account"
                 : t("loginNow")}
             </button>
           </form>

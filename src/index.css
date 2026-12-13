@@ -624,3 +624,55 @@ footer small{font-size:9px}
   .admin-search-suggestions { padding: 7px; }
   .admin-search-suggestions button { padding: 10px; }
 }
+
+
+/* ===== Premium Student Dashboard: Golden + Colorful Materials ===== */
+.student-welcome {
+  background: linear-gradient(125deg, #21172d, #59421b 52%, #a77b24);
+  border: 1px solid #e7c45b80;
+  box-shadow: 0 10px 30px #d4af3725, inset 0 1px 0 #fff3b533;
+}
+.student-welcome h2 { color: #ffe6a0; text-shadow: 0 2px 14px #d4af3755; }
+.student-welcome p { color: #fff3d4; }
+.class-grid:has(.material-type-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.material-type-card {
+  min-width: 0; min-height: 100px; padding: 14px 10px;
+  border: 1px solid color-mix(in srgb, var(--material-accent) 55%, transparent);
+  border-radius: 15px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--material-accent) 16%, transparent), #ffffff08);
+  color: inherit; display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: center; gap: 9px; text-align: left; overflow-wrap: anywhere;
+}
+.material-type-card.selected {
+  border: 2px solid var(--material-accent);
+  background: color-mix(in srgb, var(--material-accent) 22%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--material-accent) 25%, transparent);
+}
+.material-type-card b { font-size: 12px; line-height: 1.35; }
+.material-type-emoji { font-size: 23px; line-height: 1.2; }
+.student-material-card {
+  border-left: 4px solid var(--material-accent);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--material-accent) 10%, transparent), #ffffff08 65%);
+}
+.student-material-card .material-type-emoji { font-size: 21px; }
+.light .student-material-card { background: color-mix(in srgb, var(--material-accent) 7%, white); }
+.light .material-type-card {
+  background: color-mix(in srgb, var(--material-accent) 9%, white);
+  border-color: color-mix(in srgb, var(--material-accent) 45%, white);
+  color: #202b40;
+}
+.tone-gold { --material-accent: #e5b83f; }
+.tone-purple { --material-accent: #b58aff; }
+.tone-cyan { --material-accent: #35c9e8; }
+.tone-pink { --material-accent: #f17bb5; }
+.tone-emerald { --material-accent: #35cf9a; }
+.tone-orange { --material-accent: #ff9d45; }
+.tone-red { --material-accent: #ff6969; }
+.tone-blue { --material-accent: #5d9cff; }
+.tone-violet { --material-accent: #a78bfa; }
+.tone-green { --material-accent: #76c96b; }
+.tone-indigo { --material-accent: #818cf8; }
+@media(max-width:380px) {
+  .class-grid:has(.material-type-card) { gap: 8px; }
+  .material-type-card { padding: 12px 8px; min-height: 92px; }
+}
