@@ -28,3 +28,11 @@ dist-ssr
 .env
 .env.*
 !.env.example
+.vercel
+.env*
+
+# Android signing secrets
+*.jks
+*.keystore
+android/key.properties
+android/app/release/
