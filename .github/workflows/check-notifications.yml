@@ -1,4 +1,4 @@
-name: Check Notification Function
+name: Check Notification Functions
 
 on:
   workflow_dispatch:
@@ -7,19 +7,21 @@ on:
       - main
     paths:
       - "supabase/functions/manage-notifications/**"
+      - "supabase/functions/register-device-token/**"
       - ".github/workflows/check-notifications.yml"
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Setup Deno
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
 
-      - name: Type check Notification Function
-        run: deno check --node-modules-dir=none supabase/functions/manage-notifications/index.ts
+      - name: Type check Notification Functions
+        run: |
+          deno check --node-modules-dir=none supabase/functions/manage-notifications/index.ts
+          deno check --node-modules-dir=none supabase/functions/register-device-token/index.ts

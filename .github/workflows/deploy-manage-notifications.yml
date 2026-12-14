@@ -1,4 +1,4 @@
-name: Deploy Manage Notifications
+name: Deploy Notification Functions
 
 on:
   workflow_dispatch:
@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "supabase/functions/manage-notifications/**"
+      - "supabase/functions/register-device-token/**"
       - ".github/workflows/deploy-manage-notifications.yml"
 
 jobs:
@@ -19,8 +20,10 @@ jobs:
         with:
           version: latest
 
-      - name: Deploy Notification Function
-        run: supabase functions deploy manage-notifications --project-ref="$PROJECT_REF" --yes
+      - name: Deploy Notification Functions
+        run: |
+          supabase functions deploy manage-notifications --project-ref="$PROJECT_REF" --yes
+          supabase functions deploy register-device-token --project-ref="$PROJECT_REF" --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
