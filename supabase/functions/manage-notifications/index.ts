@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
       const {
         title_hi, title_en, body_hi, body_en, category,
         target_type, target_board, target_class, target_course,
-        action_url, scheduled_at,
+        action_url, scheduled_at, is_automatic, dedupe_key,
       } = body;
 
       if (
@@ -114,7 +114,8 @@ Deno.serve(async (req) => {
           scheduled_at: scheduled_at || null,
           created_by: authData.user.id,
           status,
-          is_automatic: false,
+          is_automatic: is_automatic === true,
+          dedupe_key: dedupe_key || null,
         })
         .select()
         .single();
@@ -153,12 +154,17 @@ Deno.serve(async (req) => {
         return json({ error: "Only draft or scheduled notifications can be edited" }, 409);
       }
 
-      if (patch.scheduled_at) {
-        const date = new Date(String(patch.scheduled_at));
-        if (Number.isNaN(date.getTime()) || date <= new Date()) {
-          return json({ error: "Schedule time must be in the future" }, 400);
+      if (Object.hasOwn(patch, "scheduled_at")) {
+        if (patch.scheduled_at === null || patch.scheduled_at === "") {
+          patch.scheduled_at = null;
+          patch.status = "draft";
+        } else {
+          const date = new Date(String(patch.scheduled_at));
+          if (Number.isNaN(date.getTime()) || date <= new Date()) {
+            return json({ error: "Schedule time must be in the future" }, 400);
+          }
+          patch.status = "scheduled";
         }
-        patch.status = "scheduled";
       }
 
       const { data, error } = await supabase
