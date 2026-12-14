@@ -8,6 +8,7 @@ on:
     paths:
       - "supabase/functions/manage-notifications/**"
       - "supabase/functions/register-device-token/**"
+      - "supabase/functions/send-push-notification/**"
       - ".github/workflows/check-notifications.yml"
 
 jobs:
@@ -25,3 +26,4 @@ jobs:
         run: |
           deno check --node-modules-dir=none supabase/functions/manage-notifications/index.ts
           deno check --node-modules-dir=none supabase/functions/register-device-token/index.ts
+          deno check --node-modules-dir=none supabase/functions/send-push-notification/index.ts

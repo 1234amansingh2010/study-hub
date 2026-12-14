@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { Capacitor } from "@capacitor/core";
+import { PushNotifications } from "@capacitor/push-notifications";
 import { supabase } from "./lib/supabase";
 import { translations } from "./translations";
 import {
@@ -366,6 +368,70 @@ const [priceSaving, setPriceSaving] = useState(false);
       setPremiumGrants([]);
     }
   }, [profile]);
+
+  // Android Push Registration
+  useEffect(() => {
+    if (!profile || profile.role !== "student") return;
+    if (Capacitor.getPlatform() !== "android") return;
+
+    let active = true;
+    let handles = [];
+
+    async function setupPushNotifications() {
+      try {
+        const listenerPromises = [
+          PushNotifications.addListener("registration", async (token) => {
+            if (!active || !token?.value) return;
+
+            const { error } = await supabase.functions.invoke(
+              "register-device-token",
+              {
+                body: {
+                  token: token.value,
+                  platform: "android"
+                }
+              }
+            );
+
+            if (error && active) {
+              console.warn("Device token registration failed:", error.message);
+            }
+          }),
+          PushNotifications.addListener("registrationError", (error) => {
+            if (active) console.warn("Push registration error:", error);
+          })
+        ];
+
+        handles = await Promise.all(listenerPromises);
+
+        if (!active) {
+          await Promise.all(handles.map((handle) => handle.remove()));
+          handles = [];
+          return;
+        }
+
+        let permission = await PushNotifications.checkPermissions();
+
+        if (permission.receive !== "granted") {
+          permission = await PushNotifications.requestPermissions();
+        }
+
+        if (!active || permission.receive !== "granted") return;
+
+        await PushNotifications.register();
+      } catch (error) {
+        if (active) console.warn("Push setup failed:", error);
+      }
+    }
+
+    setupPushNotifications();
+
+    return () => {
+      active = false;
+      handles.forEach((handle) => handle.remove());
+      handles = [];
+    };
+  }, [profile?.id, profile?.role]);
 
   async function handleAuth(e) {
     e.preventDefault();
