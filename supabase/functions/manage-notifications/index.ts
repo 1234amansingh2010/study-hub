@@ -193,9 +193,30 @@ Deno.serve(async (req) => {
     }
 
     if (action === "send") {
-      return json({
-        error: "Push delivery is not configured yet. Configure Firebase FCM before sending.",
-      }, 501);
+      const notificationId = body.notification_id ?? body.id;
+
+      if (typeof notificationId !== "string" || !notificationId.trim()) {
+        return json({ error: "Notification ID required" }, 400);
+      }
+
+      const senderResponse = await fetch(
+        `${url.replace(/\/$/, "")}/functions/v1/send-push-notification`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: auth,
+            apikey: key,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ notification_id: notificationId }),
+        },
+      );
+
+      const senderResult = await senderResponse.json().catch(() => ({
+        error: "Invalid response from push sender",
+      }));
+
+      return json(senderResult, senderResponse.status);
     }
 
     return json({ error: "Invalid action" }, 400);
