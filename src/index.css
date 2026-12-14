@@ -676,3 +676,36 @@ footer small{font-size:9px}
   .class-grid:has(.material-type-card) { gap: 8px; }
   .material-type-card { padding: 12px 8px; min-height: 92px; }
 }
+
+
+
+/* Owner-only Student Management - Premium Gold */
+.student-management-page{padding:24px 0 50px;max-width:1250px;margin:auto}
+.student-page-header{padding:28px;border:1px solid #c9a43b66;border-radius:22px;background:linear-gradient(125deg,#211b0c,#34280e 55%,#17140d);box-shadow:0 12px 40px #0003;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.student-back-btn,.student-refresh-btn{border:1px solid #d4af37;color:#f4d77a;background:#211b0c;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+.student-page-heading{text-align:center;flex:1;min-width:220px}
+.student-page-heading>span{font-size:11px;letter-spacing:3px;color:#e4c35d;font-weight:800}
+.student-page-heading h1{font-size:clamp(25px,4vw,38px);margin:9px 0;color:#fff}
+.student-page-heading h1 strong{color:#e8c65e}
+.student-page-heading p{color:#c9bd9a;margin:0}
+.student-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0}
+.student-stat-card{padding:20px;border-radius:17px;border:1px solid #c9a43b55;background:linear-gradient(145deg,#292111,#17150f);display:flex;flex-direction:column;gap:7px}
+.student-stat-card span{color:#e5cc82;font-size:13px}
+.student-stat-card strong{font-size:30px;color:#f6d777}
+.student-stat-card small{color:#aaa087}
+.student-filter-panel{padding:22px;border:1px solid #c9a43b55;border-radius:18px;background:var(--card-bg,#171d29);margin-bottom:22px}
+.student-filter-panel h3,.student-results-heading h3{margin:0 0 15px}
+.student-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.student-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 14px}
+.student-results-heading span{color:#d8b84f;font-weight:700}
+.student-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.student-profile-card{padding:19px;border:1px solid #c9a43b55;border-radius:17px;background:var(--card-bg,#171d29);min-width:0}
+.student-profile-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.student-avatar{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f4d477,#9c7420);color:#211806;font-size:21px;font-weight:900}
+.student-profile-top h4{margin:0 0 4px}
+.student-profile-top small,.student-id-text{color:#a99c7b;overflow-wrap:anywhere}
+.student-profile-card p{margin:8px 0;font-size:14px;overflow-wrap:anywhere}
+.student-profile-card p b{color:#d9bd6c}
+.student-id-text{font-size:10px}
+.student-empty-state{text-align:center;padding:30px;color:#c9ad61}
+@media(max-width:760px){.student-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-filter-grid,.student-profile-grid{grid-template-columns:1fr}.student-page-header{padding:18px}.student-page-heading{order:-1;flex-basis:100%}}

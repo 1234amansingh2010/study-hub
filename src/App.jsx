@@ -234,6 +234,7 @@ const [studentManagementSearch, setStudentManagementSearch] = useState("");
 const [studentClassFilter, setStudentClassFilter] = useState("All");
 const [studentCourseFilter, setStudentCourseFilter] = useState("All");
 const [studentBoardFilter, setStudentBoardFilter] = useState("All");
+const [showStudentManagementPage, setShowStudentManagementPage] = useState(false);
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
 
@@ -1037,6 +1038,144 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         </header>
 
         <main>
+          {profile.role === "owner" && showStudentManagementPage ? (
+            <section className="student-management-page">
+              <div className="student-page-header">
+                <button
+                  type="button"
+                  className="student-back-btn"
+                  onClick={() => setShowStudentManagementPage(false)}
+                >
+                  ← Back to Owner Panel
+                </button>
+                <div className="student-page-heading">
+                  <span>✦ OWNER EXCLUSIVE</span>
+                  <h1>Student <strong>Management</strong></h1>
+                  <p>Manage and view your registered learning community.</p>
+                </div>
+                <button
+                  type="button"
+                  className="student-refresh-btn"
+                  onClick={loadPremiumAccessData}
+                  disabled={premiumAccessLoading}
+                >
+                  {premiumAccessLoading ? "Loading..." : "↻ Refresh Students"}
+                </button>
+              </div>
+
+              <div className="student-stats-grid">
+                <div className="student-stat-card">
+                  <span>Total Students</span>
+                  <strong>{students.length}</strong>
+                  <small>Registered accounts</small>
+                </div>
+                <div className="student-stat-card">
+                  <span>UP Board</span>
+                  <strong>{students.filter(s => s.board === "UP Board").length}</strong>
+                  <small>UP Board students</small>
+                </div>
+                <div className="student-stat-card">
+                  <span>Bihar Board</span>
+                  <strong>{students.filter(s => s.board === "Bihar Board").length}</strong>
+                  <small>Bihar Board students</small>
+                </div>
+                <div className="student-stat-card">
+                  <span>CBSE</span>
+                  <strong>{students.filter(s => s.board === "CBSE").length}</strong>
+                  <small>CBSE students</small>
+                </div>
+              </div>
+
+              <div className="student-filter-panel">
+                <h3>Search & Filter Students</h3>
+                <input
+                  className="auth-input"
+                  value={studentManagementSearch}
+                  onChange={e => setStudentManagementSearch(e.target.value)}
+                  placeholder="Search name, mobile or Student ID..."
+                />
+                <div className="student-filter-grid">
+                  <select className="auth-input" value={studentBoardFilter}
+                    onChange={e => setStudentBoardFilter(e.target.value)}>
+                    <option value="All">All Boards</option>
+                    <option value="UP Board">UP Board</option>
+                    <option value="Bihar Board">Bihar Board</option>
+                    <option value="CBSE">CBSE</option>
+                  </select>
+                  <select className="auth-input" value={studentClassFilter}
+                    onChange={e => setStudentClassFilter(e.target.value)}>
+                    <option value="All">All Classes</option>
+                    <option>Class 9</option>
+                    <option>Class 10</option>
+                    <option>Class 11</option>
+                    <option>Class 12</option>
+                  </select>
+                  <select className="auth-input" value={studentCourseFilter}
+                    onChange={e => setStudentCourseFilter(e.target.value)}>
+                    <option value="All">All Courses</option>
+                    <option>Class 9–10 Foundation</option>
+                    <option>Class 11–12 Science</option>
+                    <option>JEE Preparation</option>
+                    <option>NEET Preparation</option>
+                    <option>NDA Preparation</option>
+                    <option>CUET Preparation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="student-results-heading">
+                <h3>Registered Students</h3>
+                <span>{students.filter(s => {
+                  const q = studentManagementSearch.toLowerCase().trim();
+                  const match = !q ||
+                    (s.full_name || "").toLowerCase().includes(q) ||
+                    (s.mobile || "").includes(q) ||
+                    (s.id || "").toLowerCase().includes(q);
+                  return match &&
+                    (studentBoardFilter === "All" || s.board === studentBoardFilter) &&
+                    (studentClassFilter === "All" || s.class_name === studentClassFilter) &&
+                    (studentCourseFilter === "All" || s.course === studentCourseFilter);
+                }).length} Students</span>
+              </div>
+
+              <div className="student-profile-grid">
+                {students.filter(s => {
+                  const q = studentManagementSearch.toLowerCase().trim();
+                  const match = !q ||
+                    (s.full_name || "").toLowerCase().includes(q) ||
+                    (s.mobile || "").includes(q) ||
+                    (s.id || "").toLowerCase().includes(q);
+                  return match &&
+                    (studentBoardFilter === "All" || s.board === studentBoardFilter) &&
+                    (studentClassFilter === "All" || s.class_name === studentClassFilter) &&
+                    (studentCourseFilter === "All" || s.course === studentCourseFilter);
+                }).map(s => (
+                  <article className="student-profile-card" key={s.id}>
+                    <div className="student-profile-top">
+                      <div className="student-avatar">{(s.full_name || "S").charAt(0).toUpperCase()}</div>
+                      <div>
+                        <h4>{s.full_name || "Student"}</h4>
+                        <small>Registered Student</small>
+                      </div>
+                    </div>
+                    <p><b>Mobile:</b> {s.mobile || "Not provided"}</p>
+                    <p><b>Board:</b> {s.board || "Not provided"}</p>
+                    <p><b>Class:</b> {s.class_name || "Not provided"}</p>
+                    <p><b>Course:</b> {s.course || "Not provided"}</p>
+                    <p><b>Registered:</b> {s.created_at ? new Date(s.created_at).toLocaleDateString() : "N/A"}</p>
+                    <small className="student-id-text">Student ID: {s.id}</small>
+                  </article>
+                ))}
+              </div>
+
+              {students.length === 0 && (
+                <p className="student-empty-state">
+                  {premiumAccessLoading ? "Loading students..." : "अभी Student List लोड नहीं हुई है। Refresh दबाएँ।"}
+                </p>
+              )}
+            </section>
+          ) : (
+            <>
           <section className="hero">
             <div className="hero-content">
               <div className="welcome">
@@ -1372,100 +1511,19 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   ))}
 </div>
 
-<div className="category-card">
+<div className="category-card student-management-launch">
   <h3>👨‍🎓 Student Management</h3>
-  <p>सभी Registered Students की जानकारी केवल Owner देख सकता है।</p>
-
+  <p>सभी Registered Students को अलग सुरक्षित पेज पर देखें और manage करें।</p>
   <button
     type="button"
     className="primary-btn"
-    onClick={loadPremiumAccessData}
-    disabled={premiumAccessLoading}
+    onClick={() => {
+      setShowStudentManagementPage(true);
+      loadPremiumAccessData();
+    }}
   >
-    {premiumAccessLoading ? "Loading..." : "Load Student List"}
+    Open Student Management →
   </button>
-
-  <label>Search Name / Mobile / Student ID</label>
-  <input
-    className="auth-input"
-    value={studentManagementSearch}
-    onChange={e => setStudentManagementSearch(e.target.value)}
-    placeholder="नाम, मोबाइल या ID खोजें"
-  />
-
-  <label>Filter by Board</label>
-  <select
-    className="auth-input"
-    value={studentBoardFilter}
-    onChange={e => setStudentBoardFilter(e.target.value)}
-  >
-    <option value="All">All Boards</option>
-    <option value="UP Board">UP Board</option>
-    <option value="Bihar Board">Bihar Board</option>
-    <option value="CBSE">CBSE</option>
-  </select>
-
-  <label>Filter by Class</label>
-  <select
-    className="auth-input"
-    value={studentClassFilter}
-    onChange={e => setStudentClassFilter(e.target.value)}
-  >
-    <option value="All">All Classes</option>
-    <option>Class 9</option>
-    <option>Class 10</option>
-    <option>Class 11</option>
-    <option>Class 12</option>
-  </select>
-
-  <label>Filter by Course</label>
-  <select
-    className="auth-input"
-    value={studentCourseFilter}
-    onChange={e => setStudentCourseFilter(e.target.value)}
-  >
-    <option value="All">All Courses</option>
-    <option>Class 9–10 Foundation</option>
-    <option>Class 11–12 Science</option>
-    <option>JEE Preparation</option>
-    <option>NEET Preparation</option>
-    <option>NDA Preparation</option>
-    <option>CUET Preparation</option>
-  </select>
-
-  <h4>Total Students: {students.length}</h4>
-
-  {students
-    .filter(s => {
-      const q = studentManagementSearch.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        (s.full_name || "").toLowerCase().includes(q) ||
-        (s.mobile || "").includes(q) ||
-        (s.id || "").toLowerCase().includes(q);
-
-      return (
-        matchesSearch &&
-        (studentBoardFilter === "All" || s.board === studentBoardFilter) &&
-        (studentClassFilter === "All" || s.class_name === studentClassFilter) &&
-        (studentCourseFilter === "All" || s.course === studentCourseFilter)
-      );
-    })
-    .map(s => (
-      <div className="category-card" key={s.id}>
-        <b>{s.full_name || "Student"}</b>
-        <p>Mobile: {s.mobile || "Not provided"}</p>
-        <p>Board: {s.board || "Not provided"}</p>
-        <p>Class: {s.class_name || "Not provided"}</p>
-        <p>Course: {s.course || "Not provided"}</p>
-        <p>Registration: {s.created_at ? new Date(s.created_at).toLocaleDateString() : "N/A"}</p>
-        <small>Student ID: {s.id}</small>
-      </div>
-    ))}
-
-  {students.length === 0 && (
-    <p>अभी Student List लोड नहीं हुई है।</p>
-  )}
 </div>
 
 <div className="category-card">
@@ -2079,6 +2137,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           {message && (
             <p className="status-message">{message}</p>
           )}
+          </>)}
         </main>
       </div>
     );
