@@ -207,6 +207,9 @@ export default function App() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [name, setName] = useState("");
   const [board, setBoard] = useState("UP Board");
+  const [mobile, setMobile] = useState("");
+  const [className, setClassName] = useState("Class 12");
+  const [course, setCourse] = useState("Class 11–12 Science");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [profile, setProfile] = useState(null);
@@ -225,6 +228,12 @@ const [selectedMaterialId, setSelectedMaterialId] = useState("");
 const [grantAllPremium, setGrantAllPremium] = useState(false);
 const [premiumAccessLoading, setPremiumAccessLoading] = useState(false);
 const [studentSearch, setStudentSearch] = useState("");
+
+// Student Management
+const [studentManagementSearch, setStudentManagementSearch] = useState("");
+const [studentClassFilter, setStudentClassFilter] = useState("All");
+const [studentCourseFilter, setStudentCourseFilter] = useState("All");
+const [studentBoardFilter, setStudentBoardFilter] = useState("All");
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
 
@@ -374,7 +383,13 @@ const [priceSaving, setPriceSaving] = useState(false);
         };
 
         if (mode === "register") {
-          options.data = { full_name: name.trim(), board };
+          options.data = {
+            full_name: name.trim(),
+            board,
+            mobile: mobile.trim(),
+            class_name: className,
+            course
+          };
         }
 
         const { error } = await supabase.auth.signInWithOtp({ email, options });
@@ -582,7 +597,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         await Promise.all([
           supabase
             .from("profiles")
-            .select("id,full_name,board,created_at")
+            .select("id,full_name,board,mobile,class_name,course,created_at")
             .eq("role", "student")
             .order("full_name"),
 
@@ -1358,6 +1373,102 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 </div>
 
 <div className="category-card">
+  <h3>👨‍🎓 Student Management</h3>
+  <p>सभी Registered Students की जानकारी केवल Owner देख सकता है।</p>
+
+  <button
+    type="button"
+    className="primary-btn"
+    onClick={loadPremiumAccessData}
+    disabled={premiumAccessLoading}
+  >
+    {premiumAccessLoading ? "Loading..." : "Load Student List"}
+  </button>
+
+  <label>Search Name / Mobile / Student ID</label>
+  <input
+    className="auth-input"
+    value={studentManagementSearch}
+    onChange={e => setStudentManagementSearch(e.target.value)}
+    placeholder="नाम, मोबाइल या ID खोजें"
+  />
+
+  <label>Filter by Board</label>
+  <select
+    className="auth-input"
+    value={studentBoardFilter}
+    onChange={e => setStudentBoardFilter(e.target.value)}
+  >
+    <option value="All">All Boards</option>
+    <option value="UP Board">UP Board</option>
+    <option value="Bihar Board">Bihar Board</option>
+    <option value="CBSE">CBSE</option>
+  </select>
+
+  <label>Filter by Class</label>
+  <select
+    className="auth-input"
+    value={studentClassFilter}
+    onChange={e => setStudentClassFilter(e.target.value)}
+  >
+    <option value="All">All Classes</option>
+    <option>Class 9</option>
+    <option>Class 10</option>
+    <option>Class 11</option>
+    <option>Class 12</option>
+  </select>
+
+  <label>Filter by Course</label>
+  <select
+    className="auth-input"
+    value={studentCourseFilter}
+    onChange={e => setStudentCourseFilter(e.target.value)}
+  >
+    <option value="All">All Courses</option>
+    <option>Class 9–10 Foundation</option>
+    <option>Class 11–12 Science</option>
+    <option>JEE Preparation</option>
+    <option>NEET Preparation</option>
+    <option>NDA Preparation</option>
+    <option>CUET Preparation</option>
+  </select>
+
+  <h4>Total Students: {students.length}</h4>
+
+  {students
+    .filter(s => {
+      const q = studentManagementSearch.toLowerCase().trim();
+      const matchesSearch =
+        !q ||
+        (s.full_name || "").toLowerCase().includes(q) ||
+        (s.mobile || "").includes(q) ||
+        (s.id || "").toLowerCase().includes(q);
+
+      return (
+        matchesSearch &&
+        (studentBoardFilter === "All" || s.board === studentBoardFilter) &&
+        (studentClassFilter === "All" || s.class_name === studentClassFilter) &&
+        (studentCourseFilter === "All" || s.course === studentCourseFilter)
+      );
+    })
+    .map(s => (
+      <div className="category-card" key={s.id}>
+        <b>{s.full_name || "Student"}</b>
+        <p>Mobile: {s.mobile || "Not provided"}</p>
+        <p>Board: {s.board || "Not provided"}</p>
+        <p>Class: {s.class_name || "Not provided"}</p>
+        <p>Course: {s.course || "Not provided"}</p>
+        <p>Registration: {s.created_at ? new Date(s.created_at).toLocaleDateString() : "N/A"}</p>
+        <small>Student ID: {s.id}</small>
+      </div>
+    ))}
+
+  {students.length === 0 && (
+    <p>अभी Student List लोड नहीं हुई है।</p>
+  )}
+</div>
+
+<div className="category-card">
   <h3>🔐 Premium Access Management</h3>
   <p>किसी Student को एक PDF या सभी Premium PDFs का Access दें।</p>
 
@@ -2061,7 +2172,49 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   onChange={e => setBoard(e.target.value)}
                 >
                   <option>UP Board</option>
+                  <option>Bihar Board</option>
                   <option>CBSE</option>
+                </select>
+
+                <label>Mobile Number / मोबाइल नंबर</label>
+                <input
+                  className="auth-input"
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  pattern="[0-9]{10}"
+                  placeholder="10 digit mobile number"
+                  required
+                  value={mobile}
+                  onChange={e => setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                />
+
+                <label>Class / कक्षा</label>
+                <select
+                  className="auth-input"
+                  required
+                  value={className}
+                  onChange={e => setClassName(e.target.value)}
+                >
+                  <option>Class 9</option>
+                  <option>Class 10</option>
+                  <option>Class 11</option>
+                  <option>Class 12</option>
+                </select>
+
+                <label>Course / कोर्स</label>
+                <select
+                  className="auth-input"
+                  required
+                  value={course}
+                  onChange={e => setCourse(e.target.value)}
+                >
+                  <option>Class 9–10 Foundation</option>
+                  <option>Class 11–12 Science</option>
+                  <option>JEE Preparation</option>
+                  <option>NEET Preparation</option>
+                  <option>NDA Preparation</option>
+                  <option>CUET Preparation</option>
                 </select>
               </>
             )}
