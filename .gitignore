@@ -36,3 +36,6 @@ dist-ssr
 *.keystore
 android/key.properties
 android/app/release/
+
+# Firebase configuration secret
+android/app/google-services.json
