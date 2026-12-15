@@ -537,7 +537,7 @@ const [priceSaving, setPriceSaving] = useState(false);
             await loadProfile(data.user);
             setMessage("Registration सफल!");
           } else {
-            setMessage("Verification Link Gmail पर भेज दिया गया है। Gmail खोलकर Verify करें।");
+            setMessage("अगर यह नया अकाउंट है, तो Verification Email भेजने की प्रक्रिया शुरू हुई है—Inbox और Spam जाँचें। अगर यह Gmail पहले से Registered है, तो Registration के बजाय Login करें या Forgot Password चुनें।");
           }
         } else {
           const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
