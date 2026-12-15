@@ -130,26 +130,32 @@ Deno.serve(async (req) => {
     });
     recoveryClient = supabase;
 
-    const auth = req.headers.get("Authorization");
-    if (!auth?.startsWith("Bearer ")) {
-      return json({ error: "Login required" }, 401);
-    }
+    const cronSecret = Deno.env.get("NOTIFICATION_CRON_SECRET");
+    const suppliedCronSecret = req.headers.get("x-cron-secret");
+    const isCron = Boolean(cronSecret && suppliedCronSecret === cronSecret);
 
-    const { data: authData, error: authError } =
-      await supabase.auth.getUser(auth.slice(7));
+    if (!isCron) {
+      const auth = req.headers.get("Authorization");
+      if (!auth?.startsWith("Bearer ")) {
+        return json({ error: "Login required" }, 401);
+      }
 
-    if (authError || !authData.user) {
-      return json({ error: "Invalid session" }, 401);
-    }
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser(auth.slice(7));
 
-    const { data: caller } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", authData.user.id)
-      .single();
+      if (authError || !authData.user) {
+        return json({ error: "Invalid session" }, 401);
+      }
 
-    if (caller?.role !== "owner") {
-      return json({ error: "Owner access only" }, 403);
+      const { data: caller } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .single();
+
+      if (caller?.role !== "owner") {
+        return json({ error: "Owner access only" }, 403);
+      }
     }
 
     const body = await req.json();
@@ -257,9 +263,13 @@ Deno.serve(async (req) => {
     const account = JSON.parse(accountSecret);
 
     if (
-      account.project_id !== "study-hub-3ff7b" ||
+      !account ||
+      typeof account.project_id !== "string" ||
+      !account.project_id.trim() ||
       typeof account.client_email !== "string" ||
-      typeof account.private_key !== "string"
+      !account.client_email.trim() ||
+      typeof account.private_key !== "string" ||
+      !account.private_key.trim()
     ) {
       throw new Error("Firebase service account is invalid");
     }
