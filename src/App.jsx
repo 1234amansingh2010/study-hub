@@ -2525,53 +2525,52 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </>
             )}
 
-            <label>{t("email")}</label>
-            <input
-              className="auth-input"
-              type="email"
-              required
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-            />
-
-            {(portal !== "student" || mode === "login" || mode === "register" || mode === "reset") && (
+            {mode !== "reset" && (
               <>
-                <label>{mode === "reset" ? "New Password / नया Password" : mode === "register" ? "Create Password / नया Password" : t("password")}</label>
+                <label>{t("email")}</label>
                 <input
                   className="auth-input"
-                  type="password"
+                  type="email"
                   required
-                  minLength={6}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
                 />
               </>
             )}
 
-            <button
-              className="primary-btn"
-              disabled={loading}
-            >
-              {loading
-                ? t("pleaseWait")
-                : portal === "student"
-                ? mode === "login" ? "Student Login" : "Create Student Account"
-                : t("loginNow")}
+            {(portal !== "student" || mode === "login" || mode === "register" || mode === "reset") && mode !== "forgot" && (
+              <>
+                <label>{mode === "reset" ? "New Password / नया Password" : mode === "register" ? "Create Password / नया Password" : t("password")}</label>
+                <input className="auth-input" type="password" required minLength={6} value={password} onChange={e => setPassword(e.target.value)} />
+                {(portal === "student" && (mode === "register" || mode === "reset")) && (
+                  <>
+                    <label>Confirm Password / पासवर्ड दोबारा डालें</label>
+                    <input className="auth-input" type="password" required minLength={6} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
+                  </>
+                )}
+              </>
+            )}
+
+            <button className="primary-btn" disabled={loading}>
+              {loading ? t("pleaseWait") : portal !== "student" ? t("loginNow") : mode === "login" ? "Student Login" : mode === "register" ? "Create Student Account" : mode === "forgot" ? "Send Reset Link" : "Update Password"}
             </button>
           </form>
 
-          {portal === "student" && (
-            <button
-              className="open-btn"
-              onClick={() =>
-                setMode(
-                  mode === "login" ? "register" : "login"
-                )
-              }
-            >
-              {mode === "login"
-                ? t("newStudent")
-                : t("alreadyRegistered")}
+          {portal === "student" && mode === "login" && (
+            <button className="open-btn" type="button" onClick={() => { setMode("forgot"); setMessage(""); }}>
+              Forgot Password?
+            </button>
+          )}
+
+          {portal === "student" && (mode === "login" || mode === "register") && (
+            <button className="open-btn" type="button" onClick={() => { setMode(mode === "login" ? "register" : "login"); setPassword(""); setConfirmPassword(""); setMessage(""); }}>
+              {mode === "login" ? t("newStudent") : t("alreadyRegistered")}
+            </button>
+          )}
+
+          {portal === "student" && (mode === "forgot" || mode === "reset") && (
+            <button className="open-btn" type="button" onClick={() => { setMode("login"); setMessage(""); }}>
+              Back to Login
             </button>
           )}
 
