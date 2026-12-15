@@ -209,6 +209,7 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const [name, setName] = useState("");
   const [board, setBoard] = useState("UP Board");
   const [mobile, setMobile] = useState("");
@@ -338,6 +339,13 @@ const [priceSaving, setPriceSaving] = useState(false);
     const { data: listener } = supabase.auth.onAuthStateChange(
       (event, session) => {
         if (!mounted) return;
+
+        if (event === "PASSWORD_RECOVERY") {
+          setIsPasswordRecovery(true);
+          setPortal("student");
+          setMode("reset");
+          setMessage("नया Password बनाएँ।");
+        }
 
         if (event === "SIGNED_OUT") {
           setProfile(null);
@@ -489,42 +497,67 @@ const [priceSaving, setPriceSaving] = useState(false);
 
     try {
       if (portal === "student") {
-        if (mode === "register" && !name.trim()) {
-          throw new Error("कृपया अपना नाम भरें।");
+        if (mode === "reset") {
+          if (password.length < 6) throw new Error("Password कम से कम 6 अक्षरों का होना चाहिए।");
+          if (password !== confirmPassword) throw new Error("दोनों Password एक जैसे नहीं हैं।");
+          const { error } = await supabase.auth.updateUser({ password });
+          if (error) throw error;
+          await supabase.auth.signOut();
+          setMode("login");
+          setPassword("");
+          setConfirmPassword("");
+          setMessage("Password बदल गया। अब Gmail और नए Password से Login करें।");
+          return;
         }
 
-        const options = {
-          shouldCreateUser: mode === "register",
-          emailRedirectTo: `${window.location.origin}/?auth_portal=student`
-        };
+        if (mode === "forgot") {
+          if (!email.trim()) throw new Error("पहले अपना Gmail भरें।");
+          const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+            redirectTo: `${window.location.origin}/?auth_portal=student&reset_password=true`
+          });
+          if (error) throw error;
+          setMessage("Password Reset Link आपके Gmail पर भेज दिया गया है।");
+          return;
+        }
+
+        if (!email.trim()) throw new Error("अपना Gmail भरें।");
+        if (password.length < 6) throw new Error("Password कम से कम 6 अक्षरों का होना चाहिए।");
 
         if (mode === "register") {
-          options.data = {
-            full_name: name.trim(),
-            board,
-            mobile: mobile.trim(),
-            class_name: className,
-            course
-          };
+          if (!name.trim()) throw new Error("कृपया अपना नाम भरें।");
+          if (password !== confirmPassword) throw new Error("दोनों Password एक जैसे नहीं हैं।");
+          const { data, error } = await supabase.auth.signUp({
+            email: email.trim(),
+            password,
+            options: {
+              emailRedirectTo: `${window.location.origin}/?auth_portal=student`,
+              data: { full_name: name.trim(), board, mobile: mobile.trim(), class_name: className, course }
+            }
+          });
+          if (error) throw error;
+          if (data.session) {
+            await loadProfile(data.user);
+            setMessage("Registration सफल!");
+          } else {
+            setMessage("Verification Link Gmail पर भेज दिया गया है। Gmail खोलकर Verify करें।");
+          }
+        } else {
+          const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+          if (error) throw error;
+          const { data: p, error: pe } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
+          if (pe || !p || p.role !== "student") {
+            await supabase.auth.signOut();
+            throw new Error("Access Denied: यह Student Account नहीं है।");
+          }
+          await loadProfile(data.user);
+          setMessage("Login सफल!");
         }
-
-        const { error } = await supabase.auth.signInWithOtp({ email, options });
-        if (error) throw error;
-
-        setMessage(
-          mode === "register"
-            ? "Registration Link आपके Email पर भेज दिया गया है। Email खोलकर Link पर क्लिक करें।"
-            : "Login Link आपके Email पर भेज दिया गया है। Email खोलकर Link पर क्लिक करें।"
-        );
       } else {
-        if (mode === "register") throw new Error("केवल Student Registration कर सकता है।");
-
+        if (mode !== "login") throw new Error("केवल Student Registration और Password Reset कर सकता है।");
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-
         const { data: p, error: pe } = await supabase
           .from("profiles").select("role").eq("id", data.user.id).single();
-
         if (pe || !p || p.role !== portal) {
           await supabase.auth.signOut();
           throw new Error("Access Denied: गलत Login Portal या अधिकार।");
@@ -2501,9 +2534,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               onChange={e => setEmail(e.target.value)}
             />
 
-            {portal !== "student" && (
+            {(portal !== "student" || mode === "login" || mode === "register" || mode === "reset") && (
               <>
-                <label>{t("password")}</label>
+                <label>{mode === "reset" ? "New Password / नया Password" : mode === "register" ? "Create Password / नया Password" : t("password")}</label>
                 <input
                   className="auth-input"
                   type="password"
