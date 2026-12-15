@@ -533,11 +533,17 @@ const [priceSaving, setPriceSaving] = useState(false);
             }
           });
           if (error) throw error;
-          if (data.session) {
+          // Supabase may return an empty identities array for an email that is already registered.
+          if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+            setMode("login");
+            setPassword("");
+            setConfirmPassword("");
+            setMessage("यह Gmail पहले से Registered है। अब Login करें या Password याद नहीं है तो Forgot Password चुनें।");
+          } else if (data.session) {
             await loadProfile(data.user);
             setMessage("Registration सफल!");
           } else {
-            setMessage("अगर यह नया अकाउंट है, तो Verification Email भेजने की प्रक्रिया शुरू हुई है—Inbox और Spam जाँचें। अगर यह Gmail पहले से Registered है, तो Registration के बजाय Login करें या Forgot Password चुनें।");
+            setMessage("अगर यह नया अकाउंट है, तो Verification Email भेजने की प्रक्रिया शुरू हुई है—Inbox और Spam जाँचें। अगर यह Gmail पहले से Registered है, तो Login करें या Forgot Password चुनें।");
           }
         } else {
           const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
