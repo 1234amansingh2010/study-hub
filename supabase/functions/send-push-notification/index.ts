@@ -216,6 +216,10 @@ Deno.serve(async (req) => {
       if (notification.target_type === "class") {
         return student.class_name === notification.target_class;
       }
+      if (notification.target_type === "board_class") {
+        return student.board === notification.target_board &&
+          student.class_name === notification.target_class;
+      }
       if (notification.target_type === "course") {
         return student.course === notification.target_course;
       }

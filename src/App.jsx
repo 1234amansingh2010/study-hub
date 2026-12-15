@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { Capacitor } from "@capacitor/core";
 import { PushNotifications } from "@capacitor/push-notifications";
 import { supabase } from "./lib/supabase";
+import NotificationManagement from "./NotificationManagement";
+import StudentNotificationCenter from "./StudentNotificationCenter";
 import { translations } from "./translations";
 import {
   GraduationCap, ShieldCheck, Crown, Lock,
@@ -237,6 +239,7 @@ const [studentClassFilter, setStudentClassFilter] = useState("All");
 const [studentCourseFilter, setStudentCourseFilter] = useState("All");
 const [studentBoardFilter, setStudentBoardFilter] = useState("All");
 const [showStudentManagementPage, setShowStudentManagementPage] = useState(false);
+const [showNotificationManagementPage, setShowNotificationManagementPage] = useState(false);
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
 
@@ -281,7 +284,7 @@ const [priceSaving, setPriceSaving] = useState(false);
   async function loadProfile(user) {
     const { data, error } = await supabase
       .from("profiles")
-      .select("id,full_name,role,board")
+      .select("id,full_name,role,board,mobile,class_name,course")
       .eq("id", user.id)
       .single();
 
@@ -369,7 +372,7 @@ const [priceSaving, setPriceSaving] = useState(false);
     }
   }, [profile]);
 
-  // Android Push Registration
+  // Android Push Registration + Notification Interaction
   useEffect(() => {
     if (!profile || profile.role !== "student") return;
     if (Capacitor.getPlatform() !== "android") return;
@@ -397,9 +400,55 @@ const [priceSaving, setPriceSaving] = useState(false);
               console.warn("Device token registration failed:", error.message);
             }
           }),
+
           PushNotifications.addListener("registrationError", (error) => {
             if (active) console.warn("Push registration error:", error);
-          })
+          }),
+
+          PushNotifications.addListener("pushNotificationReceived", (notification) => {
+            if (active) {
+              console.info("Push notification received:", notification?.data || {});
+            }
+          }),
+
+          PushNotifications.addListener(
+            "pushNotificationActionPerformed",
+            async (action) => {
+              if (!active) return;
+              if (action?.actionId && action.actionId !== "tap") return;
+
+              const data = action?.notification?.data || {};
+              const notificationId = data.notification_id;
+
+              if (notificationId) {
+                const { error } = await supabase
+                  .from("notification_events")
+                  .insert({
+                    notification_id: notificationId,
+                    student_id: profile.id,
+                    event_type: "clicked"
+                  });
+
+                if (error && active) {
+                  console.warn("Notification click tracking failed:", error.message);
+                }
+              }
+
+              const actionUrl = data.action_url;
+              if (typeof actionUrl === "string" && actionUrl.trim()) {
+                try {
+                  const target = new URL(actionUrl, window.location.origin);
+
+                  // Only open links belonging to this app's own website.
+                  if (target.origin === window.location.origin) {
+                    window.location.assign(target.href);
+                  }
+                } catch (error) {
+                  console.warn("Invalid notification action URL:", error);
+                }
+              }
+            }
+          )
         ];
 
         handles = await Promise.all(listenerPromises);
@@ -844,7 +893,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         uploadedPaths.push(previewPath);
       }
 
-      const { error: dbError } = await supabase.from("materials").insert({
+      const { data: materialData, error: dbError } = await supabase.from("materials").insert({
         title,
         description: subject,
         board: category === "School" ? selectedBoard : null,
@@ -857,16 +906,71 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         file_type: pdf.type,
         preview_file_url: previewPath,
         is_premium: premium
-      });
+      }).select("id").single();
 
       if (dbError) throw dbError;
+
+      let notificationWarning = "";
+      try {
+        const { data: ownerSettings, error: settingsError } = await supabase
+          .from("owner_notification_settings")
+          .select("material_alerts, course_alerts")
+          .eq("owner_id", profile.id)
+          .maybeSingle();
+
+        if (settingsError) throw settingsError;
+
+        const alertsEnabled = category === "School"
+          ? (ownerSettings?.material_alerts ?? true)
+          : (ownerSettings?.course_alerts ?? true);
+
+        if (alertsEnabled) {
+        const targetType = category === "School" ? "board_class" : "course";
+        const notificationPayload = {
+          action: "create",
+          title_hi: "नया स्टडी मटेरियल उपलब्ध है",
+          title_en: "New Study Material Available",
+          body_hi: `${title} - ${subject} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${category}`} अब उपलब्ध है।`,
+          body_en: `${title} - ${subject} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${category}`} is now available.`,
+          category: "general",
+          target_type: targetType,
+          target_board: category === "School" ? selectedBoard : null,
+          target_class: category === "School" ? selectedClass : null,
+          target_course: category === "School" ? null : category,
+          is_automatic: true,
+          dedupe_key: `material:${materialData.id}`
+        };
+
+        const { data: created, error: createError } =
+          await supabase.functions.invoke("manage-notifications", {
+            body: notificationPayload
+          });
+
+        if (createError) throw createError;
+        if (created?.error || !created?.notification?.id) {
+          throw new Error(created?.error || "Notification create failed");
+        }
+
+        const { data: sent, error: sendError } =
+          await supabase.functions.invoke("manage-notifications", {
+            body: { action: "send", notification_id: created.notification.id }
+          });
+
+        if (sendError || sent?.error) {
+          throw sendError || new Error(sent.error);
+        }
+        }
+      } catch (notificationError) {
+        notificationWarning = " Material upload हो गया, लेकिन notification नहीं भेजी गई।";
+        console.error("Automatic notification failed:", notificationError);
+      }
 
       setTitle("");
       setSubject("");
       setPdf(null);
       setPremium(false);
       e.target.reset();
-      setMessage(isPDF ? "PDF सफलतापूर्वक Upload हो गई!" : "Image सफलतापूर्वक Upload हो गई!");
+      setMessage((isPDF ? "PDF सफलतापूर्वक Upload हो गई!" : "Image सफलतापूर्वक Upload हो गई!") + notificationWarning);
       await refreshMaterials();
     } catch (err) {
       if (uploadedPaths.length) {
@@ -984,7 +1088,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   }
 
   const studentMaterials = materials.filter((m) => {
-    if (studentSection === "UP Board" || studentSection === "CBSE") {
+    if (studentSection === "UP Board" || studentSection === "Bihar Board" || studentSection === "CBSE") {
       if (m.board !== studentSection || m.class_name !== studentClass) {
         return false;
       }
@@ -1103,8 +1207,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           </div>
         </header>
 
-        <main>
-          {profile.role === "owner" && showStudentManagementPage ? (
+        <main className={profile.role === "owner" ? "owner-main" : ""}>
+          {profile.role === "owner" && showNotificationManagementPage ? (
+            <NotificationManagement profile={profile} language={language} dark={dark} onBack={() => setShowNotificationManagementPage(false)} />
+          ) : profile.role === "owner" && showStudentManagementPage ? (
             <section className="student-management-page">
               <div className="student-page-header">
                 <button
@@ -1338,6 +1444,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         onChange={e => setSelectedBoard(e.target.value)}
                       >
                         <option>UP Board</option>
+                        <option>Bihar Board</option>
                         <option>CBSE</option>
                       </select>
 
@@ -1589,6 +1696,43 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     }}
   >
     Open Student Management →
+  </button>
+</div>
+
+<div
+  className="category-card notification-launch-card"
+  style={{
+    border: "2px solid #dc2626",
+    background: "linear-gradient(135deg, #450a0a, #991b1b, #b45309)",
+    color: "#ffffff",
+    borderRadius: "18px",
+    padding: "22px",
+    boxShadow: "0 10px 30px rgba(220,38,38,0.30)"
+  }}
+>
+  <div style={{ fontSize: "32px" }}>🔔</div>
+  <h3 style={{ color: "#ffffff", fontSize: "21px" }}>
+    NOTIFICATION MANAGEMENT
+  </h3>
+  <p style={{ color: "#ffe4e6" }}>
+    सभी Students को Notifications भेजें, Schedule करें और History Manage करें।
+  </p>
+  <button
+    type="button"
+    className="primary-btn"
+    style={{
+      background: "linear-gradient(90deg, #facc15, #f59e0b)",
+      color: "#450a0a",
+      fontWeight: 900,
+      border: "2px solid #fef3c7",
+      padding: "13px 18px"
+    }}
+    onClick={() => {
+      setShowStudentManagementPage(false);
+      setShowNotificationManagementPage(true);
+    }}
+  >
+    🔔 OPEN NOTIFICATION CENTER →
   </button>
 </div>
 
@@ -1913,6 +2057,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </p>
               </div>
 
+              <StudentNotificationCenter profile={profile} language={language} />
+
               {studentStep !== "section" && (
                 <button
                   className="primary-btn"
@@ -1921,7 +2067,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     if (studentStep === "class") setStudentStep("section");
                     else if (studentStep === "subject") {
                       setStudentStep(
-                        studentSection === "UP Board" || studentSection === "CBSE"
+                        studentSection === "UP Board" || studentSection === "Bihar Board" || studentSection === "CBSE"
                           ? "class"
                           : "section"
                       );
@@ -1952,7 +2098,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       setStudentMaterialType("");
                       setQuery("");
                       setStudentStep(
-                        item === "UP Board" || item === "CBSE"
+                        item === "UP Board" || item === "Bihar Board" || item === "CBSE"
                           ? "class"
                           : "subject"
                       );
@@ -1971,6 +2117,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
               {studentStep === "class" &&
                (studentSection === "UP Board" ||
+                studentSection === "Bihar Board" ||
                 studentSection === "CBSE") && (
                 <>
                   <h3>{t("selectClass")}</h3>
@@ -2000,6 +2147,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
               {studentStep === "subject" &&
                (studentSection === "UP Board" ||
+                studentSection === "Bihar Board" ||
                 studentSection === "CBSE") && (
                 <>
                   {true && (

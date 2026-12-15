@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
         !title_hi?.trim() || !title_en?.trim() ||
         !body_hi?.trim() || !body_en?.trim() ||
         !category ||
-        !["all", "board", "class", "course"].includes(target_type)
+        !["all", "board", "class", "board_class", "course"].includes(target_type)
       ) {
         return json({ error: "Required notification details are missing" }, 400);
       }
@@ -84,6 +84,9 @@ Deno.serve(async (req) => {
       }
       if (target_type === "class" && !target_class) {
         return json({ error: "Target class is required" }, 400);
+      }
+      if (target_type === "board_class" && (!target_board || !target_class)) {
+        return json({ error: "Both target board and class are required" }, 400);
       }
       if (target_type === "course" && !target_course) {
         return json({ error: "Target course is required" }, 400);
@@ -107,8 +110,8 @@ Deno.serve(async (req) => {
           body_en: body_en.trim(),
           category,
           target_type,
-          target_board: target_type === "board" ? target_board : null,
-          target_class: target_type === "class" ? target_class : null,
+          target_board: ["board", "board_class"].includes(target_type) ? target_board : null,
+          target_class: ["class", "board_class"].includes(target_type) ? target_class : null,
           target_course: target_type === "course" ? target_course : null,
           action_url: action_url || null,
           scheduled_at: scheduled_at || null,
@@ -145,13 +148,43 @@ Deno.serve(async (req) => {
 
       const { data: existing, error: findError } = await supabase
         .from("notifications")
-        .select("status")
+        .select("status,target_type,target_board,target_class,target_course")
         .eq("id", id)
         .single();
 
       if (findError || !existing) return json({ error: "Notification not found" }, 404);
       if (!["draft", "scheduled"].includes(existing.status)) {
         return json({ error: "Only draft or scheduled notifications can be edited" }, 409);
+      }
+
+      const effectiveType = String(patch.target_type ?? existing.target_type ?? "");
+      const effectiveBoard = patch.target_board ?? existing.target_board;
+      const effectiveClass = patch.target_class ?? existing.target_class;
+      const effectiveCourse = patch.target_course ?? existing.target_course;
+
+      if (!["all", "board", "class", "board_class", "course"].includes(effectiveType)) {
+        return json({ error: "Invalid notification target" }, 400);
+      }
+      if (effectiveType === "board" && !effectiveBoard) {
+        return json({ error: "Target board is required" }, 400);
+      }
+      if (effectiveType === "class" && !effectiveClass) {
+        return json({ error: "Target class is required" }, 400);
+      }
+      if (effectiveType === "board_class" && (!effectiveBoard || !effectiveClass)) {
+        return json({ error: "Both target board and class are required" }, 400);
+      }
+      if (effectiveType === "course" && !effectiveCourse) {
+        return json({ error: "Target course is required" }, 400);
+      }
+
+      if (Object.hasOwn(patch, "target_type") ||
+          Object.hasOwn(patch, "target_board") ||
+          Object.hasOwn(patch, "target_class") ||
+          Object.hasOwn(patch, "target_course")) {
+        patch.target_board = ["board", "board_class"].includes(effectiveType) ? effectiveBoard : null;
+        patch.target_class = ["class", "board_class"].includes(effectiveType) ? effectiveClass : null;
+        patch.target_course = effectiveType === "course" ? effectiveCourse : null;
       }
 
       if (Object.hasOwn(patch, "scheduled_at")) {

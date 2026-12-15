@@ -709,3 +709,65 @@ footer small{font-size:9px}
 .student-id-text{font-size:10px}
 .student-empty-state{text-align:center;padding:30px;color:#c9ad61}
 @media(max-width:760px){.student-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-filter-grid,.student-profile-grid{grid-template-columns:1fr}.student-page-header{padding:18px}.student-page-heading{order:-1;flex-basis:100%}}
+
+/* STUDY HUB - Full Width Owner Dashboard */
+.owner-main {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 26px clamp(14px, 3vw, 48px) 45px !important;
+  box-sizing: border-box;
+}
+
+.owner-main > .hero {
+  width: 100%;
+  border-radius: 24px;
+  padding: clamp(28px, 5vw, 55px);
+  box-sizing: border-box;
+}
+
+.owner-main .quick-stats,
+.owner-main .category-grid {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .owner-main {
+    padding: 14px 12px 30px !important;
+  }
+}
+
+/* Owner dashboard inner content full width fix */
+.owner-main .premium-banner {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  padding: 22px;
+}
+
+.owner-main .premium-banner > svg {
+  display: none;
+}
+
+.owner-main .premium-banner > div {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.owner-main .premium-banner .category-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .owner-main .premium-banner {
+    padding: 12px;
+  }
+}
