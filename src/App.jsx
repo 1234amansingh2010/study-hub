@@ -209,7 +209,6 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const [name, setName] = useState("");
   const [board, setBoard] = useState("UP Board");
   const [mobile, setMobile] = useState("");
@@ -341,7 +340,6 @@ const [priceSaving, setPriceSaving] = useState(false);
         if (!mounted) return;
 
         if (event === "PASSWORD_RECOVERY") {
-          setIsPasswordRecovery(true);
           setPortal("student");
           setMode("reset");
           setMessage("नया Password बनाएँ।");
