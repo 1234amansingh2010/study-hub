@@ -1614,3 +1614,32 @@ footer small{font-size:9px}
   .material-type-search {min-height:54px;padding:0 14px}
   .material-type-search input {font-size:13px}
 }
+
+
+/* ===== PREMIUM STUDENT SUBJECT & CLASS SELECTORS ===== */
+.student-subject-card{
+  position:relative;isolation:isolate;overflow:hidden;min-height:142px;padding:17px 15px!important;
+  border:1px solid #8b78e6!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#171d3b 0%,#28204d 52%,#172c49 100%)!important;
+  box-shadow:0 8px 22px #05081655,inset 0 1px 0 #ffffff20;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.student-subject-card:before{content:"";position:absolute;z-index:-1;width:115px;height:115px;right:-35px;top:-48px;border-radius:50%;background:#9b72ff35;filter:blur(5px)}
+.student-subject-card:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#fbbf24)}
+.student-subject-card:hover,.student-subject-card.selected{transform:translateY(-3px);border-color:#f5cc67!important;box-shadow:0 0 0 1px #f5cc6755,0 12px 28px #080b1c88,0 0 20px #8b5cf633}
+.student-subject-card.selected{background:linear-gradient(145deg,#34234e,#1b3453)!important}
+.student-subject-card .student-subject-emoji{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;font-size:25px;background:linear-gradient(135deg,#ffffff25,#ffffff08);border:1px solid #ffffff30;box-shadow:0 5px 15px #02061755}
+.student-subject-card b{font-size:15px;font-weight:900;letter-spacing:.15px;color:#fff!important;overflow-wrap:anywhere}
+.student-subject-card .student-subject-caption{font-size:9px;font-weight:900;letter-spacing:1.1px;color:#c7d2fe!important}
+.student-subject-arrow{position:absolute;right:13px;bottom:13px;color:#fcd878;font-size:18px;font-weight:900}
+.student-class-btn{position:relative;overflow:hidden;min-height:54px;padding:13px 7px!important;border:1px solid #6d75b8!important;border-radius:13px!important;background:linear-gradient(145deg,#1a2545,#292047)!important;color:#f8fafc!important;font-size:13px;font-weight:900;letter-spacing:.25px;box-shadow:0 5px 15px #02061745;transition:transform .2s ease,box-shadow .2s ease}
+.student-class-btn:before{content:"✦";color:#f8d77b;margin-right:5px}
+.student-class-btn:hover{transform:translateY(-2px);border-color:#f6d36e!important}
+.student-class-btn.active{background:linear-gradient(110deg,#7c3aed,#2563eb 58%,#0e7490)!important;color:#fff!important;border:1px solid #f8d77b!important;box-shadow:0 0 0 1px #f8d77b55,0 8px 22px #4f46e566!important}
+.light .student-subject-card{background:linear-gradient(145deg,#f4f0ff,#eaf4ff)!important;border-color:#9c8bdc!important}
+.light .student-subject-card b{color:#202344!important}
+.light .student-subject-card .student-subject-caption{color:#59658d!important}
+.light .student-class-btn{background:linear-gradient(145deg,#fff8e8,#edf2ff)!important;color:#26304b!important;border-color:#b6a6df!important}
+.light .student-class-btn.active{background:linear-gradient(110deg,#7c3aed,#2563eb 58%,#0e7490)!important;color:white!important}
+@media(max-width:600px){.student-subject-card{min-height:132px;padding:14px 12px!important}.student-subject-card b{font-size:13px}.student-subject-card .student-subject-emoji{width:39px;height:39px;font-size:22px}.student-class-btn{min-height:50px;font-size:12px}}
+/* ===== END PREMIUM STUDENT SUBJECT & CLASS SELECTORS ===== */
