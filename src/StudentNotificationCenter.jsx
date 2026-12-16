@@ -17,6 +17,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
   const [error, setError] = useState("");
   const previousIds = useRef(new Set());
   const [freshIds, setFreshIds] = useState(new Set());
+  const [expanded, setExpanded] = useState(false);
   const hi = language === "hi";
 
   const load = useCallback(async (showLoader = true) => {
@@ -102,26 +103,26 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
 
   return <section className="category-card sh-notice-center">
     <style>{`
-      .sh-notice-center{margin:14px 0!important;padding:14px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 12px 30px #02061755;overflow:hidden}
-      .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+      .sh-notice-center{margin:8px 0!important;padding:9px 11px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 12px 30px #02061755;overflow:hidden}
+      .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:0}
       .sh-notice-title{display:flex;align-items:center;gap:10px;min-width:0}
-      .sh-notice-bell{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);font-size:21px;box-shadow:0 5px 18px #f59e0b55}
+      .sh-notice-bell{width:34px;height:34px;flex:0 0 34px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);font-size:21px;box-shadow:0 5px 18px #f59e0b55}
       .sh-notice-tools{display:flex;gap:7px;flex-wrap:wrap}
       .sh-notice-tools button{border:1px solid #64748b!important;background:#ffffff12!important;color:#fff!important;border-radius:11px!important;padding:8px 11px!important;font-weight:750}
       .sh-notice-count{display:inline-flex;align-items:center;gap:5px;border:1px solid #f59e0b88;background:#f59e0b20;color:#fde68a;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:800}
-      .sh-notice-list{display:grid;gap:10px;max-height:440px;overflow-y:auto;padding:1px 3px 2px 1px}
-      .sh-notice-item{position:relative;overflow:hidden;border-radius:16px;padding:13px!important;color:#fff!important;box-shadow:0 7px 18px #02061755}
+      .sh-notice-list{display:grid;gap:8px;margin-top:10px;max-height:360px;overflow-y:auto;padding:1px 3px 2px 1px}
+      .sh-notice-item{position:relative;overflow:hidden;border-radius:13px;padding:10px!important;color:#fff!important;box-shadow:0 7px 18px #02061755}
       .sh-notice-item:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--notice-accent)}
       .sh-notice-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
       .sh-notice-kind{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:850;letter-spacing:.3px;color:#fff;background:#ffffff20;border:1px solid #ffffff35;border-radius:30px;padding:4px 8px}
-      .sh-notice-heading{color:#fff!important;font-size:16px!important;line-height:1.35!important;font-weight:900!important;margin:9px 0 5px!important;overflow-wrap:anywhere}
+      .sh-notice-heading{color:#fff!important;font-size:15px!important;line-height:1.35!important;font-weight:900!important;margin:9px 0 5px!important;overflow-wrap:anywhere}
       .sh-notice-body{color:#f8fafc!important;font-size:14px!important;line-height:1.55!important;margin:0 0 9px!important;white-space:pre-wrap;overflow-wrap:anywhere}
       .sh-notice-meta{color:#dbeafe!important;font-size:11px!important;opacity:.9}
       .sh-notice-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
       .sh-notice-action{border:1px solid #ffffff70!important;background:#ffffff20!important;color:#fff!important;border-radius:10px!important;padding:7px 11px!important;font-weight:800}
-      .sh-notice-check{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#16a34a;color:white;font-size:17px;font-weight:1000;box-shadow:0 0 0 0 #4ade80;animation:shGreenFlash .75s ease-in-out infinite alternate}
+      .sh-notice-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#dc2626;color:white;font-size:16px;font-weight:1000;box-shadow:0 0 0 0 #f87171;animation:shRedFlash .75s ease-in-out infinite alternate}
       .sh-notice-read{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#15803d;color:#fff;font-weight:900}
-      @keyframes shGreenFlash{from{transform:scale(.82);box-shadow:0 0 0 0 #4ade8070,0 0 5px #4ade80}to{transform:scale(1.16);box-shadow:0 0 0 8px #4ade8000,0 0 22px #4ade80}}
+      @keyframes shRedFlash{from{transform:scale(.86);box-shadow:0 0 0 0 #f8717170,0 0 5px #f87171}to{transform:scale(1.12);box-shadow:0 0 0 7px #f8717100,0 0 18px #f87171}}
       @media(prefers-reduced-motion:reduce){.sh-notice-check{animation:none}}
     `}</style>
     <div className="sh-notice-head">
@@ -141,7 +142,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       </div>
     </div>
     {error && <p role="alert" style={{ color: "#fecaca", fontSize: 13 }}>{error}</p>}
-    {!items.length && !busy && <div style={{ textAlign: "center", padding: "20px 10px", borderRadius: 14, background: "#ffffff0d", color: "#cbd5e1" }}>{hi ? "अभी कोई नई सूचना नहीं है।" : "No notifications yet."}</div>}
+    {expanded && !items.length && !busy && <div style={{ textAlign: "center", padding: "20px 10px", borderRadius: 14, background: "#ffffff0d", color: "#cbd5e1" }}>{hi ? "अभी कोई नई सूचना नहीं है।" : "No notifications yet."}</div>}
     <div className="sh-notice-list">
       {items.map(item => {
         const theme = categoryTheme(item.category);
