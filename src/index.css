@@ -1180,3 +1180,64 @@ footer small{font-size:9px}
 @media(max-width:600px) {
   .student-list-toggle {min-height:49px;padding:10px 13px;font-size:12px}
 }
+
+
+/* OWNER PANEL: UPLOAD PRICING AND COLLAPSIBLE TOOLS */
+.upload-price-fields {
+  display:grid;
+  gap:10px;
+  margin:14px 0 18px;
+  padding:16px;
+  border:1px solid #d9ad48;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(91,61,12,.32),rgba(69,34,95,.28));
+  box-shadow:inset 0 1px 0 #fff2,0 8px 22px #0003;
+}
+.upload-price-heading {
+  color:#f8d879;
+  font-weight:900;
+  font-size:14px;
+  letter-spacing:.2px;
+}
+.upload-price-fields label {
+  color:inherit;
+  font-weight:800;
+  margin:2px 0 -5px;
+}
+.upload-price-fields small {
+  color:#e8d5a4;
+  font-size:11px;
+  line-height:1.5;
+}
+.owner-fold-section {
+  overflow:hidden;
+  border:1px solid rgba(224,183,82,.35);
+  border-radius:18px;
+}
+.owner-fold-section > .admin-list-toggle {
+  margin:0;
+  width:100%;
+  min-height:54px;
+}
+.owner-create-admin-form {
+  margin-top:14px;
+  border:1px solid rgba(224,183,82,.24);
+  background:rgba(18,16,31,.45);
+  animation:studentResultsReveal .24s ease both;
+}
+.owner-fold-section > h3,
+.owner-fold-section > p,
+.owner-fold-section > label,
+.owner-fold-section > input,
+.owner-fold-section > select,
+.owner-fold-section > button:not(.admin-list-toggle) {
+  margin-left:4px;
+  margin-right:4px;
+}
+.owner-fold-section > :not(.admin-list-toggle) {
+  animation:studentResultsReveal .24s ease both;
+}
+@media(max-width:600px) {
+  .upload-price-fields {padding:12px}
+  .owner-fold-section > .admin-list-toggle {min-height:49px}
+}
