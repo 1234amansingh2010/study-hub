@@ -1421,3 +1421,57 @@ footer small{font-size:9px}
 .student-study-library .class-btn{border:1px solid #d9b64f88!important;border-radius:13px!important;background:linear-gradient(120deg,#332844,#173842)!important;color:#ffedb7!important;font-weight:900!important}
 .student-study-library .class-btn.active{background:linear-gradient(110deg,#ffe69a,#d69d37)!important;color:#24192b!important;border-color:#fff0a5!important;box-shadow:0 6px 18px #d9a63244!important}
 @media(max-width:600px){.auth-panel{padding:17px 12px!important;border-radius:20px!important}.auth-panel .category-card{padding:15px!important}.auth-panel .filter{flex:1 1 28%;padding:10px 7px!important;font-size:12px}.student-study-library{padding:12px;border-radius:18px}.study-section-title{padding:15px 10px}}
+
+
+/* Student study resources: bold emoji tiles and vivid collection cards */
+.material-type-card {
+  position: relative;
+  min-height: 132px;
+  padding: 17px 13px 13px;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  border-width: 1.5px;
+  box-shadow: 0 7px 18px #0002, inset 0 1px 0 #ffffff18;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.material-type-card:active { transform: scale(.97); }
+.material-type-card .material-type-emoji {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  font-size: 31px;
+  background: color-mix(in srgb, var(--material-accent) 22%, #171b27);
+  border: 1px solid color-mix(in srgb, var(--material-accent) 60%, transparent);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--material-accent) 22%, transparent);
+}
+.material-type-card b { font-size: 13px; font-weight: 900; line-height: 1.3; }
+.material-type-caption {
+  color: var(--material-accent);
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: 1.25px;
+}
+.student-material-icon {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  margin: 0 13px 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  font-size: 29px;
+  background: color-mix(in srgb, var(--material-accent) 20%, #171b27);
+  border: 1px solid color-mix(in srgb, var(--material-accent) 55%, transparent);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--material-accent) 18%, transparent);
+}
+.student-material-card { padding: 13px; border-radius: 17px; }
+.student-material-card .material-info { min-width: 0; }
+.student-material-card .material-info b { font-weight: 850; line-height: 1.35; }
+@media(max-width:380px) {
+  .material-type-card { min-height: 122px; padding: 13px 8px 11px; }
+  .material-type-card .material-type-emoji { width: 48px; height: 48px; font-size: 28px; }
+  .student-material-icon { flex-basis: 46px; width: 46px; height: 46px; margin-right: 9px; font-size: 25px; }
+}
