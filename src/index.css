@@ -930,3 +930,198 @@ footer small{font-size:9px}
   .owner-material-manager .admin-material-search input {font-size:13px}
   .owner-material-results-count {align-items:flex-start;flex-direction:column}
 }
+
+
+/* ===== OWNER ADMIN + UPLOAD COLLAPSIBLE PANELS ===== */
+.admin-list-toggle,.upload-material-toggle {
+  width:100%;
+  margin:12px 0 4px;
+  min-height:54px;
+  padding:11px 16px;
+  border:1px solid #f2cf68;
+  border-radius:16px;
+  background:linear-gradient(105deg,#3a2708,#39204f 58%,#123746);
+  color:#fff2bd;
+  box-shadow:0 8px 22px #0004, inset 0 1px #fff3;
+  font-size:14px;
+  letter-spacing:.2px;
+}
+.admin-list-toggle:hover,.upload-material-toggle:hover {
+  border-color:#fff0a3;
+  box-shadow:0 0 0 3px #e8bd4b22,0 10px 26px #0005;
+  transform:translateY(-1px);
+}
+.admin-list-toggle strong,.upload-material-toggle strong {
+  background:linear-gradient(135deg,#fff0a2,#e4ad35);
+  color:#251807;
+  box-shadow:0 0 13px #e8bd4b55;
+}
+.admin-list-toggle + p {
+  padding:14px;
+  border:1px dashed #d8b54d88;
+  border-radius:13px;
+  color:#ffe9a8;
+}
+.owner-main .category-card:has(> h3) {
+  border-radius:19px;
+}
+.owner-main .category-card .category-card {
+  margin-top:13px;
+  border:1px solid #d9b64f88;
+  background:linear-gradient(145deg,#202b3d,#30203e);
+  box-shadow:0 8px 22px #0004;
+}
+.owner-main .category-card .category-card h4 {
+  color:#ffe27b;
+  font-size:17px;
+}
+.owner-main .category-card .category-card p {
+  color:#f3e8cb;
+  overflow-wrap:anywhere;
+}
+.upload-section-subtitle {
+  margin:7px 0 0;
+  color:#e8d7a8!important;
+  font-size:13px;
+}
+.upload-form {
+  margin-top:14px;
+  padding:clamp(14px,2.5vw,25px);
+  border:1px solid #e6bd54!important;
+  border-radius:20px;
+  background:linear-gradient(145deg,#171d2d,#2b1c3d 58%,#172b37)!important;
+  box-shadow:0 12px 30px #0005,inset 0 1px #fff2;
+}
+.upload-form label {
+  color:#ffe7a0!important;
+  font-weight:800;
+}
+.upload-form .file-picker {
+  border:1px dashed #e7c45d!important;
+  border-radius:15px;
+  background:linear-gradient(110deg,#3a2b13,#29203c)!important;
+  color:#fff0b5!important;
+}
+.upload-form .premium-check {
+  padding:13px;
+  border:1px solid #d8b64e77;
+  border-radius:13px;
+  background:#d4af3712;
+}
+.upload-form .primary-btn {
+  min-height:49px;
+  border-radius:14px;
+  font-size:15px;
+}
+.student-management-page {
+  max-width:none;
+  padding:clamp(12px,2.4vw,30px) clamp(10px,2.5vw,36px) 55px;
+  color:#fff8e5;
+  background:
+    radial-gradient(ellipse at 5% 0%,#8b5cf633,transparent 35%),
+    radial-gradient(ellipse at 95% 12%,#d4af3730,transparent 34%);
+}
+.student-page-header {
+  position:relative;
+  overflow:hidden;
+  border:1px solid #f0cf70;
+  background:linear-gradient(120deg,#18142d,#38204d 48%,#173b45)!important;
+  box-shadow:0 15px 38px #0006, inset 0 1px #fff3;
+}
+.student-page-header:after {
+  content:"";
+  position:absolute;
+  width:190px;height:190px;
+  right:-65px;top:-95px;
+  border-radius:50%;
+  background:#e7bd4b22;
+  filter:blur(5px);
+  pointer-events:none;
+}
+.student-page-heading h1 {
+  color:#fff4cf!important;
+  text-shadow:0 3px 18px #e6bd4b35;
+}
+.student-page-heading h1 strong {
+  background:linear-gradient(100deg,#fff1a9,#e8b83e,#f7d979);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+}
+.student-stat-card {
+  position:relative;
+  overflow:hidden;
+  border:1px solid #d9b64f99;
+  background:linear-gradient(145deg,#282044,#172c3d 75%,#3a2a13);
+  box-shadow:0 9px 24px #0004,inset 0 1px #fff2;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.student-stat-card:hover,.student-profile-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px #0006,0 0 18px #d4af3720;
+}
+.student-stat-card strong {
+  font-size:clamp(26px,4vw,34px);
+  color:#ffe27b;
+  text-shadow:0 0 15px #e5bd4a35;
+}
+.student-filter-panel {
+  border:1px solid #a78bfa99;
+  background:linear-gradient(140deg,#201a35,#172a3a)!important;
+  box-shadow:0 10px 28px #0004;
+}
+.student-filter-panel h3,.student-results-heading h3 {
+  color:#ffe7a0;
+  font-weight:900;
+}
+.student-filter-panel input,.student-filter-panel select {
+  min-height:47px;
+  border:1px solid #d9b64f!important;
+  border-radius:12px!important;
+  background:#101827!important;
+  color:#fff!important;
+}
+.student-filter-panel input::placeholder {color:#d8d0bc!important;opacity:1}
+.student-results-heading {
+  padding:14px 16px;
+  border:1px solid #d9b64f77;
+  border-radius:15px;
+  background:linear-gradient(100deg,#34250f,#211a37,#15313b);
+}
+.student-results-heading span {
+  padding:7px 12px;
+  border-radius:30px;
+  background:#e7bd4b20;
+  border:1px solid #e7bd4b88;
+  color:#ffe27b;
+}
+.student-profile-card {
+  border:1px solid #a78bfa77;
+  background:linear-gradient(145deg,#1c2034,#25203b 60%,#17313c)!important;
+  box-shadow:0 8px 22px #0004;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.student-profile-top h4 {color:#fff0b7;font-size:16px}
+.student-profile-card p {color:#f2e9d3}
+.student-profile-card p b {color:#f5d46e}
+.student-id-text,.student-profile-top small {color:#d1c5a4!important}
+.student-empty-state {
+  border:1px dashed #e0bd5d88;
+  border-radius:16px;
+  background:#d4af3710;
+}
+.student-back-btn,.student-refresh-btn {
+  position:relative;
+  z-index:1;
+  background:linear-gradient(110deg,#302344,#172e3a)!important;
+  color:#ffe7a0!important;
+  border:1px solid #e4c15b!important;
+  box-shadow:0 5px 15px #0004;
+}
+@media(max-width:600px) {
+  .admin-list-toggle,.upload-material-toggle {font-size:12px;min-height:48px;padding:10px 12px}
+  .student-management-page {padding:12px 9px 35px}
+  .student-stat-card {padding:15px}
+  .student-results-heading {align-items:flex-start;flex-direction:column}
+  .upload-form {padding:12px}
+}
