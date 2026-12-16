@@ -1125,3 +1125,58 @@ footer small{font-size:9px}
   .student-results-heading {align-items:flex-start;flex-direction:column}
   .upload-form {padding:12px}
 }
+
+
+/* REGISTERED STUDENTS — COLLAPSIBLE SEARCH RESULTS */
+.student-list-toggle {
+  width:100%;
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:12px 0 16px;
+  padding:12px 17px;
+  border:1px solid #f2cf68;
+  border-radius:16px;
+  color:#fff4c8;
+  background:linear-gradient(105deg,#3c2608,#38204f 56%,#123b48);
+  box-shadow:0 9px 24px #0005,inset 0 1px #fff3;
+  font-size:14px;
+  font-weight:900;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.student-list-toggle:hover {
+  transform:translateY(-2px);
+  border-color:#fff0a0;
+  box-shadow:0 0 0 3px #e8bd4b25,0 12px 28px #0006;
+}
+.student-list-toggle strong {
+  width:31px;
+  height:31px;
+  flex:0 0 31px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#241805;
+  background:linear-gradient(135deg,#fff0a2,#e4ad35);
+  font-size:21px;
+}
+.student-results-hint {
+  display:block;
+  margin-top:5px;
+  color:#d8c99e;
+  font-size:11px;
+}
+.student-profile-grid {
+  animation:studentResultsReveal .24s ease both;
+}
+@keyframes studentResultsReveal {
+  from {opacity:0;transform:translateY(-7px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px) {
+  .student-list-toggle {min-height:49px;padding:10px 13px;font-size:12px}
+}
