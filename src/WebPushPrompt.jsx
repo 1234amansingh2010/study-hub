@@ -59,8 +59,10 @@ export default function WebPushPrompt({ profile, language = "hi" }) {
 
   // If permission was granted earlier, silently register this browser again after login.
   useEffect(() => {
-    if (permission === "granted") subscribe();
-  }, []); // Intentionally run only once when this dashboard component mounts.
+    if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+      subscribe();
+    }
+  }, [subscribe]);
 
   if (profile?.role !== "student" || permission === "unsupported") return null;
   if (permission === "denied") {
