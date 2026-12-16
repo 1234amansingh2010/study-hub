@@ -2293,8 +2293,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     key={item}
                     className={
                       studentSection === item
-                        ? "student-card selected"
-                        : "student-card"
+                        ? "student-card student-course-card selected"
+                        : "student-card student-course-card"
                     }
                     onClick={() => {
                       setStudentSection(item);
