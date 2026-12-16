@@ -1943,14 +1943,15 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </>
                 )}
 
-                <div className="section-heading">
-                  <small>
-                    Showing {adminSearchMatches.length} of {materials.length} materials
-                  </small>
+                {showAllOwnerMaterials && (
+                <>
+                <div className="owner-material-results-count">
+                  <span>📚 Showing {adminSearchMatches.length} of {materials.length} materials</span>
+                  <span>{adminMaterialQuery ? "🔎 Filtered Results" : "✨ Complete Library"}</span>
                 </div>
 
                 <div className="material-list">
-                  {(showAllOwnerMaterials ? adminSearchMatches : adminSearchMatches.slice(0, 3)).map(item => (
+                  {adminSearchMatches.map(item => (
                     <article className="material-item" key={item.id}>
                       <FileText size={24} />
                       <div className="material-info">
@@ -2089,6 +2090,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     </p>
                   )}
                 </div>
+                </>
+                )}
               </section>
             </>
           ) : (
