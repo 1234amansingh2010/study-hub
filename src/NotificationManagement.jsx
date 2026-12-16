@@ -180,6 +180,16 @@ export default function NotificationManagement({ profile, language = "hi", onBac
 
   useEffect(() => {
     loadItems();
+    // Refresh scheduled/sent statuses while the Owner Panel remains open.
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") loadItems();
+    }, 15000);
+    const onFocus = () => loadItems();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", onFocus);
+    };
   }, [loadItems]);
 
   function editItem(item) {
