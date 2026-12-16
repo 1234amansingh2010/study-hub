@@ -279,6 +279,8 @@ const [priceSaving, setPriceSaving] = useState(false);
   const [studentMedium, setStudentMedium] = useState("Hindi");
   const [studentSubject, setStudentSubject] = useState("");
   const [studentMaterialType, setStudentMaterialType] = useState("");
+  const [studentMaterialTypeSearch, setStudentMaterialTypeSearch] = useState("");
+  const [showAllMaterialTypes, setShowAllMaterialTypes] = useState(false);
   const [studentStep, setStudentStep] = useState("section");
   const [studentAccessType, setStudentAccessType] = useState("Free");
 
@@ -2442,25 +2444,66 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               {studentStep === "materials" && studentSubject && (
                 <>
                   <div className="study-section-title"><span>✨ YOUR PERSONAL LEARNING SPACE</span><h3>📚 Explore Study Collections</h3><p>हर ज़रूरत के लिए शानदार Study Resources — अपनी पसंद चुनें और सीखना शुरू करें।</p></div>
-                  <div className="class-grid">
-                    {(materialTypesByExam[studentSection] || materialTypesByExam.School).map(type => {
-                      const visual = getMaterialVisual(type);
+                  <div className="material-type-browser">
+                    <div className="material-type-search">
+                      <Search size={19} />
+                      <input
+                        type="search"
+                        value={studentMaterialTypeSearch}
+                        onChange={e => {
+                          setStudentMaterialTypeSearch(e.target.value);
+                          setShowAllMaterialTypes(Boolean(e.target.value.trim()));
+                        }}
+                        placeholder="Search study material type... जैसे Notes, Formula Sheet, Mind Map"
+                        aria-label="Search study material types"
+                      />
+                      {studentMaterialTypeSearch && (
+                        <button type="button" className="material-type-search-clear" onClick={() => {
+                          setStudentMaterialTypeSearch("");
+                          setShowAllMaterialTypes(false);
+                        }}>✕</button>
+                      )}
+                    </div>
+                    {(() => {
+                      const allTypes = materialTypesByExam[studentSection] || materialTypesByExam.School;
+                      const searchText = studentMaterialTypeSearch.trim().toLowerCase();
+                      const matchingTypes = allTypes.filter(type => type.toLowerCase().includes(searchText));
+                      const displayedTypes = showAllMaterialTypes || searchText ? matchingTypes : matchingTypes.slice(0, 6);
                       return (
-                        <button
-                          key={type}
-                          className={`material-type-card tone-${visual.tone}${studentMaterialType === type ? " selected" : ""}`}
-                          onClick={() => {
-                            setStudentMaterialType(type);
-                            setStudentAccessType("Free");
-                            setStudentStep("pdfs");
-                          }}
-                        >
-                          <span className="material-type-emoji" aria-hidden="true">{visual.emoji}</span>
-                          <b>{type}</b>
-                          <small className="material-type-caption">EXPLORE RESOURCE</small>
-                        </button>
+                        <>
+                          <div className="material-type-foldable-list">
+                            {displayedTypes.map(type => {
+                              const visual = getMaterialVisual(type);
+                              return (
+                                <button
+                                  key={type}
+                                  className={`material-type-card tone-${visual.tone}${studentMaterialType === type ? " selected" : ""}`}
+                                  onClick={() => {
+                                    setStudentMaterialType(type);
+                                    setStudentAccessType("Free");
+                                    setStudentStep("pdfs");
+                                  }}
+                                >
+                                  <span className="material-type-emoji" aria-hidden="true">{visual.emoji}</span>
+                                  <b>{type}</b>
+                                  <small className="material-type-caption">EXPLORE RESOURCE</small>
+                                  <span className="material-type-chevron">›</span>
+                                </button>
+                              );
+                            })}
+                            {displayedTypes.length === 0 && <p className="empty material-type-empty">कोई मिलता-जुलता Study Material Type नहीं मिला। दूसरा शब्द खोजें।</p>}
+                          </div>
+                          {!searchText && matchingTypes.length > 6 && (
+                            <button type="button" className="material-type-toggle" onClick={() => setShowAllMaterialTypes(value => !value)}>
+                              {showAllMaterialTypes ? "Show Less ▲" : `Show All ${matchingTypes.length - 6} More ▼`}
+                            </button>
+                          )}
+                          {searchText && matchingTypes.length > 0 && (
+                            <p className="material-type-result-count">{matchingTypes.length} matching material types</p>
+                          )}
+                        </>
                       );
-                    })}
+                    })()}
                   </div>
                 </>
               )}
