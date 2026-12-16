@@ -2,6 +2,11 @@ name: Deploy Process Scheduled Notifications
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/process-scheduled-notifications/**"
+      - ".github/workflows/deploy-process-scheduled-notifications.yml"
 
 jobs:
   deploy:
