@@ -225,6 +225,8 @@ const [admins, setAdmins] = useState([]);
 const [adminLoading, setAdminLoading] = useState(false);
 const [showAdmins, setShowAdmins] = useState(false);
 const [showUploadForm, setShowUploadForm] = useState(false);
+const [showCreateAdminForm, setShowCreateAdminForm] = useState(false);
+const [showPremiumAccessPanel, setShowPremiumAccessPanel] = useState(false);
 
 // Premium Access Management
 const [students, setStudents] = useState([]);
@@ -896,6 +898,19 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       return;
     }
 
+    const uploadOriginalPrice = originalPriceInput.trim() === "" ? null : Number(originalPriceInput);
+    const uploadDiscountPrice = discountPriceInput.trim() === "" ? null : Number(discountPriceInput);
+    if (premium) {
+      if (uploadOriginalPrice === null || !Number.isFinite(uploadOriginalPrice) || uploadOriginalPrice <= 0) {
+        setMessage("Premium Material के लिए सही Original Price (₹) डालें।");
+        return;
+      }
+      if (uploadDiscountPrice !== null && (!Number.isFinite(uploadDiscountPrice) || uploadDiscountPrice < 0 || uploadDiscountPrice > uploadOriginalPrice)) {
+        setMessage("Discount Price, Original Price से अधिक नहीं हो सकती।");
+        return;
+      }
+    }
+
     setUploading(true);
     setMessage("");
 
@@ -965,7 +980,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         file_url: path,
         file_type: pdf.type,
         preview_file_url: previewPath,
-        is_premium: premium
+        is_premium: premium,
+        original_price: premium ? uploadOriginalPrice : null,
+        discount_price: premium ? uploadDiscountPrice : null
       }).select("id").single();
 
       if (dbError) throw dbError;
@@ -1029,6 +1046,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       setSubject("");
       setPdf(null);
       setPremium(false);
+      setOriginalPriceInput("");
+      setDiscountPriceInput("");
       e.target.reset();
       setMessage((isPDF ? "PDF सफलतापूर्वक Upload हो गई!" : "Image सफलतापूर्वक Upload हो गई!") + notificationWarning);
       await refreshMaterials();
@@ -1607,6 +1626,34 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     {t("premiumMaterial")}
                   </label>
 
+                  {premium && (
+                    <div className="upload-price-fields">
+                      <div className="upload-price-heading">👑 Premium Material Price (INR ₹)</div>
+                      <label>Original Price (₹) *</label>
+                      <input
+                        className="auth-input"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        value={originalPriceInput}
+                        onChange={e => setOriginalPriceInput(e.target.value)}
+                        placeholder="जैसे 499"
+                      />
+                      <label>Discount / Selling Price (₹) — Optional</label>
+                      <input
+                        className="auth-input"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={discountPriceInput}
+                        onChange={e => setDiscountPriceInput(e.target.value)}
+                        placeholder="खाली छोड़ें तो Original Price लागू होगी"
+                      />
+                      <small>Discount Price, Original Price से अधिक नहीं हो सकती।</small>
+                    </div>
+                  )}
+
                   <button
                     className="primary-btn"
                     disabled={uploading}
@@ -1632,7 +1679,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <p>
                       </p>
                    
-<form onSubmit={createAdmin} className="category-card">
+<div className="category-card owner-fold-section">
+  <button
+    type="button"
+    className="owner-material-toggle admin-list-toggle"
+    onClick={() => setShowCreateAdminForm(value => !value)}
+    aria-expanded={showCreateAdminForm}
+  >
+    <span>{showCreateAdminForm ? "▲ Hide Create New Admin" : "＋ Create New Admin"}</span>
+    <strong>{showCreateAdminForm ? "−" : "+"}</strong>
+  </button>
+  {showCreateAdminForm && (
+  <form onSubmit={createAdmin} className="category-card owner-create-admin-form">
   <h3>➕ {t("createAdmin")}</h3>
 
   <label>{t("adminName")}</label>
@@ -1672,7 +1730,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   >
     {loading ? t("creatingAdmin") : t("createAdmin")}
   </button>
-</form>
+  </form>
+  )}
+</div>
 
 <div className="category-card">
   <h3>👥 {t("adminManagement")}</h3>
@@ -1827,7 +1887,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   </button>
 </div>
 
-<div className="category-card">
+<div className="category-card owner-fold-section">
+  <button
+    type="button"
+    className="owner-material-toggle admin-list-toggle"
+    onClick={() => setShowPremiumAccessPanel(value => !value)}
+    aria-expanded={showPremiumAccessPanel}
+  >
+    <span>{showPremiumAccessPanel ? "▲ Hide Premium Access Management" : "🔐 Open Premium Access Management"}</span>
+    <strong>{showPremiumAccessPanel ? "−" : "+"}</strong>
+  </button>
+  {showPremiumAccessPanel && (
+  <>
   <h3>🔐 Premium Access Management</h3>
   <p>किसी Student को एक PDF या सभी Premium PDFs का Access दें।</p>
 
@@ -1933,6 +2004,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       </div>
     );
   })}
+  </>
+  )}
 </div>
 
                   </div>
