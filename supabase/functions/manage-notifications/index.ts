@@ -153,8 +153,8 @@ Deno.serve(async (req) => {
         .single();
 
       if (findError || !existing) return json({ error: "Notification not found" }, 404);
-      if (!["draft", "scheduled"].includes(existing.status)) {
-        return json({ error: "Only draft or scheduled notifications can be edited" }, 409);
+      if (!["draft", "scheduled", "sent", "failed", "processing"].includes(existing.status)) {
+        return json({ error: "This notification cannot be edited in its current status" }, 409);
       }
 
       const effectiveType = String(patch.target_type ?? existing.target_type ?? "");
@@ -229,6 +229,30 @@ Deno.serve(async (req) => {
       if (error) return json({ error: error.message }, 400);
       if (!data) return json({ error: "Only draft or scheduled notifications can be cancelled" }, 409);
       return json({ success: true, notification: data });
+    }
+
+
+    if (action === "delete") {
+      const { id } = body;
+      if (typeof id !== "string" || !id.trim()) {
+        return json({ error: "Notification ID required" }, 400);
+      }
+
+      // Remove per-student read and event rows first so the notice disappears
+      // cleanly from every student's center without leaving orphaned records.
+      const { error: readsError } = await supabase
+        .from("notification_reads").delete().eq("notification_id", id);
+      if (readsError) return json({ error: readsError.message }, 400);
+
+      const { error: eventsError } = await supabase
+        .from("notification_events").delete().eq("notification_id", id);
+      if (eventsError) return json({ error: eventsError.message }, 400);
+
+      const { data, error } = await supabase
+        .from("notifications").delete().eq("id", id).select("id").maybeSingle();
+      if (error) return json({ error: error.message }, 400);
+      if (!data) return json({ error: "Notification not found" }, 404);
+      return json({ success: true, deleted_id: data.id });
     }
 
     if (action === "send") {
