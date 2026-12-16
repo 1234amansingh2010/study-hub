@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
       .from("profiles").select("id, board, class_name, course").eq("role", "student");
     if (studentsError) throw new Error("Student lookup failed: " + studentsError.message);
 
-    const matchingStudents = (students || []).filter((student) => {
+    const matchingStudents = (students || []).filter((student: any) => {
       if (notification.target_type === "all") return true;
       if (notification.target_type === "board") return student.board === notification.target_board;
       if (notification.target_type === "class") return student.class_name === notification.target_class;
@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
 
     // Delivery here means published to the in-website notification centre, not a device push.
     for (let offset = 0; offset < matchingStudents.length; offset += 500) {
-      const rows = matchingStudents.slice(offset, offset + 500).map((student) => ({
+      const rows = matchingStudents.slice(offset, offset + 500).map((student: any) => ({
         notification_id: id,
         student_id: student.id,
         event_type: "sent",
