@@ -1940,6 +1940,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     ))}
                   </div>
                 )}
+                </>
+                )}
 
                 <div className="section-heading">
                   <small>
@@ -2087,8 +2089,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     </p>
                   )}
                 </div>
-                </>
-                )}
               </section>
             </>
           ) : (
