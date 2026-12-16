@@ -204,7 +204,7 @@ Deno.serve(async (req) => {
         .from("notifications")
         .update(patch)
         .eq("id", id)
-        .in("status", ["draft", "scheduled"])
+        .in("status", ["draft", "scheduled", "sent", "failed", "processing"])
         .select()
         .single();
 
