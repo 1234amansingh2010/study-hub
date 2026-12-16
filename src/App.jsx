@@ -21,11 +21,26 @@ const classes = [
 ];
 
 const sections = [
-  "UP Board", "CBSE", "Class 10 Special",
+  "UP Board", "Bihar Board", "CBSE", "Class 10 Special",
   "Class 12 Special", "JEE", "JEE Main", "JEE Advanced", "NEET", "NDA", "CUET", "UPSC"
 ];
 
 const mediums = ["Hindi", "English"];
+
+const sectionVisuals = {
+  "UP Board": ["📘", "gold", "UTTAR PRADESH BOARD"],
+  "Bihar Board": ["📗", "emerald", "BIHAR SCHOOL EXAMINATION BOARD"],
+  "CBSE": ["🌐", "cyan", "CENTRAL BOARD"],
+  "Class 10 Special": ["🎓", "purple", "CLASS 10 LEARNING"],
+  "Class 12 Special": ["🏅", "pink", "CLASS 12 LEARNING"],
+  "JEE": ["🚀", "orange", "ENGINEERING ENTRANCE"],
+  "JEE Main": ["⚡", "indigo", "JEE MAIN PREPARATION"],
+  "JEE Advanced": ["🏆", "violet", "ADVANCED PREPARATION"],
+  "NEET": ["🧬", "green", "MEDICAL ENTRANCE"],
+  "NDA": ["🛡️", "blue", "DEFENCE ENTRANCE"],
+  "CUET": ["🎯", "red", "UNIVERSITY ENTRANCE"],
+  "UPSC": ["🏛️", "gold", "CIVIL SERVICES"]
+};
 
 const materialTypesByExam = {
   School: [
@@ -2293,11 +2308,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       );
                     }}
                   >
-                    <span className="student-emoji">
-                      {["📘", "📗", "🎯", "🏆", "⚙️", "🧬", "🏛️"][index]}
+                    <span className="student-course-emoji" aria-hidden="true">
+                      {sectionVisuals[item]?.[0] || "📚"}
                     </span>
                     <b>{item}</b>
-                    <small>{t("studyMaterials")}</small>
+                    <small className="student-course-caption">{sectionVisuals[item]?.[2] || "EXPLORE STUDY MATERIALS"}</small>
+                    <span className="student-course-cta">EXPLORE NOW <span aria-hidden="true">→</span></span>
                   </button>
                 ))}
               </div>
