@@ -1323,19 +1323,19 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <input
                   className="auth-input"
                   value={studentManagementSearch}
-                  onChange={e => setStudentManagementSearch(e.target.value)}
+                  onChange={e => { setStudentManagementSearch(e.target.value); setShowRegisteredStudents(true); }}
                   placeholder="Search name, mobile or Student ID..."
                 />
                 <div className="student-filter-grid">
                   <select className="auth-input" value={studentBoardFilter}
-                    onChange={e => setStudentBoardFilter(e.target.value)}>
+                    onChange={e => { setStudentBoardFilter(e.target.value); setShowRegisteredStudents(true); }}>
                     <option value="All">All Boards</option>
                     <option value="UP Board">UP Board</option>
                     <option value="Bihar Board">Bihar Board</option>
                     <option value="CBSE">CBSE</option>
                   </select>
                   <select className="auth-input" value={studentClassFilter}
-                    onChange={e => setStudentClassFilter(e.target.value)}>
+                    onChange={e => { setStudentClassFilter(e.target.value); setShowRegisteredStudents(true); }}>
                     <option value="All">All Classes</option>
                     <option>Class 9</option>
                     <option>Class 10</option>
@@ -1343,7 +1343,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <option>Class 12</option>
                   </select>
                   <select className="auth-input" value={studentCourseFilter}
-                    onChange={e => setStudentCourseFilter(e.target.value)}>
+                    onChange={e => { setStudentCourseFilter(e.target.value); setShowRegisteredStudents(true); }}>
                     <option value="All">All Courses</option>
                     <option>Class 9–10 Foundation</option>
                     <option>Class 11–12 Science</option>
@@ -1370,18 +1370,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               <button
                 type="button"
                 className="student-list-toggle"
-                aria-expanded={showRegisteredStudents || hasStudentManagementCriteria}
+                aria-expanded={showRegisteredStudents}
                 onClick={() => setShowRegisteredStudents(value => !value)}
               >
                 <span>
-                  {showRegisteredStudents || hasStudentManagementCriteria
+                  {showRegisteredStudents
                     ? "🔽 Hide Registered Students"
                     : "👨‍🎓 View Registered Students"}
                 </span>
-                <strong>{showRegisteredStudents || hasStudentManagementCriteria ? "−" : "+"}</strong>
+                <strong>{showRegisteredStudents ? "−" : "+"}</strong>
               </button>
 
-              {(showRegisteredStudents || hasStudentManagementCriteria) && (
+              {showRegisteredStudents && (
                 <div className="student-profile-grid">
                   {filteredManagementStudents.length > 0 ? (
                     filteredManagementStudents.map(s => (
