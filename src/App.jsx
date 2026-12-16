@@ -275,6 +275,7 @@ const [priceSaving, setPriceSaving] = useState(false);
 
   const [query, setQuery] = useState("");
   const [adminMaterialQuery, setAdminMaterialQuery] = useState("");
+  const [showAllOwnerMaterials, setShowAllOwnerMaterials] = useState(false);
   const [studentSection, setStudentSection] = useState("UP Board");
   const [studentClass, setStudentClass] = useState("Class 10");
 
@@ -1886,12 +1887,27 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </section>
               )}
 
-              <section className="section-area">
-                <div className="section-heading">
-                  <h2>{t("manageMaterials")}</h2>
+              <section className="section-area owner-material-manager">
+                <div className="section-heading owner-material-heading">
+                  <div>
+                    <span className="eyebrow">CONTENT LIBRARY</span>
+                    <h2>{t("manageMaterials")}</h2>
+                    <small>{materials.length} uploaded materials • सुरक्षित प्रबंधन</small>
+                  </div>
                   <BookOpen />
                 </div>
+                <button
+                  type="button"
+                  className="owner-material-toggle"
+                  onClick={() => setShowAllOwnerMaterials(value => !value)}
+                  aria-expanded={showAllOwnerMaterials}
+                >
+                  <span>{showAllOwnerMaterials ? "▲ कम दिखाएँ" : "▼ सभी Materials देखें"}</span>
+                  <strong>{materials.length}</strong>
+                </button>
 
+                {showAllOwnerMaterials && (
+                <>
                 <div className="search-box admin-material-search">
                   <Search />
                   <input
@@ -1932,7 +1948,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </div>
 
                 <div className="material-list">
-                  {adminSearchMatches.map(item => (
+                  {(showAllOwnerMaterials ? adminSearchMatches : adminSearchMatches.slice(0, 3)).map(item => (
                     <article className="material-item" key={item.id}>
                       <FileText size={24} />
                       <div className="material-info">
@@ -2071,6 +2087,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     </p>
                   )}
                 </div>
+                </>
+                )}
               </section>
             </>
           ) : (
