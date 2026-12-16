@@ -74,8 +74,7 @@ export default function WebPushPrompt({ profile, language = "hi" }) {
       if (typeof Notification === "undefined") return;
       const result = await Notification.requestPermission();
       setPermission(result);
-      if (result === "granted") await subscribe();
-      else setMessage(hi ? "Permission नहीं मिली। आप ब्राउज़र Settings में इसे बाद में Allow कर सकते हैं।" : "Permission was not granted. You can allow it later in browser settings.");
+      if (result !== "granted") setMessage(hi ? "Permission नहीं मिली। आप ब्राउज़र Settings में इसे बाद में Allow कर सकते हैं।" : "Permission was not granted. You can allow it later in browser settings.");
     }} disabled={busy}>
       {busy ? "…" : hi ? "मोबाइल Notification चालू करें" : "Enable mobile notifications"}
     </button>}
