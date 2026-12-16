@@ -2439,8 +2439,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                             setStudentStep("pdfs");
                           }}
                         >
-                          <span className="material-type-emoji">{visual.emoji}</span>
+                          <span className="material-type-emoji" aria-hidden="true">{visual.emoji}</span>
                           <b>{type}</b>
+                          <small className="material-type-caption">EXPLORE RESOURCE</small>
                         </button>
                       );
                     })}
@@ -2506,10 +2507,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           <span className="preview-crown">👑 PREMIUM</span>
                           <span className="preview-unlock">🔒 UNLOCK PREMIUM</span>
                         </div>
-                      ) : <FileText size={25} />}
+                      ) : <div className="student-material-icon" aria-hidden="true">{visual.emoji}</div>}
 
                       <div className="material-info">
-<span className="material-type-emoji">{visual.emoji}</span>
                         <b>{item.title}</b>
                         <small>{item.board || item.exam || ""} {" • "} {item.class_name || item.subject || ""}</small>
                         <span className={item.is_premium ? "premium-label" : "free-label"}>
