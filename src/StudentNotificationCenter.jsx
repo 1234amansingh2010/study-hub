@@ -137,13 +137,14 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
         </div>
       </div>
       <div className="sh-notice-tools">
+        <button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? (hi ? "कम दिखाएँ ▲" : "Show less ▲") : (hi ? "सूचनाएँ देखें ▼" : "View notifications ▼")}</button>
         <button type="button" onClick={markAllRead} disabled={!unread}>{hi ? "✓ सभी पढ़ें" : "✓ Mark all read"}</button>
         <button type="button" onClick={() => load()} disabled={busy} aria-label="Refresh">{busy ? "…" : "↻"}</button>
       </div>
     </div>
     {error && <p role="alert" style={{ color: "#fecaca", fontSize: 13 }}>{error}</p>}
     {expanded && !items.length && !busy && <div style={{ textAlign: "center", padding: "20px 10px", borderRadius: 14, background: "#ffffff0d", color: "#cbd5e1" }}>{hi ? "अभी कोई नई सूचना नहीं है।" : "No notifications yet."}</div>}
-    <div className="sh-notice-list">
+    {expanded && <div className="sh-notice-list">
       {items.map(item => {
         const theme = categoryTheme(item.category);
         const isUnread = !reads.has(item.id);
@@ -163,6 +164,6 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
           </div>
         </article>;
       })}
-    </div>
+    </div>}
   </section>;
 }
