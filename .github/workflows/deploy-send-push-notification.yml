@@ -2,6 +2,11 @@ name: Deploy Send Push Notification
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/send-push-notification/**"
+      - ".github/workflows/deploy-send-push-notification.yml"
 
 jobs:
   deploy:
