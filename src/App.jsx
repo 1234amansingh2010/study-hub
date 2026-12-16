@@ -1484,7 +1484,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </div>
               </section>
 
-              <section className="section-area auth-panel">
+              <section className="section-area">
                 <div className="section-heading">
                   <div>
                     <span className="eyebrow">{t("contentManagement")}</span>
@@ -2450,6 +2450,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
               {studentStep === "pdfs" && (
                 <div className="student-study-library">
+              <div className="study-section-title">
+                <span>✨ YOUR PERSONAL LEARNING SPACE</span>
+                <h3>📚 Explore Study Collections</h3>
+                <p>अपनी पसंद के Study Materials खोजें, सीखें और अपनी तैयारी को बेहतर बनाएँ।</p>
+              </div>
               <div className="class-grid" style={{ marginBottom: 18 }}>
                 <button
                   type="button"
@@ -2605,7 +2610,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           </div>
         </section>
 
-        <section className="section-area">
+        <section className="section-area auth-panel">
           <h2>
             {mode === "login"
               ? t("loginAccount")
