@@ -8,23 +8,53 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
   const [error, setError] = useState("");
   const hi = language === "hi";
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (showLoader = true) => {
     if (!profile?.id || profile.role !== "student") return;
-    setBusy(true); setError("");
+    if (showLoader) setBusy(true);
+    setError("");
     try {
       const [{ data: notifications, error: nError }, { data: readRows, error: rError }] = await Promise.all([
-        supabase.from("notifications").select("id,title_hi,title_en,body_hi,body_en,category,action_url,sent_at,created_at").eq("status", "sent").order("sent_at", { ascending: false }).limit(100),
+        supabase.from("notifications")
+          .select("id,title_hi,title_en,body_hi,body_en,category,action_url,sent_at,created_at,target_type,target_board,target_class,target_course")
+          .eq("status", "sent").order("sent_at", { ascending: false }).limit(200),
         supabase.from("notification_reads").select("notification_id").eq("student_id", profile.id),
       ]);
       if (nError) throw nError;
       if (rError) throw rError;
-      setItems(notifications || []);
+
+      const matching = (notifications || []).filter((item) => {
+        if (item.target_type === "all") return true;
+        if (item.target_type === "board") return profile.board === item.target_board;
+        if (item.target_type === "class") return profile.class_name === item.target_class;
+        if (item.target_type === "board_class") {
+          return profile.board === item.target_board && profile.class_name === item.target_class;
+        }
+        if (item.target_type === "course") return profile.course === item.target_course;
+        return false;
+      });
+
+      setItems(matching);
       setReads(new Set((readRows || []).map(x => x.notification_id)));
-    } catch (e) { setError(e.message || "Notifications load nahi ho paye."); }
-    finally { setBusy(false); }
+    } catch (e) {
+      setError(e.message || "Notifications load nahi ho paye.");
+    } finally {
+      if (showLoader) setBusy(false);
+    }
   }, [profile]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+    // Keep the website notification centre fresh while the student dashboard is open.
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") load(false);
+    }, 15000);
+    const onFocus = () => load(false);
+    window.addEventListener("focus", onFocus);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [load]);
 
   async function markRead(id) {
     if (reads.has(id)) return;
@@ -58,7 +88,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       <div><h3 style={{ margin: 0 }}>🔔 {hi ? "मेरी सूचनाएँ" : "My Notifications"}</h3><small>{hi ? `${unread} नई सूचनाएँ` : `${unread} unread`}</small></div>
       <div style={{ display: "flex", gap: 8 }}>
         <button className="icon-btn" type="button" onClick={markAllRead} disabled={!unread}>{hi ? "सभी पढ़ें" : "Mark all read"}</button>
-        <button className="icon-btn" type="button" onClick={load} disabled={busy}>{busy ? "…" : "↻"}</button>
+        <button className="icon-btn" type="button" onClick={() => load()} disabled={busy}>{busy ? "…" : "↻"}</button>
       </div>
     </div>
     {error && <p role="alert" style={{ color: "#dc2626" }}>{error}</p>}
