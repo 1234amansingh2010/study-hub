@@ -237,12 +237,19 @@ export default function NotificationManagement({ profile, language = "hi", onBac
     setError("");
     setMessage("");
     try {
-      await request(action, action === "send"
+      const result = await request(action, action === "send"
         ? { notification_id: item.id }
         : { id: item.id });
-      setMessage(action === "send"
-        ? (hi ? "Send request पूरी हुई।" : "Send request completed.")
-        : (hi ? "Notification cancel हो गया।" : "Notification cancelled."));
+      if (action === "send") {
+        if (!result?.success || !result?.published) {
+          throw new Error(result?.error || "Website notification publish नहीं हो पाया।");
+        }
+        setMessage(hi
+          ? `वेबसाइट पर सूचना प्रकाशित हो गई। ${result.recipients || 0} विद्यार्थियों को Notification Center में दिखेगी।`
+          : `Published on the website. It will appear in the Notification Center for ${result.recipients || 0} students.`);
+      } else {
+        setMessage(hi ? "Notification cancel हो गया।" : "Notification cancelled.");
+      }
       await loadItems();
     } catch (e) {
       setError(e.message);
