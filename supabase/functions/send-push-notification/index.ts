@@ -16,7 +16,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "POST required" }, 405);
 
-  let supabase: ReturnType<typeof createClient> | null = null;
+  let supabase: any = null;
   let claimedId: string | null = null;
 
   try {
