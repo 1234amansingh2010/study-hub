@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -106,13 +107,65 @@ Deno.serve(async (req) => {
       if (eventError) console.error("Notification event logging failed:", eventError.message);
     }
 
+    let pushSent = 0;
+    let pushFailed = 0;
+    const vapidPublicKey = Deno.env.get("VAPID_PUBLIC_KEY");
+    const vapidPrivateKey = Deno.env.get("VAPID_PRIVATE_KEY");
+    const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:admin@studyhub.app";
+    if (vapidPublicKey && vapidPrivateKey) {
+      try {
+        webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
+        const studentIds = matchingStudents.map((student: any) => student.id);
+        for (let offset = 0; offset < studentIds.length; offset += 500) {
+          const ids = studentIds.slice(offset, offset + 500);
+          const { data: subscriptions, error: subscriptionError } = await supabase
+            .from("web_push_subscriptions")
+            .select("student_id,endpoint,subscription")
+            .in("student_id", ids);
+          if (subscriptionError) throw subscriptionError;
+
+          for (let batch = 0; batch < (subscriptions || []).length; batch += 25) {
+            const group = subscriptions.slice(batch, batch + 25);
+            const results = await Promise.all(group.map(async (entry: any) => {
+              try {
+                await webpush.sendNotification(entry.subscription, JSON.stringify({
+                  notification_id: id,
+                  title_hi: notification.title_hi,
+                  title_en: notification.title_en,
+                  body_hi: notification.body_hi,
+                  body_en: notification.body_en,
+                  action_url: notification.action_url || "/",
+                }), { TTL: 3600 });
+                pushSent += 1;
+              } catch (pushError: any) {
+                pushFailed += 1;
+                const statusCode = pushError?.statusCode;
+                if (statusCode === 404 || statusCode === 410) {
+                  await supabase.from("web_push_subscriptions")
+                    .delete().eq("endpoint", entry.endpoint);
+                } else {
+                  console.error("Web Push delivery failed:", statusCode, pushError?.message || pushError);
+                }
+              }
+            }));
+          }
+        }
+      } catch (pushSetupError) {
+        console.error("Web Push setup failed:", pushSetupError);
+        pushFailed += 1;
+      }
+    }
+
     return json({
       success: true,
-      channel: "website",
+      channel: vapidPublicKey && vapidPrivateKey ? "website+web_push" : "website",
       published: true,
       recipients: matchingStudents.length,
+      push_configured: Boolean(vapidPublicKey && vapidPrivateKey),
+      push_sent: pushSent,
+      push_failed: pushFailed,
       sent_at: sentAt,
-      message: "Notification published to the STUDY HUB website notification centre.",
+      message: "Notification published to the STUDY HUB website notification centre and web push delivery attempted.",
     });
   } catch (error) {
     console.error("Website notification publish failed:", error);
