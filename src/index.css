@@ -1475,3 +1475,81 @@ footer small{font-size:9px}
   .material-type-card .material-type-emoji { width: 48px; height: 48px; font-size: 28px; }
   .student-material-icon { flex-basis: 46px; width: 46px; height: 46px; margin-right: 9px; font-size: 25px; }
 }
+
+
+
+/* Premium course cards on the Student Panel home screen */
+.student-course-card {
+  position: relative;
+  min-height: 174px;
+  padding: 18px 14px 15px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 9px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--material-accent) 58%, transparent);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--material-accent) 27%, transparent), transparent 58%),
+    linear-gradient(145deg, color-mix(in srgb, var(--material-accent) 13%, #171b2b), #171b2b 72%);
+  box-shadow: 0 10px 25px #0003, inset 0 1px 0 #ffffff20;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.student-course-card:active {
+  transform: translateY(1px) scale(.975);
+}
+.student-course-card.selected {
+  border: 2px solid var(--material-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--material-accent) 18%, transparent), 0 12px 28px #0004;
+}
+.student-course-emoji {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  border-radius: 21px;
+  font-size: 39px;
+  background: color-mix(in srgb, var(--material-accent) 23%, #171b2b);
+  border: 1px solid color-mix(in srgb, var(--material-accent) 65%, transparent);
+  box-shadow: 0 7px 20px color-mix(in srgb, var(--material-accent) 25%, transparent);
+}
+.student-course-card b {
+  color: #fff4d6;
+  font-size: 16px;
+  font-weight: 950;
+  line-height: 1.25;
+  letter-spacing: .15px;
+}
+.student-course-caption {
+  color: color-mix(in srgb, var(--material-accent) 85%, white) !important;
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: 1px;
+  line-height: 1.35;
+}
+.student-course-cta {
+  margin-top: 2px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #fff1c3;
+  background: color-mix(in srgb, var(--material-accent) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--material-accent) 45%, transparent);
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: .7px;
+}
+.student-course-cta span { font-size: 13px; margin-left: 3px; }
+.light .student-course-card {
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--material-accent) 18%, white), transparent 60%),
+    linear-gradient(145deg, color-mix(in srgb, var(--material-accent) 9%, white), #fff 75%);
+}
+.light .student-course-card b { color: #20263a; }
+.light .student-course-cta { color: #263044; }
+@media(max-width:380px) {
+  .student-course-card { min-height: 158px; padding: 14px 8px 12px; border-radius: 17px; }
+  .student-course-emoji { width: 56px; height: 56px; font-size: 33px; border-radius: 17px; }
+  .student-course-card b { font-size: 14px; }
+  .student-course-caption { font-size: 7px; letter-spacing: .6px; }
+}
