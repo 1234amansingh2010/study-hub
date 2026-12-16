@@ -223,6 +223,8 @@ const [adminEmail, setAdminEmail] = useState("");
 const [adminPassword, setAdminPassword] = useState("");
 const [admins, setAdmins] = useState([]);
 const [adminLoading, setAdminLoading] = useState(false);
+const [showAdmins, setShowAdmins] = useState(false);
+const [showUploadForm, setShowUploadForm] = useState(false);
 
 // Premium Access Management
 const [students, setStudents] = useState([]);
@@ -1439,10 +1441,21 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <div>
                     <span className="eyebrow">{t("contentManagement")}</span>
                     <h2>{t("uploadMaterial")}</h2>
+                    <p className="upload-section-subtitle">Study materials को सुरक्षित तरीके से upload और manage करें।</p>
                   </div>
+                  <button
+                    type="button"
+                    className="owner-material-toggle upload-material-toggle"
+                    onClick={() => setShowUploadForm(value => !value)}
+                    aria-expanded={showUploadForm}
+                  >
+                    <span>{showUploadForm ? "▲ Hide Upload Form" : "＋ Open Upload Form"}</span>
+                    <strong>{showUploadForm ? "−" : "+"}</strong>
+                  </button>
                   <UploadCloud />
                 </div>
 
+                {showUploadForm && (
                 <form
                   className="category-card upload-form"
                   onSubmit={uploadMaterial}
@@ -1579,6 +1592,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     {uploading ? t("uploading") : t("upload")}
                   </button>
                 </form>
+                )}
               </section>
 
               {profile.role === "owner" && (
@@ -1636,13 +1650,20 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
   <button
     type="button"
-    className="primary-btn"
-    onClick={loadAdmins}
+    className="owner-material-toggle admin-list-toggle"
+    onClick={() => {
+      if (!showAdmins) loadAdmins();
+      setShowAdmins(value => !value);
+    }}
     disabled={adminLoading}
+    aria-expanded={showAdmins}
   >
-    {adminLoading ? t("loading") : t("viewAdmins")}
+    <span>{adminLoading ? t("loading") : showAdmins ? "▲ Hide All Admins" : "▼ View All Admins"}</span>
+    <strong>{showAdmins ? "−" : "+"}</strong>
   </button>
 
+  {showAdmins && (
+  <>
   {admins.length === 0 && !adminLoading && (
     <p>{t("noAdmin")}</p>
   )}
@@ -1721,6 +1742,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       </button>
     </div>
   ))}
+  </>
+  )}
 </div>
 
 <div className="category-card student-management-launch">
