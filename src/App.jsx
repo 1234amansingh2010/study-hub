@@ -4,6 +4,7 @@ import { PushNotifications } from "@capacitor/push-notifications";
 import { supabase } from "./lib/supabase";
 import NotificationManagement from "./NotificationManagement";
 import StudentNotificationCenter from "./StudentNotificationCenter";
+import WebPushPrompt from "./WebPushPrompt";
 import { translations } from "./translations";
 import {
   GraduationCap, ShieldCheck, Crown, Lock,
@@ -2094,6 +2095,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </p>
               </div>
 
+              <WebPushPrompt profile={profile} language={language} />
               <StudentNotificationCenter profile={profile} language={language} />
 
               {studentStep !== "section" && (
