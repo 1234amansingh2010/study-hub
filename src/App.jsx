@@ -2547,7 +2547,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </div>
                 <div className="student-terms">
                   <b>Terms & Conditions</b>
-                  <p>Use STUDY HUB for personal learning only. Do not share accounts, copy, redistribute or resell paid materials without permission. Respect content ownership and use your account responsibly. Premium Study Material purchases are non-refundable; once purchased, no refund will be issued. Premium access is subject to the rules shown on the platform. For help, contact our support team.</p>
+                  <p>Use STUDY HUB for personal learning only. Do not share accounts, copy, redistribute or resell paid materials without permission. Respect content ownership and use your account responsibly. Premium Study Material खरीदने के बाद कोई Refund नहीं दिया जाएगा। Premium access is subject to the rules shown on the platform. For help, contact our support team.</p>
                   <small>© {new Date().getFullYear()} STUDY HUB. All rights reserved.</small>
                 </div>
               </footer>
