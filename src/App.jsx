@@ -155,6 +155,20 @@ const materialTypesByExam = {
 
 
 
+
+function getSubjectVisual(subject = "") {
+  const key = String(subject).toLowerCase();
+  const map = [
+    [/physics/, "⚛️"], [/chemistry/, "🧪"], [/math/, "📐"], [/biology|botany|zoology/, "🧬"],
+    [/english/, "🔤"], [/hindi|sanskrit/, "📖"], [/history/, "🏛️"], [/geography/, "🌍"],
+    [/political science|polity/, "⚖️"], [/economics/, "📈"], [/accountancy/, "🧾"],
+    [/business/, "💼"], [/computer/, "💻"], [/science/, "🔬"], [/current affairs/, "📰"],
+    [/reasoning|aptitude/, "🧠"]
+  ];
+  const found = map.find(([pattern]) => pattern.test(key));
+  return { emoji: found?.[1] || "📚" };
+}
+
 function getMaterialVisual(type = "Notes") {
   const name = String(type).toLowerCase();
   const rules = [
@@ -2383,16 +2397,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     {schoolSubjects.map(sub => (
                       <button
                         key={sub}
-                        className={studentSubject === sub ? "student-card selected" : "student-card"}
+                        className={studentSubject === sub ? "student-card student-subject-card selected" : "student-card student-subject-card"}
                         onClick={() => {
                           setStudentSubject(sub);
                           setStudentMaterialType("");
                           setStudentStep("materials");
                         }}
                       >
-                        <span className="student-emoji">📚</span>
+                        <span className="student-emoji student-subject-emoji">{getSubjectVisual(sub).emoji}</span>
                         <b>{sub}</b>
-                        <small>Study Materials</small>
+                        <small className="student-subject-caption">EXPLORE SUBJECT</small>
+                        <span className="student-subject-arrow" aria-hidden="true">↗</span>
                       </button>
                     ))}
                   </div>
@@ -2425,7 +2440,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       {(examSubjects[studentSection] || []).map(sub => (
                         <button
                           key={sub}
-                          className={studentSubject === sub ? "student-card selected" : "student-card"}
+                          className={studentSubject === sub ? "student-card student-subject-card selected" : "student-card student-subject-card"}
                           onClick={() => {
                             setStudentSubject(sub);
                             setStudentMaterialType("");
