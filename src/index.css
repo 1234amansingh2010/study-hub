@@ -1581,3 +1581,36 @@ footer small{font-size:9px}
  .material-type-foldable-list .material-type-card b{font-size:13px}
  .material-type-foldable-list .material-type-card .material-type-caption{font-size:8px}
 }
+
+
+/* Student material type cards: preserve existing visuals; refine only proportions. */
+.material-type-foldable-list .material-type-card {
+  min-height:48px;
+  padding:6px 14px;
+  border-radius:10px;
+}
+.material-type-foldable-list .material-type-card .material-type-emoji {
+  width:35px;
+  height:35px;
+  flex-basis:35px;
+}
+.material-type-search {
+  min-height:56px;
+  padding:0 17px;
+  border-width:1.5px;
+  border-radius:15px;
+  background:linear-gradient(110deg,#ffffff16,#ffffff09 55%,#d9b64f12);
+  box-shadow:inset 0 1px 0 #ffffff22,0 6px 18px #0003,0 0 0 2px #d9b64f12;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.material-type-search:focus-within {
+  border-color:#f2d477;
+  box-shadow:inset 0 1px 0 #ffffff22,0 0 0 3px #d9b64f25,0 8px 22px #0004;
+}
+.material-type-search svg {width:21px;height:21px}
+.material-type-search input {font-size:14px;font-weight:700}
+@media(max-width:600px) {
+  .material-type-foldable-list .material-type-card {min-height:46px;padding:5px 11px;border-radius:10px}
+  .material-type-search {min-height:54px;padding:0 14px}
+  .material-type-search input {font-size:13px}
+}
