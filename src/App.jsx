@@ -2252,7 +2252,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               <div className="student-welcome student-welcome-premium">
                 <span className="student-welcome-kicker">✦ STUDY HUB • STUDENT EXCELLENCE PORTAL ✦</span>
                 <h2>
-                  {language === "hi" ? "स्वागत है" : "WELCOME BACK"}, <strong>{profile.full_name || t("student")}</strong> ✨
+                  WELCOME, FUTURE ACHIEVER, <strong>{profile.full_name || t("student")}</strong> ✨
                 </h2>
                 <p>
                   {language === "hi"
@@ -2611,7 +2611,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </div>
                 <div className="student-terms">
                   <b>Terms & Conditions</b>
-                  <p>Use STUDY HUB for personal learning only. Do not share accounts, copy, redistribute or resell paid materials without permission. Respect content ownership and use your account responsibly. Premium Study Material खरीदने के बाद कोई Refund नहीं दिया जाएगा। Premium access is subject to the rules shown on the platform. For help, contact our support team.</p>
+                  <p>STUDY HUB is for personal learning purposes only. Do not share your account or copy, redistribute, or resell any paid study materials without prior permission. All content remains the property of its respective owners. You are responsible for maintaining the security of your account and using the platform responsibly. All purchases of Premium Study Materials are final and non-refundable. No refunds will be issued after purchase. Premium access is subject to the terms displayed on the platform. For assistance, please contact our support team.</p>
                   <small>© {new Date().getFullYear()} STUDY HUB. All rights reserved.</small>
                 </div>
               </footer>
