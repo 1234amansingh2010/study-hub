@@ -1241,3 +1241,151 @@ footer small{font-size:9px}
   .upload-price-fields {padding:12px}
   .owner-fold-section > .admin-list-toggle {min-height:49px}
 }
+
+
+/* STUDENT PORTAL — premium welcome, support footer and compact terms */
+.student-welcome-premium {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(22px,4vw,38px)!important;
+  margin:20px 0 25px;
+  border:1px solid #f5d779!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 88% 8%,#d9a83238,transparent 36%),
+    radial-gradient(ellipse at 8% 100%,#8b5cf638,transparent 42%),
+    linear-gradient(120deg,#17152b 0%,#302044 48%,#123541 100%)!important;
+  box-shadow:0 16px 42px #0006,inset 0 1px 0 #fff4,0 0 25px #e7bd4b1c;
+  text-align:left;
+}
+.student-welcome-premium:after {
+  content:"✦";
+  position:absolute;
+  z-index:-1;
+  right:clamp(18px,5vw,55px);
+  top:12px;
+  color:#f6d77a20;
+  font-size:clamp(100px,18vw,180px);
+  line-height:1;
+}
+.student-welcome-kicker {
+  display:inline-block;
+  margin-bottom:13px;
+  color:#ffe38a;
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:2px;
+}
+.student-welcome-premium h2 {
+  margin:0 0 12px!important;
+  color:#fff8e5!important;
+  font-size:clamp(23px,4.3vw,37px)!important;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+  text-shadow:0 3px 20px #e8bd4b25;
+}
+.student-welcome-premium h2 strong {
+  background:linear-gradient(100deg,#fff4bd,#f0c34e,#ffe8a0);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.student-welcome-premium p {
+  max-width:760px;
+  margin:0 0 17px!important;
+  color:#eee5d2!important;
+  font-size:clamp(13px,2vw,16px);
+  line-height:1.75;
+}
+.student-welcome-motto {
+  display:inline-flex;
+  padding:8px 13px;
+  border:1px solid #e7c45d99;
+  border-radius:30px;
+  background:#e7bd4b18;
+  color:#ffe7a0;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.student-support-footer {
+  margin:34px 0 0;
+  padding:23px 18px 14px;
+  border:1px solid #d9b64f66;
+  border-radius:19px;
+  background:linear-gradient(140deg,#171629,#20263a 58%,#172c34);
+  box-shadow:0 10px 28px #0004,inset 0 1px #fff2;
+  color:#f6edda;
+}
+.student-footer-brand {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-bottom:15px;
+}
+.student-footer-brand span {
+  color:#ffe17b;
+  font-size:18px;
+  font-weight:950;
+  letter-spacing:2px;
+}
+.student-footer-brand small {
+  color:#cfc3a5;
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+.student-support-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  padding-bottom:15px;
+  border-bottom:1px solid #d9b64f38;
+}
+.student-support-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:36px;
+  padding:8px 11px;
+  border:1px solid #d9b64f77;
+  border-radius:11px;
+  background:linear-gradient(110deg,#342748,#173541);
+  color:#ffe9a7!important;
+  font-size:12px;
+  font-weight:800;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+.student-support-links a:hover {
+  border-color:#ffe58a;
+  background:linear-gradient(110deg,#49340f,#38234e);
+}
+.student-terms {
+  padding-top:12px;
+  color:#bcb5a5;
+}
+.student-terms b {
+  color:#d9c98f;
+  font-size:10px;
+  letter-spacing:.6px;
+}
+.student-terms p {
+  margin:5px 0 7px;
+  color:#aaa596;
+  font-size:9px;
+  line-height:1.55;
+}
+.student-terms small {
+  display:block;
+  color:#817d75;
+  font-size:9px;
+  text-align:center;
+}
+@media(max-width:600px) {
+  .student-welcome-premium {padding:20px 16px!important;border-radius:19px!important}
+  .student-welcome-kicker {font-size:8px;letter-spacing:1.2px}
+  .student-welcome-premium p {line-height:1.6}
+  .student-support-footer {padding:18px 12px 12px;margin-top:25px}
+  .student-support-links {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .student-support-links a {justify-content:center;text-align:center;padding:8px 6px;font-size:10px}
+}
