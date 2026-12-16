@@ -13,6 +13,7 @@ export default function WebPushPrompt({ profile, language = "hi" }) {
     typeof Notification === "undefined" ? "unsupported" : Notification.permission
   );
   const [busy, setBusy] = useState(false);
+  const [isSubscribed, setIsSubscribed] = useState(false);
   const [message, setMessage] = useState("");
   const hi = language === "hi";
 
@@ -45,18 +46,21 @@ export default function WebPushPrompt({ profile, language = "hi" }) {
         { body: { action: "subscribe", subscription: subscription.toJSON() } }
       );
       if (saveError) throw saveError;
+      setIsSubscribed(true);
       setPermission("granted");
       setMessage(hi ? "मोबाइल Push Notification चालू हो गया है।" : "Mobile push notifications are enabled.");
     } catch (error) {
+      setIsSubscribed(false);
       setMessage(error?.message || (hi ? "Push Notification चालू नहीं हो पाया।" : "Could not enable push notifications."));
     } finally {
       setBusy(false);
     }
   }, [profile?.id, hi]);
 
+  // If permission was granted earlier, silently register this browser again after login.
   useEffect(() => {
     if (permission === "granted") subscribe();
-  }, [permission, subscribe]);
+  }, []); // Intentionally run only once when this dashboard component mounts.
 
   if (profile?.role !== "student" || permission === "unsupported") return null;
   if (permission === "denied") {
@@ -70,13 +74,20 @@ export default function WebPushPrompt({ profile, language = "hi" }) {
     <strong>🔔 {hi ? "मोबाइल पर तुरंत सूचना पाएँ" : "Get instant mobile notifications"}</strong>
     <p>{hi ? "नई क्लास, नोट्स और जरूरी घोषणाओं की सूचना मोबाइल पर पाने के लिए अनुमति दें।" : "Allow notifications for new lessons, notes and important announcements."}</p>
     {message && <p role="status">{message}</p>}
-    {permission !== "granted" && <button className="primary-btn" type="button" onClick={async () => {
+    {(permission !== "granted" || !isSubscribed) && <button className="primary-btn" type="button" onClick={async () => {
       if (typeof Notification === "undefined") return;
+      setBusy(true);
       const result = await Notification.requestPermission();
       setPermission(result);
-      if (result !== "granted") setMessage(hi ? "Permission नहीं मिली। आप ब्राउज़र Settings में इसे बाद में Allow कर सकते हैं।" : "Permission was not granted. You can allow it later in browser settings.");
+      if (result === "granted") {
+        // Subscribe in the same user action so mobile browsers retain user activation.
+        await subscribe();
+      } else {
+        setBusy(false);
+        setMessage(hi ? "Permission नहीं मिली। आप ब्राउज़र Settings में इसे बाद में Allow कर सकते हैं।" : "Permission was not granted. You can allow it later in browser settings.");
+      }
     }} disabled={busy}>
-      {busy ? "…" : hi ? "मोबाइल Notification चालू करें" : "Enable mobile notifications"}
+      {busy ? "…" : permission === "granted" ? (hi ? "फिर से कोशिश करें" : "Try again") : hi ? "मोबाइल Notification चालू करें" : "Enable mobile notifications"}
     </button>}
   </aside>;
 }
