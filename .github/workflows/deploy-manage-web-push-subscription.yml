@@ -1,4 +1,5 @@
 name: Deploy Manage Web Push Subscription
+# Deploys the authenticated endpoint used by student browser subscriptions.
 
 on:
   workflow_dispatch:
