@@ -277,7 +277,9 @@ export default function NotificationManagement({ profile, language = "hi", onBac
   async function perform(action, item) {
     const confirmText = action === "send"
       ? (hi ? "क्या अभी Push Notification भेजना है?" : "Send this push notification now?")
-      : (hi ? "क्या इसे cancel करना है?" : "Cancel this notification?");
+      : action === "delete"
+        ? (hi ? "यह सूचना सभी विद्यार्थियों के Notification Center से हमेशा के लिए हट जाएगी। क्या Delete करें?" : "This notice will be permanently removed from every student's Notification Center. Delete it?")
+        : (hi ? "क्या इसे cancel करना है?" : "Cancel this notification?");
     if (!window.confirm(confirmText)) return;
     setError("");
     setMessage("");
@@ -292,6 +294,9 @@ export default function NotificationManagement({ profile, language = "hi", onBac
         setMessage(hi
           ? `वेबसाइट पर सूचना प्रकाशित हो गई। ${result.recipients || 0} विद्यार्थियों को दिखेगी। मोबाइल Push ${result.push_sent || 0} डिवाइस पर भेजा गया।`
           : `Published on the website for ${result.recipients || 0} students. Mobile Push sent to ${result.push_sent || 0} devices.`);
+      } else if (action === "delete") {
+        setMessage(hi ? "Notification सभी विद्यार्थियों के लिए delete हो गया।" : "Notification deleted for everyone.");
+        if (editingId === item.id) { setEditingId(null); setForm(initialForm); }
       } else {
         setMessage(hi ? "Notification cancel हो गया।" : "Notification cancelled.");
       }
@@ -728,16 +733,18 @@ export default function NotificationManagement({ profile, language = "hi", onBac
             {item.status === "scheduled" && item.scheduled_at && (
               <p style={{ fontSize: 12 }}>Scheduled: {new Date(item.scheduled_at).toLocaleString()}</p>
             )}
-            {["draft", "scheduled"].includes(item.status) && (
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
-                <button style={{ ...styles.button, background: "#fef3c7", color: "#92400e" }}
-                  onClick={() => editItem(item)}>Edit</button>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+              <button style={{ ...styles.button, background: "#fef3c7", color: "#92400e" }}
+                onClick={() => editItem(item)}>✏️ Edit</button>
+              {["draft", "scheduled"].includes(item.status) && <>
                 <button style={{ ...styles.button, background: "#991b1b", color: "white" }}
                   onClick={() => perform("send", item)}>Send Now</button>
                 <button style={{ ...styles.button, background: "#e5e7eb", color: "#374151" }}
                   onClick={() => perform("cancel", item)}>Cancel</button>
-              </div>
-            )}
+              </>}
+              <button style={{ ...styles.button, background: "#fee2e2", color: "#991b1b" }}
+                onClick={() => perform("delete", item)}>🗑️ Delete for Everyone</button>
+            </div>
           </article>
         ))}
       </section>
