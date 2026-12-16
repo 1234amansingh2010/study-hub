@@ -1,11 +1,22 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "./lib/supabase";
+
+const categoryTheme = (category = "") => {
+  const key = String(category).toLowerCase();
+  if (/test|exam|quiz/.test(key)) return { icon: "🎯", label: "Test & Exam", colors: ["#312e81", "#6366f1"], accent: "#a5b4fc" };
+  if (/material|note|study|course/.test(key)) return { icon: "📚", label: "Study Update", colors: ["#064e3b", "#059669"], accent: "#6ee7b7" };
+  if (/alert|urgent|important/.test(key)) return { icon: "🚨", label: "Important Alert", colors: ["#7f1d1d", "#dc2626"], accent: "#fca5a5" };
+  if (/event|festival/.test(key)) return { icon: "🎉", label: "Event", colors: ["#701a75", "#c026d3"], accent: "#f0abfc" };
+  return { icon: "🔔", label: "General Notice", colors: ["#172554", "#2563eb"], accent: "#93c5fd" };
+};
 
 export default function StudentNotificationCenter({ profile, language = "hi" }) {
   const [items, setItems] = useState([]);
   const [reads, setReads] = useState(new Set());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const previousIds = useRef(new Set());
+  const [freshIds, setFreshIds] = useState(new Set());
   const hi = language === "hi";
 
   const load = useCallback(async (showLoader = true) => {
@@ -26,13 +37,17 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
         if (item.target_type === "all") return true;
         if (item.target_type === "board") return profile.board === item.target_board;
         if (item.target_type === "class") return profile.class_name === item.target_class;
-        if (item.target_type === "board_class") {
-          return profile.board === item.target_board && profile.class_name === item.target_class;
-        }
+        if (item.target_type === "board_class") return profile.board === item.target_board && profile.class_name === item.target_class;
         if (item.target_type === "course") return profile.course === item.target_course;
         return false;
       });
 
+      const nextIds = new Set(matching.map(item => item.id));
+      if (previousIds.current.size) {
+        const arrived = matching.filter(item => !previousIds.current.has(item.id)).map(item => item.id);
+        if (arrived.length) setFreshIds(old => new Set([...old, ...arrived]));
+      }
+      previousIds.current = nextIds;
       setItems(matching);
       setReads(new Set((readRows || []).map(x => x.notification_id)));
     } catch (e) {
@@ -44,7 +59,6 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
 
   useEffect(() => {
     load();
-    // Keep the website notification centre fresh while the student dashboard is open.
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") load(false);
     }, 15000);
@@ -64,6 +78,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
     );
     if (writeError) { setError(writeError.message); return; }
     setReads(old => new Set([...old, id]));
+    setFreshIds(old => { const next = new Set(old); next.delete(id); return next; });
   }
 
   async function markAllRead() {
@@ -73,6 +88,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
     const { error: writeError } = await supabase.from("notification_reads").upsert(rows, { onConflict: "notification_id,student_id" });
     if (writeError) { setError(writeError.message); return; }
     setReads(new Set(items.map(x => x.id)));
+    setFreshIds(new Set());
   }
 
   async function openNotification(item) {
@@ -83,22 +99,69 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
 
   if (profile?.role !== "student") return null;
   const unread = items.filter(x => !reads.has(x.id)).length;
-  return <section className="category-card" style={{ margin: "18px 0", border: "1px solid #d97706" }}>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-      <div><h3 style={{ margin: 0 }}>🔔 {hi ? "मेरी सूचनाएँ" : "My Notifications"}</h3><small>{hi ? `${unread} नई सूचनाएँ` : `${unread} unread`}</small></div>
-      <div style={{ display: "flex", gap: 8 }}>
-        <button className="icon-btn" type="button" onClick={markAllRead} disabled={!unread}>{hi ? "सभी पढ़ें" : "Mark all read"}</button>
-        <button className="icon-btn" type="button" onClick={() => load()} disabled={busy}>{busy ? "…" : "↻"}</button>
+
+  return <section className="category-card sh-notice-center">
+    <style>{`
+      .sh-notice-center{margin:14px 0!important;padding:14px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 12px 30px #02061755;overflow:hidden}
+      .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+      .sh-notice-title{display:flex;align-items:center;gap:10px;min-width:0}
+      .sh-notice-bell{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);font-size:21px;box-shadow:0 5px 18px #f59e0b55}
+      .sh-notice-tools{display:flex;gap:7px;flex-wrap:wrap}
+      .sh-notice-tools button{border:1px solid #64748b!important;background:#ffffff12!important;color:#fff!important;border-radius:11px!important;padding:8px 11px!important;font-weight:750}
+      .sh-notice-count{display:inline-flex;align-items:center;gap:5px;border:1px solid #f59e0b88;background:#f59e0b20;color:#fde68a;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:800}
+      .sh-notice-list{display:grid;gap:10px;max-height:440px;overflow-y:auto;padding:1px 3px 2px 1px}
+      .sh-notice-item{position:relative;overflow:hidden;border-radius:16px;padding:13px!important;color:#fff!important;box-shadow:0 7px 18px #02061755}
+      .sh-notice-item:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--notice-accent)}
+      .sh-notice-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+      .sh-notice-kind{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:850;letter-spacing:.3px;color:#fff;background:#ffffff20;border:1px solid #ffffff35;border-radius:30px;padding:4px 8px}
+      .sh-notice-heading{color:#fff!important;font-size:16px!important;line-height:1.35!important;font-weight:900!important;margin:9px 0 5px!important;overflow-wrap:anywhere}
+      .sh-notice-body{color:#f8fafc!important;font-size:14px!important;line-height:1.55!important;margin:0 0 9px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+      .sh-notice-meta{color:#dbeafe!important;font-size:11px!important;opacity:.9}
+      .sh-notice-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+      .sh-notice-action{border:1px solid #ffffff70!important;background:#ffffff20!important;color:#fff!important;border-radius:10px!important;padding:7px 11px!important;font-weight:800}
+      .sh-notice-check{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#16a34a;color:white;font-size:17px;font-weight:1000;box-shadow:0 0 0 0 #4ade80;animation:shGreenFlash .75s ease-in-out infinite alternate}
+      .sh-notice-read{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#15803d;color:#fff;font-weight:900}
+      @keyframes shGreenFlash{from{transform:scale(.82);box-shadow:0 0 0 0 #4ade8070,0 0 5px #4ade80}to{transform:scale(1.16);box-shadow:0 0 0 8px #4ade8000,0 0 22px #4ade80}}
+      @media(prefers-reduced-motion:reduce){.sh-notice-check{animation:none}}
+    `}</style>
+    <div className="sh-notice-head">
+      <div className="sh-notice-title">
+        <div className="sh-notice-bell">🔔</div>
+        <div>
+          <h3 style={{ margin: 0, color: "#fff", fontSize: 18, fontWeight: 900 }}>{hi ? "मेरी सूचनाएँ" : "My Notifications"}</h3>
+          <div style={{ marginTop: 4, display: "flex", gap: 7, alignItems: "center", flexWrap: "wrap" }}>
+            <span className="sh-notice-count">{unread} {hi ? "नई सूचनाएँ" : "unread"}</span>
+            <small style={{ color: "#cbd5e1" }}>{items.length} {hi ? "कुल" : "total"}</small>
+          </div>
+        </div>
+      </div>
+      <div className="sh-notice-tools">
+        <button type="button" onClick={markAllRead} disabled={!unread}>{hi ? "✓ सभी पढ़ें" : "✓ Mark all read"}</button>
+        <button type="button" onClick={() => load()} disabled={busy} aria-label="Refresh">{busy ? "…" : "↻"}</button>
       </div>
     </div>
-    {error && <p role="alert" style={{ color: "#dc2626" }}>{error}</p>}
-    {!items.length && !busy && <p>{hi ? "अभी कोई सूचना नहीं है।" : "No notifications yet."}</p>}
-    {items.map(item => <article key={item.id} style={{ marginTop: 10, padding: 12, borderRadius: 10, background: reads.has(item.id) ? "var(--card-bg, #f8fafc)" : "#fff7ed", border: "1px solid #fed7aa" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><strong>{hi ? item.title_hi : item.title_en}</strong>{!reads.has(item.id) && <span style={{ color: "#b45309", fontSize: 11, fontWeight: 800 }}>NEW</span>}</div>
-      <p style={{ margin: "6px 0" }}>{hi ? item.body_hi : item.body_en}</p>
-      <small>{item.sent_at ? new Date(item.sent_at).toLocaleString() : ""}</small>
-      {item.action_url && <div><button type="button" className="icon-btn" onClick={() => openNotification(item)}>{hi ? "खोलें →" : "Open →"}</button></div>}
-      {!reads.has(item.id) && <button type="button" className="icon-btn" onClick={() => markRead(item.id)}>{hi ? "पढ़ लिया" : "Mark read"}</button>}
-    </article>)}
+    {error && <p role="alert" style={{ color: "#fecaca", fontSize: 13 }}>{error}</p>}
+    {!items.length && !busy && <div style={{ textAlign: "center", padding: "20px 10px", borderRadius: 14, background: "#ffffff0d", color: "#cbd5e1" }}>{hi ? "अभी कोई नई सूचना नहीं है।" : "No notifications yet."}</div>}
+    <div className="sh-notice-list">
+      {items.map(item => {
+        const theme = categoryTheme(item.category);
+        const isUnread = !reads.has(item.id);
+        const title = (hi ? item.title_hi : item.title_en) || item.title_en || item.title_hi || (hi ? "नई सूचना" : "New notification");
+        const body = (hi ? item.body_hi : item.body_en) || item.body_en || item.body_hi || "";
+        return <article key={item.id} className="sh-notice-item" style={{ background: `linear-gradient(120deg,${theme.colors[0]},${theme.colors[1]})`, "--notice-accent": theme.accent, border: `1px solid ${theme.accent}66` }}>
+          <div className="sh-notice-item-top">
+            <span className="sh-notice-kind">{theme.icon} {hi ? theme.label : theme.label}</span>
+            {isUnread ? <span className="sh-notice-check" title={hi ? "नई सूचना" : "New notification"}>✓</span> : <span className="sh-notice-read">✓</span>}
+          </div>
+          <h4 className="sh-notice-heading">{title}</h4>
+          {body && <p className="sh-notice-body">{body}</p>}
+          <div className="sh-notice-meta">{item.sent_at ? new Date(item.sent_at).toLocaleString(hi ? "hi-IN" : "en-IN") : ""}</div>
+          <div className="sh-notice-actions">
+            {item.action_url && <button type="button" className="sh-notice-action" onClick={() => openNotification(item)}>{hi ? "अभी खोलें →" : "Open now →"}</button>}
+            {isUnread && <button type="button" className="sh-notice-action" onClick={() => markRead(item.id)}>{hi ? "पढ़ लिया" : "Mark read"}</button>}
+          </div>
+        </article>;
+      })}
+    </div>
   </section>;
 }
