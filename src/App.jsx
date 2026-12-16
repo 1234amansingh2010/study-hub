@@ -241,6 +241,7 @@ const [studentManagementSearch, setStudentManagementSearch] = useState("");
 const [studentClassFilter, setStudentClassFilter] = useState("All");
 const [studentCourseFilter, setStudentCourseFilter] = useState("All");
 const [studentBoardFilter, setStudentBoardFilter] = useState("All");
+const [showRegisteredStudents, setShowRegisteredStudents] = useState(false);
 const [showStudentManagementPage, setShowStudentManagementPage] = useState(false);
 const [showNotificationManagementPage, setShowNotificationManagementPage] = useState(false);
   const [materials, setMaterials] = useState([]);
@@ -284,6 +285,24 @@ const [priceSaving, setPriceSaving] = useState(false);
   const staff = profile
     ? ["owner", "admin"].includes(profile.role)
     : false;
+
+  const filteredManagementStudents = students.filter((student) => {
+    const q = studentManagementSearch.trim().toLowerCase();
+    const matchesSearch = !q || Object.values(student)
+      .filter(value => value !== null && value !== undefined)
+      .some(value => String(value).toLowerCase().includes(q));
+
+    return matchesSearch &&
+      (studentBoardFilter === "All" || student.board === studentBoardFilter) &&
+      (studentClassFilter === "All" || student.class_name === studentClassFilter) &&
+      (studentCourseFilter === "All" || student.course === studentCourseFilter);
+  });
+
+  const hasStudentManagementCriteria =
+    Boolean(studentManagementSearch.trim()) ||
+    studentBoardFilter !== "All" ||
+    studentClassFilter !== "All" ||
+    studentCourseFilter !== "All";
 
   async function loadProfile(user) {
     const { data, error } = await supabase
@@ -1337,50 +1356,60 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
 
               <div className="student-results-heading">
-                <h3>Registered Students</h3>
-                <span>{students.filter(s => {
-                  const q = studentManagementSearch.toLowerCase().trim();
-                  const match = !q ||
-                    (s.full_name || "").toLowerCase().includes(q) ||
-                    (s.mobile || "").includes(q) ||
-                    (s.id || "").toLowerCase().includes(q);
-                  return match &&
-                    (studentBoardFilter === "All" || s.board === studentBoardFilter) &&
-                    (studentClassFilter === "All" || s.class_name === studentClassFilter) &&
-                    (studentCourseFilter === "All" || s.course === studentCourseFilter);
-                }).length} Students</span>
+                <div>
+                  <h3>Registered Students</h3>
+                  <small className="student-results-hint">
+                    {hasStudentManagementCriteria
+                      ? "Search / Filter के अनुसार matching students"
+                      : "पूरी Registered Students List"}
+                  </small>
+                </div>
+                <span>{filteredManagementStudents.length} / {students.length} Students</span>
               </div>
 
-              <div className="student-profile-grid">
-                {students.filter(s => {
-                  const q = studentManagementSearch.toLowerCase().trim();
-                  const match = !q ||
-                    (s.full_name || "").toLowerCase().includes(q) ||
-                    (s.mobile || "").includes(q) ||
-                    (s.id || "").toLowerCase().includes(q);
-                  return match &&
-                    (studentBoardFilter === "All" || s.board === studentBoardFilter) &&
-                    (studentClassFilter === "All" || s.class_name === studentClassFilter) &&
-                    (studentCourseFilter === "All" || s.course === studentCourseFilter);
-                }).map(s => (
-                  <article className="student-profile-card" key={s.id}>
-                    <div className="student-profile-top">
-                      <div className="student-avatar">{(s.full_name || "S").charAt(0).toUpperCase()}</div>
-                      <div>
-                        <h4>{s.full_name || "Student"}</h4>
-                        <small>Registered Student</small>
-                      </div>
-                    </div>
-                    <p><b>Mobile:</b> {s.mobile || "Not provided"}</p>
-                    <p><b>Board:</b> {s.board || "Not provided"}</p>
-                    <p><b>Class:</b> {s.class_name || "Not provided"}</p>
-                    <p><b>Course:</b> {s.course || "Not provided"}</p>
-                    <p><b>Registered:</b> {s.created_at ? new Date(s.created_at).toLocaleDateString() : "N/A"}</p>
-                    <small className="student-id-text">Student ID: {s.id}</small>
-                  </article>
-                ))}
-              </div>
+              <button
+                type="button"
+                className="student-list-toggle"
+                aria-expanded={showRegisteredStudents || hasStudentManagementCriteria}
+                onClick={() => setShowRegisteredStudents(value => !value)}
+              >
+                <span>
+                  {showRegisteredStudents || hasStudentManagementCriteria
+                    ? "🔽 Hide Registered Students"
+                    : "👨‍🎓 View Registered Students"}
+                </span>
+                <strong>{showRegisteredStudents || hasStudentManagementCriteria ? "−" : "+"}</strong>
+              </button>
 
+              {(showRegisteredStudents || hasStudentManagementCriteria) && (
+                <div className="student-profile-grid">
+                  {filteredManagementStudents.length > 0 ? (
+                    filteredManagementStudents.map(s => (
+                      <article className="student-profile-card" key={s.id}>
+                        <div className="student-profile-top">
+                          <div className="student-avatar">{(s.full_name || "S").charAt(0).toUpperCase()}</div>
+                          <div>
+                            <h4>{s.full_name || "Student"}</h4>
+                            <small>Registered Student</small>
+                          </div>
+                        </div>
+                        <p><b>Mobile:</b> {s.mobile || "Not provided"}</p>
+                        <p><b>Board:</b> {s.board || "Not provided"}</p>
+                        <p><b>Class:</b> {s.class_name || "Not provided"}</p>
+                        <p><b>Course:</b> {s.course || "Not provided"}</p>
+                        <p><b>Registered:</b> {s.created_at ? new Date(s.created_at).toLocaleDateString() : "N/A"}</p>
+                        <small className="student-id-text">Student ID: {s.id}</small>
+                      </article>
+                    ))
+                  ) : (
+                    <p className="student-empty-state">
+                      {students.length === 0
+                        ? (premiumAccessLoading ? "Loading students..." : "अभी Student List लोड नहीं हुई है। Refresh दबाएँ।")
+                        : "इस Search / Filter से कोई Registered Student नहीं मिला।"}
+                    </p>
+                  )}
+                </div>
+              )}
               {students.length === 0 && (
                 <p className="student-empty-state">
                   {premiumAccessLoading ? "Loading students..." : "अभी Student List लोड नहीं हुई है। Refresh दबाएँ।"}
