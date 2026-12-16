@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "supabase/functions/manage-notifications/**"
+      - "supabase/functions/manage-web-push-subscription/**"
       - "supabase/functions/register-device-token/**"
       - "supabase/functions/send-push-notification/**"
       - "supabase/functions/process-scheduled-notifications/**"
@@ -26,6 +27,7 @@ jobs:
       - name: Type check Notification Functions
         run: |
           deno check --node-modules-dir=none supabase/functions/manage-notifications/index.ts
+          deno check --node-modules-dir=none supabase/functions/manage-web-push-subscription/index.ts
           deno check --node-modules-dir=none supabase/functions/register-device-token/index.ts
           deno check --node-modules-dir=none supabase/functions/send-push-notification/index.ts
           deno check --node-modules-dir=none supabase/functions/process-scheduled-notifications/index.ts
