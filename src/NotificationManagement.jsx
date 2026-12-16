@@ -239,6 +239,41 @@ export default function NotificationManagement({ profile, language = "hi", onBac
     }
   }
 
+  async function sendNotificationNow() {
+    setSaving(true);
+    setError("");
+    setMessage("");
+    try {
+      const payload = {
+        ...form,
+        scheduled_at: null,
+      };
+      let notificationId = editingId;
+      if (editingId) {
+        await request("update", { id: editingId, ...payload });
+      } else {
+        const created = await request("create", payload);
+        notificationId = created?.notification?.id;
+      }
+      if (!notificationId) throw new Error("Notification ID नहीं मिला।");
+
+      const result = await request("send", { notification_id: notificationId });
+      if (!result?.success || !result?.published) {
+        throw new Error(result?.error || "Notification publish नहीं हो पाया।");
+      }
+      setMessage(hi
+        ? `तुरंत सूचना प्रकाशित! ${result.recipients || 0} विद्यार्थियों के Notification Center में दिखाई देगी। मोबाइल Push: ${result.push_sent || 0} डिवाइस पर भेजा गया.`
+        : `Published now! Visible to ${result.recipients || 0} students. Mobile push sent to ${result.push_sent || 0} devices.`);
+      setForm(initialForm);
+      setEditingId(null);
+      await loadItems();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function perform(action, item) {
     const confirmText = action === "send"
       ? (hi ? "क्या अभी Push Notification भेजना है?" : "Send this push notification now?")
@@ -255,8 +290,8 @@ export default function NotificationManagement({ profile, language = "hi", onBac
           throw new Error(result?.error || "Website notification publish नहीं हो पाया।");
         }
         setMessage(hi
-          ? `वेबसाइट पर सूचना प्रकाशित हो गई। ${result.recipients || 0} विद्यार्थियों को Notification Center में दिखेगी।`
-          : `Published on the website. It will appear in the Notification Center for ${result.recipients || 0} students.`);
+          ? `वेबसाइट पर सूचना प्रकाशित हो गई। ${result.recipients || 0} विद्यार्थियों को दिखेगी। मोबाइल Push ${result.push_sent || 0} डिवाइस पर भेजा गया।`
+          : `Published on the website for ${result.recipients || 0} students. Mobile Push sent to ${result.push_sent || 0} devices.`);
       } else {
         setMessage(hi ? "Notification cancel हो गया।" : "Notification cancelled.");
       }
@@ -527,6 +562,10 @@ export default function NotificationManagement({ profile, language = "hi", onBac
           <button style={{ ...styles.button, background: "#b45309", color: "white" }}
             disabled={saving || !form.scheduled_at} onClick={() => saveNotification(true)}>
             Schedule
+          </button>
+          <button type="button" style={{ ...styles.button, background: "#15803d", color: "white" }}
+            disabled={saving} onClick={sendNotificationNow}>
+            {saving ? "Sending..." : "🚀 Send Now / तुरंत भेजें"}
           </button>
           {editingId && <button style={{ ...styles.button, background: "#e5e7eb", color: "#111827" }}
             onClick={() => { setEditingId(null); setForm(initialForm); }}>Cancel Edit</button>}
