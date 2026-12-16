@@ -2232,13 +2232,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <GraduationCap size={32} />
               </div>
 
-              <div className="student-welcome">
+              <div className="student-welcome student-welcome-premium">
+                <span className="student-welcome-kicker">✦ STUDY HUB • STUDENT EXCELLENCE PORTAL ✦</span>
                 <h2>
-                  {t("welcome")}, {profile.full_name || t("student")} 👋
+                  {language === "hi" ? "स्वागत है" : "WELCOME BACK"}, <strong>{profile.full_name || t("student")}</strong> ✨
                 </h2>
                 <p>
-                  {language === "hi" ? "आज कुछ नया सीखें और अपने सपनों को पूरा करें।" : "Learn something new today and achieve your dreams."}
+                  {language === "hi"
+                    ? "आपकी सफलता की नई उड़ान यहीं से शुरू होती है। आज सीखें, आगे बढ़ें और अपने लक्ष्य हासिल करें।"
+                    : "Your journey to excellence starts here. Learn, grow and achieve your goals every day."}
                 </p>
+                <span className="student-welcome-motto">LEARN • GROW • SUCCEED</span>
               </div>
 
               <WebPushPrompt profile={profile} language={language} />
@@ -2530,6 +2534,23 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
                 </>
               )}
+              <footer className="student-support-footer">
+                <div className="student-footer-brand">
+                  <span>✦ STUDY HUB ✦</span>
+                  <small>{language === "hi" ? "आपकी पढ़ाई, आपकी सफलता" : "YOUR LEARNING • YOUR SUCCESS"}</small>
+                </div>
+                <div className="student-support-links">
+                  <a href="mailto:stuhub.Support@gmail.com">✉ Email Support</a>
+                  <a href="https://wa.me/918004576643" target="_blank" rel="noreferrer">◉ WhatsApp Support</a>
+                  <a href="https://t.me/allroundstudyhub4july" target="_blank" rel="noreferrer">➤ Telegram Channel</a>
+                  <a href="https://t.me/addlist/nOwaKdUH9Aw3NWRl" target="_blank" rel="noreferrer">✦ Study Community</a>
+                </div>
+                <div className="student-terms">
+                  <b>Terms & Conditions</b>
+                  <p>Use STUDY HUB for personal learning only. Do not share accounts, copy, redistribute or resell paid materials without permission. Respect content ownership and use your account responsibly. Premium access is subject to the rules shown on the platform. For help, contact our support team.</p>
+                  <small>© {new Date().getFullYear()} STUDY HUB. All rights reserved.</small>
+                </div>
+              </footer>
             </section>
           )}
 
