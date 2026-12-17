@@ -462,18 +462,19 @@ footer small{font-size:9px}
 
 
 /* ===== STUDY HUB GOLDEN SPLASH ===== */
-.golden-splash{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at center,#29164b 0%,#130d25 48%,#080711 100%);color:#f8e5a5;text-align:center;padding:24px;animation:splashFadeIn .7s ease both}
-.splash-glow{position:absolute;width:240px;height:240px;border-radius:50%;background:#d4af37;filter:blur(100px);opacity:.22;z-index:-1;animation:splashGlow 2.4s ease-in-out infinite alternate}
-.golden-splash img{display:block;width:min(54vw,210px);height:min(54vw,210px);object-fit:contain;filter:none;animation:none;image-rendering:auto;backface-visibility:hidden}
-.golden-splash h1{margin-top:20px;font-size:clamp(30px,8vw,43px);font-weight:900;letter-spacing:4px;color:#fff0bd;text-shadow:0 0 18px #d4af3780}
+.golden-splash{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#14265b 0%,#10142f 42%,#080b19 100%);color:#f8e5a5;text-align:center;padding:24px;animation:splashFadeIn .55s ease both}
+.splash-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,rgba(35,112,255,.2) 0%,rgba(212,175,55,.13) 38%,transparent 72%);filter:none;opacity:1;z-index:-1;animation:splashGlow 3.2s ease-in-out infinite alternate}
+.golden-splash img{display:block;width:min(54vw,210px);height:min(54vw,210px);object-fit:contain;object-position:center;filter:none;animation:splashLogoEnter .9s cubic-bezier(.2,.75,.25,1) both;image-rendering:auto;backface-visibility:hidden;transform:translateZ(0)}
+.golden-splash h1{margin-top:20px;font-size:clamp(30px,8vw,43px);font-weight:900;letter-spacing:4px;color:#fff0bd;text-shadow:0 0 14px #d4af3760;animation:splashTextEnter .65s .18s ease both}
 .golden-splash h1 span{background:linear-gradient(110deg,#fff2bd,#d4af37,#fff0bd);background-clip:text;-webkit-background-clip:text;color:transparent}
-.golden-splash p{margin-top:10px;font-size:10px;letter-spacing:4px;color:#cbb77d}
-.splash-loader{width:145px;height:3px;margin-top:38px;border-radius:10px;overflow:hidden;background:#ffffff20}
+.golden-splash p{margin-top:10px;font-size:10px;letter-spacing:4px;color:#cbb77d;animation:splashTextEnter .65s .28s ease both}
+.splash-loader{width:145px;height:3px;margin-top:38px;border-radius:10px;overflow:hidden;background:#ffffff20;animation:splashTextEnter .65s .36s ease both}
 .splash-loader span{display:block;width:45%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a87919,#fff0a8,#d4af37);animation:splashLoading 1.2s ease-in-out infinite}
-.golden-splash small{margin-top:15px;font-size:8px;letter-spacing:2px;color:#9f8a58}
+.golden-splash small{margin-top:15px;font-size:8px;letter-spacing:2px;color:#9f8a58;animation:splashTextEnter .65s .42s ease both}
 @keyframes splashFadeIn{from{opacity:0}to{opacity:1}}
-@keyframes splashLogo{from{transform:scale(.96)}to{transform:scale(1.03)}}
-@keyframes splashGlow{from{opacity:.13;transform:scale(.85)}to{opacity:.3;transform:scale(1.15)}}
+@keyframes splashLogoEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splashTextEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splashGlow{from{opacity:.72;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
 @keyframes splashLoading{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
 /* ===== END STUDY HUB GOLDEN SPLASH ===== */
 
