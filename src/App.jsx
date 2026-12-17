@@ -182,6 +182,9 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
   const effectiveUploadCourse = category === "JEE" ? jeeLevel : category;
   const uploadSubjects = getSubjectsForCourse(effectiveUploadCourse, selectedClass);
+  const uploadClassOptions = category === "JEE" || category === "NEET"
+    ? ["Class 11", "Class 12"]
+    : category === "CUET" ? ["Class 12"] : category === "NDA" || category === "UPSC" ? ["12th Pass Out"] : classes;
   const materialTypes = getMaterialTypesFor(effectiveUploadCourse, subject);
   const uploadChapterEntries = getChapterEntries({
     board: category === "School" ? selectedBoard : null,
@@ -1685,6 +1688,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       const nextCategory = e.target.value;
                       setCategory(nextCategory);
                       setJeeLevel("JEE Main");
+                      setSelectedClass(nextCategory === "JEE" || nextCategory === "NEET" ? "Class 11" : nextCategory === "CUET" ? "Class 12" : nextCategory === "NDA" || nextCategory === "UPSC" ? "12th Pass Out" : "Class 10");
                       setSubject("");
                       setSelectedChapter("");
                       setMaterialType(getMaterialTypesFor(nextCategory === "JEE" ? "JEE Main" : nextCategory, "")[0]);
@@ -1721,6 +1725,15 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     </>
                   )}
 
+                  {category !== "School" && (
+                    <>
+                      <label>Class / स्तर *</label>
+                      <select className="auth-input" value={selectedClass} onChange={e => { setSelectedClass(e.target.value); setSubject(""); setSelectedChapter(""); }}>
+                        {uploadClassOptions.map(x => <option key={x} value={x}>{x}</option>)}
+                      </select>
+                    </>
+                  )}
+
                   {category === "JEE" && (
                     <>
                       <label>JEE Level / परीक्षा चुनें *</label>
@@ -1740,7 +1753,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   >
                     <option value="">Subject चुनें</option>
                     {uploadSubjects.map(x => (
-                      <option key={x} value={x}>{x}</option>
+                      <option key={x} value={x}>{getSubjectLabel(x, selectedMedium)}</option>
                     ))}
                   </select>
 
@@ -2469,13 +2482,15 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       setStudentMaterialTypeSearch("");
                       setShowAllMaterialTypes(false);
                       setQuery("");
-                      setStudentStep(
-                        item === "UP Board" || item === "Bihar Board" || item === "CBSE"
-                          ? "class"
-                          : item === "JEE"
-                            ? "jee-level"
-                            : "subject"
-                      );
+                      if (item === "UP Board" || item === "Bihar Board" || item === "CBSE") {
+                        setStudentStep("class");
+                      } else if (item === "JEE") {
+                        setStudentClass("Class 11");
+                        setStudentStep("jee-level");
+                      } else {
+                        setStudentClass(item === "NEET" ? "Class 11" : item === "CUET" ? "Class 12" : "12th Pass Out");
+                        setStudentStep("subject");
+                      }
                     }}
                   >
                     <span className="student-course-emoji" aria-hidden="true">
@@ -2515,6 +2530,19 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           {level === "JEE Main" ? "MAIN EXAM PREPARATION" : "ADVANCED EXAM PREPARATION"}
                         </small>
                         <span className="student-course-cta">EXPLORE NOW <span aria-hidden="true">→</span></span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {studentStep === "jee-level" && (
+                <>
+                  <h3>{studentMedium === "Hindi" ? "JEE परीक्षा चुनें" : "Choose JEE Exam"}</h3>
+                  <div className="student-grid">
+                    {["JEE Main", "JEE Advanced"].map(level => (
+                      <button type="button" key={level} className="student-card student-course-card" onClick={() => { setStudentSection(level); setStudentClass("Class 11"); setStudentSubject(""); setStudentChapter(""); setStudentMaterialType(""); setStudentStep("subject"); }}>
+                        <span className="student-course-emoji">{level === "JEE Main" ? "⚡" : "🏆"}</span><b>{level}</b><small>{studentMedium === "Hindi" ? "कक्षा 11 या 12 चुनें" : "Then choose Class 11 or 12"}</small>
                       </button>
                     ))}
                   </div>
@@ -2595,7 +2623,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         }}
                       >
                         <span className="student-emoji student-subject-emoji">{getSubjectVisual(sub).emoji}</span>
-                        <b>{sub}</b>
+                        <b>{getSubjectLabel(sub, studentMedium)}</b>
                         <small className="student-subject-caption">EXPLORE SUBJECT</small>
                         <span className="student-subject-arrow" aria-hidden="true">↗</span>
                       </button>
@@ -2624,6 +2652,13 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       ))}
                     </div>
 
+                    <h3>{studentMedium === "Hindi" ? "कक्षा चुनें" : "Choose Class"}</h3>
+                    <div className="class-grid">
+                      {(studentSection === "JEE Main" || studentSection === "JEE Advanced" || studentSection === "NEET" ? ["Class 11", "Class 12"] : studentSection === "CUET" ? ["Class 12"] : ["12th Pass Out"]).map(level => (
+                        <button type="button" key={level} className={studentClass === level ? "class-btn active" : "class-btn"} onClick={() => { setStudentClass(level); setStudentSubject(""); setStudentChapter(""); setStudentMaterialType(""); }}>{level}</button>
+                      ))}
+                    </div>
+
                     <h3>Subject / विषय चुनें</h3>
                     <div className="student-grid">
                       {getSubjectsForCourse(studentSection).map(sub => (
@@ -2638,7 +2673,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           }}
                         >
                           <span className="student-emoji">📚</span>
-                          <b>{sub}</b>
+                          <b>{getSubjectLabel(sub, studentMedium)}</b>
                           <small>Study Materials</small>
                         </button>
                       ))}
