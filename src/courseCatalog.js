@@ -25,9 +25,9 @@ export const SUBJECTS_BY_COURSE = {
   JEE: ["Physics", "Chemistry", "Mathematics"],
   "JEE Main": ["Physics", "Chemistry", "Mathematics"],
   "JEE Advanced": ["Physics", "Chemistry", "Mathematics"],
-  NEET: ["Physics", "Chemistry", "Botany", "Zoology"],
-  NDA: ["Mathematics", "English", "Physics", "Chemistry", "General Science", "History", "Geography", "Current Affairs", "Reasoning"],
-  CUET: ["Hindi", "English", "General Aptitude Test", "Physics", "Chemistry", "Mathematics", "Biology", "Accountancy", "Business Studies", "Economics", "History", "Geography", "Political Science", "Computer Science"],
+  NEET: ["Physics", "Chemistry", "Biology"],
+  NDA: ["Mathematics", "English", "General Knowledge"],
+  CUET: ["Hindi", "English", "General Test", "Physics", "Chemistry", "Mathematics", "Biology", "Accountancy", "Business Studies", "Economics", "History", "Geography", "Political Science", "Sociology", "Psychology", "Computer Science", "Legal Studies", "Physical Education"],
   UPSC: ["History", "Geography", "Polity", "Economy", "Science and Technology", "Environment", "Current Affairs", "Ethics", "Essay"],
 };
 
@@ -65,8 +65,7 @@ const jeeAdvancedTypes = {
 const neetTypes = {
   Physics: ["NCERT & Concept Notes", "Formula Sheet", "Solved Numericals", "Physics Numerical Practice", "Single Correct MCQ", "Assertion Reason", "Chapter-wise PYQ", "NEET Practice Set", "Mock Test"],
   Chemistry: ["NCERT Line-by-Line Notes", "Reaction Sheet", "Formula Sheet", "Named Reactions", "Statement Based MCQ", "Assertion Reason", "Chapter-wise PYQ", "NEET Practice Set", "Mock Test"],
-  Botany: ["NCERT Line-by-Line Notes", "Important NCERT Lines", "Plant Diagrams", "Processes & Cycles", "Statement Based MCQ", "Match the Column", "Chapter-wise PYQ", "NEET Practice Set", "Mock Test"],
-  Zoology: ["NCERT Line-by-Line Notes", "Important NCERT Lines", "Animal Diagrams", "Processes & Systems", "Statement Based MCQ", "Match the Column", "Chapter-wise PYQ", "NEET Practice Set", "Mock Test"],
+  Biology: ["NCERT Line-by-Line Notes", "Important NCERT Lines", "Labelled Diagrams", "Processes & Systems", "Statement Based MCQ", "Match the Column", "Chapter-wise PYQ", "NEET Practice Set", "Mock Test"],
 };
 
 const ndaTypes = {
@@ -78,6 +77,7 @@ const ndaTypes = {
   History: ["History Notes", "Timelines", "Important Events & Dates", "MCQ Practice", "Previous Year Questions", "Practice Set"],
   Geography: ["Geography Notes", "Maps", "Important Facts", "Diagrams", "MCQ Practice", "Previous Year Questions", "Practice Set"],
   "Current Affairs": ["Monthly Current Affairs", "Daily Current Affairs", "Defence Updates", "Important Events", "MCQ Practice", "Practice Set"],
+  "General Knowledge": ["General Studies Notes", "History & Geography Notes", "Science & Technology Notes", "Current Affairs", "MCQ Practice", "Previous Year Questions", "Mock Test"],
   Reasoning: ["Reasoning Concepts", "Solved Examples", "Topic-wise Practice", "Previous Year Questions", "Sectional Test"],
 };
 
@@ -85,6 +85,7 @@ const cuetTypes = {
   Hindi: ["Language Notes", "व्याकरण", "शब्दावली", "अपठित गद्यांश", "भाषा अभ्यास", "Previous Year Questions", "Mock Test"],
   English: ["Language Notes", "Grammar", "Vocabulary", "Reading Comprehension", "Verbal Ability", "Previous Year Questions", "Mock Test"],
   "General Aptitude Test": ["General Knowledge", "Current Affairs", "Logical Reasoning", "Quantitative Aptitude", "General Test MCQ", "Previous Year Questions", "Mock Test"],
+  "General Test": ["General Knowledge", "Current Affairs", "Logical Reasoning", "Quantitative Aptitude", "General Test MCQ", "Previous Year Questions", "Mock Test"],
   Physics: ["Domain Subject Notes", "NCERT Notes", "Formula Sheet", "Concept MCQ", "Assertion Reason", "Chapter-wise PYQ", "Mock Test"],
   Chemistry: ["Domain Subject Notes", "NCERT Notes", "Reaction Sheet", "Formula Sheet", "Concept MCQ", "Chapter-wise PYQ", "Mock Test"],
   Mathematics: ["Domain Subject Notes", "Formula Sheet", "Solved Examples", "MCQ Practice", "Case Based Questions", "Chapter-wise PYQ", "Mock Test"],
@@ -96,6 +97,10 @@ const cuetTypes = {
   Geography: ["Domain Subject Notes", "Maps", "Diagrams", "Case Studies", "MCQ Practice", "Chapter-wise PYQ", "Mock Test"],
   "Political Science": ["Domain Subject Notes", "Constitutional Articles", "Key Terms", "Case Based Questions", "MCQ Practice", "Chapter-wise PYQ", "Mock Test"],
   "Computer Science": ["Domain Subject Notes", "Programming Concepts", "Programs & Output", "Practical Work", "MCQ Practice", "Chapter-wise PYQ", "Mock Test"],
+  Sociology: ["Domain Subject Notes", "Key Concepts", "Case Studies", "Important Questions", "MCQ Practice", "Previous Year Questions", "Mock Test"],
+  Psychology: ["Domain Subject Notes", "Key Concepts", "Case Studies", "Important Questions", "MCQ Practice", "Previous Year Questions", "Mock Test"],
+  "Legal Studies": ["Legal Concepts", "Case Laws", "Important Questions", "MCQ Practice", "Previous Year Questions", "Mock Test"],
+  "Physical Education": ["Theory Notes", "Sports Rules", "Training Methods", "Diagrams", "Important Questions", "Previous Year Questions", "Mock Test"],
 };
 
 const upscTypes = {
