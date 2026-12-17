@@ -107,7 +107,8 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
   return <div className="sh-notice-anchor">
     <style>{`
        .sh-notice-anchor{position:relative;display:inline-flex;align-items:center;vertical-align:middle;z-index:9999}
-      .sh-notice-trigger{position:relative;width:36px;height:36px;border:1px solid #d6a63c!important;border-radius:50%!important;background:linear-gradient(135deg,#172554,#0f172a)!important;color:#fff!important;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 12px #02061755;cursor:pointer}
+      .sh-notice-backdrop{position:fixed;inset:0;z-index:9998;background:#020617aa;backdrop-filter:blur(2px);border:0!important;padding:0!important;margin:0!important}
+      .sh-notice-trigger{position:relative;width:40px;height:40px;border:1px solid #d6a63c!important;border-radius:50%!important;background:linear-gradient(135deg,#172554,#0f172a)!important;color:#fff!important;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 12px #02061755;cursor:pointer}
       .sh-notice-trigger-badge{position:absolute;right:-3px;top:-4px;width:17px;height:17px;border-radius:50%;background:#dc2626;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:1000;border:1px solid #fff;animation:shRedFlash .75s ease-in-out infinite alternate}
       .sh-notice-center{position:fixed!important;left:12px!important;right:12px!important;top:8vh!important;bottom:8vh!important;z-index:9999!important;width:auto!important;max-width:760px!important;margin:0 auto!important;padding:14px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 18px 60px #020617cc;overflow-y:auto!important;overscroll-behavior:contain}
       .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;margin-bottom:0}
@@ -133,7 +134,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       @media(prefers-reduced-motion:reduce){.sh-notice-check{animation:none}}
     `}</style>
     <button type="button" className="sh-notice-trigger" onClick={() => setExpanded(value => !value)} aria-label={hi ? "सूचनाएँ खोलें" : "Open notifications"} aria-expanded={expanded}>
-      🔔{unread > 0 && <span className="sh-notice-trigger-badge">✓</span>}
+      🔔{unread > 0 && <span className="sh-notice-trigger-badge">{unread > 99 ? "99+" : unread}</span>}
     </button>
     {expanded && <section className="category-card sh-notice-center">
     <div className="sh-notice-head">
