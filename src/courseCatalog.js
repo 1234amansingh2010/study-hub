@@ -39,6 +39,7 @@ const schoolTypes = {
   Science: ["Chapter Notes", "Concept Notes", "Definitions", "Diagrams", "Numerical Practice", "Important Questions", "MCQ Practice", "Chapter-wise PYQ", "Practical Notes", "Sample Paper"],
   "Social Science": ["Chapter Notes", "History Timeline", "Geography Maps", "Civics & Polity Notes", "Economics Notes", "Important Dates & Facts", "Map Practice", "Short Answers", "Long Answers", "Chapter-wise PYQ", "Sample Paper"],
   Hindi: ["पाठ सारांश", "कविता भावार्थ", "लेखक एवं कवि परिचय", "शब्दार्थ", "व्याकरण", "अपठित गद्यांश", "पत्र एवं लेखन", "महत्वपूर्ण प्रश्न", "अध्यायवार PYQ", "आदर्श प्रश्नपत्र"],
+  "General Hindi": ["पाठ सारांश", "कविता भावार्थ", "लेखक एवं कवि परिचय", "शब्दार्थ", "व्याकरण", "अपठित गद्यांश", "पत्र एवं लेखन", "महत्वपूर्ण प्रश्न", "अध्यायवार PYQ", "आदर्श प्रश्नपत्र"],
   English: ["Chapter Summary", "Poem Explanation", "Word Meanings", "Grammar", "Reading Comprehension", "Writing Skills", "Important Questions", "Chapter-wise PYQ", "Sample Paper"],
   Sanskrit: ["पाठ सारांश", "शब्दार्थ", "अनुवाद अभ्यास", "व्याकरण", "धातु एवं शब्द रूप", "श्लोक अर्थ", "महत्वपूर्ण प्रश्न", "अध्यायवार PYQ"],
   Accountancy: ["Chapter Notes", "Accounting Formats", "Journal & Ledger Practice", "Solved Numericals", "Important Questions", "Case Study Questions", "Chapter-wise PYQ", "Sample Paper"],
