@@ -214,6 +214,12 @@ const schoolSubjects = [
 ];
 
 
+function isPasswordRecoveryUrl() {
+  const query = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  return query.get("reset_password") === "true" || hash.get("type") === "recovery";
+}
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [language, setLanguage] = useState(
@@ -234,8 +240,9 @@ export default function App() {
 
 
   const [dark, setDark] = useState(true);
-  const [portal, setPortal] = useState("student");
-  const [mode, setMode] = useState("login");
+  const recoveryOnFirstRender = isPasswordRecoveryUrl();
+  const [portal, setPortal] = useState(recoveryOnFirstRender ? "student" : "student");
+  const [mode, setMode] = useState(recoveryOnFirstRender ? "reset" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -342,6 +349,13 @@ const [priceSaving, setPriceSaving] = useState(false);
     studentCourseFilter !== "All";
 
   async function loadProfile(user) {
+    // Never enter any dashboard while a password-recovery URL is active.
+    if (isPasswordRecoveryUrl()) {
+      setProfile(null);
+      setPortal("student");
+      setMode("reset");
+      return;
+    }
     const { data: accountStatus, error: accountStatusError } = await supabase.functions.invoke(
       "manage-students",
       { body: { action: "check_self" } }
@@ -399,7 +413,7 @@ const [priceSaving, setPriceSaving] = useState(false);
   useEffect(() => {
     let mounted = true;
 
-    const recoveryLink = new URLSearchParams(window.location.search).get("reset_password") === "true";
+    const recoveryLink = isPasswordRecoveryUrl();
     supabase.auth.getSession().then(({ data }) => {
       if (mounted && data.session && !recoveryLink) {
         loadProfile(data.session.user);
@@ -425,7 +439,7 @@ const [priceSaving, setPriceSaving] = useState(false);
         }
 
         if (event === "SIGNED_IN" && session) {
-          const recoveryLink = new URLSearchParams(window.location.search).get("reset_password") === "true";
+          const recoveryLink = isPasswordRecoveryUrl();
           if (!recoveryLink) {
             setTimeout(() => {
               if (mounted) loadProfile(session.user);
