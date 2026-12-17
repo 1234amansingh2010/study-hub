@@ -28,7 +28,7 @@ export const SUBJECTS_BY_COURSE = {
   NEET: ["Physics", "Chemistry", "Biology"],
   NDA: ["Mathematics", "English", "General Knowledge"],
   CUET: ["Hindi", "English", "General Test", "Physics", "Chemistry", "Mathematics", "Biology", "Accountancy", "Business Studies", "Economics", "History", "Geography", "Political Science", "Sociology", "Psychology", "Computer Science", "Legal Studies", "Physical Education"],
-  UPSC: ["History", "Geography", "Polity", "Economy", "Science and Technology", "Environment", "Current Affairs", "Ethics", "Essay"],
+  UPSC: ["History", "Geography", "Polity", "Economy", "Science and Technology", "Environment", "Current Affairs", "CSAT", "Ethics", "Essay"],
 };
 
 const schoolTypes = {
@@ -113,6 +113,7 @@ const upscTypes = {
   "Current Affairs": ["Daily Current Affairs", "Monthly Current Affairs", "Editorial Analysis", "Government Schemes", "Important Reports & Indices", "Prelims MCQ", "Mains Answer Writing"],
   Ethics: ["Ethics Concepts", "Thinkers & Quotes", "Case Studies", "Mains Answer Writing"],
   Essay: ["Essay Frameworks", "Essay Examples", "Quotes & Facts", "Essay Practice"],
+  CSAT: ["Comprehension Practice", "Logical Reasoning", "Analytical Ability", "Basic Numeracy", "Data Interpretation", "Previous Year Questions", "Mock Test"],
 };
 
 const COURSE_TYPES = {
