@@ -12673,26 +12673,6 @@ export const CHAPTER_CATALOG = {
             "hi": "पारिस्थितिकी और पर्यावरण"
           }
         ],
-        "Mathematics / Applied Mathematics": [
-          {
-            "number": 1,
-            "en": "Algebra (Matrices & Determinants), Calculus (Continuity, Differentiability, Integrals), Differential Equations, Probability Distributions, Linear Programming",
-            "hi": null,
-            "section": "Section A (Common)"
-          },
-          {
-            "number": 2,
-            "en": "Relations & Functions, Inverse Trigonometric Functions, Vectors & 3D Geometry, Applications of Derivatives & Integrals",
-            "hi": null,
-            "section": "Section B1 (Core Maths)"
-          },
-          {
-            "number": 3,
-            "en": "Numbers, Quantification, Financial Mathematics, Index Numbers, Time Series",
-            "hi": null,
-            "section": "Section B2 (Applied Maths)"
-          }
-        ],
         "Accountancy": [
           {
             "number": 1,
@@ -12765,26 +12745,6 @@ export const CHAPTER_CATALOG = {
             "number": 8,
             "en": "Entrepreneurship Development",
             "hi": null
-          }
-        ],
-        "Economics / Business Economics": [
-          {
-            "number": 1,
-            "en": "Introduction, Consumer Behaviour and Demand",
-            "hi": null,
-            "section": "Microeconomics"
-          },
-          {
-            "number": 2,
-            "en": "National Income and Related Aggregates, Determination of Income and Employment, Money and Banking, Government Budget and the Economy, Balance of Payments",
-            "hi": null,
-            "section": "Macroeconomics"
-          },
-          {
-            "number": 3,
-            "en": "Development Experience (1947–90), Economic Reforms since 1991, Current Challenges (Poverty, Human Capital, Rural Development, Employment, Infrastructure, Sustainable Development), Comparison with Neighbours",
-            "hi": null,
-            "section": "Indian Economic Development"
           }
         ],
         "History": [
@@ -12986,9 +12946,199 @@ export const CHAPTER_CATALOG = {
         "English": [
           {
             "number": 1,
-            "en": "Language Test",
+            "en": null,
+            "hi": "Reading Comprehension (अपठित गद्यांश): Factual, Narrative, and Literary passages",
+            "section": "Language Test"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "Verbal Ability (भाषिक योग्यता): Sentence completion, Rearranging the parts",
+            "section": "Language Test"
+          },
+          {
+            "number": 3,
+            "en": "Choosing the correct word",
             "hi": null,
-            "section": "Section"
+            "section": "Language Test"
+          },
+          {
+            "number": 4,
+            "en": "Synonyms and Antonyms",
+            "hi": "पर्यायवाची और विलोम शब्द",
+            "section": "Language Test"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "Vocabulary (शब्दावली): Idioms & Phrases (मुहावरे एवं लोकोक्तियाँ), One-word substitution",
+            "section": "Language Test"
+          }
+        ],
+        "Mathematics": [
+          {
+            "number": 1,
+            "en": "Algebra (Matrices & Determinants), Calculus (Continuity, Differentiability, Integrals), Differential Equations, Probability Distributions, Linear Programming",
+            "hi": null,
+            "section": "Section A (Common)"
+          },
+          {
+            "number": 2,
+            "en": "Relations & Functions, Inverse Trigonometric Functions, Vectors & 3D Geometry, Applications of Derivatives & Integrals",
+            "hi": null,
+            "section": "Section B1 (Core Maths)"
+          },
+          {
+            "number": 3,
+            "en": "Numbers, Quantification, Financial Mathematics, Index Numbers, Time Series",
+            "hi": null,
+            "section": "Section B2 (Applied Maths)"
+          }
+        ],
+        "Economics": [
+          {
+            "number": 1,
+            "en": "Introduction, Consumer Behaviour and Demand",
+            "hi": null,
+            "section": "Microeconomics"
+          },
+          {
+            "number": 2,
+            "en": "National Income and Related Aggregates, Determination of Income and Employment, Money and Banking, Government Budget and the Economy, Balance of Payments",
+            "hi": null,
+            "section": "Macroeconomics"
+          },
+          {
+            "number": 3,
+            "en": "Development Experience (1947–90), Economic Reforms since 1991, Current Challenges (Poverty, Human Capital, Rural Development, Employment, Infrastructure, Sustainable Development), Comparison with Neighbours",
+            "hi": null,
+            "section": "Indian Economic Development"
+          }
+        ],
+        "Computer Science": [
+          {
+            "number": 1,
+            "en": "Python",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 2,
+            "en": "SQL",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 3,
+            "en": "Database Concepts",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 4,
+            "en": "Computer Networks",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 5,
+            "en": "Exception & File Handling",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 6,
+            "en": "Data Structures (Stacks, Queues)",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 7,
+            "en": "Pandas & Matplotlib",
+            "hi": null,
+            "section": "Domain"
+          }
+        ],
+        "Legal Studies": [
+          {
+            "number": 1,
+            "en": "Judiciary",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 2,
+            "en": "Topics in Law (Property, Contracts, Torts)",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 3,
+            "en": "Arbitration",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 4,
+            "en": "Human Rights",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 5,
+            "en": "Legal Profession",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 6,
+            "en": "International Law",
+            "hi": null,
+            "section": "Domain"
+          }
+        ],
+        "Physical Education": [
+          {
+            "number": 1,
+            "en": "Sociological Aspects",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 2,
+            "en": "Training Methods",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 3,
+            "en": "Sports Nutrition",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 4,
+            "en": "Biomechanics",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 5,
+            "en": "Psychology & Sports",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 6,
+            "en": "Yoga",
+            "hi": null,
+            "section": "Domain"
+          },
+          {
+            "number": 7,
+            "en": "Sports Injuries",
+            "hi": null,
+            "section": "Domain"
           }
         ]
       }
@@ -13744,6 +13894,362 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 4,
+            "en": "Defence Exercises, New Military Equipment/Missiles (DRDO/ISRO updates), and Awards",
+            "hi": null,
+            "section": "Current Events"
+          }
+        ],
+        "General Knowledge": [
+          {
+            "number": 1,
+            "en": "Physical Properties & States of Matter, Mass, Weight, Volume, Density, Specific Gravity",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 2,
+            "en": "Principle of Archimedes, Pressure Barometer",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 3,
+            "en": "Motion of Objects, Velocity and Acceleration, Newton’s Laws of Motion, Force and Momentum, Parallelogram of Forces",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 4,
+            "en": "Stability and Equilibrium of Bodies, Gravitation",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 5,
+            "en": "Elementary ideas of Work, Power and Energy",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 6,
+            "en": "Effects of Heat, Measurement of Temperature and Heat, Change of State and Latent Heat, Modes of Transference of Heat",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 7,
+            "en": "Sound Waves and their properties, Simple musical instruments",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 8,
+            "en": "Rectilinear propagation of Light, Reflection and Refraction, Spherical Mirrors and Lenses, Human Eye",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 9,
+            "en": "Natural and Artificial Magnets, Properties of a Magnet, Earth as a Magnet",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 10,
+            "en": "Static and Current Electricity, Conductors & Non-conductors, Ohm’s Law, Simple Electrical Circuits, Heating, Lighting & Magnetic effects of Current",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 11,
+            "en": "Measurement of Electrical Power, Primary and Secondary Cells, Use of X-Rays",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 12,
+            "en": "General Principles in the working of: Simple Pendulum, Simple Pulleys, Siphon, Levers, Balloon, Pumps, Hydrometer, Pressure Cooker, Thermos Flask, Gramophone, Telegraphs, Telephone, Periscope, Telescope, Microscope, Mariner’s Compass, Lightning Conductors, Safety Fuses",
+            "hi": null,
+            "section": "Physics"
+          },
+          {
+            "number": 13,
+            "en": "Physical and Chemical Changes",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 14,
+            "en": "Elements, Mixtures and Compounds, Symbols, Formulae & Simple Chemical Equations",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 15,
+            "en": "Law of Chemical Combination",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 16,
+            "en": "Properties of Air and Water",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 17,
+            "en": "Preparation and Properties of Hydrogen, Oxygen, Nitrogen and Carbon dioxide",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 18,
+            "en": "Oxidation and Reduction",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 19,
+            "en": "Acids, Bases and Salts",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 20,
+            "en": "Carbon — different forms",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 21,
+            "en": "Fertilizers — Natural and Artificial",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 22,
+            "en": "Material used in the preparation of substances like Soap, Glass, Ink, Paper, Cement, Paints, Safety Matches, and Gun-Powder",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 23,
+            "en": "Elementary ideas about the Structure of Atom, Atomic Equivalent and Molecular Weights, Valency",
+            "hi": null,
+            "section": "Chemistry"
+          },
+          {
+            "number": 24,
+            "en": "Difference between the Living and Non-Living",
+            "hi": null,
+            "section": "General Science"
+          },
+          {
+            "number": 25,
+            "en": "Basis of Life — Cells, Protoplasms and Tissues",
+            "hi": null,
+            "section": "General Science"
+          },
+          {
+            "number": 26,
+            "en": "Growth and Reproduction in Plants and Animals",
+            "hi": null,
+            "section": "General Science"
+          },
+          {
+            "number": 27,
+            "en": "Elementary knowledge of Human Body and its important organs",
+            "hi": null,
+            "section": "General Science"
+          },
+          {
+            "number": 28,
+            "en": "Common Epidemics, their causes and prevention",
+            "hi": null,
+            "section": "General Science"
+          },
+          {
+            "number": 29,
+            "en": "Food — Source of Energy for man, Constituents of Food, Balanced Diet",
+            "hi": null,
+            "section": "General Science"
+          },
+          {
+            "number": 30,
+            "en": "The Solar System — Meteors and Comets, Eclipses",
+            "hi": null,
+            "section": "General Science"
+          },
+          {
+            "number": 31,
+            "en": "Achievements of Eminent Scientists",
+            "hi": null,
+            "section": "General Science"
+          },
+          {
+            "number": 32,
+            "en": "A broad survey of Indian History, with emphasis on Culture and Civilisation",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 33,
+            "en": "Freedom Movement in India",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 34,
+            "en": "Elementary study of Indian Constitution and Administration",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 35,
+            "en": "Elementary knowledge of Five Year Plans of India",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 36,
+            "en": "Panchayati Raj, Co-operatives and Community Development",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 37,
+            "en": "Bhoodan, Sarvodaya, National Integration and Welfare State",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 38,
+            "en": "Basic Teachings of Mahatma Gandhi",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 39,
+            "en": "Forces shaping the modern world: Renaissance, Exploration and Discovery",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 40,
+            "en": "War of American Independence, French Revolution, Industrial Revolution, Russian Revolution",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 41,
+            "en": "Impact of Science and Technology on Society",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 42,
+            "en": "Concept of One World, United Nations (UN), Panchsheel, Democracy, Socialism and Communism",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 43,
+            "en": "Role of India in the present world",
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          },
+          {
+            "number": 44,
+            "en": "The Earth, its shape and size",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 45,
+            "en": "Latitudes and Longitudes, Concept of Time, International Date Line",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 46,
+            "en": "Movements of Earth and their effects",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 47,
+            "en": "Origin of Earth, Rocks and their classification",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 48,
+            "en": "Weathering — Mechanical and Chemical, Earthquakes and Volcanoes",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 49,
+            "en": "Ocean Currents and Tides",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 50,
+            "en": "Atmosphere and its composition, Temperature and Atmospheric Pressure",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 51,
+            "en": "Planetary Winds, Cyclones and Anti-cyclones, Humidity, Condensation and Precipitation",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 52,
+            "en": "Types of Climate, Major Natural Regions of the World",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 53,
+            "en": "Regional Geography of India — Climate, Natural Vegetation, Mineral & Power resources, Location & distribution of Agricultural and Industrial activities",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 54,
+            "en": "Important Sea Ports and main Sea, Land and Air Routes of India",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 55,
+            "en": "Main items of Imports and Exports of India",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 56,
+            "en": "Knowledge of Important events that have happened in India in recent years",
+            "hi": null,
+            "section": "Current Events"
+          },
+          {
+            "number": 57,
+            "en": "Current important world events",
+            "hi": null,
+            "section": "Current Events"
+          },
+          {
+            "number": 58,
+            "en": "Prominent personalities — both Indian and International",
+            "hi": null,
+            "section": "Current Events"
+          },
+          {
+            "number": 59,
             "en": "Defence Exercises, New Military Equipment/Missiles (DRDO/ISRO updates), and Awards",
             "hi": null,
             "section": "Current Events"
