@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from "react";
-import html2pdf from "html2pdf.js";
 import { BOARDS, CLASSES, UPLOAD_COURSES, MEDIUMS, getSubjectsForCourse, getMaterialTypesFor } from "./courseCatalog";
 
 const themes = [
@@ -47,7 +46,38 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
  const saveTheme=()=>{const name=themeName.trim()||theme.name;setSaved(prev=>[...prev.filter(x=>x.name!==name),{name,index:themeIndex}]);setThemeName("");setNotice(name+" Design सेव हो गया।");};
  const selection={category,board,course:effective,className,subject,chapter,medium,materialType,title:title||chapter||materialType};
  const documentHtml=()=>`<!doctype html><html lang="${medium==="Hindi"?"hi":"en"}"><meta charset="utf-8"><title>${esc(title||chapter)}</title><style>@page{size:A4;margin:17mm}*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#20283a;line-height:1.75}.cover{min-height:250mm;border:3px solid ${theme.accent};padding:22mm;display:flex;flex-direction:column;justify-content:space-between}.brand{font-size:22px;letter-spacing:4px;color:${theme.ink};font-weight:900}h1,h2{color:${theme.ink}}.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meta div{background:${theme.soft};padding:12px;border-left:4px solid ${theme.accent}}.topic{margin:24px 0;break-inside:avoid}.topic h2{border-bottom:2px solid ${theme.accent};padding-bottom:8px}.topic p{white-space:pre-wrap}.footer{border-top:1px solid #ddd;padding-top:10px;color:#777;font-size:11px}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style><body><div class="cover"><div><div class="brand">STUDY HUB</div><p>${esc(materialType)}</p><h1>${esc(title||chapter||"Study Material")}</h1><p>${esc(subject)} • ${esc(chapter)}</p></div><div class="meta"><div>BOARD / COURSE<br><b>${esc(category==="School"?board:effective)}</b></div><div>CLASS<br><b>${esc(className)}</b></div><div>SUBJECT<br><b>${esc(subject)}</b></div><div>MEDIUM<br><b>${esc(medium)}</b></div></div><div class="footer">LEARN • GROW • SUCCEED</div></div>${sections.map((s,i)=>'<section class="topic"><small>STUDY HUB • TOPIC '+(i+1)+'</small><h2>'+esc(s.heading)+'</h2><p>'+esc(s.body)+'</p></section>').join("")}<div class="footer">STUDY HUB</div><script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`;
- const createPdfFile=async()=>{if(!subject||!chapter||!materialType)throw new Error("पहले Subject, Chapter और Material Type चुनें।");const wrapper=document.createElement("div");const parsed=new DOMParser().parseFromString(documentHtml(),"text/html");parsed.querySelectorAll("script").forEach(node=>node.remove());wrapper.innerHTML=parsed.body.innerHTML;wrapper.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:white;";document.body.appendChild(wrapper);try{const blob=await html2pdf().set({margin:0,filename:(title||chapter||"study-material")+".pdf",image:{type:"jpeg",quality:0.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}}).from(wrapper).outputPdf("blob");return new File([blob],(title||chapter||"study-material").replace(/[^a-z0-9-_]/gi,"_")+".pdf",{type:"application/pdf"});}finally{wrapper.remove();}};
+ const createPdfFile=async()=>{
+  if(!subject||!chapter||!materialType)throw new Error("पहले Subject, Chapter और Material Type चुनें।");
+  const pageW=794,pageH=1123,margin=58,lineGap=27,pages=[];
+  let canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  canvas.width=pageW;canvas.height=pageH;
+  let y=margin;
+  const newPage=()=>{if(canvas&&y>margin)pages.push(canvas.toDataURL("image/jpeg",0.94));canvas=document.createElement("canvas");canvas.width=pageW;canvas.height=pageH;ctx=canvas.getContext("2d");canvas.width=pageW;canvas.height=pageH;ctx.fillStyle="#ffffff";ctx.fillRect(0,0,pageW,pageH);ctx.strokeStyle=theme.accent;ctx.lineWidth=7;ctx.strokeRect(22,22,pageW-44,pageH-44);y=margin;};
+  const ensure=(h)=>{if(y+h>pageH-margin)newPage();};
+  const writeWrapped=(text,font,color,indent=0)=>{ctx.font=font;ctx.fillStyle=color;const max=pageW-margin*2-indent;const words=String(text||"").split(/\s+/);let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>max&&line){ensure(lineGap);ctx.fillText(line,margin+indent,y);y+=lineGap;line=word;}else line=test;}if(line){ensure(lineGap);ctx.fillText(line,margin+indent,y);y+=lineGap;}};
+  newPage();ctx.fillStyle=theme.ink;ctx.font="bold 30px Arial";ctx.fillText("STUDY HUB",margin,y);y+=48;
+  writeWrapped(title||chapter||"Study Material","bold 27px Arial",theme.ink);y+=8;
+  writeWrapped((category==="School"?board:effective)+"  •  "+className+"  •  "+medium,"bold 16px Arial","#6b7280");y+=12;
+  writeWrapped("Subject: "+subject+"  |  Chapter: "+chapter,"16px Arial","#374151");y+=20;
+  sections.forEach((section,index)=>{ensure(80);ctx.fillStyle=theme.accent;ctx.fillRect(margin,y-18,pageW-margin*2,3);y+=16;writeWrapped((index+1)+". "+section.heading,"bold 21px Arial",theme.ink);y+=7;writeWrapped(section.body,"17px Arial","#20283a",8);y+=24;});
+  if(code.trim()){const parsed=new DOMParser().parseFromString(code,"text/html");parsed.querySelectorAll("script,style").forEach(n=>n.remove());const codeText=parsed.body.textContent.trim();if(codeText){ensure(60);writeWrapped("Additional Creator Content","bold 21px Arial",theme.ink);y+=8;writeWrapped(codeText,"16px Arial","#20283a");}}
+  pages.push(canvas.toDataURL("image/jpeg",0.94));
+  const encoder=new TextEncoder(),chunks=[],offsets=[0];let total=0;
+  const add=(part)=>{const bytes=typeof part==="string"?encoder.encode(part):part;chunks.push(bytes);total+=bytes.length;};
+  add("%PDF-1.4\n%STUDYHUB\n");
+  const obj=(id,parts)=>{offsets[id]=total;add(id+" 0 obj\n");parts.forEach(add);add("\nendobj\n");};
+  const pageIds=pages.map((_,i)=>3+i*3);
+  obj(1,["<< /Type /Catalog /Pages 2 0 R >>"]);
+  obj(2,["<< /Type /Pages /Kids ["+pageIds.map(id=>id+" 0 R").join(" ")+"] /Count "+pages.length+" >>"]);
+  pages.forEach((data,i)=>{const pageId=pageIds[i],imgId=pageId+1,contentId=pageId+2;const raw=atob(data.split(",")[1]);const jpg=new Uint8Array(raw.length);for(let k=0;k<raw.length;k++)jpg[k]=raw.charCodeAt(k);
+   obj(pageId,["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im"+i+" "+imgId+" 0 R >> >> /Contents "+contentId+" 0 R >>"]);
+   obj(imgId,["<< /Type /XObject /Subtype /Image /Width "+pageW+" /Height "+pageH+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n",jpg,"\nendstream"]);
+   const stream="q\n595 0 0 842 0 0 cm\n/Im"+i+" Do\nQ";
+   obj(contentId,["<< /Length "+encoder.encode(stream).length+" >>\nstream\n",stream,"\nendstream"]);
+  });
+  const xref=total;add("xref\n0 "+(offsets.length)+"\n0000000000 65535 f \n");for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,"0")+" 00000 n \n");add("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+  const blob=new Blob(chunks,{type:"application/pdf"});return new File([blob],(title||chapter||"study-material").replace(/[^a-z0-9-_]/gi,"_")+".pdf",{type:"application/pdf"});
+ };
  const download=async()=>{setPdfBusy(true);try{const file=await createPdfFile();const url=URL.createObjectURL(file);const link=document.createElement("a");link.href=url;link.download=file.name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);setNotice("PDF मोबाइल में डाउनलोड शुरू हो गया।");}catch(error){setNotice(error.message||"PDF तैयार नहीं हो सकी।");}finally{setPdfBusy(false);}};
  const saveDraft=()=>{const name=draftName.trim()||title.trim()||chapter.trim()||"Untitled Draft";const draft={id:Date.now(),name,selection:{category,board,course,className,medium,subject,chapter,materialType,title},sections,themeIndex,code,updatedAt:new Date().toISOString()};setDrafts(prev=>[draft,...prev.filter(x=>x.name!==name)].slice(0,30));setNotice("Draft सुरक्षित हो गया।");};
  const loadDraft=d=>{const s=d.selection||{};setCategory(s.category||"School");setBoard(s.board||BOARDS[0]);setCourse(s.course||"JEE Main");setClassName(s.className||"Class 10");setMedium(s.medium||"Hindi");setSubject(s.subject||"");setChapter(s.chapter||"");setMaterialType(s.materialType||"");setTitle(s.title||"");setSections(d.sections||starter);setThemeIndex(d.themeIndex||0);setCode(d.code||"");setTab("content");setNotice(d.name+" Draft खुल गया।");};
