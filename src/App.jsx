@@ -2526,9 +2526,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
               <div className="student-welcome student-welcome-premium">
                 <span className="student-welcome-kicker">✦ STUDY HUB • STUDENT EXCELLENCE PORTAL ✦</span>
+                <div className="student-welcome-heading-row">
                 <h2>
                   WELCOME, FUTURE ACHIEVER, <strong>{profile.full_name || t("student")}</strong> ✨
                 </h2>
+                  <StudentNotificationCenter profile={profile} language={language} />
+                </div>
                 <p>
                   {language === "hi"
                     ? "आपकी सफलता की नई उड़ान यहीं से शुरू होती है। आज सीखें, आगे बढ़ें और अपने लक्ष्य हासिल करें।"
@@ -2538,8 +2541,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
 
               <WebPushPrompt profile={profile} language={language} />
-              <StudentNotificationCenter profile={profile} language={language} />
-
               {studentStep !== "section" && (
                 <button
                   className="primary-btn"
