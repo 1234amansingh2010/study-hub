@@ -1706,7 +1706,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <select
                         className="auth-input"
                         value={selectedBoard}
-                        onChange={e => { setSelectedBoard(e.target.value); setSelectedChapter(""); }}
+                        onChange={e => { setSelectedBoard(e.target.value); setSubject(""); setSelectedChapter(""); setMaterialType(getMaterialTypesFor("School", "")[0]); }}
                       >
                         <option>UP Board</option>
                         <option>Bihar Board</option>
@@ -1717,7 +1717,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <select
                         className="auth-input"
                         value={selectedClass}
-                        onChange={e => { setSelectedClass(e.target.value); setSelectedChapter(""); }}
+                        onChange={e => { setSelectedClass(e.target.value); setSubject(""); setSelectedChapter(""); setMaterialType(getMaterialTypesFor("School", "")[0]); }}
                       >
                         {classes.map(x => (
                           <option key={x}>{x}</option>
@@ -1745,6 +1745,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     </>
                   )}
 
+                  <label>Medium / भाषा *</label>
+                  <select
+                    className="auth-input"
+                    value={selectedMedium}
+                    onChange={e => { setSelectedMedium(e.target.value); setSelectedChapter(""); }}
+                    required
+                  >
+                    {mediums.map(x => (
+                      <option key={x} value={x}>{x}</option>
+                    ))}
+                  </select>
+
                   <label>{t("subject")} *</label>
                   <select
                     className="auth-input"
@@ -1767,19 +1779,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     })}
                     {uploadChapterSuggestions.filter(value => !uploadChapterEntries.some(ch => (ch.en || ch.hi) === value)).map((value, index) => <option key={value} value={value}>{uploadChapterEntries.length + index + 1}. {value}</option>)}
                   </select>
-                  <small>पहले चुने गए Subject के अध्याय ही दिखेंगे।
-
-                  <label>Medium / भाषा *</label>
-                  <select
-                    className="auth-input"
-                    value={selectedMedium}
-                    onChange={e => { setSelectedMedium(e.target.value); setSelectedChapter(""); }}
-                    required
-                  >
-                    {mediums.map(x => (
-                      <option key={x} value={x}>{x}</option>
-                    ))}
-                  </select>
+                  <small>पहले चुने गए Subject के अध्याय ही दिखेंगे।</small>
 
                   <label>Material Type *</label>
                   <select
@@ -2440,6 +2440,15 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
               <WebPushPrompt profile={profile} language={language} />
               {studentStep !== "section" && (
+                <nav aria-label="Study navigation" style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:6,margin:"10px 0 16px",padding:"9px 10px",borderRadius:14,background:"rgba(214,166,60,.10)",border:"1px solid rgba(214,166,60,.35)"}}>
+                  <button type="button" onClick={() => { if (studentSection === "JEE Main" || studentSection === "JEE Advanced") setStudentSection("JEE"); setStudentStep("section"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fbbf24",fontWeight:800}}>{studentMedium === "Hindi" ? "कोर्स" : "Course"}: {studentSection}</button>
+                  {studentStep !== "jee-level" && <><span>›</span><button type="button" onClick={() => setStudentStep(["UP Board","Bihar Board","CBSE"].includes(studentSection) ? "class" : "subject")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{studentMedium === "Hindi" ? "कक्षा" : "Class"}: {studentClass}</button></>}
+                  {studentSubject && <><span>›</span><button type="button" onClick={() => setStudentStep("subject")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{getSubjectLabel(studentSubject,studentMedium)}</button></>}
+                  {studentChapter && studentChapter !== "__none__" && <><span>›</span><button type="button" onClick={() => setStudentStep("chapters")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff",maxWidth:180,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{studentChapter}</button></>}
+                  {studentMaterialType && <><span>›</span><button type="button" onClick={() => setStudentStep("materials")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{studentMaterialType}</button></>}
+                </nav>
+              )}
+              {studentStep !== "section" && (
                 <button
                   className="primary-btn"
                   type="button"
@@ -2645,6 +2654,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           onClick={() => {
                             setStudentMedium(m);
                             setStudentSubject("");
+                            setStudentChapter("");
                             setStudentMaterialType("");
                           }}
                         >
@@ -2687,7 +2697,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <div className="study-section-title"><span>📖 CHOOSE YOUR CHAPTER</span><h3>{studentMedium === "Hindi" ? "अध्याय चुनें" : "Choose a Chapter"}</h3><p>{studentMedium === "Hindi" ? "अध्याय संख्या और नाम के अनुसार चुनें।" : "Select a numbered chapter for this subject."}</p></div>
                   <div className="student-grid">
                     <button type="button" className="student-card student-subject-card" onClick={() => { setStudentChapter(""); setStudentStep("materials"); }}><span className="student-emoji">📚</span><b>{studentMedium === "Hindi" ? "सभी अध्याय" : "All Chapters"}</b><small>{studentMedium === "Hindi" ? "इस विषय की सभी सामग्री देखें" : "View all material for this subject"}</small></button>
-                    {availableStudentChapters.map(chapter => <button type="button" key={`${chapter.number}-${chapter.value}`} className="student-card student-subject-card" onClick={() => { setStudentChapter(chapter.value); setStudentStep("materials"); }}><span className="student-emoji">📘</span><b>{getChapterLabel(chapter, studentMedium)}</b><small>{studentMedium === "Hindi" ? "अध्याय-वार सामग्री" : "Chapter-wise materials"}</small></button>)}
+                    {availableStudentChapters.map(chapter => <button type="button" key={`${chapter.number}-${chapter.value}`} className="student-card student-subject-card" onClick={() => { setStudentChapter(chapter.value); setStudentMaterialType(""); setStudentStep("materials"); }}><span className="student-emoji">📘</span><b>{getChapterLabel(chapter, studentMedium)}</b><small>{studentMedium === "Hindi" ? "अध्याय-वार सामग्री" : "Chapter-wise materials"}</small></button>)}
                   </div>
                   {availableStudentChapters.length === 0 && <p className="empty">{studentMedium === "Hindi" ? "इस विषय की अध्याय सूची अभी उपलब्ध नहीं है।" : "The chapter list for this subject is not available yet."}</p>}
                 </>
