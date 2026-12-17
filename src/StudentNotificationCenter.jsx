@@ -101,9 +101,12 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
   if (profile?.role !== "student") return null;
   const unread = items.filter(x => !reads.has(x.id)).length;
 
-  return <section className="category-card sh-notice-center">
+  return <div className="sh-notice-anchor">
     <style>{`
-       .sh-notice-center{position:fixed!important;right:12px!important;bottom:78px!important;z-index:1000!important;width:min(360px,calc(100vw - 24px))!important;margin:0!important;padding:8px 10px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 12px 30px #02061755;overflow:hidden}
+       .sh-notice-anchor{position:relative;display:inline-flex;align-items:center;vertical-align:middle;z-index:30}
+      .sh-notice-trigger{position:relative;width:36px;height:36px;border:1px solid #d6a63c!important;border-radius:50%!important;background:linear-gradient(135deg,#172554,#0f172a)!important;color:#fff!important;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 12px #02061755;cursor:pointer}
+      .sh-notice-trigger-badge{position:absolute;right:-3px;top:-4px;width:17px;height:17px;border-radius:50%;background:#dc2626;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:1000;border:1px solid #fff;animation:shRedFlash .75s ease-in-out infinite alternate}
+      .sh-notice-center{position:absolute!important;right:0!important;top:calc(100% + 9px)!important;z-index:1000!important;width:min(340px,calc(100vw - 32px))!important;margin:0!important;padding:8px 10px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 12px 30px #02061755;overflow:hidden}
       .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;margin-bottom:0}
       .sh-notice-title{display:flex;align-items:center;gap:10px;min-width:0}
        .sh-notice-bell{width:29px;height:29px;flex:0 0 29px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);font-size:17px;box-shadow:0 5px 18px #f59e0b55}
@@ -123,9 +126,13 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       .sh-notice-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#dc2626;color:white;font-size:16px;font-weight:1000;box-shadow:0 0 0 0 #f87171;animation:shRedFlash .75s ease-in-out infinite alternate}
       .sh-notice-read{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#15803d;color:#fff;font-weight:900}
       @keyframes shRedFlash{from{transform:scale(.86);box-shadow:0 0 0 0 #f8717170,0 0 5px #f87171}to{transform:scale(1.12);box-shadow:0 0 0 7px #f8717100,0 0 18px #f87171}}
-      @media(max-width:480px){.sh-notice-center{right:8px!important;bottom:72px!important;width:min(340px,calc(100vw - 16px))!important}.sh-notice-title{gap:6px}.sh-notice-title h3{font-size:14px!important}.sh-notice-tools button{padding:6px!important;font-size:9px!important}.sh-notice-count{font-size:10px;padding:3px 6px}}
+      @media(max-width:480px){.sh-notice-center{right:-6px!important;top:calc(100% + 8px)!important;width:min(320px,calc(100vw - 24px))!important}.sh-notice-title{gap:6px}.sh-notice-title h3{font-size:14px!important}.sh-notice-tools button{padding:6px!important;font-size:9px!important}.sh-notice-count{font-size:10px;padding:3px 6px}}
       @media(prefers-reduced-motion:reduce){.sh-notice-check{animation:none}}
     `}</style>
+    <button type="button" className="sh-notice-trigger" onClick={() => setExpanded(value => !value)} aria-label={hi ? "सूचनाएँ खोलें" : "Open notifications"} aria-expanded={expanded}>
+      🔔{unread > 0 && <span className="sh-notice-trigger-badge">✓</span>}
+    </button>
+    {expanded && <section className="category-card sh-notice-center">
     <div className="sh-notice-head">
       <div className="sh-notice-title">
         <div className="sh-notice-bell">🔔</div>
@@ -166,5 +173,6 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
         </article>;
       })}
     </div>}
-  </section>;
+    </section>}
+  </div>;
 }
