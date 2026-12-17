@@ -488,7 +488,6 @@ footer small{font-size:9px}
 @keyframes splashTextEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes splashGlow{from{opacity:.72;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
 @keyframes splashLoading{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
-@media(prefers-reduced-motion:reduce){.golden-splash,.logo-piece,.assembled-logo,.golden-splash h1,.golden-splash p,.splash-loader,.golden-splash small{animation:none!important}.logo-piece{opacity:0}.assembled-logo{opacity:1}}
 /* ===== END STUDY HUB GOLDEN SPLASH ===== */
 
 
