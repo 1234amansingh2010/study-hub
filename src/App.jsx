@@ -14,7 +14,7 @@ import {
 import "./index.css";
 
 import { UPLOAD_COURSES as exams, CLASSES as classes, MEDIUMS as mediums, getSubjectsForCourse, getMaterialTypesFor, profileCourseForExam } from "./courseCatalog";
-import { getChapterEntries, getChapterLabel, getSubjectLabel, getSubjectsForBoard } from "./chapterCatalog";
+
 
 const sections = ["UP Board", "Bihar Board", "CBSE", "JEE", "NEET", "NDA", "CUET", "UPSC"];
 const boardClasses = classes.filter(value => value !== "12th Pass Out");
@@ -80,6 +80,19 @@ function isPasswordRecoveryUrl() {
 }
 
 export default function App() {
+  const [chapterCatalogModule, setChapterCatalogModule] = useState(null);
+  useEffect(() => {
+    let active = true;
+    import("./chapterCatalog").then(module => {
+      if (active) setChapterCatalogModule(module);
+    }).catch(error => console.error("Chapter catalog failed to load:", error));
+    return () => { active = false; };
+  }, []);
+  const getChapterEntries = (options) => chapterCatalogModule?.getChapterEntries(options) || [];
+  const getChapterLabel = (chapter, medium) => chapterCatalogModule?.getChapterLabel(chapter, medium) || `${chapter?.number || ""}. ${chapter?.en || chapter?.hi || ""}`;
+  const getSubjectLabel = (subject, medium) => chapterCatalogModule?.getSubjectLabel(subject, medium) || subject;
+  const getSubjectsForBoard = (boardName, classValue) => chapterCatalogModule?.getSubjectsForBoard(boardName, classValue) || getSubjectsForCourse("School", classValue);
+
   const [showSplash, setShowSplash] = useState(true);
   const [language, setLanguage] = useState(
     () => localStorage.getItem("studyhub-language") || "hi"
