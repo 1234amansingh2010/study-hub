@@ -16,10 +16,8 @@ import "./index.css";
 import { UPLOAD_COURSES as exams, CLASSES as classes, MEDIUMS as mediums, getSubjectsForCourse, getMaterialTypesFor, profileCourseForExam } from "./courseCatalog";
 import { getChapterEntries, getChapterLabel, getSubjectLabel, getSubjectsForBoard } from "./chapterCatalog";
 
-const sections = [
-  "UP Board", "Bihar Board", "CBSE", "Class 10 Special",
-  "Class 12 Special", "JEE", "NEET", "NDA", "CUET", "UPSC"
-];
+const sections = ["UP Board", "Bihar Board", "CBSE", "JEE", "NEET", "NDA", "CUET", "UPSC"];
+const boardClasses = classes.filter(value => value !== "12th Pass Out");
 
 const sectionVisuals = {
   "UP Board": ["📘", "gold", "UTTAR PRADESH BOARD"],
@@ -184,7 +182,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const uploadSubjects = category === "School" ? getSubjectsForBoard(selectedBoard, selectedClass) : getSubjectsForCourse(effectiveUploadCourse, selectedClass);
   const uploadClassOptions = category === "JEE" || category === "NEET"
     ? ["Class 11", "Class 12"]
-    : category === "CUET" ? ["Class 12"] : category === "NDA" || category === "UPSC" ? ["12th Pass Out"] : classes;
+    : category === "CUET" ? ["Class 12"] : category === "NDA" || category === "UPSC" ? ["12th Pass Out"] : boardClasses;
   const materialTypes = getMaterialTypesFor(effectiveUploadCourse, subject);
   const uploadChapterEntries = getChapterEntries({
     board: category === "School" ? selectedBoard : null,
@@ -1295,7 +1293,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
     if (m.medium && m.medium !== studentMedium) return false;
 
-    if (studentSubject && m.subject !== studentSubject && !(studentSection === "NEET" && studentSubject === "Biology" && ["Botany", "Zoology"].includes(m.subject))) return false;
+    const subjectValues = [studentSubject, getSubjectLabel(studentSubject, "Hindi"), getSubjectLabel(studentSubject, "English")];
+    if (studentSubject && !subjectValues.includes(m.subject) && !(studentSection === "NEET" && studentSubject === "Biology" && ["Botany", "Zoology"].includes(m.subject))) return false;
     return true;
   });
 
@@ -1307,7 +1306,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     className: studentClass,
     subject: studentSubject
   });
-  const catalogChapterValues = new Set(studentCatalogChapters.map(ch => ch.en || ch.hi));
+  const catalogChapterValues = new Set(studentCatalogChapters.flatMap(ch => [ch.en, ch.hi]).filter(Boolean));
+  const selectedChapterEntry = studentCatalogChapters.find(ch => [ch.en, ch.hi].includes(studentChapter));
+  const selectedChapterValues = new Set([studentChapter, selectedChapterEntry?.en, selectedChapterEntry?.hi].filter(Boolean));
   const availableStudentChapters = [
     ...studentCatalogChapters.map(ch => ({ ...ch, value: ch.en || ch.hi })),
     ...[...new Set(studentBaseMaterials.map(item => String(item.chapter || "").trim()).filter(Boolean))]
@@ -1317,7 +1318,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
   const studentMaterials = studentBaseMaterials.filter((m) => {
     if (studentChapter === "__none__" && String(m.chapter || "").trim()) return false;
-    if (studentChapter && studentChapter !== "__none__" && String(m.chapter || "").trim() !== studentChapter) return false;
+    if (studentChapter && studentChapter !== "__none__" && !selectedChapterValues.has(String(m.chapter || "").trim())) return false;
     if (studentMaterialType && (m.material_type || "Notes") !== studentMaterialType) return false;
     const searchText = [m.title || "", m.subject || "", m.chapter || "", m.description || ""].join(" ").toLowerCase();
     return searchText.includes(query.toLowerCase());
@@ -1719,7 +1720,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         value={selectedClass}
                         onChange={e => { setSelectedClass(e.target.value); setSubject(""); setSelectedChapter(""); setMaterialType(getMaterialTypesFor("School", "")[0]); }}
                       >
-                        {classes.map(x => (
+                        {boardClasses.map(x => (
                           <option key={x}>{x}</option>
                         ))}
                       </select>
@@ -2566,7 +2567,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <>
                   <h3>{t("selectClass")}</h3>
                   <div className="class-grid">
-                    {classes.map(c => (
+                    {boardClasses.map(c => (
                       <button
                         key={c}
                         className={
