@@ -145,7 +145,7 @@ export function getSubjectsForCourse(course, className) {
 }
 
 export function profileCourseForExam(exam) {
-  const key = String(exam || "").replace(/\\s+(Preparation)$/i, "").trim();
+  const key = String(exam || "").replace(" Preparation", "").trim();
   const labels = { JEE: "JEE Preparation", "JEE Main": "JEE Preparation", "JEE Advanced": "JEE Preparation", NEET: "NEET Preparation", NDA: "NDA Preparation", CUET: "CUET Preparation", UPSC: "UPSC" };
   return labels[key] || key;
 }
