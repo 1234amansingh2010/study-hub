@@ -1278,7 +1278,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     return (
       <div className="golden-splash">
         <div className="splash-glow" />
-        <img src="/icons/icon-512.png" alt="STUDY HUB Logo" />
+        <img src="/brand-logo.svg" alt="STUDY HUB Crown Logo" />
         <h1>STUDY <span>HUB</span></h1>
         <p>LEARN • GROW • SUCCEED</p>
         <div className="splash-loader"><span /></div>
