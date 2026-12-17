@@ -22,7 +22,7 @@ const classes = [
 
 const sections = [
   "UP Board", "Bihar Board", "CBSE", "Class 10 Special",
-  "Class 12 Special", "JEE", "JEE Main", "JEE Advanced", "NEET", "NDA", "CUET", "UPSC"
+  "Class 12 Special", "JEE", "NEET", "NDA", "CUET", "UPSC"
 ];
 
 const mediums = ["Hindi", "English"];
@@ -424,7 +424,7 @@ const [priceSaving, setPriceSaving] = useState(false);
           setMode("reset");
           setPassword("");
           setConfirmPassword("");
-          setMessage("नया Password बनाएँ।");
+          setMessage(t("createNewPassword"));
         }
 
         if (event === "SIGNED_OUT") {
@@ -589,15 +589,15 @@ const [priceSaving, setPriceSaving] = useState(false);
     try {
       if (portal === "student") {
         if (mode === "reset") {
-          if (password.length < 6) throw new Error("Password कम से कम 6 अक्षरों का होना चाहिए।");
-          if (password !== confirmPassword) throw new Error("दोनों Password एक जैसे नहीं हैं।");
+          if (password.length < 6) throw new Error("password_too_short");
+          if (password !== confirmPassword) throw new Error("passwords_no_match");
           const { data: currentUserData, error: currentUserError } = await supabase.auth.getUser();
-          if (currentUserError || !currentUserData?.user) throw new Error("Reset Link मान्य नहीं है या समाप्त हो चुका है। नया Reset Link लें।");
+          if (currentUserError || !currentUserData?.user) throw new Error("reset_link_invalid");
           const { data: studentProfile, error: studentProfileError } = await supabase
             .from("profiles").select("role").eq("id", currentUserData.user.id).maybeSingle();
           if (studentProfileError || studentProfile?.role !== "student") {
             await supabase.auth.signOut();
-            throw new Error("केवल Registered Student अपना Password Reset कर सकता है।");
+            throw new Error("student_account_required");
           }
           const { data: updatedUser, error } = await supabase.auth.updateUser({ password });
           if (error) throw error;
@@ -606,26 +606,26 @@ const [priceSaving, setPriceSaving] = useState(false);
           setConfirmPassword("");
           setMode("login");
           await loadProfile(updatedUser.user || currentUserData.user);
-          setMessage("Password सफलतापूर्वक बदल गया। आपका Student Panel खुल रहा है।");
+          setMessage(t("passwordUpdated"));
           return;
         }
 
         if (mode === "forgot") {
-          if (!email.trim()) throw new Error("पहले अपना Gmail भरें।");
+          if (!email.trim()) throw new Error("email_required");
           const { data, error } = await supabase.functions.invoke("student-password-reset", {
             body: { email: email.trim() }
           });
           if (error) throw error;
           if (data?.error) throw new Error(data.error);
-          setMessage(data?.message || "यदि यह Gmail Registered Student की है, तो Reset Link भेजने की प्रक्रिया शुरू हो गई है।");
+          setMessage(t("resetRequestSent"));
           return;
         }
 
-        if (!email.trim()) throw new Error("अपना Gmail भरें।");
+        if (!email.trim()) throw new Error("email_required");
         if (password.length < 6) throw new Error("Password कम से कम 6 अक्षरों का होना चाहिए।");
 
         if (mode === "register") {
-          if (!name.trim()) throw new Error("कृपया अपना नाम भरें।");
+          if (!name.trim()) throw new Error("name_required");
           if (password !== confirmPassword) throw new Error("दोनों Password एक जैसे नहीं हैं।");
           const { data, error } = await supabase.auth.signUp({
             email: email.trim(),
@@ -644,9 +644,9 @@ const [priceSaving, setPriceSaving] = useState(false);
             setMessage("यह Gmail पहले से Registered है। अब Login करें या Password याद नहीं है तो Forgot Password चुनें।");
           } else if (data.session) {
             await loadProfile(data.user);
-            setMessage("Registration सफल!");
+            setMessage(t("registrationSuccess"));
           } else {
-            setMessage("अगर यह नया अकाउंट है, तो Verification Email भेजने की प्रक्रिया शुरू हुई है—Inbox और Spam जाँचें। अगर यह Gmail पहले से Registered है, तो Login करें या Forgot Password चुनें।");
+            setMessage(t("verificationSent"));
           }
         } else {
           const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
@@ -657,7 +657,7 @@ const [priceSaving, setPriceSaving] = useState(false);
             throw new Error("Access Denied: यह Student Account नहीं है।");
           }
           await loadProfile(data.user);
-          setMessage("Login सफल!");
+          setMessage(t("loginSuccess"));
         }
       } else {
         if (mode !== "login") throw new Error("केवल Student Registration और Password Reset कर सकता है।");
@@ -672,7 +672,19 @@ const [priceSaving, setPriceSaving] = useState(false);
         setMessage("Login सफल!");
       }
     } catch (err) {
-      setMessage(err.message || "कुछ समस्या हुई।");
+      const reason = String(err?.message || "").toLowerCase();
+      let notice = "authError";
+      if (reason === "password_too_short") notice = "passwordTooShort";
+      else if (reason === "passwords_no_match") notice = "passwordsNoMatch";
+      else if (reason === "reset_link_invalid" || reason.includes("invalid or has expired")) notice = "resetLinkInvalid";
+      else if (reason === "student_account_required") notice = "studentAccountRequired";
+      else if (reason === "email_required") notice = "emailRequired";
+      else if (reason === "name_required") notice = "nameRequired";
+      else if (reason.includes("already registered") || reason.includes("user already exists")) notice = "accountExists";
+      else if (reason.includes("invalid login credentials") || reason.includes("invalid email or password")) notice = "invalidCredentials";
+      else if (reason.includes("email not confirmed")) notice = "emailNotVerified";
+      else if (reason.includes("rate limit")) notice = "tryAgainLater";
+      setMessage(t(notice));
     } finally {
       setLoading(false);
     }
@@ -1464,8 +1476,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <option>Class 10</option>
                     <option>Class 11</option>
                     <option>Class 12</option>
+                    <option>12th Pass Out</option>
                   </select>
-                  <select className="auth-input" value={studentCourseFilter}
+                  <select className="auth-input" value={studentCourseFilter>
                     onChange={e => { setStudentCourseFilter(e.target.value); setShowRegisteredStudents(true); }}>
                     <option value="All">All Courses</option>
                     <option>Class 9–10 Foundation</option>
@@ -1474,6 +1487,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <option>NEET Preparation</option>
                     <option>NDA Preparation</option>
                     <option>CUET Preparation</option>
+                    <option>UPSC</option>
                   </select>
                 </div>
               </div>
@@ -2384,13 +2398,15 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   className="primary-btn"
                   type="button"
                   onClick={() => {
-                    if (studentStep === "class") setStudentStep("section");
+                    if (studentStep === "class" || studentStep === "jee-level") setStudentStep("section");
                     else if (studentStep === "subject") {
+                      const fromJee = studentSection === "JEE Main" || studentSection === "JEE Advanced";
                       setStudentStep(
                         studentSection === "UP Board" || studentSection === "Bihar Board" || studentSection === "CBSE"
                           ? "class"
-                          : "section"
+                          : fromJee ? "jee-level" : "section"
                       );
+                      if (fromJee) setStudentSection("JEE");
                     } else if (studentStep === "materials") setStudentStep("subject");
                     else if (studentStep === "pdfs") setStudentStep("materials");
                   }}
@@ -2420,7 +2436,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       setStudentStep(
                         item === "UP Board" || item === "Bihar Board" || item === "CBSE"
                           ? "class"
-                          : "subject"
+                          : item === "JEE"
+                            ? "jee-level"
+                            : "subject"
                       );
                     }}
                   >
@@ -2434,6 +2452,37 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 ))}
               </div>
               </>
+              )}
+
+              {studentStep === "jee-level" && studentSection === "JEE" && (
+                <>
+                  <h3>Choose Your JEE Preparation</h3>
+                  <div className="student-grid">
+                    {["JEE Main", "JEE Advanced"].map(level => (
+                      <button
+                        key={level}
+                        type="button"
+                        className="student-card student-course-card"
+                        onClick={() => {
+                          setStudentSection(level);
+                          setStudentSubject("");
+                          setStudentMaterialType("");
+                          setQuery("");
+                          setStudentStep("subject");
+                        }}
+                      >
+                        <span className="student-course-emoji" aria-hidden="true">
+                          {sectionVisuals[level]?.[0]}
+                        </span>
+                        <b>{level}</b>
+                        <small className="student-course-caption">
+                          {level === "JEE Main" ? "MAIN EXAM PREPARATION" : "ADVANCED EXAM PREPARATION"}
+                        </small>
+                        <span className="student-course-cta">EXPLORE NOW <span aria-hidden="true">→</span></span>
+                      </button>
+                    ))}
+                  </div>
+                </>
               )}
 
               {studentStep === "class" &&
@@ -2734,7 +2783,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           )}
 
           {message && (
-            <p className="status-message">{message}</p>
+            <p className="status-message auth-status-message" role="status" aria-live="polite">{message}</p>
           )}
           </>)}
         </main>
@@ -2858,11 +2907,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   value={className}
                   onChange={e => setClassName(e.target.value)}
                 >
-                  <option>Class 9</option>
-                  <option>Class 10</option>
-                  <option>Class 11</option>
-                  <option>Class 12</option>
-                  <option>12th Pass Out</option>
+                  {classes.map(option => <option key={option}>{option}</option>)}
                 </select>
 
                 <label>Course / कोर्स</label>
