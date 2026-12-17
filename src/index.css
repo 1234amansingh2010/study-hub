@@ -1643,3 +1643,50 @@ footer small{font-size:9px}
 .light .student-class-btn.active{background:linear-gradient(110deg,#7c3aed,#2563eb 58%,#0e7490)!important;color:white!important}
 @media(max-width:600px){.student-subject-card{min-height:132px;padding:14px 12px!important}.student-subject-card b{font-size:13px}.student-subject-card .student-subject-emoji{width:39px;height:39px;font-size:22px}.student-class-btn{min-height:50px;font-size:12px}}
 /* ===== END PREMIUM STUDENT SUBJECT & CLASS SELECTORS ===== */
+
+
+/* Premium golden brand mark and compact password visibility controls */
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #100d18;
+  border: 1px solid #e7bd53;
+  box-shadow: 0 0 14px #e7bd5350, inset 0 0 8px #e7bd5320;
+}
+.brand-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.password-field {
+  position: relative;
+  width: 100%;
+}
+.password-field .auth-input {
+  padding-right: 66px;
+  margin-bottom: 17px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  margin-top: -4px;
+  padding: 5px 8px;
+  border: 1px solid #d9b64f88;
+  border-radius: 7px;
+  background: #d9b64f14;
+  color: #f4d77d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.password-toggle:focus-visible {
+  outline: 2px solid #f4d77d;
+  outline-offset: 2px;
+}
