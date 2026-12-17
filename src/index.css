@@ -1717,3 +1717,24 @@ footer small{font-size:9px}
 .student-unblock-btn{border:1px solid #4ade80;background:linear-gradient(110deg,#14532d,#15803d);color:#f0fdf4}
 .student-delete-btn{border:1px solid #f87171;background:linear-gradient(110deg,#7f1d1d,#b91c1c);color:#fff1f2}
 @media(max-width:480px){.student-account-actions{display:grid;grid-template-columns:1fr 1fr}.student-account-actions button{padding:8px 7px;font-size:11px}}
+
+
+/* Dedicated student password recovery screen */
+.reset-password-page{
+  width:min(100% - 28px,560px);
+  margin:clamp(30px,7vh,76px) auto 64px;
+  padding:clamp(22px,5vw,38px);
+  border:1px solid rgba(217,182,79,.42);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(30,25,13,.98),rgba(12,16,25,.98));
+  box-shadow:0 22px 70px rgba(0,0,0,.38),0 0 32px rgba(217,182,79,.09);
+}
+.reset-page-heading{text-align:center;margin:0 auto 22px}
+.reset-page-heading span{display:inline-block;color:#f4d77d;font-size:11px;font-weight:900;letter-spacing:.16em}
+.reset-page-heading p{margin:9px 0 0;color:#d6d3c8;font-size:14px;font-weight:700}
+.reset-password-page h2{text-align:center;color:#ffe39a;margin:0 0 10px}
+.reset-page-description{text-align:center;color:#c7c2b4;font-size:13px;line-height:1.7;margin:0 auto 24px;max-width:420px}
+.reset-password-page .category-card{margin-top:0}
+@media(max-width:480px){
+  .reset-password-page{width:calc(100% - 24px);margin:26px auto 42px;padding:22px 17px;border-radius:18px}
+}
