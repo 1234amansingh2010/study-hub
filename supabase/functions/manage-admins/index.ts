@@ -103,6 +103,69 @@ Deno.serve(async (req) => {
       return json({ success: true, admins: results });
     }
 
+    // CHANGE A REGISTERED STUDENT/ADMIN ROLE. Owner only (checked above).
+    if (body.action === "set_role") {
+      const { id, role } = body;
+      if (typeof id !== "string" || !id.trim() || !["student", "admin"].includes(role)) {
+        return json({ error: "Valid user ID and role are required" }, 400);
+      }
+
+      const { data: target, error: targetError } = await supabase
+        .from("profiles")
+        .select("id, role")
+        .eq("id", id)
+        .single();
+
+      if (targetError || !target || !["student", "admin"].includes(target.role)) {
+        return json({ error: "Student/Admin account not found" }, 404);
+      }
+      if (target.role === role) {
+        return json({ success: true, message: role === "admin" ? "यह account पहले से Admin है।" : "यह account पहले से Student है।" });
+      }
+
+      const { data: updated, error: updateError } = await supabase
+        .from("profiles")
+        .update({ role })
+        .eq("id", id)
+        .eq("role", target.role)
+        .select("id, role")
+        .single();
+
+      if (updateError || !updated || updated.role !== role) {
+        return json({ error: updateError?.message || "Role update could not be verified" }, 400);
+      }
+
+      if (role === "admin") {
+        const { error: permissionError } = await supabase
+          .from("admin_permissions")
+          .upsert({
+            admin_id: id,
+            can_upload: true,
+            can_delete: true,
+            can_view_premium: false,
+            updated_at: new Date().toISOString(),
+          });
+        if (permissionError) {
+          await supabase.from("profiles").update({ role: "student" }).eq("id", id);
+          return json({ error: "Admin permissions could not be initialized: " + permissionError.message }, 400);
+        }
+      } else {
+        const { error: permissionError } = await supabase
+          .from("admin_permissions")
+          .delete()
+          .eq("admin_id", id);
+        if (permissionError) {
+          await supabase.from("profiles").update({ role: "admin" }).eq("id", id);
+          return json({ error: "Old Admin permissions could not be removed: " + permissionError.message }, 400);
+        }
+      }
+
+      return json({
+        success: true,
+        message: role === "admin" ? "Student successfully promoted to Admin" : "Admin successfully changed back to Student",
+      });
+    }
+
     // UPDATE ADMIN PERMISSIONS
     if (body.action === "update_permissions") {
       const { id, can_upload, can_delete, can_view_premium } = body;
