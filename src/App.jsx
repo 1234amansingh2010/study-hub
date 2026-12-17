@@ -1255,17 +1255,36 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   }
 
   async function toggleMaterialDownload(item) {
-    if (profile?.role !== "owner") return;
+    if (profile?.role !== "owner") {
+      setMessage("केवल Owner Download Permission बदल सकता है।");
+      return;
+    }
+    const nextEnabled = !Boolean(item.download_enabled);
     setDownloadSavingId(item.id);
     try {
-      const { error } = await supabase.from("materials")
-        .update({ download_enabled: !Boolean(item.download_enabled) })
-        .eq("id", item.id);
+      const { data, error } = await supabase
+        .from("materials")
+        .update({ download_enabled: nextEnabled })
+        .eq("id", item.id)
+        .select("id,download_enabled")
+        .single();
+
       if (error) throw error;
-      await refreshMaterials();
-      setMessage(!item.download_enabled ? "Download ON कर दिया गया।" : "Download OFF कर दिया गया।");
+      if (!data || data.download_enabled !== nextEnabled) {
+        throw new Error("Database में Download Permission Update नहीं हुई। कृपया Owner Login और Permission जाँचें।");
+      }
+
+      setMaterials(current => current.map(material =>
+        material.id === item.id
+          ? { ...material, download_enabled: data.download_enabled }
+          : material
+      ));
+      setMessage(data.download_enabled
+        ? "Download ON कर दिया गया।"
+        : "Download OFF कर दिया गया।");
     } catch (error) {
       setMessage(error.message || "Download setting update नहीं हुई।");
+      await refreshMaterials();
     } finally {
       setDownloadSavingId("");
     }
