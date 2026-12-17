@@ -14,7 +14,7 @@ import {
 import "./index.css";
 
 import { UPLOAD_COURSES as exams, CLASSES as classes, MEDIUMS as mediums, getSubjectsForCourse, getMaterialTypesFor, profileCourseForExam } from "./courseCatalog";
-import { getChapterEntries, getChapterLabel, getSubjectLabel } from "./chapterCatalog";
+import { getChapterEntries, getChapterLabel, getSubjectLabel, getSubjectsForBoard } from "./chapterCatalog";
 
 const sections = [
   "UP Board", "Bihar Board", "CBSE", "Class 10 Special",
@@ -181,7 +181,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const [uploading, setUploading] = useState(false);
 
   const effectiveUploadCourse = category === "JEE" ? jeeLevel : category;
-  const uploadSubjects = getSubjectsForCourse(effectiveUploadCourse, selectedClass);
+  const uploadSubjects = category === "School" ? getSubjectsForBoard(selectedBoard, selectedClass) : getSubjectsForCourse(effectiveUploadCourse, selectedClass);
   const uploadClassOptions = category === "JEE" || category === "NEET"
     ? ["Class 11", "Class 12"]
     : category === "CUET" ? ["Class 12"] : category === "NDA" || category === "UPSC" ? ["12th Pass Out"] : classes;
@@ -2610,7 +2610,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
                   <h3>Subject / विषय चुनें</h3>
                   <div className="student-grid">
-                    {getSubjectsForCourse("School", studentClass).map(sub => (
+                    {getSubjectsForBoard(studentSection, studentClass).map(sub => (
                       <button
                         key={sub}
                         className={studentSubject === sub ? "student-card student-subject-card selected" : "student-card student-subject-card"}
