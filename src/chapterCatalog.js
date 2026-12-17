@@ -3404,6 +3404,234 @@ export const CHAPTER_CATALOG = {
             "hi": "जैव-विविधता एवं संरक्षण।",
             "section": "भौतिक भूगोल के मूल सिद्धांत"
           }
+        ],
+        "Geography": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "भूगोल एक विषय के रूप में",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "पृथ्वी की उत्पत्ति एवं विकास",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "पृथ्वी की आंतरिक संरचना",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "महासागरों और महाद्वीपों का वितरण",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "भू-आकृतिक प्रक्रियाएँ",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "भू-आकृतियाँ तथा उनका विकास",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "वायुमंडल का संघटन तथा संरचना",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "सौर विकिरण",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "ऊष्मा संतुलन एवं तापमान",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "वायुमंडलीय परिसंचरण तथा मौसम प्रणालियाँ",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "वायुमंडल में जल",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "विश्व की जलवायु एवं जलवायु परिवर्तन",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "महासागरीय जल",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "महासागरीय जल संचलन",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "जैव-विविधता एवं संरक्षण।",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          }
+        ],
+        "Civics": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "राजनीतिक सिद्धांत: एक परिचय",
+            "section": "राजनीतिक सिद्धांत"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "स्वतंत्रता",
+            "section": "राजनीतिक सिद्धांत"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "समानता",
+            "section": "राजनीतिक सिद्धांत"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "सामाजिक न्याय",
+            "section": "राजनीतिक सिद्धांत"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "अधिकार",
+            "section": "राजनीतिक सिद्धांत"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "नागरिकता",
+            "section": "राजनीतिक सिद्धांत"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "राष्ट्रवाद",
+            "section": "राजनीतिक सिद्धांत"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "धर्मनिरपेक्षता।",
+            "section": "राजनीतिक सिद्धांत"
+          }
+        ],
+        "Economics": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "स्वतंत्रता की पूर्व संध्या पर भारतीय अर्थव्यवस्था",
+            "section": "भारतीय अर्थव्यवस्था का विकास"
+          },
+          {
+            "number": 2,
+            "en": "1950-1990",
+            "hi": "भारतीय अर्थव्यवस्था",
+            "section": "भारतीय अर्थव्यवस्था का विकास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "उदारीकरण निजीकरण और वैश्वीकरण",
+            "section": "भारतीय अर्थव्यवस्था का विकास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "मानव पूँजी निर्माण",
+            "section": "भारतीय अर्थव्यवस्था का विकास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "ग्रामीण विकास",
+            "section": "भारतीय अर्थव्यवस्था का विकास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "रोजगार",
+            "section": "भारतीय अर्थव्यवस्था का विकास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "पर्यावरण और धारणीय विकास",
+            "section": "भारतीय अर्थव्यवस्था का विकास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "भारत और उसके पड़ोसी देशों के तुलनात्मक विकास अनुभव।",
+            "section": "भारतीय अर्थव्यवस्था का विकास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "आंकड़ों का संग्रह",
+            "section": "सांख्यिकी"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "आंकड़ों का संगठन",
+            "section": "सांख्यिकी"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "आंकड़ों का प्रस्तुतीकरण",
+            "section": "सांख्यिकी"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "केन्द्रीय प्रवृत्ति की माप",
+            "section": "सांख्यिकी"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "सहसंबंध",
+            "section": "सांख्यिकी"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "सूचकांक।",
+            "section": "सांख्यिकी"
+          }
         ]
       },
       "Class 12": {
@@ -4119,6 +4347,210 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 11,
+            "en": null,
+            "hi": "खुली अर्थव्यवस्था: समष्टि अर्थशास्त्र।",
+            "section": "समष्टि अर्थशास्त्र"
+          }
+        ],
+        "Geography": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "मानव भूगोल: प्रकृति एवं विषय क्षेत्र",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "विश्व जनसंख्या",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "मानव विकास",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "प्राथमिक क्रियाएँ",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "द्वितीयक क्रियाएँ",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "तृतीयक और चतुर्थ क्रियाकलाप",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "परिवहन एवं संचार",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "अंतर्राष्ट्रीय व्यापार।",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          }
+        ],
+        "Civics": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "दो ध्रुवीयता का अंत",
+            "section": "समकालीन विश्व राजनीति"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "सत्ता के समकालीन केंद्र",
+            "section": "समकालीन विश्व राजनीति"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "समकालीन दक्षिण एशिया",
+            "section": "समकालीन विश्व राजनीति"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "अंतर्राष्ट्रीय संगठन",
+            "section": "समकालीन विश्व राजनीति"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "समकालीन विश्व में सुरक्षा",
+            "section": "समकालीन विश्व राजनीति"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "पर्यावरण और प्राकृतिक संसाधन",
+            "section": "समकालीन विश्व राजनीति"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "वैश्वीकरण।",
+            "section": "समकालीन विश्व राजनीति"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "राष्ट्र निर्माण की चुनौतियाँ",
+            "section": "स्वतंत्र भारत में राजनीति"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "एक दल के प्रभुत्व का दौर",
+            "section": "स्वतंत्र भारत में राजनीति"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "नियोजित विकास की राजनीति",
+            "section": "स्वतंत्र भारत में राजनीति"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "भारत के विदेश संबंध",
+            "section": "स्वतंत्र भारत में राजनीति"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "कांग्रेस प्रणाली: चुनौतियाँ और पुनर्स्थापना",
+            "section": "स्वतंत्र भारत में राजनीति"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "लोकतांत्रिक व्यवस्था का संकट",
+            "section": "स्वतंत्र भारत में राजनीति"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "क्षेत्रीय आकांक्षाएँ",
+            "section": "स्वतंत्र भारत में राजनीति"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "भारतीय राजनीति: नए बदलाव।",
+            "section": "स्वतंत्र भारत में राजनीति"
+          }
+        ],
+        "Economics": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "परिचय",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "उपभोक्ता के व्यवहार का सिद्धांत",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "उत्पादन तथा लागत",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "पूर्ण प्रतिस्पर्धा की स्थिति में फर्म का सिद्धांत",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "बाजार संतुलन।",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "राष्ट्रीय आय का लेखांकन",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "मुद्रा और बैंकिंग",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "आय और रोजगार के निर्धारण",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "सरकारी बजट एवं अर्थव्यवस्था",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 10,
             "en": null,
             "hi": "खुली अर्थव्यवस्था: समष्टि अर्थशास्त्र।",
             "section": "समष्टि अर्थशास्त्र"
@@ -8725,6 +9157,12 @@ export const CHAPTER_CATALOG = {
             "en": "Urban Livelihoods.",
             "hi": null,
             "section": "Civics"
+          },
+          {
+            "number": 30,
+            "en": "Our Country – India.",
+            "hi": null,
+            "section": "Geography"
           }
         ],
         "English": [
@@ -9171,6 +9609,12 @@ export const CHAPTER_CATALOG = {
             "en": "A Shirt in the Market.",
             "hi": null,
             "section": "Civics"
+          },
+          {
+            "number": 25,
+            "en": "Human Environment Interactions – The Tropical and the Subtropical Region",
+            "hi": null,
+            "section": "Geography"
           }
         ],
         "English": [
@@ -10059,6 +10503,12 @@ export const CHAPTER_CATALOG = {
             "en": "Food Security in India.",
             "hi": null,
             "section": "Economics"
+          },
+          {
+            "number": 21,
+            "en": "India – Size and Location",
+            "hi": null,
+            "section": "Geography"
           }
         ],
         "English": [
@@ -11274,6 +11724,362 @@ export const CHAPTER_CATALOG = {
             "en": "International Business.",
             "hi": null
           }
+        ],
+        "Political Science": [
+          {
+            "number": 1,
+            "en": "Constitution: Why and How?",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 2,
+            "en": "Rights in the Indian Constitution",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 3,
+            "en": "Election and Representation",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 4,
+            "en": "Executive",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 5,
+            "en": "Legislature",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 6,
+            "en": "Judiciary",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 7,
+            "en": "Federalism",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 8,
+            "en": "Local Governments",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 9,
+            "en": "Constitution as a Living Document",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 10,
+            "en": "The Philosophy of the Constitution.",
+            "hi": null,
+            "section": "Indian Constitution at Work"
+          },
+          {
+            "number": 11,
+            "en": "Political Theory: An Introduction",
+            "hi": null,
+            "section": "Political Theory"
+          },
+          {
+            "number": 12,
+            "en": "Freedom",
+            "hi": null,
+            "section": "Political Theory"
+          },
+          {
+            "number": 13,
+            "en": "Equality",
+            "hi": null,
+            "section": "Political Theory"
+          },
+          {
+            "number": 14,
+            "en": "Social Justice",
+            "hi": null,
+            "section": "Political Theory"
+          },
+          {
+            "number": 15,
+            "en": "Rights",
+            "hi": null,
+            "section": "Political Theory"
+          },
+          {
+            "number": 16,
+            "en": "Citizenship",
+            "hi": null,
+            "section": "Political Theory"
+          },
+          {
+            "number": 17,
+            "en": "Nationalism",
+            "hi": null,
+            "section": "Political Theory"
+          },
+          {
+            "number": 18,
+            "en": "Secularism.",
+            "hi": null,
+            "section": "Political Theory"
+          }
+        ],
+        "Geography": [
+          {
+            "number": 1,
+            "en": "Geography as a Discipline",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 2,
+            "en": "The Origin and Evolution of the Earth",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 3,
+            "en": "Interior of the Earth",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 4,
+            "en": "Distribution of Oceans and Continents",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 5,
+            "en": "Geomorphic Processes",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 6,
+            "en": "Landforms and their Evolution",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 7,
+            "en": "Composition and Structure of Atmosphere",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 8,
+            "en": "Solar Radiation",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 9,
+            "en": "Heat Balance and Temperature",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 10,
+            "en": "Atmospheric Circulation and Weather Systems",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 11,
+            "en": "Water in the Atmosphere",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 12,
+            "en": "World Climate and Climate Change",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 13,
+            "en": "Water",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 14,
+            "en": "Movements of Ocean Water",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          },
+          {
+            "number": 15,
+            "en": "Biodiversity and Conservation.",
+            "hi": null,
+            "section": "Fundamentals of Physical Geography"
+          }
+        ],
+        "Economics": [
+          {
+            "number": 1,
+            "en": "Introduction",
+            "hi": null,
+            "section": "Statistics for Economics"
+          },
+          {
+            "number": 2,
+            "en": "Collection of Data",
+            "hi": null,
+            "section": "Statistics for Economics"
+          },
+          {
+            "number": 3,
+            "en": "Organisation of Data",
+            "hi": null,
+            "section": "Statistics for Economics"
+          },
+          {
+            "number": 4,
+            "en": "Presentation of Data",
+            "hi": null,
+            "section": "Statistics for Economics"
+          },
+          {
+            "number": 5,
+            "en": "Measures of Central Tendency",
+            "hi": null,
+            "section": "Statistics for Economics"
+          },
+          {
+            "number": 6,
+            "en": "Correlation",
+            "hi": null,
+            "section": "Statistics for Economics"
+          },
+          {
+            "number": 7,
+            "en": "Index Numbers.",
+            "hi": null,
+            "section": "Statistics for Economics"
+          },
+          {
+            "number": 8,
+            "en": "Consumer’s Equilibrium and Demand",
+            "hi": null,
+            "section": "Introductory Microeconomics"
+          },
+          {
+            "number": 9,
+            "en": "Producer Behaviour and Supply",
+            "hi": null,
+            "section": "Introductory Microeconomics"
+          },
+          {
+            "number": 10,
+            "en": "Forms of Market and Price Determination.",
+            "hi": null,
+            "section": "Introductory Microeconomics"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "The Portrait of a Lady",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 2,
+            "en": "A Photograph",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 3,
+            "en": "We’re Not Afraid to Die...",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 4,
+            "en": "Discovering Tut",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 5,
+            "en": "The Laburnum Top",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 6,
+            "en": "The Voice of the Rain",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 7,
+            "en": "Childhood",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 8,
+            "en": "The Adventure",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 9,
+            "en": "Silk Road",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 10,
+            "en": "Father to Son.",
+            "hi": null,
+            "section": "Hornbill"
+          },
+          {
+            "number": 11,
+            "en": "The Summer of the Beautiful White Horse",
+            "hi": null,
+            "section": "Snapshots"
+          },
+          {
+            "number": 12,
+            "en": "The Address",
+            "hi": null,
+            "section": "Snapshots"
+          },
+          {
+            "number": 13,
+            "en": "Mother’s Day",
+            "hi": null,
+            "section": "Snapshots"
+          },
+          {
+            "number": 14,
+            "en": "Birth",
+            "hi": null,
+            "section": "Snapshots"
+          },
+          {
+            "number": 15,
+            "en": "The Tale of Melon City.",
+            "hi": null,
+            "section": "Snapshots"
+          }
         ]
       },
       "Class 12": {
@@ -11704,6 +12510,350 @@ export const CHAPTER_CATALOG = {
             "number": 12,
             "en": "Consumer Protection.",
             "hi": null
+          }
+        ],
+        "Political Science": [
+          {
+            "number": 1,
+            "en": "The End of Bipolarity",
+            "hi": null,
+            "section": "Contemporary World Politics"
+          },
+          {
+            "number": 2,
+            "en": "Contemporary Centres of Power",
+            "hi": null,
+            "section": "Contemporary World Politics"
+          },
+          {
+            "number": 3,
+            "en": "Contemporary South Asia",
+            "hi": null,
+            "section": "Contemporary World Politics"
+          },
+          {
+            "number": 4,
+            "en": "International Organisations",
+            "hi": null,
+            "section": "Contemporary World Politics"
+          },
+          {
+            "number": 5,
+            "en": "Security in the Contemporary World",
+            "hi": null,
+            "section": "Contemporary World Politics"
+          },
+          {
+            "number": 6,
+            "en": "Environment and Natural Resources",
+            "hi": null,
+            "section": "Contemporary World Politics"
+          },
+          {
+            "number": 7,
+            "en": "Globalisation.",
+            "hi": null,
+            "section": "Contemporary World Politics"
+          },
+          {
+            "number": 8,
+            "en": "Challenges of Nation Building",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          },
+          {
+            "number": 9,
+            "en": "Era of One-party Dominance",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          },
+          {
+            "number": 10,
+            "en": "Politics of Planned Development",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          },
+          {
+            "number": 11,
+            "en": "India’s External Relations",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          },
+          {
+            "number": 12,
+            "en": "Challenges to and Restoration of the Congress System",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          },
+          {
+            "number": 13,
+            "en": "The Crisis of Democratic Order",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          },
+          {
+            "number": 14,
+            "en": "Regional Aspirations",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          },
+          {
+            "number": 15,
+            "en": "Recent Developments in Indian Politics.",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          }
+        ],
+        "Geography": [
+          {
+            "number": 1,
+            "en": "Human Geography: Nature and Scope",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          },
+          {
+            "number": 2,
+            "en": "The World Population",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          },
+          {
+            "number": 3,
+            "en": "Human Development",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          },
+          {
+            "number": 4,
+            "en": "Primary Activities",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          },
+          {
+            "number": 5,
+            "en": "Secondary Activities",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          },
+          {
+            "number": 6,
+            "en": "Tertiary and Quaternary Activities",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          },
+          {
+            "number": 7,
+            "en": "Transport and Communication",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          },
+          {
+            "number": 8,
+            "en": "International Trade.",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          }
+        ],
+        "Economics": [
+          {
+            "number": 1,
+            "en": "National Income Accounting",
+            "hi": null,
+            "section": "Introductory Macroeconomics"
+          },
+          {
+            "number": 2,
+            "en": "Money and Banking",
+            "hi": null,
+            "section": "Introductory Macroeconomics"
+          },
+          {
+            "number": 3,
+            "en": "Determination of Income and Employment",
+            "hi": null,
+            "section": "Introductory Macroeconomics"
+          },
+          {
+            "number": 4,
+            "en": "Government Budget and the Economy",
+            "hi": null,
+            "section": "Introductory Macroeconomics"
+          },
+          {
+            "number": 5,
+            "en": "Open Economy Macroeconomics.",
+            "hi": null,
+            "section": "Introductory Macroeconomics"
+          },
+          {
+            "number": 6,
+            "en": "Indian Economy on the Eve of Independence",
+            "hi": null,
+            "section": "Indian Economic Development"
+          },
+          {
+            "number": 7,
+            "en": "Indian Economy",
+            "hi": null,
+            "section": "Indian Economic Development"
+          },
+          {
+            "number": 8,
+            "en": "Liberalisation",
+            "hi": null,
+            "section": "Indian Economic Development"
+          },
+          {
+            "number": 9,
+            "en": "Privatisation and Globalisation",
+            "hi": null,
+            "section": "Indian Economic Development"
+          },
+          {
+            "number": 10,
+            "en": "Human Capital Formation",
+            "hi": null,
+            "section": "Indian Economic Development"
+          },
+          {
+            "number": 11,
+            "en": "Rural Development",
+            "hi": null,
+            "section": "Indian Economic Development"
+          },
+          {
+            "number": 12,
+            "en": "Employment",
+            "hi": null,
+            "section": "Indian Economic Development"
+          },
+          {
+            "number": 13,
+            "en": "Environment and Sustainable Development",
+            "hi": null,
+            "section": "Indian Economic Development"
+          },
+          {
+            "number": 14,
+            "en": "Comparative Development Experiences of India and Its Neighbours.",
+            "hi": null,
+            "section": "Indian Economic Development"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "The Last Lesson",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Lost Spring",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "Deep Water",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "The Rattrap",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Indigo",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "Poets and Pancakes",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "The Interview",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "Going Places.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "My Mother at Sixty-Six",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 10,
+            "en": "Keeping Quiet",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 11,
+            "en": "A Thing of Beauty",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 12,
+            "en": "A Roadside Stand",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 13,
+            "en": "Aunt Jennifer’s Tigers.",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 14,
+            "en": "The Third Level",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 15,
+            "en": "The Tiger King",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 16,
+            "en": "Journey to the End of the Earth",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 17,
+            "en": "The Enemy",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 18,
+            "en": "On the Face of It",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 19,
+            "en": "Memories of Childhood.",
+            "hi": null,
+            "section": "Supplementary"
           }
         ]
       }
