@@ -46,44 +46,36 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
  const saveTheme=()=>{const name=themeName.trim()||theme.name;setSaved(prev=>[...prev.filter(x=>x.name!==name),{name,index:themeIndex}]);setThemeName("");setNotice(name+" Design सेव हो गया।");};
  const selection={category,board,course:effective,className,subject,chapter,medium,materialType,title:title||chapter||materialType};
  const documentHtml=()=>`<!doctype html><html lang="${medium==="Hindi"?"hi":"en"}"><meta charset="utf-8"><title>${esc(title||chapter)}</title><style>@page{size:A4;margin:17mm}*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#20283a;line-height:1.75}.cover{min-height:250mm;border:3px solid ${theme.accent};padding:22mm;display:flex;flex-direction:column;justify-content:space-between}.brand{font-size:22px;letter-spacing:4px;color:${theme.ink};font-weight:900}h1,h2{color:${theme.ink}}.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meta div{background:${theme.soft};padding:12px;border-left:4px solid ${theme.accent}}.topic{margin:24px 0;break-inside:avoid}.topic h2{border-bottom:2px solid ${theme.accent};padding-bottom:8px}.topic p{white-space:pre-wrap}.footer{border-top:1px solid #ddd;padding-top:10px;color:#777;font-size:11px}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style><body><div class="cover"><div><div class="brand">STUDY HUB</div><p>${esc(materialType)}</p><h1>${esc(title||chapter||"Study Material")}</h1><p>${esc(subject)} • ${esc(chapter)}</p></div><div class="meta"><div>BOARD / COURSE<br><b>${esc(category==="School"?board:effective)}</b></div><div>CLASS<br><b>${esc(className)}</b></div><div>SUBJECT<br><b>${esc(subject)}</b></div><div>MEDIUM<br><b>${esc(medium)}</b></div></div><div class="footer">LEARN • GROW • SUCCEED</div></div>${sections.map((s,i)=>'<section class="topic"><small>STUDY HUB • TOPIC '+(i+1)+'</small><h2>'+esc(s.heading)+'</h2><p>'+esc(s.body)+'</p></section>').join("")}<div class="footer">STUDY HUB</div><script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`;
- const captureCodePreview=async()=>{
+ const captureCodePreview=()=>{
   const frame=document.getElementById("studio-code-preview");
   const source=frame?.contentDocument;
-  if(!source?.body) throw new Error("Code Preview तैयार नहीं है। पहले Code Mode खोलें।");
-  const clone=source.body.cloneNode(true);
-  clone.querySelectorAll("script,iframe,object,embed").forEach(node=>node.remove());
-  source.head.querySelectorAll("style").forEach(style=>clone.insertBefore(style.cloneNode(true),clone.firstChild));
-  clone.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
-  clone.style.cssText=(clone.getAttribute("style")||"")+";margin:0;padding:24px;width:794px;min-height:300px;box-sizing:border-box;background:#fff;overflow-wrap:anywhere;";
-  const wrapper=document.createElementNS("http://www.w3.org/1999/xhtml","div");
-  wrapper.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
-  wrapper.setAttribute("style","width:794px;background:#fff;color:#17213a;overflow:hidden;");
-  wrapper.appendChild(clone);
-  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-  svg.setAttribute("xmlns","http://www.w3.org/2000/svg");
-  svg.setAttribute("width","794");
-  svg.setAttribute("height",String(Math.max(300,source.documentElement.scrollHeight,source.body.scrollHeight)));
-  const foreign=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");
-  foreign.setAttribute("width","100%");
-  foreign.setAttribute("height","100%");
-  foreign.appendChild(wrapper);
-  svg.appendChild(foreign);
-  const svgText=new XMLSerializer().serializeToString(svg);
-  const svgUrl=URL.createObjectURL(new Blob([svgText],{type:"image/svg+xml;charset=utf-8"}));
-  try{
-   const image=new Image();
-   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("Code Preview को PDF में बदलना संभव नहीं हुआ।"));image.src=svgUrl;});
-   const canvas=document.createElement("canvas");
-   canvas.width=794;
-   canvas.height=image.naturalHeight||300;
-   const ctx=canvas.getContext("2d");
-   ctx.fillStyle="#ffffff";
-   ctx.fillRect(0,0,canvas.width,canvas.height);
-   ctx.drawImage(image,0,0);
-   return canvas;
-  }finally{URL.revokeObjectURL(svgUrl);}
+  if(!source?.body) throw new Error("Code Preview अभी तैयार नहीं है। Code Mode खोलकर फिर प्रयास करें।");
+  const canvas=document.createElement("canvas");
+  const width=794,padding=28,lineHeight=25;
+  const text=(source.body.innerText||source.body.textContent||"").replace(/\\r/g,"").trim();
+  const lines=[];
+  const measure=document.createElement("canvas").getContext("2d");
+  measure.font="16px Arial";
+  for(const paragraph of text.split("\\n")){
+   if(!paragraph.trim()){lines.push("");continue;}
+   let line="";
+   for(const word of paragraph.split(/\\s+/)){
+    const candidate=line?line+" "+word:word;
+    if(measure.measureText(candidate).width>width-padding*2&&line){lines.push(line);line=word;}
+    else line=candidate;
+   }
+   if(line)lines.push(line);
+  }
+  const height=Math.max(260,padding*2+lines.length*lineHeight);
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);
+  ctx.fillStyle="#17213a";ctx.font="16px Arial";
+  let y=padding+16;
+  for(const line of lines){ctx.fillText(line,padding,y);y+=lineHeight;}
+  return canvas;
  };
- const createPdfFile=async()=>{
+ const createPdfFile=()=>{
   if(!subject||!chapter||!materialType)throw new Error("पहले Subject, Chapter और Material Type चुनें।");
   const pageW=794,pageH=1123,margin=58,lineGap=27,contentW=pageW-margin*2,pages=[];
   let canvas,ctx,y=0;
@@ -116,7 +108,7 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
    writeWrapped(section.body,"17px Arial","#20283a",8);y+=24;
   });
   if(code.trim()){
-   const codeCanvas=await captureCodePreview();
+   const codeCanvas=captureCodePreview();
    writeWrapped("Code Mode Preview","bold 21px Arial",theme.ink);y+=12;
    const scale=contentW/codeCanvas.width;
    let sourceY=0;
@@ -154,7 +146,7 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
   const blob=new Blob(chunks,{type:"application/pdf"});
   return new File([blob],(title||chapter||"study-material").replace(/[^a-z0-9-_]/gi,"_")+".pdf",{type:"application/pdf"});
  };
- const download=async()=>{setPdfBusy(true);try{const file=await createPdfFile();const url=URL.createObjectURL(file);const link=document.createElement("a");link.href=url;link.download=file.name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);setNotice("PDF मोबाइल में डाउनलोड शुरू हो गया।");}catch(error){setNotice(error.message||"PDF तैयार नहीं हो सकी।");}finally{setPdfBusy(false);}};
+ const download=()=>{try{setPdfBusy(true);const file=createPdfFile();const url=URL.createObjectURL(file);const link=document.createElement("a");link.href=url;link.download=file.name;link.style.display="none";document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);setNotice("PDF तैयार है। मोबाइल के Downloads फ़ोल्डर में देखें।");}catch(error){setNotice(error?.message||"PDF तैयार नहीं हो सकी।");}finally{setPdfBusy(false);}};
  const saveDraft=()=>{const name=draftName.trim()||title.trim()||chapter.trim()||"Untitled Draft";const draft={id:Date.now(),name,selection:{category,board,course,className,medium,subject,chapter,materialType,title},sections,themeIndex,code,updatedAt:new Date().toISOString()};setDrafts(prev=>[draft,...prev.filter(x=>x.name!==name)].slice(0,30));setNotice("Draft सुरक्षित हो गया।");};
  const loadDraft=d=>{const s=d.selection||{};setCategory(s.category||"School");setBoard(s.board||BOARDS[0]);setCourse(s.course||"JEE Main");setClassName(s.className||"Class 10");setMedium(s.medium||"Hindi");setSubject(s.subject||"");setChapter(s.chapter||"");setMaterialType(s.materialType||"");setTitle(s.title||"");setSections(d.sections||starter);setThemeIndex(d.themeIndex||0);setCode(d.code||"");setTab("content");setNotice(d.name+" Draft खुल गया।");};
  return <main className="premium-studio">
@@ -177,7 +169,7 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
  {tab==="design"&&<section className="studio-panel"><h3 style={{color:"#f0d28e"}}>Design Gallery · Try different looks</h3><div className="studio-row">{themes.map((t,i)=><button className="studio-btn" key={t.name} onClick={()=>setThemeIndex(i)} style={{borderColor:t.accent}}>{t.name}</button>)}<button className="studio-btn primary" onClick={()=>setThemeIndex((themeIndex+1)%themes.length)}>↻ Next Look</button></div><div className="studio-grid" style={{marginTop:12}}><div className="studio-field"><label>Saved Design Name</label><input value={themeName} onChange={e=>setThemeName(e.target.value)} placeholder="My Favourite Look"/></div><button className="studio-btn primary" onClick={saveTheme}>☆ Save Current Look</button></div><h4>My Saved Looks</h4><div className="studio-saved">{saved.map(x=><button key={x.name} onClick={()=>setThemeIndex(x.index)}>{x.name}</button>)}</div></section>}
  {tab==="preview"&&<section className="studio-panel"><div className="studio-row"><h3 style={{color:"#f0d28e"}}>Live Preview</h3><button className="studio-btn primary" disabled={pdfBusy} onClick={download}>{pdfBusy?"PDF बन रही है…":"⇩ Download PDF"}</button></div><div className="studio-preview"><div className="studio-cover"><div><b style={{letterSpacing:4,color:theme.ink}}>STUDY HUB</b><p style={{color:theme.accent}}>{materialType||"PREMIUM STUDY MATERIAL"}</p><h2>{title||chapter||"Your Study Material"}</h2><p>{subject} • {chapter}</p></div><div className="studio-grid">{[[category==="School"?"BOARD":"COURSE",category==="School"?board:effective],["CLASS",className],["MEDIUM",medium],["SUBJECT",subject]].map(([k,v])=><div key={k} style={{background:theme.soft,color:theme.ink,padding:10,borderLeft:"4px solid "+theme.accent}}><small>{k}</small><br/><b>{v||"—"}</b></div>)}</div></div>{sections.map((s,i)=><div className="studio-topic" key={s.id}><small style={{color:theme.accent}}>TOPIC {i+1}</small><h3>{s.heading}</h3><p>{s.body}</p></div>)}</div></section>}
  {tab==="code"&&<section className="studio-panel"><h3 style={{color:"#f0d28e"}}>HTML / CSS Code Preview</h3><p className="studio-note">Code sandbox में चलेगा; JavaScript execute नहीं होगा।</p><textarea className="studio-code" value={code} onChange={e=>setCode(e.target.value)}/><iframe className="studio-iframe" title="Code preview" sandbox="allow-same-origin" srcDoc={code}/></section>}
- <div className="studio-actions" style={{marginTop:15}}><button className="studio-btn" onClick={()=>setTab("preview")}>Preview देखें</button><button className="studio-btn primary" disabled={pdfBusy} onClick={download}>{pdfBusy?"PDF बन रही है…":"⇩ Download PDF"}</button><button className="studio-btn primary" disabled={pdfBusy} onClick={async()=>{setPdfBusy(true);try{const file=await createPdfFile();if(!onOpenUpload)throw new Error("पुराना Upload Process उपलब्ध नहीं है।");onOpenUpload(selection,file);}catch(error){setNotice(error.message||"PDF तैयार नहीं हो सकी।");}finally{setPdfBusy(false);}}}>⇧ Direct Upload</button></div>
+ <div className="studio-actions" style={{marginTop:15}}><button className="studio-btn" onClick={()=>setTab("preview")}>Preview देखें</button><button className="studio-btn primary" disabled={pdfBusy} onClick={download}>{pdfBusy?"PDF बन रही है…":"⇩ Download PDF"}</button><button className="studio-btn primary" disabled={pdfBusy} onClick={()=>{try{setPdfBusy(true);const file=createPdfFile();if(!onOpenUpload)throw new Error("पुराना Upload Process उपलब्ध नहीं है।");onOpenUpload(selection,file);}catch(error){setNotice(error?.message||"PDF तैयार नहीं हो सकी।");}finally{setPdfBusy(false);}}}>⇧ Direct Upload</button></div>
  {notice&&<p style={{color:"#f2d58c"}}>{notice}</p>}<p className="studio-note">Refresh नया blank draft शुरू करता है; Saved Designs अलग सुरक्षित रहते हैं। Download से PDF सीधे सेव होगी। Direct Upload में Code Preview का डिज़ाइन PDF में शामिल करके पुराना Upload Process खुलेगा।</p>
  </main>;
 }
