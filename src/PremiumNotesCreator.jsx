@@ -1,195 +1,67 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { BOARDS, CLASSES, UPLOAD_COURSES, MEDIUMS, getSubjectsForCourse, getMaterialTypesFor } from "./courseCatalog";
 
-const DRAFT_KEY = "studyhub-premium-notes-draft-v2";
-const starterSections = [
-  { id: 1, kind: "Introduction", heading: "परिचय | Introduction", body: "इस अध्याय का संक्षिप्त परिचय यहाँ लिखें।\nमुख्य अवधारणाएँ और सीखने के उद्देश्य बताएँ।", imageUrl: "" },
-  { id: 2, kind: "Concept", heading: "मुख्य अवधारणाएँ | Key Concepts", body: "यहाँ विषय की व्याख्या, परिभाषाएँ और उदाहरण लिखें।", imageUrl: "" },
-  { id: 3, kind: "Formula", heading: "महत्वपूर्ण सूत्र | Important Formulas", body: "सूत्र यहाँ लिखें। हर सूत्र के नीचे प्रतीकों का अर्थ और उपयोग बताएँ।", imageUrl: "" },
-  { id: 4, kind: "Solved Example", heading: "हल किए गए उदाहरण | Solved Examples", body: "प्रश्न 1:\nदिया गया:\nसूत्र:\nहल: चरण-दर-चरण हल यहाँ लिखें।\nअंतिम उत्तर:", imageUrl: "" },
-  { id: 5, kind: "Practice", heading: "अभ्यास प्रश्न | Practice Questions", body: "1. अपना प्रश्न यहाँ लिखें।\n2. दूसरा प्रश्न यहाँ लिखें।", imageUrl: "" },
-  { id: 6, kind: "Revision", heading: "त्वरित पुनरावृत्ति | Quick Revision", body: "परीक्षा से पहले दोहराने योग्य मुख्य बिंदु यहाँ लिखें।", imageUrl: "" }
+const themes = [
+ {name:"Royal Gold",accent:"#c49a42",ink:"#17213a",soft:"#f8f2e5"},
+ {name:"Emerald",accent:"#1c9b78",ink:"#123c35",soft:"#e8f7f1"},
+ {name:"Violet",accent:"#8b6bd6",ink:"#30204c",soft:"#f2edff"},
+ {name:"Ocean",accent:"#2388bf",ink:"#15344d",soft:"#eaf7ff"},
+ {name:"Coral",accent:"#e9785b",ink:"#49252a",soft:"#fff0e9"},
+ {name:"Platinum",accent:"#8995a7",ink:"#28313d",soft:"#f1f3f6"}
 ];
+const starter = [
+ ["अध्याय का परिचय | Chapter Introduction","इस अध्याय का परिचय, सीखने के उद्देश्य और मुख्य विचार यहाँ लिखें।"],
+ ["मुख्य अवधारणाएँ | Key Concepts","हर अवधारणा को सरल भाषा में परिभाषा और उदाहरण के साथ समझाएँ।"],
+ ["Step-by-Step Explanation","Step 1:\nStep 2:\nStep 3:\nनिष्कर्ष:"],
+ ["Solved Examples | हल सहित उदाहरण","प्रश्न:\nदिया गया:\nसूत्र / विधि:\nहल:\nअंतिम उत्तर:"],
+ ["Important Points | महत्वपूर्ण बिंदु","• मुख्य बिंदु 1\n• मुख्य बिंदु 2\n• मुख्य बिंदु 3"],
+ ["Practice Questions | अभ्यास प्रश्न","1. प्रश्न लिखें।\n2. प्रश्न लिखें।\n3. प्रश्न लिखें।"],
+ ["Quick Revision | त्वरित पुनरावृत्ति","परीक्षा से पहले दोहराने योग्य मुख्य बातें।"]
+].map((x,i)=>({id:i+1,heading:x[0],body:x[1]}));
+const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
+const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const snippets = [
-  ["²", "²"], ["√", "√"], ["π", "π"], ["Δ", "Δ"], ["→", "→"], ["×", "×"], ["÷", "÷"], ["≈", "≈"],
-  ["अंश/हर", "अंश / हर = ______"], ["समीकरण", "दिया गया:\nसूत्र:\nहल:\nअतः उत्तर = ______"]
-];
-const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-const safeImageUrl = value => /^https?:\/\//i.test(String(value || "").trim()) ? String(value).trim() : "";
-
-function loadDraft() {
-  try {
-    const saved = localStorage.getItem(DRAFT_KEY);
-    return saved ? JSON.parse(saved) : null;
-  } catch { return null; }
-}
-
-export default function PremiumNotesCreator({ onBack }) {
-  const draft = useMemo(() => loadDraft(), []);
-  const [bookTitle, setBookTitle] = useState(draft?.bookTitle || "");
-  const [subtitle, setSubtitle] = useState(draft?.subtitle || "PREMIUM STUDY NOTES");
-  const [board, setBoard] = useState(draft?.board || "UP Board");
-  const [className, setClassName] = useState(draft?.className || "Class 12");
-  const [subject, setSubject] = useState(draft?.subject || "Physics");
-  const [chapter, setChapter] = useState(draft?.chapter || "");
-  const [medium, setMedium] = useState(draft?.medium || "Hindi");
-  const [author, setAuthor] = useState(draft?.author || "STUDY HUB");
-  const [sections, setSections] = useState(draft?.sections?.length ? draft.sections : starterSections);
-  const [activeTab, setActiveTab] = useState("edit");
-  const [activeSectionId, setActiveSectionId] = useState((draft?.sections?.[0]?.id) || 1);
-  const [saveState, setSaveState] = useState("saved");
-  const [importMessage, setImportMessage] = useState("");
-
-  useEffect(() => {
-    setSaveState("saving");
-    const timer = setTimeout(() => {
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({ bookTitle, subtitle, board, className, subject, chapter, medium, author, sections }));
-        setSaveState("saved");
-      } catch {
-        setSaveState("not saved");
-      }
-    }, 450);
-    return () => clearTimeout(timer);
-  }, [bookTitle, subtitle, board, className, subject, chapter, medium, author, sections]);
-
-  const completedSections = sections.filter(s => s.heading.trim() || s.body.trim()).length;
-  const activeSection = sections.find(s => s.id === activeSectionId) || sections[0];
-
-  function updateSection(id, key, value) {
-    setSections(current => current.map(s => s.id === id ? { ...s, [key]: value } : s));
-  }
-  function addSection(kind = "Topic") {
-    const presets = {
-      "Formula": ["महत्वपूर्ण सूत्र | Important Formulas", "सूत्र:\nजहाँ:\nउपयोग:"],
-      "Solved Example": ["हल किया गया उदाहरण | Solved Example", "प्रश्न:\nदिया गया:\nसूत्र:\nहल:\nअंतिम उत्तर:"],
-      "Practice": ["अभ्यास प्रश्न | Practice Questions", "1. प्रश्न लिखें।\n2. प्रश्न लिखें।\nउत्तर / संकेत:"],
-      "Table": ["तुलना तालिका | Comparison Table", "बिंदु 1  |  विवरण 1\nबिंदु 2  |  विवरण 2\nबिंदु 3  |  विवरण 3"],
-      "Diagram": ["चित्र एवं व्याख्या | Diagram & Explanation", "चित्र का URL नीचे जोड़ें।\nचित्र के मुख्य भाग और उनका कार्य समझाएँ।"],
-      "Revision": ["त्वरित पुनरावृत्ति | Quick Revision", "• मुख्य बिंदु 1\n• मुख्य बिंदु 2\n• मुख्य बिंदु 3"]
-    };
-    const preset = presets[kind] || ["नया Topic | New Topic", ""];
-    const next = { id: Date.now() + Math.random(), kind, heading: preset[0], body: preset[1], imageUrl: "" };
-    setSections(current => [...current, next]);
-    setActiveSectionId(next.id);
-  }
-  function removeSection(id) {
-    setSections(current => {
-      const next = current.filter(s => s.id !== id);
-      if (activeSectionId === id && next[0]) setActiveSectionId(next[0].id);
-      return next;
-    });
-  }
-  function insertText(text) {
-    if (!activeSection) return;
-    updateSection(activeSection.id, "body", (activeSection.body ? activeSection.body + "\n" : "") + text);
-  }
-  function resetDraft() {
-    if (!window.confirm("क्या आप इस Notes Draft को साफ करके नया शुरू करना चाहते हैं?")) return;
-    localStorage.removeItem(DRAFT_KEY);
-    setBookTitle(""); setSubtitle("PREMIUM STUDY NOTES"); setBoard("UP Board"); setClassName("Class 12");
-    setSubject("Physics"); setChapter(""); setMedium("Hindi"); setAuthor("STUDY HUB");
-    setSections(starterSections); setActiveSectionId(starterSections[0].id);
-  }
-  async function importText(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) { setImportMessage("Text file 2 MB से छोटी होनी चाहिए।"); return; }
-    const text = await file.text();
-    const chunks = text.split(/\n(?=#{1,3}\s|\[SECTION\])/).map(x => x.trim()).filter(Boolean);
-    const imported = chunks.length ? chunks : [text.trim()];
-    const importedSections = imported.map((chunk, i) => {
-      const lines = chunk.split("\n");
-      const heading = lines[0].replace(/^#{1,3}\s*/, "").replace(/^\[SECTION\]\s*/i, "").trim() || `Imported Topic ${i + 1}`;
-      return { id: Date.now() + i, kind: "Imported", heading, body: lines.slice(1).join("\n") || chunk, imageUrl: "" };
-    });
-    setSections(importedSections);
-    setActiveSectionId(importedSections[0]?.id);
-    setImportMessage(`${imported.length} section import हुए। Preview जाँचें।`);
-    event.target.value = "";
-  }
-
-  function generatePdf() {
-    if (!bookTitle.trim() && !chapter.trim()) {
-      window.alert("पहले Notes का Title या Chapter Name लिखें।");
-      return;
-    }
-    if (!sections.some(s => s.heading.trim() || s.body.trim())) {
-      window.alert("कम से कम एक Topic में Content लिखें।");
-      return;
-    }
-    const title = bookTitle.trim() || chapter.trim() || "Study Notes";
-    const printWindow = window.open("", "_blank");
-    if (!printWindow) { window.alert("PDF बनाने के लिए Browser में Pop-ups की अनुमति दें।"); return; }
-    const contents = sections.map((s, i) => `<li>${escapeHtml(s.heading || `Topic ${i + 1}`)}</li>`).join("");
-    const pages = sections.map((s, i) => `
-      <section class="topic">
-        <div class="topic-kicker">STUDY HUB • TOPIC ${String(i + 1).padStart(2, "0")}</div>
-        <h2>${escapeHtml(s.heading)}</h2>
-        <div class="topic-body">${escapeHtml(s.body).replace(/\n/g, "<br>")}</div>
-        ${safeImageUrl(s.imageUrl) ? `<figure><img src="${escapeHtml(safeImageUrl(s.imageUrl))}" alt="${escapeHtml(s.heading)}"><figcaption>चित्र • ${escapeHtml(s.heading)}</figcaption></figure>` : ""}
-      </section>`).join("");
-    printWindow.document.open();
-    printWindow.document.write(`<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} | STUDY HUB</title>
-<style>
-@page{size:A4;margin:17mm 16mm 19mm}*{box-sizing:border-box}body{margin:0;color:#172033;background:#fff;font-family:"Noto Sans Devanagari","Noto Sans",Arial,sans-serif;font-size:11.5pt;line-height:1.72}
-.cover{min-height:250mm;display:flex;flex-direction:column;justify-content:space-between;padding:18mm 10mm 12mm;border:2px solid #c49a42}.brand{font-size:14pt;letter-spacing:3px;font-weight:900;color:#8b6720}.brand span{color:#172033}.cover-label{display:inline-block;border:1px solid #c49a42;color:#8b6720;padding:5px 12px;letter-spacing:2px;font-size:9pt;font-weight:800}h1{font-size:32pt;line-height:1.2;margin:18mm 0 5mm;color:#14213d}.meta{border-top:1px solid #e6d6b0;padding-top:8mm;display:grid;grid-template-columns:1fr 1fr;gap:7mm}.meta div{padding:4mm;background:#f8f5ed;border-left:3px solid #c49a42}.meta small{display:block;color:#7c6a46;font-size:8pt;letter-spacing:1px}.contents{page-break-after:always;padding-top:8mm}.contents h2,.topic h2{color:#172b4d;border-bottom:2px solid #c49a42;padding-bottom:3mm}.contents li{padding:2mm 0;border-bottom:1px dotted #d6dbe4}.topic{margin:0 0 12mm;break-inside:auto}.topic-kicker{font-size:8pt;letter-spacing:2px;color:#9a762e;font-weight:800}.topic h2{font-size:17pt;margin:2mm 0 5mm}.topic-body{overflow-wrap:anywhere}.topic figure{margin:8mm auto;text-align:center;break-inside:avoid}.topic img{max-width:100%;max-height:150mm;object-fit:contain}.topic figcaption{font-size:9pt;color:#6b7280}.footer{margin-top:16mm;border-top:1px solid #e6d6b0;padding-top:4mm;font-size:8pt;color:#7d8491;display:flex;justify-content:space-between}
-@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style></head><body>
-<div class="cover"><div><div class="brand">STUDY <span>HUB</span></div><p class="cover-label">${escapeHtml(subtitle || "PREMIUM STUDY NOTES")}</p><h1>${escapeHtml(title)}</h1><p style="font-size:17pt;color:#64748b">${escapeHtml(subject)} • ${escapeHtml(chapter || "Chapter")}</p></div>
-<div class="meta"><div><small>BOARD / COURSE</small><strong>${escapeHtml(board)}</strong></div><div><small>CLASS</small><strong>${escapeHtml(className)}</strong></div><div><small>SUBJECT</small><strong>${escapeHtml(subject)}</strong></div><div><small>MEDIUM</small><strong>${escapeHtml(medium)}</strong></div></div><div style="font-size:9pt;color:#7d8491">LEARN • GROW • SUCCEED <span style="float:right">${escapeHtml(author)}</span></div></div>
-<div class="contents"><h2>विषय सूची | CONTENTS</h2><ol>${contents}</ol></div>${pages}<div class="footer"><span>STUDY HUB • LEARN • GROW • SUCCEED</span><span>${escapeHtml(title)}</span></div>
-<script>window.onload=()=>{setTimeout(()=>window.print(),700)};<\/script></body></html>`);
-    printWindow.document.close();
-  }
-
-  return <section className="premium-notes-creator">
-    <style>{`
-      .premium-notes-creator{color:var(--text,#f5f5f5);padding:clamp(12px,2vw,24px);border:1px solid rgba(207,170,91,.35);border-radius:22px;background:linear-gradient(145deg,#231c30,#0d1423);box-shadow:0 18px 55px rgba(0,0,0,.22)}
-      .pnc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}.pnc-eyebrow{color:#e1bd70;font-size:11px;font-weight:900;letter-spacing:2px}.pnc-head h2{margin:6px 0;font-size:clamp(22px,4vw,32px);color:#fff}.pnc-head p{margin:0;color:#c3c8d3;font-size:13px}.pnc-actions,.pnc-tabs,.pnc-toolbar{display:flex;gap:8px;flex-wrap:wrap}.pnc-btn{border:1px solid rgba(220,187,115,.45);border-radius:11px;padding:10px 13px;background:#27243a;color:#fff;font-weight:800;cursor:pointer}.pnc-btn.primary{background:linear-gradient(110deg,#d9b56c,#a77a2b);color:#171523;border:0}.pnc-btn:disabled{opacity:.5}.pnc-tabs{margin:16px 0}.pnc-tabs button{padding:9px 15px;border-radius:10px;border:1px solid #51465a;background:#1c2030;color:#eee}.pnc-tabs button.active{background:#d4ad61;color:#171523;border-color:#d4ad61;font-weight:900}.pnc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pnc-field{display:flex;flex-direction:column;gap:6px}.pnc-field.full{grid-column:1/-1}.pnc-field label{font-size:12px;color:#e7c982;font-weight:800}.pnc-field input,.pnc-field select,.pnc-field textarea{width:100%;min-width:0;border:1px solid #4a4b5d;border-radius:10px;padding:11px;background:#111827;color:#fff;font:inherit}.pnc-field textarea{min-height:135px;resize:vertical;line-height:1.65}.pnc-section{border:1px solid #414153;border-radius:15px;padding:14px;margin-top:12px;background:rgba(255,255,255,.035)}.pnc-section-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.pnc-section-top strong{color:#f0d28e}.pnc-remove{border:0;background:transparent;color:#ff9d9d;padding:5px;cursor:pointer}.pnc-toolbar{margin:10px 0}.pnc-toolbar button{border:1px solid #665b70;border-radius:8px;background:#25243a;color:#f5e5bd;padding:7px 10px;cursor:pointer;font-weight:700}.pnc-preview{background:#fff;color:#1b2434;border-radius:14px;padding:clamp(16px,4vw,34px);font-family:"Noto Sans Devanagari","Noto Sans",Arial,sans-serif;line-height:1.7}.pnc-preview-cover{min-height:310px;border:2px solid #c49a42;padding:22px;display:flex;flex-direction:column;justify-content:space-between}.pnc-preview-brand{font-weight:1000;letter-spacing:3px;color:#9a742d}.pnc-preview h1{font-size:30px;color:#17213a;line-height:1.2}.pnc-preview h3{color:#172b4d;border-bottom:2px solid #c49a42;padding-bottom:7px}.pnc-preview-topic{margin-top:24px;break-inside:avoid}.pnc-preview-topic p{white-space:pre-wrap;overflow-wrap:anywhere}.pnc-preview-topic img{max-width:100%;max-height:280px;object-fit:contain}.pnc-tip{color:#d5d8e1;font-size:12px;margin-top:12px}.pnc-count{color:#d8c28f;font-size:12px;font-weight:800}.pnc-muted{font-size:12px;color:#c8cbd5}.pnc-status{font-size:12px;color:#e6cc8f}.pnc-toolbar button:focus-visible,.pnc-btn:focus-visible,.pnc-field input:focus-visible,.pnc-field textarea:focus-visible{outline:2px solid #e3bd70;outline-offset:2px}
-      @media(max-width:640px){.pnc-grid{grid-template-columns:1fr}.pnc-field.full{grid-column:auto}.pnc-actions{width:100%}.pnc-actions .pnc-btn{flex:1}.pnc-btn{font-size:12px}.pnc-section{padding:10px}}
-    `}</style>
-    <div className="pnc-head"><div><div className="pnc-eyebrow">✦ OWNER / ADMIN TOOL</div><h2>Premium Notes Creator</h2><p>आसान steps में branded study book तैयार करें। Draft अपने आप इसी device पर save होता रहेगा।</p><div className="pnc-status">Draft: {saveState === "saving" ? "Saving…" : saveState === "saved" ? "Auto-saved ✓" : "Save नहीं हो पाया"}</div></div>
-      <div className="pnc-actions"><button className="pnc-btn" type="button" onClick={onBack}>← Back</button><button className="pnc-btn primary" type="button" onClick={generatePdf}>⇩ Generate PDF</button></div>
-    </div>
-    <div className="pnc-tabs"><button type="button" className={activeTab === "edit" ? "active" : ""} onClick={() => setActiveTab("edit")}>1. Content लिखें</button><button type="button" className={activeTab === "preview" ? "active" : ""} onClick={() => setActiveTab("preview")}>2. Preview देखें</button></div>
-    {activeTab === "edit" ? <>
-      <div className="pnc-grid">
-        <div className="pnc-field"><label>Notes का नाम / Book Title *</label><input value={bookTitle} onChange={e=>setBookTitle(e.target.value)} placeholder="जैसे: विद्युत आवेश तथा क्षेत्र" /></div>
-        <div className="pnc-field"><label>Cover पर छोटा नाम</label><input value={subtitle} onChange={e=>setSubtitle(e.target.value)} /></div>
-        <div className="pnc-field"><label>Board / Course</label><select value={board} onChange={e=>setBoard(e.target.value)}>{["UP Board","Bihar Board","CBSE","JEE","NEET","NDA","CUET","UPSC"].map(v=><option key={v}>{v}</option>)}</select></div>
-        <div className="pnc-field"><label>Class</label><select value={className} onChange={e=>setClassName(e.target.value)}>{["Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12","12th Pass Out"].map(v=><option key={v}>{v}</option>)}</select></div>
-        <div className="pnc-field"><label>Subject</label><input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="Physics / गणित / Biology" /></div>
-        <div className="pnc-field"><label>Chapter का नाम और नंबर</label><input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय 1 – विद्युत आवेश तथा क्षेत्र" /></div>
-        <div className="pnc-field"><label>भाषा / Medium</label><select value={medium} onChange={e=>setMedium(e.target.value)}><option>Hindi</option><option>English</option><option>Hindi + English</option></select></div>
-        <div className="pnc-field"><label>Prepared By</label><input value={author} onChange={e=>setAuthor(e.target.value)} /></div>
-      </div>
-      <div className="pnc-section">
-        <strong style={{color:"#f0d28e"}}>⚡ आसान Content Tools</strong>
-        <p className="pnc-muted">पहले नीचे किसी Topic को चुनें, फिर shortcut दबाएँ।</p>
-        <div className="pnc-toolbar">{snippets.map(([label,value])=><button type="button" key={label} onClick={()=>insertText(value)}>{label}</button>)}</div>
-        <div className="pnc-toolbar">
-          {["Formula","Solved Example","Practice","Table","Diagram","Revision"].map(kind=><button type="button" key={kind} onClick={()=>addSection(kind)}>＋ {kind}</button>)}
-        </div>
-        <label className="pnc-btn" style={{display:"inline-flex",alignItems:"center",gap:8,cursor:"pointer"}}>⇧ Import .TXT File<input type="file" accept=".txt,text/plain" onChange={importText} style={{display:"none"}} /></label>
-        {importMessage && <p className="pnc-status">{importMessage}</p>}
-        <p className="pnc-muted">TXT में हर नए Topic की शुरुआत # Heading से करें। इससे अलग-अलग Sections बनेंगे।</p>
-      </div>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap",marginTop:20}}><strong>Chapter Content</strong><span className="pnc-count">{completedSections} Sections</span></div>
-      {sections.map((s,i)=><div className="pnc-section" key={s.id} style={{borderColor:activeSectionId===s.id?"#c49a42":"#414153"}}>
-        <div className="pnc-section-top"><button type="button" className="pnc-btn" onClick={()=>setActiveSectionId(s.id)}>✎ {String(i+1).padStart(2,"0")} · {s.kind || "Topic"}</button><button type="button" className="pnc-remove" onClick={()=>removeSection(s.id)}>Remove</button></div>
-        <div className="pnc-field"><label>Topic Heading</label><input value={s.heading} onFocus={()=>setActiveSectionId(s.id)} onChange={e=>updateSection(s.id,"heading",e.target.value)} /><label>इस Topic की पूरी जानकारी लिखें</label><textarea value={s.body} onFocus={()=>setActiveSectionId(s.id)} onChange={e=>updateSection(s.id,"body",e.target.value)} placeholder="परिभाषा, explanation, formula, solved example या questions यहाँ लिखें..." />
-          <label>Diagram / Image URL (वैकल्पिक)</label><input value={s.imageUrl || ""} onFocus={()=>setActiveSectionId(s.id)} onChange={e=>updateSection(s.id,"imageUrl",e.target.value)} placeholder="https://... (public image link)" />
-          {s.imageUrl && safeImageUrl(s.imageUrl) && <img src={safeImageUrl(s.imageUrl)} alt="Topic illustration preview" style={{maxWidth:"100%",maxHeight:150,objectFit:"contain",borderRadius:8}} />}
-        </div>
-      </div>)}
-      <div className="pnc-actions" style={{marginTop:14}}><button type="button" className="pnc-btn" onClick={()=>addSection("Topic")}>＋ नया Topic जोड़ें</button><button type="button" className="pnc-btn" onClick={resetDraft}>↺ नया Draft शुरू करें</button></div>
-    </> : <div className="pnc-preview">
-      <div className="pnc-preview-cover"><div><div className="pnc-preview-brand">STUDY HUB</div><p style={{color:"#a17b34",letterSpacing:2,fontWeight:900}}>{subtitle}</p><h1>{bookTitle || chapter || "Your Study Notes"}</h1><p>{subject} · {chapter || "Chapter"}</p></div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>{[["BOARD / COURSE",board],["CLASS",className],["MEDIUM",medium],["PREPARED BY",author]].map(([k,v])=><div key={k} style={{padding:10,background:"#f8f5ed",borderLeft:"3px solid #c49a42"}}><small>{k}</small><br/><strong>{v}</strong></div>)}</div></div>
-      <h3>विषय सूची | CONTENTS</h3><ol>{sections.map(s=><li key={s.id}>{s.heading}</li>)}</ol>
-      {sections.map((s,i)=><div className="pnc-preview-topic" key={s.id}><small style={{color:"#9a742d",fontWeight:900}}>TOPIC {String(i+1).padStart(2,"0")}</small><h3>{s.heading}</h3><p>{s.body}</p>{safeImageUrl(s.imageUrl) && <img src={safeImageUrl(s.imageUrl)} alt={s.heading} />}</div>)}
-      <div style={{borderTop:"1px solid #e6d6b0",marginTop:28,paddingTop:12,fontSize:12,color:"#7d8491"}}>STUDY HUB · LEARN • GROW • SUCCEED</div>
-    </div>}
-    <p className="pnc-tip">PDF बनाने के बाद Print dialog में <b>Save as PDF</b> चुनें। फिर Owner Dashboard → Upload Material में वही PDF चुनकर सामान्य तरीके से Publish करें। Premium / Free और Download Permission वहीं सेट होगी। Draft इसी browser/device में auto-save होता है; दूसरे device पर अपने आप नहीं आएगा।</p>
-  </section>;
+export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntries,getChapterLabel,getSubjectsForBoard}) {
+ const [category,setCategory]=useState("School"),[board,setBoard]=useState(BOARDS[0]),[course,setCourse]=useState("JEE Main");
+ const [className,setClassName]=useState("Class 10"),[medium,setMedium]=useState("Hindi"),[subject,setSubject]=useState("");
+ const [chapter,setChapter]=useState(""),[materialType,setMaterialType]=useState(""),[title,setTitle]=useState("");
+ const [sections,setSections]=useState(starter),[tab,setTab]=useState("select"),[themeIndex,setThemeIndex]=useState(0);
+ const [saved,setSaved]=useState(()=>read("studyhub-studio-themes",[])),[themeName,setThemeName]=useState("");
+ const [code,setCode]=useState('<h1>STUDY HUB</h1><h2>My Study Material</h2><p>अपना HTML/CSS यहाँ लिखें।</p><style>body{font-family:Arial;padding:24px;color:#17213a}h1{color:#c49a42}</style>');
+ const [notice,setNotice]=useState("");
+ const theme=themes[themeIndex%themes.length];
+ const effective=category==="School"?"School":course;
+ const subjects=useMemo(()=>category==="School"?(getSubjectsForBoard?.(board,className)||getSubjectsForCourse("School",className)):getSubjectsForCourse(effective,className),[category,board,className,effective,getSubjectsForBoard]);
+ const chapters=useMemo(()=>getChapterEntries?.({board:category==="School"?board:null,course:effective,className,subject})||[],[category,board,effective,className,subject,getChapterEntries]);
+ const types=getMaterialTypesFor(effective,subject);
+ useEffect(()=>{localStorage.setItem("studyhub-studio-themes",JSON.stringify(saved));},[saved]);
+ useEffect(()=>{try{localStorage.setItem("studyhub-studio-draft",JSON.stringify({category,board,course,className,medium,subject,chapter,materialType,title,sections,themeIndex,code}));}catch{}},[category,board,course,className,medium,subject,chapter,materialType,title,sections,themeIndex,code]);
+ const changeCategory=v=>{setCategory(v);setBoard(BOARDS[0]);setCourse(v==="JEE"?"JEE Main":v);setClassName(v==="School"?"Class 10":v==="JEE"||v==="NEET"?"Class 12":v==="CUET"?"Class 12":"12th Pass Out");setSubject("");setChapter("");setMaterialType("");};
+ const reset=()=>{if(!window.confirm("नया Study Material शुरू करें? अभी का draft साफ होगा, Saved Designs सुरक्षित रहेंगे।"))return;setCategory("School");setBoard(BOARDS[0]);setCourse("JEE Main");setClassName("Class 10");setMedium("Hindi");setSubject("");setChapter("");setMaterialType("");setTitle("");setSections(starter.map((s,i)=>({...s,id:Date.now()+i})));setCode("");setTab("select");setNotice("नया खाली Material तैयार है। Saved Designs सुरक्षित हैं।");};
+ const update=(id,key,value)=>setSections(prev=>prev.map(s=>s.id===id?{...s,[key]:value}:s));
+ const saveTheme=()=>{const name=themeName.trim()||theme.name;setSaved(prev=>[...prev.filter(x=>x.name!==name),{name,index:themeIndex}]);setThemeName("");setNotice(name+" Design सेव हो गया।");};
+ const selection={category,board,course:effective,className,subject,chapter,medium,materialType,title:title||chapter||materialType};
+ const documentHtml=()=>`<!doctype html><html lang="${medium==="Hindi"?"hi":"en"}"><meta charset="utf-8"><title>${esc(title||chapter)}</title><style>@page{size:A4;margin:17mm}*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#20283a;line-height:1.75}.cover{min-height:250mm;border:3px solid ${theme.accent};padding:22mm;display:flex;flex-direction:column;justify-content:space-between}.brand{font-size:22px;letter-spacing:4px;color:${theme.ink};font-weight:900}h1,h2{color:${theme.ink}}.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meta div{background:${theme.soft};padding:12px;border-left:4px solid ${theme.accent}}.topic{margin:24px 0;break-inside:avoid}.topic h2{border-bottom:2px solid ${theme.accent};padding-bottom:8px}.topic p{white-space:pre-wrap}.footer{border-top:1px solid #ddd;padding-top:10px;color:#777;font-size:11px}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style><body><div class="cover"><div><div class="brand">STUDY HUB</div><p>${esc(materialType)}</p><h1>${esc(title||chapter||"Study Material")}</h1><p>${esc(subject)} • ${esc(chapter)}</p></div><div class="meta"><div>BOARD / COURSE<br><b>${esc(category==="School"?board:effective)}</b></div><div>CLASS<br><b>${esc(className)}</b></div><div>SUBJECT<br><b>${esc(subject)}</b></div><div>MEDIUM<br><b>${esc(medium)}</b></div></div><div class="footer">LEARN • GROW • SUCCEED</div></div>${sections.map((s,i)=>'<section class="topic"><small>STUDY HUB • TOPIC '+(i+1)+'</small><h2>'+esc(s.heading)+'</h2><p>'+esc(s.body)+'</p></section>').join("")}<div class="footer">STUDY HUB</div><script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`;
+ const download=()=>{if(!subject||!chapter||!materialType){setNotice("पहले Subject, Chapter और Material Type चुनें।");return;}const w=window.open("","_blank");if(!w){setNotice("Browser में Pop-ups allow करें।");return;}w.document.open();w.document.write(documentHtml());w.document.close();};
+ return <main className="premium-studio">
+ <style>{`.premium-studio{padding:clamp(12px,2vw,24px);border-radius:22px;background:linear-gradient(145deg,#111827,#211a32);border:1px solid #75613c;color:#fff}.studio-head,.studio-actions,.studio-tabs,.studio-row{display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between;align-items:center}.studio-head h1{font-size:clamp(22px,4vw,32px);margin:6px 0;color:white}.studio-head p,.studio-help{color:#cbd5e1;font-size:13px}.studio-btn{border:1px solid #76613e;background:#28263a;color:white;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}.studio-btn.primary{background:linear-gradient(110deg,#f2d58c,#b48638);color:#211a28}.studio-panel{background:#ffffff08;border:1px solid #ffffff22;border-radius:15px;padding:14px;margin-top:14px}.studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.studio-field{display:flex;flex-direction:column;gap:6px}.studio-field label{color:#f0d28e;font-weight:800;font-size:12px}.studio-field select,.studio-field input,.studio-field textarea,.studio-edit input,.studio-edit textarea{width:100%;min-width:0;border:1px solid #55566a;border-radius:9px;padding:11px;background:#101827;color:white;font:inherit}.studio-edit{border:1px solid #45465a;padding:12px;border-radius:12px;margin:10px 0}.studio-edit textarea{min-height:100px}.studio-tabs{justify-content:flex-start;margin:15px 0}.studio-tabs button{border:1px solid #655a70;background:#211f32;color:white;border-radius:9px;padding:9px 12px}.studio-tabs button.active{background:#e0bd73;color:#171523;font-weight:900}.studio-preview{background:white;color:#20283a;padding:18px;border-radius:12px;line-height:1.7}.studio-cover{border:3px solid ${theme.accent};padding:24px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}.studio-cover h2,.studio-topic h3{color:${theme.ink}}.studio-topic{margin:22px 0}.studio-topic p{white-space:pre-wrap}.studio-code{width:100%;min-height:230px;background:#080e19;color:#c9f7d5;padding:12px;border-radius:10px;font-family:monospace}.studio-iframe{width:100%;height:340px;background:white;border:0;border-radius:10px}.studio-note{font-size:12px;color:#cbd5e1}.studio-saved{display:flex;gap:8px;flex-wrap:wrap}.studio-saved button{background:#243348;color:white;border:1px solid #64748b;border-radius:8px;padding:8px}@media(max-width:640px){.studio-grid{grid-template-columns:1fr}.studio-actions{width:100%}.studio-actions button{flex:1}}`}</style>
+ <header className="studio-head"><div><b style={{color:"#e4c57e",letterSpacing:2}}>✦ STUDY HUB • PREMIUM CREATION STUDIO</b><h1>Premium Study Material Studio</h1><p>Selection → Content → Design → Preview → Download → Upload</p></div><div className="studio-actions"><button className="studio-btn" onClick={onBack}>← Back</button><button className="studio-btn" onClick={reset}>↻ Refresh / New Material</button></div></header>
+ <section className="studio-panel"><h3 style={{color:"#f0d28e",marginTop:0}}>01 · सबसे पहले क्या चुनें?</h3><div className="studio-grid">
+ <div className="studio-field"><label>Study Category</label><select value={category} onChange={e=>changeCategory(e.target.value)}>{UPLOAD_COURSES.map(x=><option key={x}>{x}</option>)}</select></div>
+ {category==="School"?<div className="studio-field"><label>Board</label><select value={board} onChange={e=>{setBoard(e.target.value);setSubject("");setChapter("");setMaterialType("");}}>{BOARDS.map(x=><option key={x}>{x}</option>)}</select></div>:<div className="studio-field"><label>Course / Exam</label><select value={course} onChange={e=>{setCourse(e.target.value);setSubject("");setChapter("");setMaterialType("");}}>{(category==="JEE"?["JEE Main","JEE Advanced"]:[category]).map(x=><option key={x}>{x}</option>)}</select></div>}
+ <div className="studio-field"><label>Class / Level</label><select value={className} onChange={e=>{setClassName(e.target.value);setSubject("");setChapter("");setMaterialType("");}}>{(category==="School"?CLASSES:category==="JEE"||category==="NEET"?["Class 11","Class 12"]:category==="CUET"?["Class 12","12th Pass Out"]:["12th Pass Out"]).map(x=><option key={x}>{x}</option>)}</select></div>
+ <div className="studio-field"><label>Language / Medium</label><select value={medium} onChange={e=>setMedium(e.target.value)}>{MEDIUMS.map(x=><option key={x}>{x}</option>)}</select></div>
+ <div className="studio-field"><label>Subject</label><select value={subject} onChange={e=>{setSubject(e.target.value);setChapter("");setMaterialType("");}}><option value="">Subject चुनें</option>{subjects.map(x=><option key={x}>{x}</option>)}</select></div>
+ <div className="studio-field"><label>Chapter / Topic</label><select value={chapter} disabled={!subject} onChange={e=>{setChapter(e.target.value);setMaterialType("");}}><option value="">Chapter चुनें</option>{chapters.map((x,i)=>{const label=getChapterLabel?.(x,medium)||((x.number?x.number+". ":"")+(medium==="Hindi"?(x.hi||x.en):(x.en||x.hi)||""));return <option key={i} value={label}>{label}</option>})}</select><input value={chapter} onChange={e=>{setChapter(e.target.value);setMaterialType("");}} placeholder="या Chapter का नाम लिखें"/></div>
+ <div className="studio-field"><label>Study Material Type</label><select value={materialType} disabled={!subject} onChange={e=>setMaterialType(e.target.value)}><option value="">Material Type चुनें</option>{types.map(x=><option key={x}>{x}</option>)}</select></div>
+ <div className="studio-field"><label>Material Title</label><input value={title} onChange={e=>setTitle(e.target.value)} placeholder="अपना शीर्षक लिखें"/></div>
+ </div><p className="studio-help">School में Board और Class के अनुसार Subject/Chapter आएँगे। Competitive category में Course/Exam और Level के अनुसार विकल्प आएँगे। अगला विकल्प पिछले चयन के बाद खुलेगा।</p></section>
+ <nav className="studio-tabs">{[["select","01 Selection"],["content","02 Content"],["design","03 Design"],["preview","04 Preview"],["code","05 Code Mode"]].map(([v,l])=><button key={v} className={tab===v?"active":""} onClick={()=>setTab(v)}>{l}</button>)}</nav>
+ {tab==="content"&&<section className="studio-panel"><div className="studio-row"><h3 style={{color:"#f0d28e"}}>Step-by-step Content Builder</h3><button className="studio-btn" onClick={()=>setSections(p=>[...p,{id:Date.now(),heading:"नई Heading",body:"यहाँ समझाएँ..."}])}>＋ Add Section</button></div>{sections.map((s,i)=><div className="studio-edit" key={s.id}><b>Section {i+1}</b><input value={s.heading} onChange={e=>setSections(p=>p.map(x=>x.id===s.id?{...x,heading:e.target.value}:x))}/><textarea value={s.body} onChange={e=>update(s.id,"body",e.target.value)}/><button className="studio-btn" onClick={()=>setSections(p=>p.filter(x=>x.id!==s.id))}>Remove</button></div>)}</section>}
+ {tab==="design"&&<section className="studio-panel"><h3 style={{color:"#f0d28e"}}>Design Gallery · Try different looks</h3><div className="studio-row">{themes.map((t,i)=><button className="studio-btn" key={t.name} onClick={()=>setThemeIndex(i)} style={{borderColor:t.accent}}>{t.name}</button>)}<button className="studio-btn primary" onClick={()=>setThemeIndex((themeIndex+1)%themes.length)}>↻ Next Look</button></div><div className="studio-grid" style={{marginTop:12}}><div className="studio-field"><label>Saved Design Name</label><input value={themeName} onChange={e=>setThemeName(e.target.value)} placeholder="My Favourite Look"/></div><button className="studio-btn primary" onClick={saveTheme}>☆ Save Current Look</button></div><h4>My Saved Looks</h4><div className="studio-saved">{saved.map(x=><button key={x.name} onClick={()=>setThemeIndex(x.index)}>{x.name}</button>)}</div></section>}
+ {tab==="preview"&&<section className="studio-panel"><div className="studio-row"><h3 style={{color:"#f0d28e"}}>Live Preview</h3><button className="studio-btn primary" onClick={download}>⇩ Download PDF</button></div><div className="studio-preview"><div className="studio-cover"><div><b style={{letterSpacing:4,color:theme.ink}}>STUDY HUB</b><p style={{color:theme.accent}}>{materialType||"PREMIUM STUDY MATERIAL"}</p><h2>{title||chapter||"Your Study Material"}</h2><p>{subject} • {chapter}</p></div><div className="studio-grid">{[[category==="School"?"BOARD":"COURSE",category==="School"?board:effective],["CLASS",className],["MEDIUM",medium],["SUBJECT",subject]].map(([k,v])=><div key={k} style={{background:theme.soft,color:theme.ink,padding:10,borderLeft:"4px solid "+theme.accent}}><small>{k}</small><br/><b>{v||"—"}</b></div>)}</div></div>{sections.map((s,i)=><div className="studio-topic" key={s.id}><small style={{color:theme.accent}}>TOPIC {i+1}</small><h3>{s.heading}</h3><p>{s.body}</p></div>)}</div></section>}
+ {tab==="code"&&<section className="studio-panel"><h3 style={{color:"#f0d28e"}}>HTML / CSS Code Preview</h3><p className="studio-note">Code sandbox में चलेगा; JavaScript execute नहीं होगा।</p><textarea className="studio-code" value={code} onChange={e=>setCode(e.target.value)}/><iframe className="studio-iframe" title="Code preview" sandbox="" srcDoc={code}/></section>}
+ <div className="studio-actions" style={{marginTop:15}}><button className="studio-btn" onClick={()=>setTab("preview")}>Preview देखें</button><button className="studio-btn primary" onClick={download}>⇩ Download PDF</button><button className="studio-btn primary" onClick={()=>onOpenUpload?.(selection)}>⇧ Open Upload Process</button></div>
+ {notice&&<p style={{color:"#f2d58c"}}>{notice}</p>}<p className="studio-note">Refresh नया blank draft शुरू करता है; Saved Designs अलग सुरक्षित रहते हैं। Download के बाद browser में Save as PDF चुनें। Upload button मौजूदा Owner/Admin Upload प्रक्रिया खोलेगा।</p>
+ </main>;
 }
