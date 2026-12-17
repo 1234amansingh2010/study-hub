@@ -28,7 +28,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       const [{ data: notifications, error: nError }, { data: readRows, error: rError }] = await Promise.all([
         supabase.from("notifications")
           .select("id,title_hi,title_en,body_hi,body_en,category,action_url,sent_at,created_at,target_type,target_board,target_class,target_course")
-          .eq("status", "sent").order("sent_at", { ascending: false }).limit(500),
+          .eq("status", "sent").order("sent_at", { ascending: false }).limit(1000),
         supabase.from("notification_reads").select("notification_id").eq("student_id", profile.id),
       ]);
       if (nError) throw nError;
