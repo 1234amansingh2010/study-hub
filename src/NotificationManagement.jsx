@@ -16,12 +16,12 @@ const initialForm = {
 };
 
 const styles = {
-  page: { maxWidth: 820, margin: "0 auto", padding: "10px 10px", color: "var(--text-color, inherit)" },
-  hero: { background: "linear-gradient(135deg,#650b16,#c51d32 58%,#f04438)", color: "white", borderRadius: 14, padding: 12, boxShadow: "0 12px 35px #8b101b40" },
-  card: { background: "var(--card-bg, #fff)", border: "1px solid var(--border-color, #e5e7eb)", borderRadius: 12, padding: 11, marginTop: 10 },
-  input: { width: "100%", boxSizing: "border-box", padding: "8px 10px", borderRadius: 10, border: "1px solid #cbd5e1", marginTop: 4, marginBottom: 8, fontSize: 13, background: "var(--input-bg, #fff)", color: "var(--text-color, #111827)" },
-  label: { display: "block", fontWeight: 900, fontSize: 12, color: "#991b1b", marginBottom: 5 },
-  button: { border: 0, borderRadius: 10, padding: "8px 12px", fontWeight: 800, cursor: "pointer" },
+  page: { maxWidth: 1100, margin: "0 auto", padding: "20px 14px", color: "var(--text-color, inherit)" },
+  hero: { background: "linear-gradient(135deg,#650b16,#c51d32 58%,#f04438)", color: "white", borderRadius: 20, padding: 24, boxShadow: "0 12px 35px #8b101b40" },
+  card: { background: "var(--card-bg, #fff)", border: "1px solid var(--border-color, #e5e7eb)", borderRadius: 16, padding: 18, marginTop: 18 },
+  input: { width: "100%", boxSizing: "border-box", padding: "12px 13px", borderRadius: 10, border: "1px solid #cbd5e1", marginTop: 6, marginBottom: 13, fontSize: 14, background: "var(--input-bg, #fff)", color: "var(--text-color, #111827)" },
+  label: { display: "block", fontWeight: 900, fontSize: 14, color: "#991b1b", marginBottom: 8 },
+  button: { border: 0, borderRadius: 10, padding: "11px 16px", fontWeight: 800, cursor: "pointer" },
 };
 
 export default function NotificationManagement({ profile, language = "hi", onBack }) {
@@ -483,8 +483,8 @@ export default function NotificationManagement({ profile, language = "hi", onBac
       {error && <div role="alert" style={{ ...styles.card, color: "#b91c1c", borderColor: "#ef4444" }}>{error}</div>}
       {message && <div role="status" style={{ ...styles.card, color: "#15803d" }}>{message}</div>}
 
-      <section style={styles.card}>
-        <h2 style={{ marginTop: 0, color: "#b91c1c" }}>
+      <section className="notification-compose-card" style={{ ...styles.card, padding: 11, marginTop: 10 }}>
+        <h2 style={{ marginTop: 0, color: "#b91c1c", fontSize: 17 }}>
           {editingId ? "✏️ Edit Notification" : "➕ Create Notification"}
         </h2>
         {field("title_hi", "🔴 Notification Title (Hindi) *", "जैसे: नया स्टडी मटेरियल उपलब्ध है")}
