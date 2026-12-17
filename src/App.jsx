@@ -272,6 +272,7 @@ const [studentSearch, setStudentSearch] = useState("");
 
 // Student Management
 const [studentManagementSearch, setStudentManagementSearch] = useState("");
+const [studentActionLoading, setStudentActionLoading] = useState("");
 const [studentClassFilter, setStudentClassFilter] = useState("All");
 const [studentCourseFilter, setStudentCourseFilter] = useState("All");
 const [studentBoardFilter, setStudentBoardFilter] = useState("All");
@@ -798,6 +799,32 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     setPremiumGrants(data || []);
   }
 
+  async function manageStudentAccount(student, action) {
+    if (profile?.role !== "owner" || !student?.id) return;
+    const label = student.full_name || student.email || "this student";
+    const prompts = {
+      block: `Block ${label}? They will no longer be able to sign in.`,
+      unblock: `Unblock ${label} and allow sign-in again?`,
+      delete: `Permanently delete ${label}'s registration? Their Auth account and profile will be removed. They can register again using the same email. This cannot be undone.`,
+    };
+    if (!window.confirm(prompts[action])) return;
+    setStudentActionLoading(`${action}:${student.id}`);
+    setMessage("");
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-students", {
+        body: { action, id: student.id },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      setMessage(data?.message || "Student account updated.");
+      await loadPremiumAccessData();
+    } catch (err) {
+      setMessage(err.message || "Student account update failed.");
+    } finally {
+      setStudentActionLoading("");
+    }
+  }
+
   async function loadPremiumAccessData() {
     if (profile?.role !== "owner") return;
 
@@ -807,11 +834,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     try {
       const [studentsResult, materialsResult, grantsResult] =
         await Promise.all([
-          supabase
-            .from("profiles")
-            .select("id,full_name,board,mobile,class_name,course,created_at")
-            .eq("role", "student")
-            .order("full_name"),
+          supabase.functions.invoke("manage-students", { body: { action: "list" } }),
 
           supabase
             .from("materials")
@@ -825,10 +848,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         ]);
 
       if (studentsResult.error) throw studentsResult.error;
+      if (studentsResult.data?.error) throw new Error(studentsResult.data.error);
       if (materialsResult.error) throw materialsResult.error;
       if (grantsResult.error) throw grantsResult.error;
 
-      setStudents(studentsResult.data || []);
+      setStudents(studentsResult.data?.students || []);
       setPremiumMaterials(materialsResult.data || []);
       setPremiumGrants(grantsResult.data || []);
 
@@ -1449,12 +1473,36 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                             <small>Registered Student</small>
                           </div>
                         </div>
+                        <p><b>Email:</b> {s.email || "Unavailable"}</p>
                         <p><b>Mobile:</b> {s.mobile || "Not provided"}</p>
                         <p><b>Board:</b> {s.board || "Not provided"}</p>
                         <p><b>Class:</b> {s.class_name || "Not provided"}</p>
                         <p><b>Course:</b> {s.course || "Not provided"}</p>
                         <p><b>Registered:</b> {s.created_at ? new Date(s.created_at).toLocaleDateString() : "N/A"}</p>
+                        <span className={s.status === "Blocked" ? "student-account-status blocked" : "student-account-status"}>
+                          {s.status === "Blocked" ? "⛔ BLOCKED" : s.status === "Unknown" ? "STATUS UNKNOWN" : "✓ ACTIVE"}
+                        </span>
                         <small className="student-id-text">Student ID: {s.id}</small>
+                        <div className="student-account-actions">
+                          {s.status === "Blocked" ? (
+                            <button type="button" className="student-unblock-btn"
+                              disabled={studentActionLoading.endsWith(s.id)}
+                              onClick={() => manageStudentAccount(s, "unblock")}>
+                              {studentActionLoading === `unblock:${s.id}` ? "Please wait..." : "Unblock"}
+                            </button>
+                          ) : (
+                            <button type="button" className="student-block-btn"
+                              disabled={studentActionLoading.endsWith(s.id) || s.status === "Unknown"}
+                              onClick={() => manageStudentAccount(s, "block")}>
+                              {studentActionLoading === `block:${s.id}` ? "Please wait..." : "Block"}
+                            </button>
+                          )}
+                          <button type="button" className="student-delete-btn"
+                            disabled={studentActionLoading.endsWith(s.id)}
+                            onClick={() => manageStudentAccount(s, "delete")}>
+                            {studentActionLoading === `delete:${s.id}` ? "Deleting..." : "Delete Registration"}
+                          </button>
+                        </div>
                       </article>
                     ))
                   ) : (
