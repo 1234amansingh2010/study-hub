@@ -2653,7 +2653,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       <header className="navbar">
         <div className="brand">
           <div className="brand-icon">
-            <GraduationCap />
+            <img src="/brand-logo.svg" alt="STUDY HUB" />
           </div>
           <div>
             <h2>STUDY <span>HUB</span></h2>
