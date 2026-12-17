@@ -103,14 +103,14 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
 
   return <section className="category-card sh-notice-center">
     <style>{`
-      .sh-notice-center{margin:8px 0!important;padding:9px 11px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 12px 30px #02061755;overflow:hidden}
-      .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:0}
+       .sh-notice-center{position:fixed!important;right:12px!important;bottom:78px!important;z-index:1000!important;width:min(360px,calc(100vw - 24px))!important;margin:0!important;padding:8px 10px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 12px 30px #02061755;overflow:hidden}
+      .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;margin-bottom:0}
       .sh-notice-title{display:flex;align-items:center;gap:10px;min-width:0}
-      .sh-notice-bell{width:34px;height:34px;flex:0 0 34px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);font-size:21px;box-shadow:0 5px 18px #f59e0b55}
-      .sh-notice-tools{display:flex;gap:7px;flex-wrap:wrap}
-      .sh-notice-tools button{border:1px solid #64748b!important;background:#ffffff12!important;color:#fff!important;border-radius:11px!important;padding:8px 11px!important;font-weight:750}
+       .sh-notice-bell{width:29px;height:29px;flex:0 0 29px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);font-size:17px;box-shadow:0 5px 18px #f59e0b55}
+      .sh-notice-tools{display:flex;gap:5px;flex-wrap:nowrap}
+      .sh-notice-tools button{border:1px solid #64748b!important;background:#ffffff12!important;color:#fff!important;border-radius:9px!important;padding:6px 8px!important;font-size:10px!important;font-weight:750;white-space:nowrap}
       .sh-notice-count{display:inline-flex;align-items:center;gap:5px;border:1px solid #f59e0b88;background:#f59e0b20;color:#fde68a;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:800}
-      .sh-notice-list{display:grid;gap:8px;margin-top:10px;max-height:360px;overflow-y:auto;padding:1px 3px 2px 1px}
+      .sh-notice-list{display:grid;gap:7px;margin-top:8px;max-height:270px;overflow-y:auto;padding:1px 3px 2px 1px}
       .sh-notice-item{position:relative;overflow:hidden;border-radius:13px;padding:10px!important;color:#fff!important;box-shadow:0 7px 18px #02061755}
       .sh-notice-item:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--notice-accent)}
       .sh-notice-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -123,6 +123,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       .sh-notice-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#dc2626;color:white;font-size:16px;font-weight:1000;box-shadow:0 0 0 0 #f87171;animation:shRedFlash .75s ease-in-out infinite alternate}
       .sh-notice-read{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#15803d;color:#fff;font-weight:900}
       @keyframes shRedFlash{from{transform:scale(.86);box-shadow:0 0 0 0 #f8717170,0 0 5px #f87171}to{transform:scale(1.12);box-shadow:0 0 0 7px #f8717100,0 0 18px #f87171}}
+      @media(max-width:480px){.sh-notice-center{right:8px!important;bottom:72px!important;width:min(340px,calc(100vw - 16px))!important}.sh-notice-title{gap:6px}.sh-notice-title h3{font-size:14px!important}.sh-notice-tools button{padding:6px!important;font-size:9px!important}.sh-notice-count{font-size:10px;padding:3px 6px}}
       @media(prefers-reduced-motion:reduce){.sh-notice-check{animation:none}}
     `}</style>
     <div className="sh-notice-head">
@@ -153,7 +154,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
         return <article key={item.id} className="sh-notice-item" style={{ background: `linear-gradient(120deg,${theme.colors[0]},${theme.colors[1]})`, "--notice-accent": theme.accent, border: `1px solid ${theme.accent}66` }}>
           <div className="sh-notice-item-top">
             <span className="sh-notice-kind">{theme.icon} {hi ? theme.label : theme.label}</span>
-            {isUnread ? <span className="sh-notice-check" title={hi ? "नई सूचना" : "New notification"}>✓</span> : <span className="sh-notice-read">✓</span>}
+            {isUnread && <span className="sh-notice-check" title={hi ? "नई सूचना" : "New notification"}>✓</span>}
           </div>
           <h4 className="sh-notice-heading">{title}</h4>
           {body && <p className="sh-notice-body">{body}</p>}
