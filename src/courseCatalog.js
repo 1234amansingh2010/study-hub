@@ -48,6 +48,7 @@ const schoolTypes = {
   History: ["Chapter Notes", "Timelines", "Important Events & Dates", "Source Based Questions", "Map Work", "Short & Long Answers", "Chapter-wise PYQ"],
   Geography: ["Chapter Notes", "Maps & Map Practice", "Diagrams", "Definitions", "Case Studies", "Important Questions", "Chapter-wise PYQ"],
   "Political Science": ["Chapter Notes", "Constitutional Articles", "Key Terms & Definitions", "Case Studies", "Important Questions", "Chapter-wise PYQ"],
+  "Computer Science": ["Theory Notes", "Programming Concepts", "Programs & Solutions", "Practical Files", "Output Questions", "Important Questions", "Chapter-wise PYQ", "Sample Paper"],
   "Computer Science": ["Theory Notes", "Programming Concepts", "Programs & Solutions", "Practical Files", "Output Questions", "Important Questions", "Chapter-wise PYQ"],
 };
 
