@@ -32,7 +32,7 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
  const theme=themes[themeIndex%themes.length];
  const effective=category==="School"?"School":course;
  const subjects=useMemo(()=>category==="School"?(getSubjectsForBoard?.(board,className)||getSubjectsForCourse("School",className)):getSubjectsForCourse(effective,className),[category,board,className,effective,getSubjectsForBoard]);
- const chapters=useMemo(()=>getChapterEntries?.({board:category==="School"?board:null,course:effective,className,subject})||[],[category,board,effective,className,subject,getChapterEntries]);
+ const chapters=useMemo(()=>getChapterEntries?.({board:category==="School"?board:null,course:category==="JEE"?"JEE":effective,className,subject})||[],[category,board,effective,className,subject,getChapterEntries]);
  const types=getMaterialTypesFor(effective,subject);
  useEffect(()=>{localStorage.setItem("studyhub-studio-themes",JSON.stringify(saved));},[saved]);
  useEffect(()=>{try{localStorage.setItem("studyhub-studio-draft",JSON.stringify({category,board,course,className,medium,subject,chapter,materialType,title,sections,themeIndex,code}));}catch{}},[category,board,course,className,medium,subject,chapter,materialType,title,sections,themeIndex,code]);
