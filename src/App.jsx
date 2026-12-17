@@ -1442,7 +1442,28 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
         <main className={profile.role === "owner" ? "owner-main" : ""}>
           {staff && showNotesCreator ? (
-            <PremiumNotesCreator onBack={() => setShowNotesCreator(false)} />
+            <PremiumNotesCreator
+              onBack={() => setShowNotesCreator(false)}
+              getChapterEntries={getChapterEntries}
+              getChapterLabel={getChapterLabel}
+              getSubjectsForBoard={getSubjectsForBoard}
+              onOpenUpload={(selection) => {
+                setCategory(selection.category);
+                if (selection.category === "JEE") setJeeLevel(selection.course);
+                setSelectedBoard(selection.board || "UP Board");
+                setSelectedClass(selection.className);
+                setSubject(selection.subject);
+                setSelectedMedium(selection.medium);
+                setMaterialType(selection.materialType);
+                setTitle(selection.title || "");
+                const entries = getChapterEntries({ board: selection.category === "School" ? selection.board : null, course: selection.course, className: selection.className, subject: selection.subject });
+                const match = entries.find(ch => [ch.en, ch.hi, getChapterLabel(ch, selection.medium)].filter(Boolean).includes(selection.chapter));
+                if (match) { setSelectedChapter(match.en || match.hi); setCustomChapterName(""); }
+                else { setSelectedChapter("__other__"); setCustomChapterName(selection.chapter || ""); }
+                setShowNotesCreator(false);
+                setShowUploadForm(true);
+              }}
+            />
           ) : profile.role === "owner" && showNotificationManagementPage ? (
             <NotificationManagement profile={profile} language={language} dark={dark} onBack={() => setShowNotificationManagementPage(false)} />
           ) : profile.role === "owner" && showStudentManagementPage ? (
