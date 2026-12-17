@@ -1730,7 +1730,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   {category !== "School" && (
                     <>
                       <label>Class / स्तर *</label>
-                      <select className="auth-input" value={selectedClass} onChange={e => { setSelectedClass(e.target.value); setSubject(""); setSelectedChapter(""); }}>
+                      <select className="auth-input" value={selectedClass} onChange={e => { setSelectedClass(e.target.value); setSubject(""); setSelectedChapter(""); setMaterialType(getMaterialTypesFor(effectiveUploadCourse, "")[0]); }}>
                         {uploadClassOptions.map(x => <option key={x} value={x}>{x}</option>)}
                       </select>
                     </>
@@ -1739,7 +1739,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   {category === "JEE" && (
                     <>
                       <label>JEE Level / परीक्षा चुनें *</label>
-                      <select className="auth-input" value={jeeLevel} onChange={e => { setJeeLevel(e.target.value); setSubject(""); setMaterialType(getMaterialTypesFor(e.target.value, "")[0]); }}>
+                      <select className="auth-input" value={jeeLevel} onChange={e => { setJeeLevel(e.target.value); setSubject(""); setSelectedChapter(""); setMaterialType(getMaterialTypesFor(e.target.value, "")[0]); }}>
                         <option value="JEE Main">JEE Main</option>
                         <option value="JEE Advanced">JEE Advanced</option>
                       </select>
@@ -2442,10 +2442,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               <WebPushPrompt profile={profile} language={language} />
               {studentStep !== "section" && (
                 <nav aria-label="Study navigation" style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:6,margin:"10px 0 16px",padding:"9px 10px",borderRadius:14,background:"rgba(214,166,60,.10)",border:"1px solid rgba(214,166,60,.35)"}}>
-                  <button type="button" onClick={() => { if (studentSection === "JEE Main" || studentSection === "JEE Advanced") setStudentSection("JEE"); setStudentStep("section"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fbbf24",fontWeight:800}}>{studentMedium === "Hindi" ? "कोर्स" : "Course"}: {studentSection}</button>
-                  {studentStep !== "jee-level" && <><span>›</span><button type="button" onClick={() => setStudentStep(["UP Board","Bihar Board","CBSE"].includes(studentSection) ? "class" : "subject")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{studentMedium === "Hindi" ? "कक्षा" : "Class"}: {studentClass}</button></>}
-                  {studentSubject && <><span>›</span><button type="button" onClick={() => setStudentStep("subject")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{getSubjectLabel(studentSubject,studentMedium)}</button></>}
-                  {studentChapter && studentChapter !== "__none__" && <><span>›</span><button type="button" onClick={() => setStudentStep("chapters")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff",maxWidth:180,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{studentChapter}</button></>}
+                  <button type="button" onClick={() => { if (studentSection === "JEE Main" || studentSection === "JEE Advanced") setStudentSection("JEE"); setStudentSubject(""); setStudentChapter(""); setStudentMaterialType(""); setStudentStep("section"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fbbf24",fontWeight:800}}>{studentMedium === "Hindi" ? "कोर्स" : "Course"}: {studentSection}</button>
+                  {studentStep !== "jee-level" && <><span>›</span><button type="button" onClick={() => { setStudentSubject(""); setStudentChapter(""); setStudentMaterialType(""); setStudentStep(["UP Board","Bihar Board","CBSE"].includes(studentSection) ? "class" : "subject"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{studentMedium === "Hindi" ? "कक्षा" : "Class"}: {studentClass}</button></>}
+                  {studentSubject && <><span>›</span><button type="button" onClick={() => { setStudentChapter(""); setStudentMaterialType(""); setStudentStep("subject"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{getSubjectLabel(studentSubject,studentMedium)}</button></>}
+                  {studentChapter && studentChapter !== "__none__" && <><span>›</span><button type="button" onClick={() => { setStudentMaterialType(""); setStudentStep("chapters"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff",maxWidth:180,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{studentChapter}</button></>}
                   {studentMaterialType && <><span>›</span><button type="button" onClick={() => setStudentStep("materials")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{studentMaterialType}</button></>}
                 </nav>
               )}
