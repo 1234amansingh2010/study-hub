@@ -14185,23 +14185,179 @@ export const CHAPTER_CATALOG = {
         "Political Science": [
           {
             "number": 1,
-            "en": "Era of One-Party Dominance, Nation-Building, Politics of Planned Development, India’s External Relations, Challenges to Congress System, Crisis of Democratic Order, Regional Aspirations, Recent Developments in Indian Politics",
+            "en": "Era of One-Party Dominance",
             "hi": null,
-            "section": "Politics in India Since Independence"
+            "section": "Political Science"
           },
           {
             "number": 2,
-            "en": "Cold War Era, Disintegration of the ‘Second World’, US Dominance, Alternative Centres of Economic & Political Power, South Asia in Post-Cold War Era, International Organisations, Security in Contemporary World, Environment & Natural Resources, Globalisation",
+            "en": "Nation-Building",
             "hi": null,
-            "section": "Contemporary World Politics"
+            "section": "Political Science"
+          },
+          {
+            "number": 3,
+            "en": "Politics of Planned Development",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 4,
+            "en": "India’s External Relations",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 5,
+            "en": "Challenges to the Congress System",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 6,
+            "en": "Crisis of Democratic Order",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 7,
+            "en": "Regional Aspirations",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 8,
+            "en": "Recent Developments in Indian Politics",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 9,
+            "en": "Cold War Era",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 10,
+            "en": "Disintegration of the Second World",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 11,
+            "en": "US Dominance",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 12,
+            "en": "Alternative Centres of Economic & Political Power",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 13,
+            "en": "South Asia in the Post-Cold War Era",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 14,
+            "en": "International Organisations",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 15,
+            "en": "Security in the Contemporary World",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 16,
+            "en": "Environment & Natural Resources",
+            "hi": null,
+            "section": "Political Science"
+          },
+          {
+            "number": 17,
+            "en": "Globalisation",
+            "hi": null,
+            "section": "Political Science"
           }
         ],
         "Geography": [
           {
             "number": 1,
-            "en": "Nature & Scope, People (Population), Human Activities (Primary, Secondary, Tertiary), Transport, Communication & Trade, Human Settlements",
+            "en": "Nature & Scope of Human Geography",
             "hi": null,
-            "section": "Fundamentals of Human Geography"
+            "section": "Geography"
+          },
+          {
+            "number": 2,
+            "en": "People and Population",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 3,
+            "en": "Human Activities: Primary, Secondary & Tertiary",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 4,
+            "en": "Transport",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 5,
+            "en": "Communication & Trade",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 6,
+            "en": "Human Settlements",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 7,
+            "en": "People of India",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 8,
+            "en": "Human Settlements in India",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 9,
+            "en": "Resources & Development",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 10,
+            "en": "Transport in India",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 11,
+            "en": "Communication & International Trade",
+            "hi": null,
+            "section": "Geography"
+          },
+          {
+            "number": 12,
+            "en": "Geographical Perspective on Selected Issues",
+            "hi": null,
+            "section": "Geography"
           }
         ],
         "Sociology": [
@@ -14336,41 +14492,155 @@ export const CHAPTER_CATALOG = {
         "Mathematics": [
           {
             "number": 1,
-            "en": "Algebra (Matrices & Determinants), Calculus (Continuity, Differentiability, Integrals), Differential Equations, Probability Distributions, Linear Programming",
+            "en": "Algebra: Matrices & Determinants",
             "hi": null,
-            "section": "Section A (Common)"
+            "section": "Mathematics / Applied Mathematics"
           },
           {
             "number": 2,
-            "en": "Relations & Functions, Inverse Trigonometric Functions, Vectors & 3D Geometry, Applications of Derivatives & Integrals",
+            "en": "Calculus: Continuity, Differentiability & Integrals",
             "hi": null,
-            "section": "Section B1 (Core Maths)"
+            "section": "Mathematics / Applied Mathematics"
           },
           {
             "number": 3,
-            "en": "Numbers, Quantification, Financial Mathematics, Index Numbers, Time Series",
+            "en": "Differential Equations",
             "hi": null,
-            "section": "Section B2 (Applied Maths)"
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 4,
+            "en": "Probability Distributions",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 5,
+            "en": "Linear Programming",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 6,
+            "en": "Relations & Functions",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 7,
+            "en": "Inverse Trigonometric Functions",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 8,
+            "en": "Vectors & Three-Dimensional Geometry",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 9,
+            "en": "Applications of Derivatives & Integrals",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 10,
+            "en": "Numbers",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 11,
+            "en": "Quantification",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 12,
+            "en": "Financial Mathematics",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 13,
+            "en": "Index Numbers",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
+          },
+          {
+            "number": 14,
+            "en": "Time Series",
+            "hi": null,
+            "section": "Mathematics / Applied Mathematics"
           }
         ],
         "Economics": [
           {
             "number": 1,
-            "en": "Introduction, Consumer Behaviour and Demand",
+            "en": "Introduction to Microeconomics",
             "hi": null,
-            "section": "Microeconomics"
+            "section": "Economics / Business Economics"
           },
           {
             "number": 2,
-            "en": "National Income and Related Aggregates, Determination of Income and Employment, Money and Banking, Government Budget and the Economy, Balance of Payments",
+            "en": "Consumer Behaviour and Demand",
             "hi": null,
-            "section": "Macroeconomics"
+            "section": "Economics / Business Economics"
           },
           {
             "number": 3,
-            "en": "Development Experience (1947–90), Economic Reforms since 1991, Current Challenges (Poverty, Human Capital, Rural Development, Employment, Infrastructure, Sustainable Development), Comparison with Neighbours",
+            "en": "National Income and Related Aggregates",
             "hi": null,
-            "section": "Indian Economic Development"
+            "section": "Economics / Business Economics"
+          },
+          {
+            "number": 4,
+            "en": "Determination of Income and Employment",
+            "hi": null,
+            "section": "Economics / Business Economics"
+          },
+          {
+            "number": 5,
+            "en": "Money and Banking",
+            "hi": null,
+            "section": "Economics / Business Economics"
+          },
+          {
+            "number": 6,
+            "en": "Government Budget and the Economy",
+            "hi": null,
+            "section": "Economics / Business Economics"
+          },
+          {
+            "number": 7,
+            "en": "Balance of Payments",
+            "hi": null,
+            "section": "Economics / Business Economics"
+          },
+          {
+            "number": 8,
+            "en": "Development Experience (1947–90)",
+            "hi": null,
+            "section": "Economics / Business Economics"
+          },
+          {
+            "number": 9,
+            "en": "Economic Reforms since 1991",
+            "hi": null,
+            "section": "Economics / Business Economics"
+          },
+          {
+            "number": 10,
+            "en": "Current Challenges: Poverty, Human Capital, Rural Development, Employment, Infrastructure & Sustainable Development",
+            "hi": null,
+            "section": "Economics / Business Economics"
+          },
+          {
+            "number": 11,
+            "en": "Comparison with Neighbouring Countries",
+            "hi": null,
+            "section": "Economics / Business Economics"
           }
         ],
         "Computer Science": [
