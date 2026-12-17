@@ -3632,6 +3632,92 @@ export const CHAPTER_CATALOG = {
             "hi": "सूचकांक।",
             "section": "सांख्यिकी"
           }
+        ],
+        "General Hindi": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "भारतवर्षोन्नति कैसे हो सकती है",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "महाकवि माघ का प्रभात वर्णन",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "आचरण की सभ्यता",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "शिक्षा का उद्देश्य",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "अथातो घुमक्कड़ जिज्ञासा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "गेहूँ बनाम गुलाब",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "साखी",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "पदावली (सूरदास)",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "भारत-महिमा",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "कवितावली",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "गीतावली",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "दोहावली",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "विनय-पत्रिका (तुलसीदास)",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "भक्ति-श्रृंगार",
+            "section": "काव्य खंड"
+          }
         ]
       },
       "Class 12": {
@@ -4554,6 +4640,128 @@ export const CHAPTER_CATALOG = {
             "en": null,
             "hi": "खुली अर्थव्यवस्था: समष्टि अर्थशास्त्र।",
             "section": "समष्टि अर्थशास्त्र"
+          }
+        ],
+        "General Hindi": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "राष्ट्र का स्वरूप (वासुदेवशरण अग्रवाल)",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "अशोक के फूल (हजारी प्रसाद द्विवेदी)",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "भाषा और आधुनिकता (प्रो. जी. सुंदर रेड्डी)",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "तेजस्वी मन के संपादित अंश (डॉ. ए.पी.जे. अब्दुल कलाम)",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "पवन दूतिका (अयोध्या सिंह उपाध्याय 'हरिऔध')",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "कैकेयी का अनुताप (मैथिलीशरण गुप्त)",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "श्रद्धा मनु (जयशंकर प्रसाद)",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "नौका-विहार / बापू के प्रति (सुमित्रानंदन पंत)",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "गीत (महादेवी वर्मा)",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "अभिनव मनुष्य (रामधारी सिंह 'दिनकर')",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "मैंने आहुति बनकर देखा / हिरोशिमा (अज्ञेय)",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "भोजस्यौदार्यम्",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "संस्कृतभाषायाः महत्त्वम्",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "आत्मज्ञः एवं सर्वज्ञः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "जातक-कथा",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "नृपति दिलीपः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "महर्षिः दयानन्दः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "सुभाषितरत्नानि",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "महामना मालवीयः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "पंचशील-सिद्धान्ताः",
+            "section": "संस्कृत खंड"
           }
         ]
       }
@@ -15959,7 +16167,8 @@ export function getChapterEntries({ board, course, className, subject }) {
 }
 export function getChapterLabel(chapter, medium="English") {
   const name = medium === "Hindi" ? (chapter.hi || chapter.en) : (chapter.en || chapter.hi);
-  const section = chapter.section ? `${chapter.section} · ` : "";
+  const sectionNames = {"गद्य खंड": medium === "Hindi" ? "गद्य खंड" : "Prose", "काव्य खंड": medium === "Hindi" ? "काव्य खंड" : "Poetry", "संस्कृत खंड": medium === "Hindi" ? "संस्कृत खंड" : "Sanskrit"};
+  const section = chapter.section ? `${sectionNames[chapter.section] || chapter.section} · ` : "";
   return name ? `${chapter.number}. ${section}${name}` : String(chapter.number);
 }
 export function getSubjectLabel(subject, medium="English") {
