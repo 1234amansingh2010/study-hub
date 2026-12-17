@@ -72,7 +72,7 @@ export const translations = {
     yourStudySuccess: "आपकी पढ़ाई, आपकी सफलता!",
     uploadDate: "अपलोड की तारीख और समय",
     confirmDeleteAdmin: "क्या आप इस एडमिन को हटाना चाहते हैं?",
-    confirmDeleteMaterial: "क्या आप यह मटेरियल हटाना चाहते हैं؟",
+    confirmDeleteMaterial: "क्या आप यह मटेरियल हटाना चाहते हैं?",
     accountExists: "यह अकाउंट पहले से रजिस्टर है। लॉगिन करें।",
     registrationSuccess: "रजिस्ट्रेशन सफल।",
     verificationSent: "वेरिफिकेशन ईमेल भेजा गया। Inbox देखें।",
