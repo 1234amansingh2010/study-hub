@@ -248,6 +248,158 @@ export const CHAPTER_CATALOG = {
             "en": null,
             "hi": "कम्प्यूटर"
           }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "कैसे पता करें कब क्या हुआ?",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "पाषाण काल",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "नदी घाटी की सभ्यताएँ",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "वैदिक काल",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "छठी शताब्दी ई.पू. का भारत",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "मगध साम्राज्य",
+            "section": "इतिहास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "मौर्य वंश",
+            "section": "इतिहास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "मौर्योत्तर काल",
+            "section": "इतिहास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "गुप्त काल",
+            "section": "इतिहास"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "पुष्यभूति वंश",
+            "section": "इतिहास"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "राजपूत काल।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "हमारा सौरमण्डल",
+            "section": "भूगोल"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "पृथ्वी और चन्द्रमा",
+            "section": "भूगोल"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "ग्लोब-अक्षांश एवं देशान्तर",
+            "section": "भूगोल"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "पृथ्वी की गतियाँ",
+            "section": "भूगोल"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "मानचित्रण",
+            "section": "भूगोल"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "पृथ्वी के परिमण्डल",
+            "section": "भूगोल"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "भारत: हमारा देश",
+            "section": "भूगोल"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "भारत की जलवायु",
+            "section": "भूगोल"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "भारत की वनस्पति एवं वन्य जीव",
+            "section": "भूगोल"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "उत्तर प्रदेश।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "हमारा समाज",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "ग्रामीण स्थानीय स्वशासन",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 24,
+            "en": null,
+            "hi": "नगरीय स्थानीय स्वशासन",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 25,
+            "en": null,
+            "hi": "जिला प्रशासन।",
+            "section": "नागरिक शास्त्र"
+          }
         ]
       },
       "Class 7": {
@@ -500,6 +652,146 @@ export const CHAPTER_CATALOG = {
             "number": 21,
             "en": null,
             "hi": "कम्प्यूटर"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "इस्लाम का भारत में आगमन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "सल्तनत काल की शुरुआत",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "सल्तनत का विस्तार",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "सल्तनत का विघटन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "सल्तनत कालीन संस्कृति",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "मुगल साम्राज्य",
+            "section": "इतिहास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "शेरशाह सूरी",
+            "section": "इतिहास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "अकबर का युग",
+            "section": "इतिहास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "जहाँगीर एवं शाहजहाँ",
+            "section": "इतिहास"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "औरंगजेब",
+            "section": "इतिहास"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "मराठा राज्य का उदय",
+            "section": "इतिहास"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "मुगल साम्राज्य का पतन।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "पृथ्वी की आन्तरिक संरचना",
+            "section": "भूगोल"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "पृथ्वी के स्थल रूप",
+            "section": "भूगोल"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "धरातल के रूप बदलने वाले कारक",
+            "section": "भूगोल"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "वायुमण्डल",
+            "section": "भूगोल"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "समुद्र की गतियाँ",
+            "section": "भूगोल"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "प्राकृतिक प्रदेश एवं जनजीवन।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "हमारा संविधान",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "व्यवस्थापिका: कानून बनाना",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "कार्यपालिका",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "न्यायपालिका",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "नागरिक सुरक्षा।",
+            "section": "नागरिक शास्त्र"
           }
         ]
       },
@@ -758,6 +1050,152 @@ export const CHAPTER_CATALOG = {
             "number": 17,
             "en": null,
             "hi": "कम्प्यूटर"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "यूरोपीय शक्तियों का भारत में आगमन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "भारत में अंग्रेजी राज्य की स्थापना",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "भारत में कंपनी राज्य का विस्तार",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "कंपनी राज्य का प्रभाव",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "प्रथम स्वतंत्रता संग्राम",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "ब्रिटिश राज के अधीन भारत",
+            "section": "इतिहास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "भारत में नवजागरण",
+            "section": "इतिहास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "भारत में राष्ट्रवाद का उदय",
+            "section": "इतिहास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "स्वाधीनता आन्दोलन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "स्वतंत्रता प्राप्ति एवं विभाजन।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "भारत: कृषि एवं सिंचाई",
+            "section": "भूगोल"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "भारत: खनिज सम्पदा",
+            "section": "भूगोल"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "भारत: शक्ति के संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "भारत: उद्योग-धन्धे",
+            "section": "भूगोल"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "भारत: यातायात",
+            "section": "भूगोल"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "व्यापार एवं संचार",
+            "section": "भूगोल"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "भारत: मानव संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "आपदाएँ एवं आपदा प्रबन्धन।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "हमारा लोकतंत्र",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "देश की सुरक्षा एवं विदेश नीति",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "वैश्विक समुदाय एवं भारत",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "नागरिक सुरक्षा",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 24,
+            "en": null,
+            "hi": "दिव्यांगता।",
+            "section": "नागरिक शास्त्र"
           }
         ]
       },
@@ -1173,6 +1611,420 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 8,
+            "en": "The Beggar.",
+            "hi": null,
+            "section": "Supplementary"
+          }
+        ],
+        "हिंदी": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "बात",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "स्मृति",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "धर्म की आड़",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "मंत्र",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "गुरु नानकदेव",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "गिल्लू",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "निष्ठा मूर्ति कस्तूरबा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "तोता",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "सड़क सुरक्षा एवं यातायात के नियम।",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "साखी",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "पदावली",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "दोहे",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "पंचवटी",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "पुनर्मिलन",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "पथ की पहचान",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "अच्छा होता (केदारनाथ अग्रवाल)।",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "वंदना",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "सदाचारः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "पुरुषोत्तमः रामः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "सिद्धिमंत्रः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "सुभाषितानि",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "परमहंसः रामकृष्णः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "कृष्णः गोपालनन्दनः।",
+            "section": "संस्कृत खंड"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "फ्रांसीसी क्रांति",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "यूरोप में समाजवाद एवं रूसी क्रांति",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "नात्सीवाद और हिटलर का उदय",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "वन्य समाज एवं उपनिवेशवाद",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "आधुनिक विश्व में चरवाहे।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "भारत-आकार और स्थिति",
+            "section": "भूगोल"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "भारत का भौतिक स्वरूप",
+            "section": "भूगोल"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "अपवाह",
+            "section": "भूगोल"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "जलवायु",
+            "section": "भूगोल"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "प्राकृतिक वनस्पति तथा वन्य प्राणी",
+            "section": "भूगोल"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "जनसंख्या।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "लोकतंत्र क्या? लोकतंत्र क्यों?",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "संविधान निर्माण",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "चुनावी राजनीति",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "संस्थाओं का कामकाज",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "लोकतांत्रिक अधिकार।",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "पालमपुर गाँव की कहानी",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "संसाधन के रूप में लोग",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "निर्धनता: एक चुनौती",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "भारत में खाद्य सुरक्षा।",
+            "section": "अर्थशास्त्र"
+          }
+        ],
+        "अंग्रेजी": [
+          {
+            "number": 1,
+            "en": "The Fun They Had",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "The Sound of Music",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "The Little Girl",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "A Truly Beautiful Mind",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "The Snake and the Mirror",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "My Childhood",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "Reach for the Top",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "Kathmandu",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "If I Were You.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 10,
+            "en": "The Road Not Taken",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 11,
+            "en": "Wind",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 12,
+            "en": "Rain on the Roof",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 13,
+            "en": "The Lake Isle of Innisfree",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 14,
+            "en": "A Legend of the Northland",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 15,
+            "en": "No Men Are Foreign",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 16,
+            "en": "On Killing a Tree",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 17,
+            "en": "A Slumber Did My Spirit Seal.",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 18,
+            "en": "The Lost Child",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 19,
+            "en": "The Adventures of Toto",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 20,
+            "en": "Iswaran the Storyteller",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 21,
+            "en": "In the Kingdom of Fools",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 22,
+            "en": "The Happy Prince",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 23,
+            "en": "The Last Leaf",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 24,
+            "en": "A House Is Not a Home",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 25,
             "en": "The Beggar.",
             "hi": null,
             "section": "Supplementary"
@@ -1640,6 +2492,462 @@ export const CHAPTER_CATALOG = {
             "hi": null,
             "section": "Supplementary"
           }
+        ],
+        "हिंदी": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "मित्रता",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "ममता",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "क्या लिखूँ",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "भारतीय संस्कृति",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "ईर्ष्या तू न गयी मेरे मन से",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "अजंता",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "पानी में चंदा और चाँद पर आदमी।",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "पद",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "धनुष भंग / वन पथ पर",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "सवैये / कवित्त",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "भक्ति / नीति",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "स्वदेश प्रेम",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "भारत-माता का मंदिर यह",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "हिमालय से",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "झाँसी की रानी की समाधि पर",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "हल्दीघाटी।",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "वाराणसी",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "अन्योक्तिविलासः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "वीरः वीरेण पूज्यते",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "प्रबुद्धो ग्रामीणः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "देशभक्तः चन्द्रशेखरः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "केन किं वर्धते",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "आरुणि-श्वेतकेतु-संवादः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 24,
+            "en": null,
+            "hi": "भारतीय संस्कृतिः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 25,
+            "en": null,
+            "hi": "जीवन-सूत्राणि।",
+            "section": "संस्कृत खंड"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "यूरोप में राष्ट्रवाद का उदय",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "भारत में राष्ट्रवाद",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "भूमंडलीकृत विश्व का बनना",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "औद्योगीकरण का युग",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "मुद्रण संस्कृति और आधुनिक दुनिया।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "संसाधन एवं विकास",
+            "section": "भूगोल"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "वन और वन्यजीव संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "जल संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "कृषि",
+            "section": "भूगोल"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "खनिज तथा ऊर्जा संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "विनिर्माण उद्योग",
+            "section": "भूगोल"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "सत्ता की साझेदारी",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "संघवाद",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "जाति धर्म और लैंगिक मसले",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "राजनीतिक दल",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "लोकतंत्र के परिणाम।",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "विकास",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "भारतीय अर्थव्यवस्था के क्षेत्रक",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "मुद्रा और साख",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "वैश्वीकरण और भारतीय अर्थव्यवस्था",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "उपभोक्ता अधिकार।",
+            "section": "अर्थशास्त्र"
+          }
+        ],
+        "अंग्रेजी": [
+          {
+            "number": 1,
+            "en": "A Letter to God",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Nelson Mandela",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "Two Stories about Flying",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "From the Diary of Anne Frank",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Glimpses of India",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "Mijbil the Otter",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "Madam Rides the Bus",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "The Sermon at Benares",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "The Proposal.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 10,
+            "en": "Dust of Snow",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 11,
+            "en": "Fire and Ice",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 12,
+            "en": "A Tiger in the Zoo",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 13,
+            "en": "How to Tell Wild Animals",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 14,
+            "en": "The Ball Poem",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 15,
+            "en": "Amanda!",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 16,
+            "en": "The Trees",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 17,
+            "en": "Fog",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 18,
+            "en": "The Tale of Custard the Dragon",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 19,
+            "en": "For Anne Gregory.",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 20,
+            "en": "A Triumph of Surgery",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 21,
+            "en": "The Thief’s Story",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 22,
+            "en": "The Midnight Visitor",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 23,
+            "en": "A Question of Trust",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 24,
+            "en": "Footprints without Feet",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 25,
+            "en": "The Making of a Scientist",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 26,
+            "en": "The Necklace",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 27,
+            "en": "Bholi",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 28,
+            "en": "The Book That Saved the Earth.",
+            "hi": null,
+            "section": "Supplementary"
+          }
         ]
       },
       "Class 11": {
@@ -2003,6 +3311,98 @@ export const CHAPTER_CATALOG = {
             "number": 7,
             "en": null,
             "hi": "वित्तीय विवरण"
+          }
+        ],
+        "भूगोल": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "भूगोल एक विषय के रूप में",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "पृथ्वी की उत्पत्ति एवं विकास",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "पृथ्वी की आंतरिक संरचना",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "महासागरों और महाद्वीपों का वितरण",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "भू-आकृतिक प्रक्रियाएँ",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "भू-आकृतियाँ तथा उनका विकास",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "वायुमंडल का संघटन तथा संरचना",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "सौर विकिरण",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "ऊष्मा संतुलन एवं तापमान",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "वायुमंडलीय परिसंचरण तथा मौसम प्रणालियाँ",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "वायुमंडल में जल",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "विश्व की जलवायु एवं जलवायु परिवर्तन",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "महासागरीय जल",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "महासागरीय जल संचलन",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "जैव-विविधता एवं संरक्षण।",
+            "section": "भौतिक भूगोल के मूल सिद्धांत"
           }
         ]
       },
@@ -2489,6 +3889,240 @@ export const CHAPTER_CATALOG = {
             "en": null,
             "hi": "रोकड़ प्रवाह विवरण"
           }
+        ],
+        "अंग्रेजी": [
+          {
+            "number": 1,
+            "en": "The Last Lesson",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Lost Spring",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "Deep Water",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "The Rattrap",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Indigo",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "Poets and Pancakes",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "The Interview",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "Going Places.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "My Mother at Sixty-Six",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 10,
+            "en": "Keeping Quiet",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 11,
+            "en": "A Thing of Beauty",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 12,
+            "en": "A Roadside Stand",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 13,
+            "en": "Aunt Jennifer’s Tigers.",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 14,
+            "en": "The Third Level",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 15,
+            "en": "The Tiger King",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 16,
+            "en": "Journey to the End of the Earth",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 17,
+            "en": "The Enemy",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 18,
+            "en": "On the Face of It",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 19,
+            "en": "Memories of Childhood.",
+            "hi": null,
+            "section": "Supplementary"
+          }
+        ],
+        "भूगोल": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "मानव भूगोल: प्रकृति एवं विषय क्षेत्र",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "विश्व जनसंख्या",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "मानव विकास",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "प्राथमिक क्रियाएँ",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "द्वितीयक क्रियाएँ",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "तृतीयक और चतुर्थ क्रियाकलाप",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "परिवहन एवं संचार",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "अंतर्राष्ट्रीय व्यापार।",
+            "section": "मानव भूगोल के मूल सिद्धांत"
+          }
+        ],
+        "अर्थशास्त्र": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "परिचय",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "उपभोक्ता के व्यवहार का सिद्धांत",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "उत्पादन तथा लागत",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "पूर्ण प्रतिस्पर्धा की स्थिति में फर्म का सिद्धांत",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "बाजार संतुलन।",
+            "section": "व्यष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "परिचय",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "राष्ट्रीय आय का लेखांकन",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "मुद्रा और बैंकिंग",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "आय और रोजगार के निर्धारण",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "सरकारी बजट एवं अर्थव्यवस्था",
+            "section": "समष्टि अर्थशास्त्र"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "खुली अर्थव्यवस्था: समष्टि अर्थशास्त्र।",
+            "section": "समष्टि अर्थशास्त्र"
+          }
         ]
       }
     },
@@ -2758,6 +4392,200 @@ export const CHAPTER_CATALOG = {
             "number": 18,
             "en": null,
             "hi": "ठोस कचरा प्रबन्धन"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "हमारा अतीत",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "क्या कब कहाँ और कैसे?",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "प्रारंभिक समाज",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "प्रथम कृषक एवं पशुपालक",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "प्रारंभिक शहर",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "जीवन के विभिन्न आयाम",
+            "section": "इतिहास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "प्रारंभिक राज्य",
+            "section": "इतिहास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "नए प्रश्न नवीन विचार",
+            "section": "इतिहास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "प्रथम साम्राज्य",
+            "section": "इतिहास"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "शहरी एवं ग्राम्य जीवन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "सुदूर प्रदेशों से संपर्क",
+            "section": "इतिहास"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "नए साम्राज्य और राज्य",
+            "section": "इतिहास"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "संस्कृति और विज्ञान",
+            "section": "इतिहास"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "हमारे इतिहासकार।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "हमारा सौरमण्डल",
+            "section": "भूगोल"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "पृथ्वी एवं उसकी गतियाँ",
+            "section": "भूगोल"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "पृथ्वी के परिमण्डल",
+            "section": "भूगोल"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "पृथ्वी के प्रमुख स्थल रूप",
+            "section": "भूगोल"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "दिशाएँ",
+            "section": "भूगोल"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "पृथ्वी और ग्लोब",
+            "section": "भूगोल"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "मानचित्र अध्ययन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "हमारा राज्य बिहार",
+            "section": "भूगोल"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "बिहार दर्शन (1 एवं 2)।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 24,
+            "en": null,
+            "hi": "विविधता की समझ",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 25,
+            "en": null,
+            "hi": "विविधता एवं भेदभाव",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 26,
+            "en": null,
+            "hi": "ग्रामीण जीवन यापन",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 27,
+            "en": null,
+            "hi": "शहरी जीवन यापन",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 28,
+            "en": null,
+            "hi": "सरकार",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 29,
+            "en": null,
+            "hi": "स्थानीय सरकार",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 30,
+            "en": null,
+            "hi": "ग्रामीण प्रशासन",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 31,
+            "en": null,
+            "hi": "नगर प्रशासन",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 32,
+            "en": null,
+            "hi": "आजीविका।",
+            "section": "नागरिक शास्त्र"
           }
         ]
       },
@@ -3036,6 +4864,194 @@ export const CHAPTER_CATALOG = {
             "number": 18,
             "en": null,
             "hi": "गति एवं समय"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "कहाँ",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "कब और कैसे?",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "नए राज्य एवं राजाओं का उदय",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "तुर्क-अफगान शासन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "मुगल साम्राज्य",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "शक्ति के प्रतीक के रूप में वास्तुकला",
+            "section": "इतिहास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "शहर व्यापारी एवं कारीगर",
+            "section": "इतिहास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "सामाजिक-सांस्कृतिक विकास",
+            "section": "इतिहास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "क्षेत्रीय संस्कृतियों का उत्कर्ष",
+            "section": "इतिहास"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "18वीं शताब्दी में नयी राजनीतिक संरचनाएँ।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "पृथ्वी के अन्दर ताँक-झाँक",
+            "section": "भूगोल"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "चट्टान एवं खनिज",
+            "section": "भूगोल"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "आन्तरिक बल एवं उससे बनने वाली भू-आकृतियाँ",
+            "section": "भूगोल"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "वायुमंडल",
+            "section": "भूगोल"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "बिन पानी सब सून",
+            "section": "भूगोल"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "हमारा पर्यावरण",
+            "section": "भूगोल"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "जीवन का आधार पर्यावरण",
+            "section": "भूगोल"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "मानव पर्यावरण अंतःक्रिया (थार",
+            "section": "भूगोल"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "लद्दाख",
+            "section": "भूगोल"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "अपना प्रदेश बिहार)",
+            "section": "भूगोल"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "मानव पर्यावरण अंतःक्रिया",
+            "section": "भूगोल"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "मौसम और जलवायु",
+            "section": "भूगोल"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "बाजार।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 24,
+            "en": null,
+            "hi": "लोकतंत्र में समानता",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 25,
+            "en": null,
+            "hi": "राज्य सरकार",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 26,
+            "en": null,
+            "hi": "शिक्षा एवं स्वास्थ्य के क्षेत्र में सरकार की भूमिका",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 27,
+            "en": null,
+            "hi": "लिंग बोध",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 28,
+            "en": null,
+            "hi": "समानता के लिए संघर्ष",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 29,
+            "en": null,
+            "hi": "हमारे आसपास के बाजार",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 30,
+            "en": null,
+            "hi": "बाजार श्रृंखला",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 31,
+            "en": null,
+            "hi": "संचार माध्यम और लोकतंत्र।",
+            "section": "नागरिक शास्त्र"
           }
         ]
       },
@@ -3334,6 +5350,182 @@ export const CHAPTER_CATALOG = {
             "number": 19,
             "en": null,
             "hi": "वायु एवं जल प्रदूषण की समस्या"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "कब कहाँ और कैसे",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "भारत में अंग्रेजी राज्य की स्थापना",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "ग्रामीण जीवन और समाज",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "उपनिवेशवाद एवं जनजातीय समाज",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "शिल्प एवं उद्योग",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "अंग्रेजी शासन के खिलाफ संघर्ष",
+            "section": "इतिहास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "ब्रिटिश शासन एवं शिक्षा",
+            "section": "इतिहास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "जातीय व्यवस्था की चुनौतियाँ",
+            "section": "इतिहास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "महिलाओं की स्थिति एवं सुधार",
+            "section": "इतिहास"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "अंग्रेजी शासन एवं शहरी बदलाव",
+            "section": "इतिहास"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "कला क्षेत्र में परिवर्तन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "राष्ट्रीय आन्दोलन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "स्वतंत्रता के बाद विभाजित भारत का जन्म",
+            "section": "इतिहास"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "हमारे इतिहासकार।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "भारतीय कृषि",
+            "section": "भूगोल"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "उद्योग",
+            "section": "भूगोल"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "मानव संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "मानचित्र अध्ययन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "एशिया",
+            "section": "भूगोल"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "हमारा प्रदेश बिहार।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "भारतीय संविधान",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "धर्मनिरपेक्षता और मौलिक अधिकार",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 24,
+            "en": null,
+            "hi": "संसदीय सरकार",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 25,
+            "en": null,
+            "hi": "कानून की समझ",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 26,
+            "en": null,
+            "hi": "न्यायपालिका",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 27,
+            "en": null,
+            "hi": "न्यायिक प्रक्रिया",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 28,
+            "en": null,
+            "hi": "सहकारिता",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 29,
+            "en": null,
+            "hi": "खाद्य सुरक्षा।",
+            "section": "नागरिक शास्त्र"
           }
         ]
       },
@@ -3737,6 +5929,366 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 8,
+            "en": "Abraham Lincoln’s Letter to His Son’s Teacher.",
+            "hi": null,
+            "section": "Poetry"
+          }
+        ],
+        "हिंदी": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "कहानी का प्लॉट",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "भारत का पुरातन विद्यापीठ नालंदा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "ग्रामगीत का मर्म",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "लाल पान की बेगम",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "भारतीय चित्रपट: मूक से सवाक् फिल्मों तक",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "अष्टावक्र",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "टॉलस्टॉय के घर में",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "पधारो म्हारे देश",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "रेल यात्रा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "निबंध",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "सूखी नदी का पुल",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "शिक्षा में हेरफेर।",
+            "section": "गद्य खंड"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "भौगोलिक खोजें",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "अमेरिकी स्वतंत्रता संग्राम",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "फ्रांस की क्रान्ति",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "विश्व युद्धों का इतिहास",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "नात्सीवाद",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "वन्य समाज एवं उपनिवेशवाद",
+            "section": "इतिहास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "शांति के प्रयास",
+            "section": "इतिहास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "कृषि और खेतिहर समाज।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "स्थिति एवं विस्तार",
+            "section": "भूगोल"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "भौतिक स्वरूप: संरचना एवं उच्चावच",
+            "section": "भूगोल"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "अपवाह स्वरूप",
+            "section": "भूगोल"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "जलवायु",
+            "section": "भूगोल"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "प्राकृतिक वनस्पति एवं वन्य प्राणी",
+            "section": "भूगोल"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "जनसंख्या",
+            "section": "भूगोल"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "भारत के पड़ोसी देश",
+            "section": "भूगोल"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "मानचित्र अध्ययन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "क्षेत्रीय अध्ययन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "आपदा प्रबन्धन।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "लोकतंत्र का क्रमिक विकास",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "लोकतंत्र क्या और क्यों?",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "संविधान निर्माण",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "चुनावी राजनीति",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "संसदीय लोकतंत्र की संस्थाएँ",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 24,
+            "en": null,
+            "hi": "लोकतांत्रिक अधिकार।",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 25,
+            "en": null,
+            "hi": "बिहार के एक गाँव की कहानी",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 26,
+            "en": null,
+            "hi": "मानव एक संसाधन",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 27,
+            "en": null,
+            "hi": "गरीबी",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 28,
+            "en": null,
+            "hi": "बेरोजगारी",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 29,
+            "en": null,
+            "hi": "कृषि एवं खाद्यान्न सुरक्षा",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 30,
+            "en": null,
+            "hi": "कृषक मजदूर।",
+            "section": "अर्थशास्त्र"
+          }
+        ],
+        "अंग्रेजी": [
+          {
+            "number": 1,
+            "en": "Dharm Juddha",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Yayati",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "A Silent Revolution",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "Too Many People Too Few Trees",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Echo and Narcissus",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "The Shehnai of Bismillah Khan",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "Kathmandu",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "My Childhood",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "The Gift of the Magi.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 10,
+            "en": "The Grandmother",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 11,
+            "en": "On His Blindness",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 12,
+            "en": "Blow Blow Thou Winter Wind",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 13,
+            "en": "To Daffodils",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 14,
+            "en": "Sound",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 15,
+            "en": "Self Introduction",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 16,
+            "en": "I am Like Grass",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 17,
             "en": "Abraham Lincoln’s Letter to His Son’s Teacher.",
             "hi": null,
             "section": "Poetry"
@@ -4172,6 +6724,336 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 8,
+            "en": "Martha.",
+            "hi": null,
+            "section": "Poetry"
+          }
+        ],
+        "हिंदी": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "श्रम विभाजन और जाति प्रथा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "विष के दाँत",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "भारत से हम क्या सीखें",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "नाखून क्यों बढ़ते हैं",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "नागरी लिपि",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "बहादुर",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "परंपरा का मूल्यांकन",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "जित-जित मैं निरखत हूँ",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "आविन्यों",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "मछली",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "नौबतखाने में इबादत",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "शिक्षा और संस्कृति।",
+            "section": "गद्य खंड"
+          }
+        ],
+        "Social Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "यूरोप में राष्ट्रवाद",
+            "section": "इतिहास"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "समाजवाद एवं साम्यवाद",
+            "section": "इतिहास"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "हिंद-चीन में राष्ट्रवादी आंदोलन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "भारत में राष्ट्रवाद",
+            "section": "इतिहास"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "अर्थव्यवस्था और आजीविका",
+            "section": "इतिहास"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "शहरीकरण एवं शहरी जीवन",
+            "section": "इतिहास"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "व्यापार और भूमंडलीकरण",
+            "section": "इतिहास"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "प्रेस-संस्कृति एवं राष्ट्रवाद।",
+            "section": "इतिहास"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "भारत: संसाधन एवं उपयोग",
+            "section": "भूगोल"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "कृषि",
+            "section": "भूगोल"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "निर्माण उद्योग",
+            "section": "भूगोल"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "परिवहन संचार एवं व्यापार",
+            "section": "भूगोल"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "बिहार: कृषि एवं वन संसाधन",
+            "section": "भूगोल"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "मानचित्र अध्ययन।",
+            "section": "भूगोल"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "लोकतंत्र में सत्ता की साझेदारी",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 16,
+            "en": null,
+            "hi": "सत्ता में साझेदारी की कार्यप्रणाली",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 17,
+            "en": null,
+            "hi": "लोकतंत्र में प्रतिस्पर्धा एवं संघर्ष",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 18,
+            "en": null,
+            "hi": "लोकतंत्र की उपलब्धियाँ",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 19,
+            "en": null,
+            "hi": "लोकतंत्र की चुनौतियाँ।",
+            "section": "नागरिक शास्त्र"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "अर्थव्यवस्था एवं इसके विकास का इतिहास",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 21,
+            "en": null,
+            "hi": "राज्य एवं राष्ट्र की आय",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 22,
+            "en": null,
+            "hi": "मुद्रा बचत एवं साख",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 23,
+            "en": null,
+            "hi": "हमारी वित्तीय संस्थाएँ",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 24,
+            "en": null,
+            "hi": "रोजगार एवं सेवाएँ",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 25,
+            "en": null,
+            "hi": "वैश्वीकरण",
+            "section": "अर्थशास्त्र"
+          },
+          {
+            "number": 26,
+            "en": null,
+            "hi": "उपभोक्ता जागरण एवं संरक्षण।",
+            "section": "अर्थशास्त्र"
+          }
+        ],
+        "अंग्रेजी": [
+          {
+            "number": 1,
+            "en": "The Pace for Living",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Me and the Ecology Bit",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "Gillu",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "What is Wrong with Indian Films",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Acceptance Speech",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "Once Upon a Time",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "The Unity of Indian Culture",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "Little Girls Wiser Than Men.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "God Made the Country",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 10,
+            "en": "Ode on Solitude",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 11,
+            "en": "Polythene Bag",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 12,
+            "en": "Thinner than a Crescent",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 13,
+            "en": "The Empty Heart",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 14,
+            "en": "Koel",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 15,
+            "en": "The Sleeping Porter",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 16,
             "en": "Martha.",
             "hi": null,
             "section": "Poetry"
@@ -4666,6 +7548,80 @@ export const CHAPTER_CATALOG = {
             "en": null,
             "hi": "मातृभूमि।",
             "section": "काव्य खंड"
+          }
+        ],
+        "हिंदी": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "पूस की रात",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "कविता की परख",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "आँखों देखा गदर",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "बेजोड़ गायिका: लता मंगेशकर",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "चलचित्र",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "मेरी वियतनाम यात्रा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "सिक्का बदल गया",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "उत्तरी स्वप्न परी: हरी क्रांति",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "एक दीक्षांत भाषण",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "सूर्य",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "भोगे हुए दिन",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "गाँव के बच्चों की शिक्षा।",
+            "section": "गद्य खंड"
           }
         ]
       },
@@ -5259,6 +8215,214 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 10,
+            "en": "My Grandmother’s House.",
+            "hi": null,
+            "section": "Poetry"
+          }
+        ],
+        "हिंदी": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "बातचीत",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "उसने कहा था",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "संपूर्ण क्रांति",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "अर्धनारीश्वर",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "रोज",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "एक लेख और एक पत्र",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "ओ सदानीरा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "सिपाही की माँ",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "प्रगीत और समाज",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "जूठन",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "हँसते हुए मेरा अकेलापन",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "तिरिछ",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "शिक्षा (जे. कृष्णमूर्ति)।",
+            "section": "गद्य खंड"
+          }
+        ],
+        "अंग्रेजी": [
+          {
+            "number": 1,
+            "en": "Indian Civilization and Culture",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Bharat is My Home",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "A Pinch of Snuff",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "I Have a Dream",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Ideas That Have Helped Mankind",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "The Artist",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "A Child is Born",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "How Free is the Press",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "The Earth",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 10,
+            "en": "India Through a Traveller’s Eyes",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 11,
+            "en": "A Marriage Proposal.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 12,
+            "en": "Sweetest Love I Do Not Goe",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 13,
+            "en": "Song of Myself",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 14,
+            "en": "Now the Leaves are Falling Fast",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 15,
+            "en": "Ode to Autumn",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 16,
+            "en": "An Epitaph",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 17,
+            "en": "The Soldier",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 18,
+            "en": "Macavity: The Mystery Cat",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 19,
+            "en": "Fire-Hymn",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 20,
+            "en": "Snake",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 21,
             "en": "My Grandmother’s House.",
             "hi": null,
             "section": "Poetry"
