@@ -399,8 +399,9 @@ const [priceSaving, setPriceSaving] = useState(false);
   useEffect(() => {
     let mounted = true;
 
+    const recoveryLink = new URLSearchParams(window.location.search).get("reset_password") === "true";
     supabase.auth.getSession().then(({ data }) => {
-      if (mounted && data.session) {
+      if (mounted && data.session && !recoveryLink) {
         loadProfile(data.session.user);
       }
     });
@@ -410,8 +411,11 @@ const [priceSaving, setPriceSaving] = useState(false);
         if (!mounted) return;
 
         if (event === "PASSWORD_RECOVERY") {
+          setProfile(null);
           setPortal("student");
           setMode("reset");
+          setPassword("");
+          setConfirmPassword("");
           setMessage("नया Password बनाएँ।");
         }
 
@@ -421,9 +425,12 @@ const [priceSaving, setPriceSaving] = useState(false);
         }
 
         if (event === "SIGNED_IN" && session) {
-          setTimeout(() => {
-            if (mounted) loadProfile(session.user);
-          }, 0);
+          const recoveryLink = new URLSearchParams(window.location.search).get("reset_password") === "true";
+          if (!recoveryLink) {
+            setTimeout(() => {
+              if (mounted) loadProfile(session.user);
+            }, 0);
+          }
         }
       }
     );
@@ -435,7 +442,7 @@ const [priceSaving, setPriceSaving] = useState(false);
   }, []);
 
   useEffect(() => {
-    if (profile) {
+    if (profile && mode !== "reset") {
       refreshMaterials();
 
       if (profile.role === "student") {
@@ -568,13 +575,22 @@ const [priceSaving, setPriceSaving] = useState(false);
         if (mode === "reset") {
           if (password.length < 6) throw new Error("Password कम से कम 6 अक्षरों का होना चाहिए।");
           if (password !== confirmPassword) throw new Error("दोनों Password एक जैसे नहीं हैं।");
-          const { error } = await supabase.auth.updateUser({ password });
+          const { data: currentUserData, error: currentUserError } = await supabase.auth.getUser();
+          if (currentUserError || !currentUserData?.user) throw new Error("Reset Link मान्य नहीं है या समाप्त हो चुका है। नया Reset Link लें।");
+          const { data: studentProfile, error: studentProfileError } = await supabase
+            .from("profiles").select("role").eq("id", currentUserData.user.id).maybeSingle();
+          if (studentProfileError || studentProfile?.role !== "student") {
+            await supabase.auth.signOut();
+            throw new Error("केवल Registered Student अपना Password Reset कर सकता है।");
+          }
+          const { data: updatedUser, error } = await supabase.auth.updateUser({ password });
           if (error) throw error;
-          await supabase.auth.signOut();
-          setMode("login");
+          window.history.replaceState({}, document.title, window.location.pathname);
           setPassword("");
           setConfirmPassword("");
-          setMessage("Password बदल गया। अब Gmail और नए Password से Login करें।");
+          setMode("login");
+          await loadProfile(updatedUser.user || currentUserData.user);
+          setMessage("Password सफलतापूर्वक बदल गया। आपका Student Panel खुल रहा है।");
           return;
         }
 
@@ -2754,12 +2770,14 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
         <section className="section-area auth-panel">
           <h2>
-            {mode === "login"
-              ? t("loginAccount")
-              : t("createAccount")}
+            {mode === "reset"
+              ? "Create New Password / नया Password बनाएँ"
+              : mode === "login"
+                ? t("loginAccount")
+                : t("createAccount")}
           </h2>
 
-          <div className="filters">
+          {mode !== "reset" && <div className="filters">
             {["student", "admin", "owner"].map(r => (
               <button
                 key={r}
@@ -2775,7 +2793,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 {t(r)}
               </button>
             ))}
-          </div>
+          </div>}
 
           <form
             className="category-card"
