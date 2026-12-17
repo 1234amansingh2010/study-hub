@@ -465,7 +465,7 @@ footer small{font-size:9px}
 .golden-splash{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#14265b 0%,#10142f 42%,#080b19 100%);color:#f8e5a5;text-align:center;padding:24px;animation:splashFadeIn .45s ease both}
 .splash-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(35,112,255,.18) 0%,rgba(212,175,55,.1) 40%,transparent 72%);filter:none;opacity:1;z-index:-1;animation:splashGlow 3.2s ease-in-out infinite alternate}
 .logo-assembly{position:relative;width:min(30vw,128px);height:min(30vw,128px);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);isolation:isolate}
-.logo-piece{display:block;background-image:url('/brand-logo.svg');background-repeat:no-repeat;background-size:300% 300%;opacity:0;animation:logoPieceJoin .9s cubic-bezier(.2,.75,.25,1) both}
+.logo-piece{display:block;background-image:url('/brand-logo.svg?v=6170adf');background-repeat:no-repeat;background-size:300% 300%;opacity:0;animation:logoPieceJoin .9s cubic-bezier(.2,.75,.25,1) both}
 .piece-1{background-position:0 0;transform:translate(-22px,-18px) rotate(-18deg);animation-delay:.02s}
 .piece-2{background-position:50% 0;transform:translateY(-25px) rotate(12deg);animation-delay:.14s}
 .piece-3{background-position:100% 0;transform:translate(22px,-18px) rotate(18deg);animation-delay:.22s}
