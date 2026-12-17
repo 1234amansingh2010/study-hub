@@ -98,12 +98,13 @@ export default function PremiumNotesCreator({ onBack }) {
     const text = await file.text();
     const chunks = text.split(/\n(?=#{1,3}\s|\[SECTION\])/).map(x => x.trim()).filter(Boolean);
     const imported = chunks.length ? chunks : [text.trim()];
-    setSections(imported.map((chunk, i) => {
+    const importedSections = imported.map((chunk, i) => {
       const lines = chunk.split("\n");
       const heading = lines[0].replace(/^#{1,3}\s*/, "").replace(/^\[SECTION\]\s*/i, "").trim() || `Imported Topic ${i + 1}`;
       return { id: Date.now() + i, kind: "Imported", heading, body: lines.slice(1).join("\n") || chunk, imageUrl: "" };
-    }));
-    setActiveSectionId(Date.now());
+    });
+    setSections(importedSections);
+    setActiveSectionId(importedSections[0]?.id);
     setImportMessage(`${imported.length} section import हुए। Preview जाँचें।`);
     event.target.value = "";
   }
