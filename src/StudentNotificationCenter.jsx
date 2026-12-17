@@ -106,7 +106,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
 
   return <div className="sh-notice-anchor">
     <style>{`
-       .sh-notice-anchor{position:relative;display:inline-flex;align-items:center;vertical-align:middle;z-index:9999}
+       .sh-notice-anchor{position:fixed;right:16px;bottom:18px;display:inline-flex;align-items:center;vertical-align:middle;z-index:9999}
       .sh-notice-backdrop{position:fixed;inset:0;z-index:9998;background:#020617aa;backdrop-filter:blur(2px);border:0!important;padding:0!important;margin:0!important}
       .sh-notice-trigger{position:relative;width:40px;height:40px;border:1px solid #d6a63c!important;border-radius:50%!important;background:linear-gradient(135deg,#172554,#0f172a)!important;color:#fff!important;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 12px #02061755;cursor:pointer}
       .sh-notice-trigger-badge{position:absolute;right:-3px;top:-4px;width:17px;height:17px;border-radius:50%;background:#dc2626;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:1000;border:1px solid #fff;animation:shRedFlash .75s ease-in-out infinite alternate}
