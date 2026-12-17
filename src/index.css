@@ -1738,3 +1738,15 @@ footer small{font-size:9px}
 @media(max-width:480px){
   .reset-password-page{width:calc(100% - 24px);margin:26px auto 42px;padding:22px 17px;border-radius:18px}
 }
+
+.auth-status-message{
+  width:100%;
+  margin:14px 0 0;
+  padding:10px 13px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.45;
+  font-weight:650;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
