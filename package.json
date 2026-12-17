@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "html2pdf.js": "^0.10.3",
     "@capacitor/android": "^8.7.1",
     "@capacitor/core": "^8.7.1",
     "@capacitor/push-notifications": "^8.1.3",
