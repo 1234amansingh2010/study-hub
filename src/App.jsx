@@ -2719,7 +2719,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <>
                   <div className="study-section-title"><span>📖 CHOOSE YOUR CHAPTER</span><h3>{studentMedium === "Hindi" ? "अध्याय चुनें" : "Choose a Chapter"}</h3><p>{studentMedium === "Hindi" ? "अध्याय संख्या और नाम के अनुसार चुनें।" : "Select a numbered chapter for this subject."}</p></div>
                   <div className="student-grid">
-                    <button type="button" className="student-card student-subject-card" onClick={() => { setStudentChapter(""); setStudentStep("materials"); }}><span className="student-emoji">📚</span><b>{studentMedium === "Hindi" ? "सभी अध्याय" : "All Chapters"}</b><small>{studentMedium === "Hindi" ? "इस विषय की सभी सामग्री देखें" : "View all material for this subject"}</small></button>
                     {availableStudentChapters.map(chapter => <button type="button" key={`${chapter.number}-${chapter.value}`} className="student-card student-subject-card" onClick={() => { setStudentChapter(chapter.value); setStudentMaterialType(""); setStudentStep("materials"); }}><span className="student-emoji">📘</span><b>{getChapterLabel(chapter, studentMedium)}</b><small>{studentMedium === "Hindi" ? "अध्याय-वार सामग्री" : "Chapter-wise materials"}</small></button>)}
                   </div>
                   {availableStudentChapters.length === 0 && <p className="empty">{studentMedium === "Hindi" ? "इस विषय की अध्याय सूची अभी उपलब्ध नहीं है।" : "The chapter list for this subject is not available yet."}</p>}
