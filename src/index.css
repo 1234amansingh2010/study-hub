@@ -464,7 +464,7 @@ footer small{font-size:9px}
 /* ===== STUDY HUB GOLDEN SPLASH ===== */
 .golden-splash{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at center,#29164b 0%,#130d25 48%,#080711 100%);color:#f8e5a5;text-align:center;padding:24px;animation:splashFadeIn .7s ease both}
 .splash-glow{position:absolute;width:240px;height:240px;border-radius:50%;background:#d4af37;filter:blur(100px);opacity:.22;z-index:-1;animation:splashGlow 2.4s ease-in-out infinite alternate}
-.golden-splash img{width:min(54vw,210px);height:min(54vw,210px);object-fit:contain;filter:drop-shadow(0 0 22px #e7bd5b75);animation:splashLogo 1.8s ease-in-out infinite alternate}
+.golden-splash img{display:block;width:min(72vw,320px);height:min(72vw,320px);object-fit:contain;filter:none;animation:none;image-rendering:auto;backface-visibility:hidden}
 .golden-splash h1{margin-top:20px;font-size:clamp(30px,8vw,43px);font-weight:900;letter-spacing:4px;color:#fff0bd;text-shadow:0 0 18px #d4af3780}
 .golden-splash h1 span{background:linear-gradient(110deg,#fff2bd,#d4af37,#fff0bd);background-clip:text;-webkit-background-clip:text;color:transparent}
 .golden-splash p{margin-top:10px;font-size:10px;letter-spacing:4px;color:#cbb77d}
@@ -1657,10 +1657,12 @@ footer small{font-size:9px}
   box-shadow: 0 0 14px #e7bd5350, inset 0 0 8px #e7bd5320;
 }
 .brand-icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  image-rendering:auto;
+  filter:none;
 }
 .password-field {
   position: relative;
