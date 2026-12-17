@@ -580,11 +580,12 @@ const [priceSaving, setPriceSaving] = useState(false);
 
         if (mode === "forgot") {
           if (!email.trim()) throw new Error("पहले अपना Gmail भरें।");
-          const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-            redirectTo: `${window.location.origin}/?auth_portal=student&reset_password=true`
+          const { data, error } = await supabase.functions.invoke("student-password-reset", {
+            body: { email: email.trim() }
           });
           if (error) throw error;
-          setMessage("Password Reset Link आपके Gmail पर भेज दिया गया है।");
+          if (data?.error) throw new Error(data.error);
+          setMessage(data?.message || "यदि यह Gmail Registered Student की है, तो Reset Link भेजने की प्रक्रिया शुरू हो गई है।");
           return;
         }
 
