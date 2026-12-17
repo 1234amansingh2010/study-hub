@@ -217,7 +217,7 @@ const schoolSubjects = [
 function isPasswordRecoveryUrl() {
   const query = new URLSearchParams(window.location.search);
   const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-  return query.get("reset_password") === "true" || hash.get("type") === "recovery";
+  return window.location.pathname === "/reset-password" || query.get("reset_password") === "true" || query.get("flow") === "password-reset" || hash.get("type") === "recovery";
 }
 
 export default function App() {
@@ -241,7 +241,7 @@ export default function App() {
 
   const [dark, setDark] = useState(true);
   const recoveryOnFirstRender = isPasswordRecoveryUrl();
-  const [portal, setPortal] = useState(recoveryOnFirstRender ? "student" : "student");
+  const [portal, setPortal] = useState("student");
   const [mode, setMode] = useState(recoveryOnFirstRender ? "reset" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -414,12 +414,6 @@ const [priceSaving, setPriceSaving] = useState(false);
     let mounted = true;
 
     const recoveryLink = isPasswordRecoveryUrl();
-    supabase.auth.getSession().then(({ data }) => {
-      if (mounted && data.session && !recoveryLink) {
-        loadProfile(data.session.user);
-      }
-    });
-
     const { data: listener } = supabase.auth.onAuthStateChange(
       (event, session) => {
         if (!mounted) return;
@@ -448,6 +442,14 @@ const [priceSaving, setPriceSaving] = useState(false);
         }
       }
     );
+
+    // Attach the recovery listener before getSession() processes the email callback.
+    // This prevents the PASSWORD_RECOVERY event from being missed.
+    supabase.auth.getSession().then(({ data }) => {
+      if (mounted && data.session && !recoveryLink) {
+        loadProfile(data.session.user);
+      }
+    });
 
     return () => {
       mounted = false;
@@ -599,7 +601,7 @@ const [priceSaving, setPriceSaving] = useState(false);
           }
           const { data: updatedUser, error } = await supabase.auth.updateUser({ password });
           if (error) throw error;
-          window.history.replaceState({}, document.title, window.location.pathname);
+          window.history.replaceState({}, document.title, "/");
           setPassword("");
           setConfirmPassword("");
           setMode("login");
@@ -2770,7 +2772,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       </header>
 
       <main>
-        <section className="hero">
+        {mode !== "reset" && <section className="hero">
           <div className="hero-content">
             <div className="welcome">
               {language === "hi" ? "✦ आपकी सीखने की मंजिल" : "✦ YOUR LEARNING DESTINATION"}
@@ -2780,9 +2782,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </h1>
             <p>{t("yourStudySuccess")}</p>
           </div>
-        </section>
+        </section>}
 
-        <section className="section-area auth-panel">
+        <section className={`section-area auth-panel${mode === "reset" ? " reset-password-page" : ""}`}>
+          {mode === "reset" && <div className="reset-page-heading"><span>🔐 SECURE ACCOUNT RECOVERY</span><p>Reset your STUDY HUB password</p></div>}
           <h2>
             {mode === "reset"
               ? "Create New Password / नया Password बनाएँ"
@@ -2790,6 +2793,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 ? t("loginAccount")
                 : t("createAccount")}
           </h2>
+          {mode === "reset" && <p className="reset-page-description">अपना नया Password और Confirm Password भरें। Password सफलतापूर्वक बदलने के बाद Student Panel अपने-आप खुलेगा।</p>}
 
           {mode !== "reset" && <div className="filters">
             {["student", "admin", "owner"].map(r => (
@@ -2858,6 +2862,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <option>Class 10</option>
                   <option>Class 11</option>
                   <option>Class 12</option>
+                  <option>12th Pass Out</option>
                 </select>
 
                 <label>Course / कोर्स</label>
@@ -2873,6 +2878,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <option>NEET Preparation</option>
                   <option>NDA Preparation</option>
                   <option>CUET Preparation</option>
+                  <option>UPSC</option>
                 </select>
               </>
             )}
