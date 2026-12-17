@@ -28,7 +28,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       const [{ data: notifications, error: nError }, { data: readRows, error: rError }] = await Promise.all([
         supabase.from("notifications")
           .select("id,title_hi,title_en,body_hi,body_en,category,action_url,sent_at,created_at,target_type,target_board,target_class,target_course")
-          .eq("status", "sent").order("sent_at", { ascending: false }).limit(200),
+          .eq("status", "sent").order("sent_at", { ascending: false }).limit(500),
         supabase.from("notification_reads").select("notification_id").eq("student_id", profile.id),
       ]);
       if (nError) throw nError;
@@ -106,17 +106,17 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
 
   return <div className="sh-notice-anchor">
     <style>{`
-       .sh-notice-anchor{position:relative;display:inline-flex;align-items:center;vertical-align:middle;z-index:30}
+       .sh-notice-anchor{position:relative;display:inline-flex;align-items:center;vertical-align:middle;z-index:9999}
       .sh-notice-trigger{position:relative;width:36px;height:36px;border:1px solid #d6a63c!important;border-radius:50%!important;background:linear-gradient(135deg,#172554,#0f172a)!important;color:#fff!important;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 12px #02061755;cursor:pointer}
       .sh-notice-trigger-badge{position:absolute;right:-3px;top:-4px;width:17px;height:17px;border-radius:50%;background:#dc2626;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:1000;border:1px solid #fff;animation:shRedFlash .75s ease-in-out infinite alternate}
-      .sh-notice-center{position:absolute!important;right:0!important;top:calc(100% + 9px)!important;z-index:1000!important;width:min(340px,calc(100vw - 32px))!important;margin:0!important;padding:8px 10px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 12px 30px #02061755;overflow:hidden}
+      .sh-notice-center{position:fixed!important;left:12px!important;right:12px!important;top:8vh!important;bottom:8vh!important;z-index:9999!important;width:auto!important;max-width:760px!important;margin:0 auto!important;padding:14px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 18px 60px #020617cc;overflow-y:auto!important;overscroll-behavior:contain}
       .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;margin-bottom:0}
       .sh-notice-title{display:flex;align-items:center;gap:10px;min-width:0}
        .sh-notice-bell{width:29px;height:29px;flex:0 0 29px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);font-size:17px;box-shadow:0 5px 18px #f59e0b55}
       .sh-notice-tools{display:flex;gap:5px;flex-wrap:nowrap}
       .sh-notice-tools button{border:1px solid #64748b!important;background:#ffffff12!important;color:#fff!important;border-radius:9px!important;padding:6px 8px!important;font-size:10px!important;font-weight:750;white-space:nowrap}
       .sh-notice-count{display:inline-flex;align-items:center;gap:5px;border:1px solid #f59e0b88;background:#f59e0b20;color:#fde68a;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:800}
-      .sh-notice-list{display:grid;gap:7px;margin-top:8px;max-height:270px;overflow-y:auto;padding:1px 3px 2px 1px}
+      .sh-notice-list{display:grid;gap:9px;margin-top:12px;max-height:calc(84vh - 190px);overflow-y:auto;padding:1px 4px 4px 1px}
       .sh-notice-item{position:relative;overflow:hidden;border-radius:13px;padding:10px!important;color:#fff!important;box-shadow:0 7px 18px #02061755}
       .sh-notice-item:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--notice-accent)}
       .sh-notice-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
