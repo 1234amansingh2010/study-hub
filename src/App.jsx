@@ -1295,11 +1295,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
     if (m.medium && m.medium !== studentMedium) return false;
 
-    if (studentSubject && m.subject !== studentSubject) return false;
+    if (studentSubject && m.subject !== studentSubject && !(studentSection === "NEET" && studentSubject === "Biology" && ["Botany", "Zoology"].includes(m.subject))) return false;
     return true;
   });
 
   const studentCourseKey = studentSection === "JEE Main" || studentSection === "JEE Advanced" ? "JEE" : studentSection;
+  const studentMaterialCourseKey = ["UP Board", "Bihar Board", "CBSE"].includes(studentSection) ? "School" : studentSection;
   const studentCatalogChapters = getChapterEntries({
     board: ["UP Board", "Bihar Board", "CBSE"].includes(studentSection) ? studentSection : null,
     course: ["UP Board", "Bihar Board", "CBSE"].includes(studentSection) ? null : studentCourseKey,
@@ -2716,7 +2717,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       )}
                     </div>
                     {(() => {
-                      const allTypes = getMaterialTypesFor(["UP Board", "Bihar Board", "CBSE"].includes(studentSection) ? "School" : studentCourseKey, studentSubject);
+                      const allTypes = getMaterialTypesFor(studentMaterialCourseKey === "JEE Main" || studentMaterialCourseKey === "JEE Advanced" ? studentMaterialCourseKey : studentMaterialCourseKey, studentSubject);
                       const searchText = studentMaterialTypeSearch.trim().toLowerCase();
                       const matchingTypes = allTypes.filter(type => type.toLowerCase().includes(searchText));
                       const displayedTypes = showAllMaterialTypes || searchText ? matchingTypes : matchingTypes.slice(0, 6);
