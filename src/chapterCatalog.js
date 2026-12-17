@@ -9276,9 +9276,1551 @@ export const CHAPTER_CATALOG = {
         ]
       }
     },
-    "CUET": {},
-    "NDA": {},
-    "UPSC": {}
+    "CUET": {
+      "Class 12": {
+        "Physics": [
+          {
+            "number": 1,
+            "en": "Electrostatics",
+            "hi": "स्थिरवैद्युतिकी"
+          },
+          {
+            "number": 2,
+            "en": "Current Electricity",
+            "hi": "विद्युत धारा"
+          },
+          {
+            "number": 3,
+            "en": "Magnetic Effects of Current and Magnetism",
+            "hi": "धारा के चुंबकीय प्रभाव और चुंबकत्व"
+          },
+          {
+            "number": 4,
+            "en": "Electromagnetic Induction and Alternating Currents",
+            "hi": "वैद्युतचुंबकीय प्रेरण एवं प्रत्यावर्ती धारा"
+          },
+          {
+            "number": 5,
+            "en": "Electromagnetic Waves",
+            "hi": "वैद्युतचुंबकीय तरंगें"
+          },
+          {
+            "number": 6,
+            "en": "Optics",
+            "hi": "किरण एवं तरंग प्रकाशिकी"
+          },
+          {
+            "number": 7,
+            "en": "Dual Nature of Matter and Radiation",
+            "hi": "द्रव्य तथा विकिरण की द्वैत प्रकृति"
+          },
+          {
+            "number": 8,
+            "en": "Atoms and Nuclei",
+            "hi": "परमाणु और नाभिक"
+          },
+          {
+            "number": 9,
+            "en": "Electronic Devices",
+            "hi": "अर्धचालक इलेक्ट्रॉनिकी"
+          },
+          {
+            "number": 10,
+            "en": "Communication Systems",
+            "hi": "संचार व्यवस्था"
+          }
+        ],
+        "Chemistry": [
+          {
+            "number": 1,
+            "en": "Solid State",
+            "hi": "ठोस अवस्था"
+          },
+          {
+            "number": 2,
+            "en": "Solutions",
+            "hi": "विलयन"
+          },
+          {
+            "number": 3,
+            "en": "Electrochemistry",
+            "hi": "वैद्युतरसायन"
+          },
+          {
+            "number": 4,
+            "en": "Chemical Kinetics",
+            "hi": "रासायनिक बलगतिकी"
+          },
+          {
+            "number": 5,
+            "en": "Surface Chemistry",
+            "hi": "पृष्ठ रसायन"
+          },
+          {
+            "number": 6,
+            "en": "General Principles and Processes of Isolation of Elements",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "p-Block Elements",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "d- and f-Block Elements",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Coordination Compounds",
+            "hi": "उपसहसंयोजन यौगिक"
+          },
+          {
+            "number": 10,
+            "en": "Haloalkanes and Haloarenes",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Alcohols, Phenols and Ethers",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Aldehydes, Ketones and Carboxylic Acids",
+            "hi": null
+          },
+          {
+            "number": 13,
+            "en": "Organic Compounds Containing Nitrogen",
+            "hi": null
+          },
+          {
+            "number": 14,
+            "en": "Biomolecules",
+            "hi": "जैव-अणु"
+          },
+          {
+            "number": 15,
+            "en": "Polymers",
+            "hi": "बहुलक"
+          },
+          {
+            "number": 16,
+            "en": "Chemistry in Everyday Life",
+            "hi": "दैनिक जीवन में रसायन"
+          }
+        ],
+        "Biology": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "Reproduction (जनन"
+          },
+          {
+            "number": 2,
+            "en": "Genetics and Evolution",
+            "hi": "वंशागति और विकास"
+          },
+          {
+            "number": 3,
+            "en": "Biology and Human Welfare",
+            "hi": "मानव स्वास्थ्य एवं रोग, सूक्ष्मजीव"
+          },
+          {
+            "number": 4,
+            "en": "Biotechnology and Its Applications",
+            "hi": "जैव प्रौद्योगिकी एवं उसके उपयोग"
+          },
+          {
+            "number": 5,
+            "en": "Ecology and Environment",
+            "hi": "पारिस्थितिकी और पर्यावरण"
+          }
+        ],
+        "Accountancy": [
+          {
+            "number": 1,
+            "en": "Accounting for Not-for-Profit Organisation",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Accounting for Partnership & Reconstitution",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Accounting for Share and Debenture Capital",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Analysis of Financial Statements & Accounting Ratios",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Statement of Changes in Financial Position",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Computerised Accounting System",
+            "hi": null
+          }
+        ],
+        "Business Studies": [
+          {
+            "number": 1,
+            "en": "Nature and Significance of Management",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Principles of Management",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Business Environment",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Planning, Organising, Staffing, Directing, Controlling",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Business Finance & Financial Markets",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Marketing Management",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Consumer Protection",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Entrepreneurship Development",
+            "hi": null
+          }
+        ],
+        "History": [
+          {
+            "number": 1,
+            "en": "The Story of the First Cities: Harappan Archaeology",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Political and Economic History: Inscriptions & Kings",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Social Histories: Mahabharata",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "A History of Buddhism: Sanchi Stupa",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Medieval Society through Travellers’ Accounts",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Religious Histories: Bhakti-Sufi Tradition",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "New Architecture: Hampi",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Agrarian Relations: The Ain-i-Akbari",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "The Mughal Court: Reconstructing Histories through Chronicles",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Colonialism and Rural Society",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Representations of 1857",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Colonialism and Indian Towns",
+            "hi": null
+          },
+          {
+            "number": 13,
+            "en": "Mahatma Gandhi through Contemporary Eyes",
+            "hi": null
+          },
+          {
+            "number": 14,
+            "en": "Partition through Oral Sources",
+            "hi": null
+          },
+          {
+            "number": 15,
+            "en": "The Making of the Constitution",
+            "hi": null
+          }
+        ],
+        "Sociology": [
+          {
+            "number": 1,
+            "en": "Structure of Indian Society",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Social Institutions: Continuity and Change",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Social Inequality and Exclusion",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "The Challenges of Unity in Diversity",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Process of Social Change in India",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Social Change and the Polity / Economy / Cultural Change",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Social Movements",
+            "hi": null
+          }
+        ],
+        "Psychology": [
+          {
+            "number": 1,
+            "en": "Variations in Psychological Attributes",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Self and Personality",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Meeting Life Challenges",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Psychological Disorders",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Therapeutic Approaches",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Attitude and Social Cognition",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Social Influence and Group Processes",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Psychology and Life / Developing Psychological Skills",
+            "hi": null
+          }
+        ]
+      }
+    },
+    "NDA": {
+      "12th Pass Out": {
+        "Mathematics": [
+          {
+            "number": 1,
+            "en": "Concept of Set, Operations on Sets, Venn Diagrams",
+            "hi": null,
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 2,
+            "en": "De Morgan’s Laws, Cartesian Product, Relation, Equivalence Relation",
+            "hi": null,
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 3,
+            "en": "Real Numbers & Complex Numbers",
+            "hi": null,
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 4,
+            "en": "Binary System of Numbers",
+            "hi": null,
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 5,
+            "en": "Arithmetic, Geometric & Harmonic Progressions",
+            "hi": null,
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 6,
+            "en": "Quadratic Equations",
+            "hi": null,
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 7,
+            "en": "Linear Inequations",
+            "hi": null,
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 8,
+            "en": "Permutations and Combinations",
+            "hi": "क्रमचय एवं संचय",
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 9,
+            "en": "Binomial Theorem and its Applications",
+            "hi": "द्विपद प्रमेय",
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 10,
+            "en": "Logarithms and their Applications",
+            "hi": "लघुगणक",
+            "section": "Algebra (बीजगणित)"
+          },
+          {
+            "number": 1,
+            "en": "Types of Matrices & Operations on Matrices",
+            "hi": null,
+            "section": "Matrices and Determinants (आव्यूह और सारणिक)"
+          },
+          {
+            "number": 2,
+            "en": "Determinant of a Matrix & Basic Properties",
+            "hi": null,
+            "section": "Matrices and Determinants (आव्यूह और सारणिक)"
+          },
+          {
+            "number": 3,
+            "en": "Adjoint and Inverse of a Square Matrix",
+            "hi": null,
+            "section": "Matrices and Determinants (आव्यूह और सारणिक)"
+          },
+          {
+            "number": 4,
+            "en": "Applications: Solution of a system of linear equations in 2 or 3 unknowns",
+            "hi": null,
+            "section": "Matrices and Determinants (आव्यूह और सारणिक)"
+          },
+          {
+            "number": 1,
+            "en": "Angles and their measures in Degrees and Radians",
+            "hi": null,
+            "section": "Trigonometry (त्रिकोणमिति)"
+          },
+          {
+            "number": 2,
+            "en": "Trigonometric Ratios & Identities",
+            "hi": null,
+            "section": "Trigonometry (त्रिकोणमिति)"
+          },
+          {
+            "number": 3,
+            "en": "Sum and Difference Formulae, Multiple & Sub-multiple angles",
+            "hi": null,
+            "section": "Trigonometry (त्रिकोणमिति)"
+          },
+          {
+            "number": 4,
+            "en": "Inverse Trigonometric Functions",
+            "hi": null,
+            "section": "Trigonometry (त्रिकोणमिति)"
+          },
+          {
+            "number": 5,
+            "en": "Applications: Heights and Distances",
+            "hi": null,
+            "section": "Trigonometry (त्रिकोणमिति)"
+          },
+          {
+            "number": 6,
+            "en": "Properties of Triangles",
+            "hi": null,
+            "section": "Trigonometry (त्रिकोणमिति)"
+          },
+          {
+            "number": 1,
+            "en": "Rectangular Cartesian Coordinate System & Distance Formula",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 2,
+            "en": "Equation of a Line (Various forms), Angle between two lines, Distance of a point from a line",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 3,
+            "en": "Equation of a Circle",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 4,
+            "en": "Standard forms of Parabola, Ellipse, and Hyperbola",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 5,
+            "en": "Point in Three-Dimensional Space, Distance between two points",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 6,
+            "en": "Direction Cosines and Direction Ratios",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 7,
+            "en": "Equation of a Plane and a Line in various forms",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 8,
+            "en": "Angle between two lines & two planes",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 9,
+            "en": "Equation of a Sphere",
+            "hi": null,
+            "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
+          },
+          {
+            "number": 1,
+            "en": "Concept of a Real Valued Function, Domain, Range & Graph",
+            "hi": null,
+            "section": "Differential Calculus (अवकल कलन)"
+          },
+          {
+            "number": 2,
+            "en": "Composite, One-to-One, Onto & Inverse Functions",
+            "hi": null,
+            "section": "Differential Calculus (अवकल कलन)"
+          },
+          {
+            "number": 3,
+            "en": "Notion of Limit, Standard Limits & Continuity",
+            "hi": null,
+            "section": "Differential Calculus (अवकल कलन)"
+          },
+          {
+            "number": 4,
+            "en": "Derivative of a Function at a Point, Geometrical & Physical interpretation",
+            "hi": null,
+            "section": "Differential Calculus (अवकल कलन)"
+          },
+          {
+            "number": 5,
+            "en": "Derivatives of Sum, Product, Quotient, Composite & Trigonometric functions",
+            "hi": null,
+            "section": "Differential Calculus (अवकल कलन)"
+          },
+          {
+            "number": 6,
+            "en": "Second Order Derivatives",
+            "hi": null,
+            "section": "Differential Calculus (अवकल कलन)"
+          },
+          {
+            "number": 7,
+            "en": "Increasing and Decreasing Functions",
+            "hi": null,
+            "section": "Differential Calculus (अवकल कलन)"
+          },
+          {
+            "number": 8,
+            "en": "Application of Derivatives: Maxima and Minima",
+            "hi": null,
+            "section": "Differential Calculus (अवकल कलन)"
+          },
+          {
+            "number": 1,
+            "en": "Integration as inverse of Differentiation, Integration by Substitution & by Parts",
+            "hi": null,
+            "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
+          },
+          {
+            "number": 2,
+            "en": "Standard Integrals",
+            "hi": null,
+            "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
+          },
+          {
+            "number": 3,
+            "en": "Evaluation of Definite Integrals",
+            "hi": null,
+            "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
+          },
+          {
+            "number": 4,
+            "en": "Determination of Areas of Plane Regions bounded by Curves",
+            "hi": null,
+            "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
+          },
+          {
+            "number": 5,
+            "en": "Definition of Order and Degree of a Differential Equation",
+            "hi": null,
+            "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
+          },
+          {
+            "number": 6,
+            "en": "Formation of Differential Equations & Solution of First Order, First Degree equations",
+            "hi": null,
+            "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
+          },
+          {
+            "number": 7,
+            "en": "Applications of Differential Equations in Growth & Decay problems",
+            "hi": null,
+            "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
+          },
+          {
+            "number": 1,
+            "en": "Vectors in 2D and 3D, Magnitude & Direction",
+            "hi": null,
+            "section": "Vector Algebra (सदिश बीजगणित)"
+          },
+          {
+            "number": 2,
+            "en": "Unit & Null Vectors, Addition of Vectors, Scalar Multiplication",
+            "hi": null,
+            "section": "Vector Algebra (सदिश बीजगणित)"
+          },
+          {
+            "number": 3,
+            "en": "Scalar Product (Dot Product) & Vector Product",
+            "hi": null,
+            "section": "Vector Algebra (सदिश बीजगणित)"
+          },
+          {
+            "number": 4,
+            "en": "Applications: Work done by a Force, Moment of a Force, Geometrical problems",
+            "hi": null,
+            "section": "Vector Algebra (सदिश बीजगणित)"
+          },
+          {
+            "number": 1,
+            "en": "Classification of Data, Frequency Distribution, Cumulative Frequency",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 2,
+            "en": "Graphical Representation",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 3,
+            "en": "Measures of Central Tendency: Mean, Median, Mode",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 4,
+            "en": "Variance and Standard Deviation",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 5,
+            "en": "Correlation and Regression",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 6,
+            "en": "Random Experiment, Outcomes, Sample Space, Events",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 7,
+            "en": "Complementary, Elementary & Composite Events",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 8,
+            "en": "Classical & Statistical Definition of Probability",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 9,
+            "en": "Conditional Probability, Bayes’ Theorem",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          },
+          {
+            "number": 10,
+            "en": "Random Variable, Binomial Distribution",
+            "hi": null,
+            "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "Grammar and Usage: Spotting Errors, Sentence Improvement, Tenses, Prepositions, Subject-Verb Agreement, Articles, Modals, Active/Passive Voice",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "Vocabulary: Synonyms (समानार्थी शब्द), Antonyms"
+          },
+          {
+            "number": 3,
+            "en": "Idioms and Phrases",
+            "hi": "मुहावरे एवं लोकोक्तियाँ"
+          },
+          {
+            "number": 4,
+            "en": "Comprehension: Reading passages and answering questions",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Cohesion & Sentence Rearrangement: Ordering of words in a sentence (PQRS) & Ordering of sentences",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Fill in the Blanks: Cloze Test & Single Fillers",
+            "hi": null
+          },
+          {
+            "number": 1,
+            "en": "Physical Properties & States of Matter, Mass, Weight, Volume, Density, Specific Gravity",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Principle of Archimedes, Pressure Barometer",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Motion of Objects, Velocity and Acceleration, Newton’s Laws of Motion, Force and Momentum, Parallelogram of Forces",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Stability and Equilibrium of Bodies, Gravitation",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Elementary ideas of Work, Power and Energy",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Effects of Heat, Measurement of Temperature and Heat, Change of State and Latent Heat, Modes of Transference of Heat",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Sound Waves and their properties, Simple musical instruments",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Rectilinear propagation of Light, Reflection and Refraction, Spherical Mirrors and Lenses, Human Eye",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Natural and Artificial Magnets, Properties of a Magnet, Earth as a Magnet",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Static and Current Electricity, Conductors & Non-conductors, Ohm’s Law, Simple Electrical Circuits, Heating, Lighting & Magnetic effects of Current",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Measurement of Electrical Power, Primary and Secondary Cells, Use of X-Rays",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "General Principles in the working of: Simple Pendulum, Simple Pulleys, Siphon, Levers, Balloon, Pumps, Hydrometer, Pressure Cooker, Thermos Flask, Gramophone, Telegraphs, Telephone, Periscope, Telescope, Microscope, Mariner’s Compass, Lightning Conductors, Safety Fuses",
+            "hi": null
+          },
+          {
+            "number": 1,
+            "en": "Physical and Chemical Changes",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Elements, Mixtures and Compounds, Symbols, Formulae & Simple Chemical Equations",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Law of Chemical Combination",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Properties of Air and Water",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Preparation and Properties of Hydrogen, Oxygen, Nitrogen and Carbon dioxide",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Oxidation and Reduction",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Acids, Bases and Salts",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Carbon",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Fertilizers",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Material used in the preparation of substances like Soap, Glass, Ink, Paper, Cement, Paints, Safety Matches, and Gun-Powder",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Elementary ideas about the Structure of Atom, Atomic Equivalent and Molecular Weights, Valency",
+            "hi": null
+          },
+          {
+            "number": 1,
+            "en": "Difference between the Living and Non-Living",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Basis of Life",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Growth and Reproduction in Plants and Animals",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Elementary knowledge of Human Body and its important organs",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Common Epidemics, their causes and prevention",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Food",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "The Solar System",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Achievements of Eminent Scientists",
+            "hi": null
+          },
+          {
+            "number": 1,
+            "en": "A broad survey of Indian History, with emphasis on Culture and Civilisation",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Freedom Movement in India",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Elementary study of Indian Constitution and Administration",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Elementary knowledge of Five Year Plans of India",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Panchayati Raj, Co-operatives and Community Development",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Bhoodan, Sarvodaya, National Integration and Welfare State",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Basic Teachings of Mahatma Gandhi",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Forces shaping the modern world: Renaissance, Exploration and Discovery",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "War of American Independence, French Revolution, Industrial Revolution, Russian Revolution",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Impact of Science and Technology on Society",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Concept of One World, United Nations (UN), Panchsheel, Democracy, Socialism and Communism",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Role of India in the present world",
+            "hi": null
+          },
+          {
+            "number": 1,
+            "en": "The Earth, its shape and size",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Latitudes and Longitudes, Concept of Time, International Date Line",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Movements of Earth and their effects",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Origin of Earth, Rocks and their classification",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Weathering",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Ocean Currents and Tides",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Atmosphere and its composition, Temperature and Atmospheric Pressure",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Planetary Winds, Cyclones and Anti-cyclones, Humidity, Condensation and Precipitation",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Types of Climate, Major Natural Regions of the World",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Regional Geography of India",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Important Sea Ports and main Sea, Land and Air Routes of India",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Main items of Imports and Exports of India",
+            "hi": null
+          },
+          {
+            "number": 1,
+            "en": "Knowledge of Important events that have happened in India in recent years",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Current important world events",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Prominent personalities",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Defence Exercises, New Military Equipment/Missiles (DRDO/ISRO updates), and Awards",
+            "hi": null
+          }
+        ]
+      }
+    },
+    "UPSC": {
+      "12th Pass Out": {
+        "General Studies": [
+          {
+            "number": 1,
+            "en": "Current Events: National and International importance",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "History of India & Indian National Movement:",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Indian & World Geography:",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Indian Polity & Governance:",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Economic & Social Development:",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Environment, Ecology & Biodiversity:",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "General Science & Technology:",
+            "hi": null
+          }
+        ],
+        "CSAT": [
+          {
+            "number": 1,
+            "en": "Comprehension",
+            "hi": "अपठित गद्यांश"
+          },
+          {
+            "number": 2,
+            "en": "Interpersonal & Communication Skills",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Logical Reasoning & Analytical Ability: Syllogism, Blood Relations, Coding-Decoding, Seating Arrangement",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Decision Making & Problem Solving",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "General Mental Ability & Basic Numeracy (Class X level): Number System, Percentage, Ratio, Profit & Loss, Time & Work, Permutation & Combination, Probability",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Data Interpretation (Class X level): Charts, Graphs, Tables, Data Sufficiency",
+            "hi": null
+          }
+        ],
+        "General Studies I": [
+          {
+            "number": 1,
+            "en": "Indian Art Forms",
+            "hi": null,
+            "section": "Indian Heritage & Culture"
+          },
+          {
+            "number": 2,
+            "en": "Literature & Philosophy from Ancient to Modern times",
+            "hi": null,
+            "section": "Indian Heritage & Culture"
+          },
+          {
+            "number": 3,
+            "en": "Salient aspects of Heritage & Culture",
+            "hi": null,
+            "section": "Indian Heritage & Culture"
+          },
+          {
+            "number": 4,
+            "en": "Significant events, personalities, and issues from mid-18th century to present",
+            "hi": null,
+            "section": "Modern Indian History & Freedom Struggle"
+          },
+          {
+            "number": 5,
+            "en": "Different stages of the Freedom Struggle and important contributors",
+            "hi": null,
+            "section": "Modern Indian History & Freedom Struggle"
+          },
+          {
+            "number": 6,
+            "en": "Post-Independence Consolidation and Reorganization within India",
+            "hi": null,
+            "section": "Modern Indian History & Freedom Struggle"
+          },
+          {
+            "number": 7,
+            "en": "Industrial Revolution, World Wars",
+            "hi": null,
+            "section": "World History (18th Century onwards)"
+          },
+          {
+            "number": 8,
+            "en": "Redrawal of National Boundaries, Colonization, Decolonization",
+            "hi": null,
+            "section": "World History (18th Century onwards)"
+          },
+          {
+            "number": 9,
+            "en": "Political Philosophies: Communism, Capitalism, Socialism",
+            "hi": null,
+            "section": "World History (18th Century onwards)"
+          },
+          {
+            "number": 10,
+            "en": "Salient features of Indian Society, Diversity of India",
+            "hi": null,
+            "section": "Indian Society"
+          },
+          {
+            "number": 11,
+            "en": "Role of Women and Women’s Organizations",
+            "hi": null,
+            "section": "Indian Society"
+          },
+          {
+            "number": 12,
+            "en": "Population & associated issues, Poverty & Developmental issues",
+            "hi": null,
+            "section": "Indian Society"
+          },
+          {
+            "number": 13,
+            "en": "Urbanization",
+            "hi": null,
+            "section": "Indian Society"
+          },
+          {
+            "number": 14,
+            "en": "Effects of Globalization on Indian Society",
+            "hi": null,
+            "section": "Indian Society"
+          },
+          {
+            "number": 15,
+            "en": "Social Empowerment, Communalism, Regionalism & Secularism",
+            "hi": null,
+            "section": "Indian Society"
+          },
+          {
+            "number": 16,
+            "en": "Salient features of World’s Physical Geography",
+            "hi": null,
+            "section": "Geography (World & India)"
+          },
+          {
+            "number": 17,
+            "en": "Distribution of key Natural Resources across the world",
+            "hi": null,
+            "section": "Geography (World & India)"
+          },
+          {
+            "number": 18,
+            "en": "Factors responsible for location of Primary, Secondary, and Tertiary sector industries",
+            "hi": null,
+            "section": "Geography (World & India)"
+          },
+          {
+            "number": 19,
+            "en": "Important Geophysical Phenomena: Earthquakes, Tsunami, Volcanic activity, Cyclones",
+            "hi": null,
+            "section": "Geography (World & India)"
+          },
+          {
+            "number": 20,
+            "en": "Changes in critical geographical features",
+            "hi": null,
+            "section": "Geography (World & India)"
+          }
+        ],
+        "General Studies II": [
+          {
+            "number": 1,
+            "en": "Historical underpinnings, Evolution, Features, Amendments, Significant Provisions, Basic Structure",
+            "hi": null,
+            "section": "Indian Constitution & Polity"
+          },
+          {
+            "number": 2,
+            "en": "Functions & Responsibilities of the Union and the States, Federal Structure, Devolution of Powers",
+            "hi": null,
+            "section": "Indian Constitution & Polity"
+          },
+          {
+            "number": 3,
+            "en": "Separation of Powers, Dispute Redressal Mechanisms & Institutions",
+            "hi": null,
+            "section": "Indian Constitution & Polity"
+          },
+          {
+            "number": 4,
+            "en": "Comparison of the Indian Constitutional scheme with other countries",
+            "hi": null,
+            "section": "Indian Constitution & Polity"
+          },
+          {
+            "number": 5,
+            "en": "Parliament & State Legislatures",
+            "hi": null,
+            "section": "Indian Constitution & Polity"
+          },
+          {
+            "number": 6,
+            "en": "Executive & Judiciary",
+            "hi": null,
+            "section": "Indian Constitution & Polity"
+          },
+          {
+            "number": 7,
+            "en": "Salient features of the Representation of People’s Act",
+            "hi": null,
+            "section": "Indian Constitution & Polity"
+          },
+          {
+            "number": 8,
+            "en": "Constitutional, Statutory, Regulatory & Quasi-judicial Bodies",
+            "hi": null,
+            "section": "Indian Constitution & Polity"
+          },
+          {
+            "number": 9,
+            "en": "Government Policies & Interventions for development in various sectors",
+            "hi": null,
+            "section": "Governance & Social Justice"
+          },
+          {
+            "number": 10,
+            "en": "Development Processes & Industry",
+            "hi": null,
+            "section": "Governance & Social Justice"
+          },
+          {
+            "number": 11,
+            "en": "Welfare Schemes for Vulnerable Sections",
+            "hi": null,
+            "section": "Governance & Social Justice"
+          },
+          {
+            "number": 12,
+            "en": "Issues relating to Health, Education, Human Resources, Poverty & Hunger",
+            "hi": null,
+            "section": "Governance & Social Justice"
+          },
+          {
+            "number": 13,
+            "en": "Important aspects of Governance: Transparency, Accountability, E-governance, Citizen’s Charters",
+            "hi": null,
+            "section": "Governance & Social Justice"
+          },
+          {
+            "number": 14,
+            "en": "Role of Civil Services in a Democracy",
+            "hi": null,
+            "section": "Governance & Social Justice"
+          },
+          {
+            "number": 15,
+            "en": "India and its Neighbourhood Relations",
+            "hi": null,
+            "section": "International Relations (IR)"
+          },
+          {
+            "number": 16,
+            "en": "Bilateral, Regional & Global Groupings and Agreements involving India",
+            "hi": null,
+            "section": "International Relations (IR)"
+          },
+          {
+            "number": 17,
+            "en": "Effect of policies & politics of developed and developing countries on India’s interests & Indian Diaspora",
+            "hi": null,
+            "section": "International Relations (IR)"
+          },
+          {
+            "number": 18,
+            "en": "Important International Institutions, Agencies & Fora",
+            "hi": null,
+            "section": "International Relations (IR)"
+          }
+        ],
+        "General Studies III": [
+          {
+            "number": 1,
+            "en": "Planning, Mobilization of Resources, Growth, Development & Employment",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 2,
+            "en": "Inclusive Growth & issues arising from it",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 3,
+            "en": "Government Budgeting",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 4,
+            "en": "Major Crops, Cropping Patterns, Irrigation, Transport & Marketing of Agricultural Produce, E-technology",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 5,
+            "en": "Farm Subsidies, Minimum Support Prices (MSP), Public Distribution System (PDS), Food Processing",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 6,
+            "en": "Land Reforms in India",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 7,
+            "en": "Effects of Liberalization on the Economy, Industrial Policy & Growth",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 8,
+            "en": "Infrastructure: Energy, Ports, Roads, Airports, Railways",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 9,
+            "en": "Investment Models",
+            "hi": null,
+            "section": "Indian Economy & Development"
+          },
+          {
+            "number": 10,
+            "en": "Developments & applications in everyday life",
+            "hi": null,
+            "section": "Science & Technology"
+          },
+          {
+            "number": 11,
+            "en": "Achievements of Indians in Science & Technology, Indigenization of technology",
+            "hi": null,
+            "section": "Science & Technology"
+          },
+          {
+            "number": 12,
+            "en": "Awareness in IT, Space, Computers, Robotics, Nano-technology, Biotechnology",
+            "hi": null,
+            "section": "Science & Technology"
+          },
+          {
+            "number": 13,
+            "en": "Intellectual Property Rights",
+            "hi": null,
+            "section": "Science & Technology"
+          },
+          {
+            "number": 14,
+            "en": "Conservation, Environmental Pollution & Degradation, Environmental Impact Assessment",
+            "hi": null,
+            "section": "Environment & Disaster Management"
+          },
+          {
+            "number": 15,
+            "en": "Disaster and Disaster Management",
+            "hi": null,
+            "section": "Environment & Disaster Management"
+          },
+          {
+            "number": 16,
+            "en": "Linkages between Development and Spread of Extremism",
+            "hi": null,
+            "section": "Internal Security"
+          },
+          {
+            "number": 17,
+            "en": "Role of External State and Non-State actors in creating challenges to Internal Security",
+            "hi": null,
+            "section": "Internal Security"
+          },
+          {
+            "number": 18,
+            "en": "Cyber Security, Money Laundering & its prevention",
+            "hi": null,
+            "section": "Internal Security"
+          },
+          {
+            "number": 19,
+            "en": "Security challenges in Border areas, Linkages of Organized Crime with Terrorism",
+            "hi": null,
+            "section": "Internal Security"
+          },
+          {
+            "number": 20,
+            "en": "Various Security Forces & Agencies and their mandate",
+            "hi": null,
+            "section": "Internal Security"
+          }
+        ],
+        "General Studies IV": [
+          {
+            "number": 1,
+            "en": "Ethics & Human Interface: Essence, determinants & consequences of Ethics; Dimensions of Ethics; Lessons from lives of great leaders, reformers & administrators",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Attitude: Content, structure, function; Influence & relation with thought & behaviour; Moral & Political Attitudes",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Aptitude & Foundational Values for Civil Service: Integrity, Impartiality, Non-partisanship, Objectivity, Empathy, Tolerance, Compassion",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Emotional Intelligence: Concepts & utilities in administration and governance",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Moral Thinkers & Philosophers: Contributions from India (Gandhi, Kautilya, Buddha) and World",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Public/Civil Service Values & Ethics in Public Administration: Ethical concerns & dilemmas, Laws/Rules/Regulations & Conscience, Accountability & Ethical Governance, Corporate Governance",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Probity in Governance: Concept of Public Service, Philosophical basis of Governance, RTI, Code of Ethics, Code of Conduct, Citizen’s Charters, Work Culture, Utilization of Public Funds, Challenges of Corruption",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Case Studies on all the above issues",
+            "hi": null
+          }
+        ]
+      }
+    }
   },
   "sourceNotes": {
     "UP": "User-provided syllabus reference; not independently verified as official.",
@@ -9291,7 +10833,6 @@ export const CHAPTER_CATALOG = {
     "UPSC": "User-provided syllabus reference; not independently verified as official."
   }
 };
-
 
 const SUBJECT_ALIASES = {
   Hindi: ["Hindi", "हिंदी"], "हिंदी": ["हिंदी", "Hindi"],
