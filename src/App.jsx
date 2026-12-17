@@ -1267,7 +1267,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       if (m.class_name !== "Class 10") return false;
     } else if (studentSection === "Class 12 Special") {
       if (m.class_name !== "Class 12") return false;
-    } else if (m.exam !== studentSection) {
+    } else if (m.exam !== studentSection && !(["JEE Main", "JEE Advanced"].includes(studentSection) && m.exam === "JEE")) {
       return false;
     }
 
