@@ -328,6 +328,12 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const [studentSection, setStudentSection] = useState("UP Board");
   const [studentClass, setStudentClass] = useState("Class 10");
 
+  useEffect(() => {
+    if (showNotificationManagementPage || showStudentManagementPage) {
+      resetUploadForm(); setAdminMaterialQuery(""); setStudentManagementSearch(""); setStudentSearch("");
+    }
+  }, [showNotificationManagementPage, showStudentManagementPage]);
+
   const staff = profile
     ? ["owner", "admin"].includes(profile.role)
     : false;
@@ -1032,6 +1038,15 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     }
   }
 
+  function resetUploadForm() {
+    setTitle(""); setCategory("School"); setSelectedClass("Class 10");
+    setSelectedBoard("UP Board"); setSubject(""); setSelectedMedium("Hindi");
+    setMaterialType("Notes"); setPdf(null); setPremium(false); setDownloadEnabled(true);
+    setOriginalPriceInput(""); setDiscountPriceInput(""); setMessage("");
+    const fileInput = document.querySelector(".upload-form input[type='file']");
+    if (fileInput) fileInput.value = "";
+  }
+
   async function uploadMaterial(e) {
     e.preventDefault();
 
@@ -1166,7 +1181,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           title_en: "New Study Material Available",
           body_hi: `${title} - ${subject} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${category}`} अब उपलब्ध है।`,
           body_en: `${title} - ${subject} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${category}`} is now available.`,
-          category: "general",
+          category: "material",
           target_type: targetType,
           target_board: category === "School" ? selectedBoard : null,
           target_class: category === "School" ? selectedClass : null,
@@ -1683,6 +1698,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </section>
           ) : (
             <>
+          {profile.role !== "student" && (
           <section className="hero">
             <div className="hero-content">
               <div className="welcome">
@@ -1701,6 +1717,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               <p>STUDY HUB {t("learningSystem")}</p>
             </div>
           </section>
+          )}
 
           {staff ? (
             <>
@@ -1754,6 +1771,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   className="category-card upload-form"
                   onSubmit={uploadMaterial}
                 >
+                  <div className="upload-form-tools"><span>Upload Details</span><button type="button" onClick={resetUploadForm}>↻ Reset Form</button></div>
                   <label>{t("materialTitle")} *</label>
                   <input
                     className="auth-input"
@@ -1872,11 +1890,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     {t("premiumMaterial")}
                   </label>
 
-                  <label className="premium-check">
-                    <input type="checkbox" checked={downloadEnabled} onChange={e => setDownloadEnabled(e.target.checked)} />
-                    <FileText size={18} />
-                    Allow students to download this material
-                  </label>
+                  {profile.role === "owner" ? (
+                    <div className="upload-download-control"><FileText size={18}/><span>Student Download Permission</span><div className="upload-download-actions"><button type="button" className={downloadEnabled ? "active" : ""} onClick={() => setDownloadEnabled(true)}>ON</button><button type="button" className={!downloadEnabled ? "active off" : ""} onClick={() => setDownloadEnabled(false)}>OFF</button></div></div>
+                  ) : <p className="upload-download-note">Download permission Owner controls after upload.</p>}
 
                   {premium && (
                     <div className="upload-price-fields">
@@ -2386,7 +2402,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       {profile?.role === "owner" && (
                         <div className="owner-price-editor">
                           <button type="button" className="icon-btn" disabled={downloadSavingId === item.id} onClick={() => toggleMaterialDownload(item)}>
-                            {downloadSavingId === item.id ? "Saving..." : item.download_enabled ? "⬇ Download ON" : "🔒 Download OFF"}
+                            {downloadSavingId === item.id ? "Saving..." : item.download_enabled ? "Download: ON · Turn OFF" : "Download: OFF · Turn ON"}
                           </button>
                           <div className="price-current">
                             <b>{item.is_premium ? "Premium" : "Free"}</b>
@@ -3088,6 +3104,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             <button className="primary-btn" disabled={loading}>
               {loading ? t("pleaseWait") : portal !== "student" ? t("loginNow") : mode === "login" ? "Student Login" : mode === "register" ? "Create Student Account" : mode === "forgot" ? "Send Reset Link" : "Update Password"}
             </button>
+            <button type="button" className="form-reset-mini" disabled={loading} onClick={() => { setEmail(""); setPassword(""); setConfirmPassword(""); setName(""); setMobile(""); setBoard("UP Board"); setClassName("Class 12"); setCourse("Class 11–12 Science"); setMessage(""); const form=document.querySelector(".auth-card form"); if(form) form.reset(); }}>↻ Reset</button>
           </form>
 
           {portal === "student" && mode === "login" && (
