@@ -13,19 +13,12 @@ import {
 } from "lucide-react";
 import "./index.css";
 
-const exams = ["School", "JEE", "JEE Main", "JEE Advanced", "NEET", "NDA", "CUET", "UPSC"];
-
-const classes = [
-  "Class 6", "Class 7", "Class 8", "Class 9",
-  "Class 10", "Class 11", "Class 12", "12th Pass Out"
-];
+import { UPLOAD_COURSES as exams, CLASSES as classes, MEDIUMS as mediums, getSubjectsForCourse, getMaterialTypesFor, profileCourseForExam } from "./courseCatalog";
 
 const sections = [
   "UP Board", "Bihar Board", "CBSE", "Class 10 Special",
   "Class 12 Special", "JEE", "NEET", "NDA", "CUET", "UPSC"
 ];
-
-const mediums = ["Hindi", "English"];
 
 const sectionVisuals = {
   "UP Board": ["📘", "gold", "UTTAR PRADESH BOARD"],
@@ -41,120 +34,6 @@ const sectionVisuals = {
   "CUET": ["🎯", "red", "UNIVERSITY ENTRANCE"],
   "UPSC": ["🏛️", "gold", "CIVIL SERVICES"]
 };
-
-const materialTypesByExam = {
-  School: [
-    "Notes",
-    "Chapter Notes", "Detailed Notes", "Short Notes",
-    "Handwritten Notes", "Formula Sheet", "Definition Sheet",
-    "Law Sheet", "Important Theory", "Diagrams",
-    "Mind Maps", "Flow Charts", "Tables and Charts",
-    "Important Questions", "Very Short Answer Questions",
-    "Short Answer Questions", "Long Answer Questions",
-    "Numerical Practice", "Objective Questions", "MCQ Practice",
-    "Chapter-wise PYQ", "Previous Year Papers",
-    "Practice Sheet", "Worksheet", "Sample Paper",
-    "Model Paper", "Guess Paper", "Revision Sheet",
-    "Chapter Summary", "Practical Notes", "Project Work"
-  ],
-  JEE: [
-    "Notes",
-    "Concept Notes", "Detailed Notes", "Short Notes",
-    "Formula Sheet", "Tricks and Shortcuts", "Reaction Sheet",
-    "Important Concepts", "Solved Examples", "Numerical Practice",
-    "Single Correct MCQ", "Multiple Correct MCQ",
-    "Integer Type Questions", "Numerical Value Questions",
-    "Match the Column", "Assertion Reason",
-    "Chapter-wise PYQ", "Topic-wise PYQ",
-    "Practice Sheet", "DPP", "Revision Sheet",
-    "Mock Test", "Full Length Test", "Error Analysis"
-  ],
-  "JEE Main": [
-    "Notes",
-    "Concept Notes", "Detailed Notes", "Short Notes",
-    "Formula Sheet", "Tricks and Shortcuts", "Reaction Sheet",
-    "Important Concepts", "Solved Examples", "Numerical Practice",
-    "Single Correct MCQ", "Multiple Correct MCQ",
-    "Integer Type Questions", "Numerical Value Questions",
-    "Match the Column", "Assertion Reason",
-    "Chapter-wise PYQ", "Topic-wise PYQ",
-    "Practice Sheet", "DPP", "Revision Sheet",
-    "Mock Test", "Full Length Test", "Error Analysis"
-  ],
-  "JEE Advanced": [
-    "Notes",
-    "Advanced Concept Notes", "Detailed Notes", "Short Notes",
-    "Advanced Formula Sheet", "Tricks and Shortcuts",
-    "Reaction Sheet", "Solved Advanced Problems",
-    "Single Correct MCQ", "Multiple Correct MCQ",
-    "Numerical Answer Type", "Integer Type Questions",
-    "Matrix Match", "Paragraph Based Questions",
-    "Assertion Reason", "Advanced Numerical Practice",
-    "Chapter-wise PYQ", "Topic-wise PYQ",
-    "Practice Sheet", "Advanced DPP",
-    "Revision Sheet", "Mock Test", "Full Length Test",
-    "Error Analysis"
-  ],
-  NEET: [
-    "Notes",
-    "NCERT Notes", "NCERT Line-by-Line Notes",
-    "Detailed Notes", "Short Notes", "Formula Sheet",
-    "Biology Diagrams", "Labelled Diagrams",
-    "Flow Charts", "Mind Maps", "Tables and Charts",
-    "Important NCERT Lines", "Important Concepts",
-    "Physics Numerical Practice", "Chemistry Reaction Sheet",
-    "Botany Practice", "Zoology Practice",
-    "Single Correct MCQ", "Statement Based MCQ",
-    "Assertion Reason", "Match the Column",
-    "Chapter-wise PYQ", "NCERT Based Questions",
-    "Practice Sheet", "Revision Sheet",
-    "Mock Test", "Full Length Test", "Error Analysis"
-  ],
-  NDA: [
-    "Notes",
-    "Mathematics Notes", "Formula Sheet", "Short Notes",
-    "Solved Examples", "Mathematics Practice",
-    "English Grammar Notes", "Vocabulary List",
-    "Synonyms and Antonyms", "Reading Comprehension",
-    "Sentence Improvement", "Error Detection",
-    "Physics Notes", "Chemistry Notes", "General Science Notes",
-    "History Notes", "Geography Notes", "Polity Notes",
-    "Current Affairs", "General Knowledge Notes",
-    "Reasoning Practice", "Important Questions",
-    "Chapter-wise PYQ", "Practice Set",
-    "Sectional Test", "Mock Test", "Revision Sheet"
-  ],
-  CUET: [
-    "Notes",
-    "Domain Subject Notes", "Chapter Notes", "Detailed Notes",
-    "Short Notes", "Quick Revision Notes", "Formula Sheet",
-    "Important Concepts", "Mind Maps", "Tables and Charts",
-    "Hindi Language Notes", "English Language Notes",
-    "Vocabulary", "Grammar Practice", "Reading Comprehension",
-    "General Test Notes", "General Knowledge",
-    "Logical Reasoning", "Quantitative Aptitude",
-    "MCQ Practice", "Assertion Reason", "Case Based Questions",
-    "Chapter-wise PYQ", "Practice Sheet",
-    "Sectional Test", "Mock Test", "Revision Sheet"
-  ],
-  UPSC: [
-    "Notes",
-    "Detailed Notes", "Short Notes", "Class Notes",
-    "NCERT Notes", "Standard Book Notes", "Mind Maps",
-    "Flow Charts", "Fact Sheets", "Polity Notes",
-    "History Notes", "Geography Notes", "Economy Notes",
-    "Environment Notes", "Science and Technology Notes",
-    "Current Affairs", "Government Schemes",
-    "Important Articles and Acts", "Prelims MCQ",
-    "Mains Answer Writing", "Essay Material",
-    "Case Studies", "Previous Year Questions",
-    "Practice Sheet", "Mock Test", "Revision Notes"
-  ]
-};
-
-
-
-
 
 function getSubjectVisual(subject = "") {
   const key = String(subject).toLowerCase();
@@ -299,6 +178,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("School");
+  const [jeeLevel, setJeeLevel] = useState("JEE Main");
   const [selectedClass, setSelectedClass] = useState("Class 10");
   const [subject, setSubject] = useState("");
   const [selectedMedium, setSelectedMedium] = useState("Hindi");
@@ -316,10 +196,9 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const [pdf, setPdf] = useState(null);
   const [uploading, setUploading] = useState(false);
 
-  const materialTypes =
-    category === "School"
-      ? materialTypesByExam.School
-      : (materialTypesByExam[category] || materialTypesByExam.School);
+  const effectiveUploadCourse = category === "JEE" ? jeeLevel : category;
+  const uploadSubjects = getSubjectsForCourse(effectiveUploadCourse, selectedClass);
+  const materialTypes = getMaterialTypesFor(effectiveUploadCourse, subject);
 
 
   const [query, setQuery] = useState("");
@@ -1039,9 +918,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   }
 
   function resetUploadForm() {
-    setTitle(""); setCategory("School"); setSelectedClass("Class 10");
+    setTitle(""); setCategory("School"); setJeeLevel("JEE Main"); setSelectedClass("Class 10");
     setSelectedBoard("UP Board"); setSubject(""); setSelectedMedium("Hindi");
-    setMaterialType("Notes"); setPdf(null); setPremium(false); setDownloadEnabled(true);
+    setMaterialType(getMaterialTypesFor("School", "")[0]); setPdf(null); setPremium(false); setDownloadEnabled(true);
     setOriginalPriceInput(""); setDiscountPriceInput(""); setMessage("");
     const fileInput = document.querySelector(".upload-form input[type='file']");
     if (fileInput) fileInput.value = "";
@@ -1146,7 +1025,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         class_name: category === "School" ? selectedClass : null,
         medium: selectedMedium,
         subject,
-        exam: category === "School" ? null : category,
+        exam: category === "School" ? null : effectiveUploadCourse,
         material_type: materialType,
         file_url: path,
         file_type: pdf.type,
@@ -1175,17 +1054,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
         if (alertsEnabled) {
         const targetType = category === "School" ? "board_class" : "course";
+        const notificationCourse = category === "School" ? null : profileCourseForExam(effectiveUploadCourse);
         const notificationPayload = {
           action: "create",
           title_hi: "नया स्टडी मटेरियल उपलब्ध है",
           title_en: "New Study Material Available",
-          body_hi: `${title} - ${subject} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${category}`} अब उपलब्ध है।`,
-          body_en: `${title} - ${subject} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${category}`} is now available.`,
+          body_hi: `${title} - ${subject} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} अब उपलब्ध है।`,
+          body_en: `${title} - ${subject} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} is now available.`,
           category: "material",
           target_type: targetType,
           target_board: category === "School" ? selectedBoard : null,
           target_class: category === "School" ? selectedClass : null,
-          target_course: category === "School" ? null : category,
+          target_course: notificationCourse,
           is_automatic: true,
           dedupe_key: `material:${materialData.id}`
         };
@@ -1788,10 +1668,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     onChange={e => {
                       const nextCategory = e.target.value;
                       setCategory(nextCategory);
+                      setJeeLevel("JEE Main");
                       setSubject("");
-                      setMaterialType(
-                        (materialTypesByExam[nextCategory] || materialTypesByExam.School)[0]
-                      );
+                      setMaterialType(getMaterialTypesFor(nextCategory === "JEE" ? "JEE Main" : nextCategory, "")[0]);
                     }}
                   >
                     {exams.map(x => (
@@ -1825,18 +1704,25 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     </>
                   )}
 
+                  {category === "JEE" && (
+                    <>
+                      <label>JEE Level / परीक्षा चुनें *</label>
+                      <select className="auth-input" value={jeeLevel} onChange={e => { setJeeLevel(e.target.value); setSubject(""); setMaterialType(getMaterialTypesFor(e.target.value, "")[0]); }}>
+                        <option value="JEE Main">JEE Main</option>
+                        <option value="JEE Advanced">JEE Advanced</option>
+                      </select>
+                    </>
+                  )}
+
                   <label>{t("subject")} *</label>
                   <select
                     className="auth-input"
                     required
                     value={subject}
-                    onChange={e => setSubject(e.target.value)}
+                    onChange={e => { setSubject(e.target.value); setMaterialType(getMaterialTypesFor(effectiveUploadCourse, e.target.value)[0]); }}
                   >
                     <option value="">Subject चुनें</option>
-                    {(category === "School"
-                      ? schoolSubjects
-                      : examSubjects[category] || []
-                    ).map(x => (
+                    {uploadSubjects.map(x => (
                       <option key={x} value={x}>{x}</option>
                     ))}
                   </select>
@@ -2129,42 +2015,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   </button>
 </div>
 
-<div
-  className="category-card notification-launch-card"
-  style={{
-    border: "2px solid #dc2626",
-    background: "linear-gradient(135deg, #450a0a, #991b1b, #b45309)",
-    color: "#ffffff",
-    borderRadius: "18px",
-    padding: "22px",
-    boxShadow: "0 10px 30px rgba(220,38,38,0.30)"
-  }}
->
-  <div style={{ fontSize: "32px" }}>🔔</div>
-  <h3 style={{ color: "#ffffff", fontSize: "21px" }}>
-    NOTIFICATION MANAGEMENT
-  </h3>
-  <p style={{ color: "#ffe4e6" }}>
-    सभी Students को Notifications भेजें, Schedule करें और History Manage करें।
-  </p>
-  <button
-    type="button"
-    className="primary-btn"
-    style={{
-      background: "linear-gradient(90deg, #facc15, #f59e0b)",
-      color: "#450a0a",
-      fontWeight: 900,
-      border: "2px solid #fef3c7",
-      padding: "13px 18px"
-    }}
-    onClick={() => {
-      setShowStudentManagementPage(false);
-      setShowNotificationManagementPage(true);
-    }}
-  >
-    🔔 OPEN NOTIFICATION CENTER →
-  </button>
-</div>
+<button type="button" className="notification-launch-card" onClick={() => { setShowStudentManagementPage(false); setShowNotificationManagementPage(true); }}>
+  <span className="notification-launch-icon">🔔</span>
+  <span className="notification-launch-copy"><b>Notification Management</b><small>Send, schedule and manage student notifications</small></span>
+  <span className="notification-launch-arrow">Open →</span>
+</button>
 
 <div className="category-card owner-fold-section">
   <button
@@ -2691,7 +2546,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
                   <h3>Subject / विषय चुनें</h3>
                   <div className="student-grid">
-                    {schoolSubjects.map(sub => (
+                    {getSubjectsForCourse("School", studentClass).map(sub => (
                       <button
                         key={sub}
                         className={studentSubject === sub ? "student-card student-subject-card selected" : "student-card student-subject-card"}
@@ -2734,7 +2589,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
                     <h3>Subject / विषय चुनें</h3>
                     <div className="student-grid">
-                      {(examSubjects[studentSection] || []).map(sub => (
+                      {getSubjectsForCourse(studentSection).map(sub => (
                         <button
                           key={sub}
                           className={studentSubject === sub ? "student-card student-subject-card selected" : "student-card student-subject-card"}
@@ -2777,7 +2632,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       )}
                     </div>
                     {(() => {
-                      const allTypes = materialTypesByExam[studentSection] || materialTypesByExam.School;
+                      const allTypes = getMaterialTypesFor(studentSection, studentSubject);
                       const searchText = studentMaterialTypeSearch.trim().toLowerCase();
                       const matchingTypes = allTypes.filter(type => type.toLowerCase().includes(searchText));
                       const displayedTypes = showAllMaterialTypes || searchText ? matchingTypes : matchingTypes.slice(0, 6);
