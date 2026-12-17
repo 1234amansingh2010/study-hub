@@ -1447,7 +1447,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               getChapterEntries={getChapterEntries}
               getChapterLabel={getChapterLabel}
               getSubjectsForBoard={getSubjectsForBoard}
-              onOpenUpload={(selection) => {
+              onOpenUpload={(selection, generatedFile) => {
                 setCategory(selection.category);
                 if (selection.category === "JEE") setJeeLevel(selection.course);
                 setSelectedBoard(selection.board || "UP Board");
@@ -1456,6 +1456,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 setSelectedMedium(selection.medium);
                 setMaterialType(selection.materialType);
                 setTitle(selection.title || "");
+                if (generatedFile) setPdf(generatedFile);
                 const entries = getChapterEntries({ board: selection.category === "School" ? selection.board : null, course: selection.category === "JEE" ? "JEE" : selection.course, className: selection.className, subject: selection.subject });
                 const match = entries.find(ch => [ch.en, ch.hi, getChapterLabel(ch, selection.medium)].filter(Boolean).includes(selection.chapter));
                 if (match) { setSelectedChapter(match.en || match.hi); setCustomChapterName(""); }
