@@ -15873,6 +15873,13 @@ export const CHAPTER_CATALOG = {
             "en": "Case Studies on all the above issues",
             "hi": null
           }
+        ],
+        "Essay": [
+          {
+            "number": 1,
+            "en": "Philosophical, Socio-Economic, Political, Governance, Environment, Science & Ethics",
+            "hi": null
+          }
         ]
       }
     }
@@ -15933,12 +15940,22 @@ export function getChapterEntries({ board, course, className, subject }) {
     const fallbackClass = className === "Class 12" ? "Class 11" : "Class 12";
     entries = aliases.flatMap(name => root?.[fallbackClass]?.[name] || []);
   }
+  if (course === "UPSC") {
+    const sectionFilters = {
+      History: /heritage|history/i, Geography: /geography/i,
+      Polity: /constitution|governance|international relations/i,
+      Economy: /economy/i, "Science and Technology": /science|technology/i,
+      Environment: /environment|disaster/i,
+    };
+    const filter = sectionFilters[subject];
+    if (filter) entries = entries.filter(item => filter.test(item.section || ""));
+  }
   const seen = new Set();
   return entries.sort((a,b)=>a.number-b.number).filter(item => {
     const id = `${item.number}|${item.en || ""}|${item.hi || ""}|${item.section || ""}`;
     if (seen.has(id)) return false;
     seen.add(id); return true;
-  });
+  }).map((item,index)=>({...item,number:index+1}));
 }
 export function getChapterLabel(chapter, medium="English") {
   const name = medium === "Hindi" ? (chapter.hi || chapter.en) : (chapter.en || chapter.hi);
