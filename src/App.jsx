@@ -239,6 +239,9 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showAdminPassword, setShowAdminPassword] = useState(false);
   const [name, setName] = useState("");
   const [board, setBoard] = useState("UP Board");
   const [mobile, setMobile] = useState("");
@@ -1290,7 +1293,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         <header className="navbar">
           <div className="brand">
             <div className="brand-icon">
-              <GraduationCap />
+              <img src="/brand-logo.svg" alt="STUDY HUB" />
             </div>
             <div>
               <h2>STUDY <span>HUB</span></h2>
@@ -1744,15 +1747,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   />
 
   <label>{t("temporaryPassword")}</label>
-  <input
-    className="auth-input"
-    type="password"
-    required
-    minLength={8}
-    value={adminPassword}
-    onChange={e => setAdminPassword(e.target.value)}
-    placeholder={language === "hi" ? "कम से कम 8 अक्षर" : "Minimum 8 characters"}
-  />
+  <div className="password-field">
+    <input
+      className="auth-input"
+      type={showAdminPassword ? "text" : "password"}
+      required
+      minLength={8}
+      value={adminPassword}
+      onChange={e => setAdminPassword(e.target.value)}
+      placeholder={language === "hi" ? "कम से कम 8 अक्षर" : "Minimum 8 characters"}
+    />
+    <button className="password-toggle" type="button" onClick={() => setShowAdminPassword(v => !v)} aria-label={showAdminPassword ? "Hide password" : "Show password"}>{showAdminPassword ? "Hide" : "Show"}</button>
+  </div>
 
   <button
     className="primary-btn"
@@ -2793,11 +2799,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             {(portal !== "student" || mode === "login" || mode === "register" || mode === "reset") && mode !== "forgot" && (
               <>
                 <label>{mode === "reset" ? "New Password / नया Password" : mode === "register" ? "Create Password / नया Password" : t("password")}</label>
-                <input className="auth-input" type="password" required minLength={6} value={password} onChange={e => setPassword(e.target.value)} />
+                <div className="password-field"><input className="auth-input" type={showPassword ? "text" : "password"} required minLength={6} value={password} onChange={e => setPassword(e.target.value)} /><button className="password-toggle" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button></div>
                 {(portal === "student" && (mode === "register" || mode === "reset")) && (
                   <>
                     <label>Confirm Password / पासवर्ड दोबारा डालें</label>
-                    <input className="auth-input" type="password" required minLength={6} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
+                    <div className="password-field"><input className="auth-input" type={showConfirmPassword ? "text" : "password"} required minLength={6} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} /><button className="password-toggle" type="button" onClick={() => setShowConfirmPassword(v => !v)} aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}>{showConfirmPassword ? "Hide" : "Show"}</button></div>
                   </>
                 )}
               </>
