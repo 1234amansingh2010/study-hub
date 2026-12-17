@@ -1705,3 +1705,15 @@ footer small{font-size:9px}
   outline: 2px solid #f4d77d;
   outline-offset: 2px;
 }
+
+
+/* Owner-only student account controls */
+.student-account-status{display:inline-flex;align-items:center;width:max-content;margin:10px 0 4px;padding:6px 10px;border-radius:999px;border:1px solid #22c55e88;background:#14532d55;color:#bbf7d0;font-size:11px;font-weight:900;letter-spacing:.06em}
+.student-account-status.blocked{border-color:#fb718588;background:#7f1d1d66;color:#fecaca}
+.student-account-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.student-account-actions button{min-height:38px;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.student-account-actions button:disabled{opacity:.55;cursor:not-allowed}
+.student-block-btn{border:1px solid #f59e0b;background:linear-gradient(110deg,#78350f,#b45309);color:#fff7ed}
+.student-unblock-btn{border:1px solid #4ade80;background:linear-gradient(110deg,#14532d,#15803d);color:#f0fdf4}
+.student-delete-btn{border:1px solid #f87171;background:linear-gradient(110deg,#7f1d1d,#b91c1c);color:#fff1f2}
+@media(max-width:480px){.student-account-actions{display:grid;grid-template-columns:1fr 1fr}.student-account-actions button{padding:8px 7px;font-size:11px}}
