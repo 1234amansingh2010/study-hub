@@ -108,18 +108,14 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
    writeWrapped(section.body,"17px Arial","#20283a",8);y+=24;
   });
   if(code.trim()){
-   const codeCanvas=captureCodePreview();
-   writeWrapped("Code Mode Preview","bold 21px Arial",theme.ink);y+=12;
-   const scale=contentW/codeCanvas.width;
-   let sourceY=0;
-   while(sourceY<codeCanvas.height){
-    let available=pageH-margin-y;
-    if(available<50){beginPage();available=pageH-margin-y;}
-    const sourceHeight=Math.max(1,Math.min(codeCanvas.height-sourceY,Math.floor(available/scale)));
-    const drawHeight=sourceHeight*scale;
-    ctx.drawImage(codeCanvas,0,sourceY,codeCanvas.width,sourceHeight,margin,y,contentW,drawHeight);
-    y+=drawHeight+12;sourceY+=sourceHeight;
-    if(sourceY<codeCanvas.height)beginPage();
+   const frame=document.getElementById("studio-code-preview");
+   const previewText=(frame?.contentDocument?.body?.innerText||frame?.contentDocument?.body?.textContent||"").trim();
+   if(previewText){
+    ensure(70);
+    writeWrapped("Code Mode Preview","bold 21px Arial",theme.ink);y+=12;
+    for(const line of previewText.split(/\n+/)){
+     writeWrapped(line,"14px Arial","#263244",8);
+    }
    }
   }
   if(y>0)pages.push(canvas.toDataURL("image/jpeg",0.94));
