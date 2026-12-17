@@ -1674,7 +1674,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <select
                         className="auth-input"
                         value={selectedBoard}
-                        onChange={e => setSelectedBoard(e.target.value)}
+                        onChange={e => { setSelectedBoard(e.target.value); setSelectedLesson(""); }}
                       >
                         <option>UP Board</option>
                         <option>Bihar Board</option>
@@ -1685,7 +1685,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <select
                         className="auth-input"
                         value={selectedClass}
-                        onChange={e => setSelectedClass(e.target.value)}
+                        onChange={e => { setSelectedClass(e.target.value); setSelectedLesson(""); }}
                       >
                         {classes.map(x => (
                           <option key={x}>{x}</option>
@@ -1709,7 +1709,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     className="auth-input"
                     required
                     value={subject}
-                    onChange={e => { setSubject(e.target.value); setMaterialType(getMaterialTypesFor(effectiveUploadCourse, e.target.value)[0]); }}
+                    onChange={e => { setSubject(e.target.value); setSelectedLesson(""); setMaterialType(getMaterialTypesFor(effectiveUploadCourse, e.target.value)[0]); }}
                   >
                     <option value="">Subject चुनें</option>
                     {uploadSubjects.map(x => (
@@ -1725,7 +1725,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <select
                     className="auth-input"
                     value={selectedMedium}
-                    onChange={e => setSelectedMedium(e.target.value)}
+                    onChange={e => { setSelectedMedium(e.target.value); setSelectedLesson(""); }}
                     required
                   >
                     {mediums.map(x => (
