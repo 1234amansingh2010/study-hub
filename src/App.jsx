@@ -17,7 +17,7 @@ const exams = ["School", "JEE", "JEE Main", "JEE Advanced", "NEET", "NDA", "CUET
 
 const classes = [
   "Class 6", "Class 7", "Class 8", "Class 9",
-  "Class 10", "Class 11", "Class 12"
+  "Class 10", "Class 11", "Class 12", "12th Pass Out"
 ];
 
 const sections = [
@@ -2926,7 +2926,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </button>
           )}
 
-          {portal === "student" && (mode === "forgot" || mode === "reset") && (
+          {portal === "student" && mode === "forgot" && (
             <button className="open-btn" type="button" onClick={() => { setMode("login"); setMessage(""); }}>
               Back to Login
             </button>
