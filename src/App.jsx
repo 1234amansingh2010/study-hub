@@ -14,6 +14,7 @@ import {
 import "./index.css";
 
 import { UPLOAD_COURSES as exams, CLASSES as classes, MEDIUMS as mediums, getSubjectsForCourse, getMaterialTypesFor, profileCourseForExam } from "./courseCatalog";
+import { getChapterEntries, getChapterLabel, getSubjectLabel } from "./chapterCatalog";
 
 const sections = [
   "UP Board", "Bihar Board", "CBSE", "Class 10 Special",
@@ -164,10 +165,10 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const [subject, setSubject] = useState("");
   const [selectedMedium, setSelectedMedium] = useState("Hindi");
   const [materialType, setMaterialType] = useState("Notes");
-  const [selectedLesson, setSelectedLesson] = useState("");
+  const [selectedChapter, setSelectedChapter] = useState("");
   const [studentMedium, setStudentMedium] = useState("Hindi");
   const [studentSubject, setStudentSubject] = useState("");
-  const [studentLesson, setStudentLesson] = useState("");
+  const [studentChapter, setStudentChapter] = useState("");
   const [studentMaterialType, setStudentMaterialType] = useState("");
   const [studentMaterialTypeSearch, setStudentMaterialTypeSearch] = useState("");
   const [showAllMaterialTypes, setShowAllMaterialTypes] = useState(false);
@@ -182,13 +183,19 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const effectiveUploadCourse = category === "JEE" ? jeeLevel : category;
   const uploadSubjects = getSubjectsForCourse(effectiveUploadCourse, selectedClass);
   const materialTypes = getMaterialTypesFor(effectiveUploadCourse, subject);
-  const uploadLessonSuggestions = [...new Set(materials
+  const uploadChapterEntries = getChapterEntries({
+    board: category === "School" ? selectedBoard : null,
+    course: category === "JEE" ? "JEE" : effectiveUploadCourse,
+    className: selectedClass,
+    subject
+  });
+  const uploadChapterSuggestions = [...new Set(materials
     .filter(item => category === "School"
       ? item.board === selectedBoard && item.class_name === selectedClass
       : item.exam === effectiveUploadCourse)
     .filter(item => !subject || item.subject === subject)
     .filter(item => !item.medium || item.medium === selectedMedium)
-    .map(item => String(item.lesson || "").trim())
+    .map(item => String(item.chapter || "").trim())
     .filter(Boolean))].sort((a, b) => a.localeCompare(b, "hi"));
 
 
@@ -910,7 +917,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
   function resetUploadForm() {
     setTitle(""); setCategory("School"); setJeeLevel("JEE Main"); setSelectedClass("Class 10");
-    setSelectedBoard("UP Board"); setSubject(""); setSelectedLesson(""); setSelectedMedium("Hindi");
+    setSelectedBoard("UP Board"); setSubject(""); setSelectedChapter(""); setSelectedMedium("Hindi");
     setMaterialType(getMaterialTypesFor("School", "")[0]); setPdf(null); setPremium(false); setDownloadEnabled(true);
     setOriginalPriceInput(""); setDiscountPriceInput(""); setMessage("");
     const fileInput = document.querySelector(".upload-form input[type='file']");
@@ -1016,7 +1023,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         class_name: category === "School" ? selectedClass : null,
         medium: selectedMedium,
         subject,
-        lesson: selectedLesson.trim() || null,
+        chapter: selectedChapter || null,
         exam: category === "School" ? null : effectiveUploadCourse,
         material_type: materialType,
         file_url: path,
@@ -1051,8 +1058,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           action: "create",
           title_hi: "नया स्टडी मटेरियल उपलब्ध है",
           title_en: "New Study Material Available",
-          body_hi: `${title} - ${subject}${selectedLesson.trim() ? `, ${selectedLesson.trim()}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} अब उपलब्ध है।`,
-          body_en: `${title} - ${subject}${selectedLesson.trim() ? `, ${selectedLesson.trim()}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} is now available.`,
+          body_hi: `${title} - ${subject}${selectedChapter ? `, ${selectedChapter}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} अब उपलब्ध है।`,
+          body_en: `${title} - ${subject}${selectedChapter.trim() ? `, ${selectedChapter.trim()}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} is now available.`,
           category: "material",
           target_type: targetType,
           target_board: category === "School" ? selectedBoard : null,
@@ -1088,7 +1095,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
       setTitle("");
       setSubject("");
-      setSelectedLesson("");
+      setSelectedChapter("");
       setPdf(null);
       setPremium(false);
       setDownloadEnabled(true);
@@ -1289,14 +1296,26 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     return true;
   });
 
-  const availableStudentLessons = [...new Set(studentBaseMaterials.map(item => String(item.lesson || "").trim()).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, "hi"));
+  const studentCourseKey = studentSection === "JEE Main" || studentSection === "JEE Advanced" ? "JEE" : studentSection;
+  const studentCatalogChapters = getChapterEntries({
+    board: ["UP Board", "Bihar Board", "CBSE"].includes(studentSection) ? studentSection : null,
+    course: ["UP Board", "Bihar Board", "CBSE"].includes(studentSection) ? null : studentCourseKey,
+    className: studentClass,
+    subject: studentSubject
+  });
+  const catalogChapterValues = new Set(studentCatalogChapters.map(ch => ch.en || ch.hi));
+  const availableStudentChapters = [
+    ...studentCatalogChapters.map(ch => ({ ...ch, value: ch.en || ch.hi })),
+    ...[...new Set(studentBaseMaterials.map(item => String(item.chapter || "").trim()).filter(Boolean))]
+      .filter(value => !catalogChapterValues.has(value))
+      .map((value, index) => ({ number: studentCatalogChapters.length + index + 1, en: value, hi: value, value }))
+  ];
 
   const studentMaterials = studentBaseMaterials.filter((m) => {
-    if (studentLesson === "__none__" && String(m.lesson || "").trim()) return false;
-    if (studentLesson && studentLesson !== "__none__" && String(m.lesson || "").trim() !== studentLesson) return false;
+    if (studentChapter === "__none__" && String(m.chapter || "").trim()) return false;
+    if (studentChapter && studentChapter !== "__none__" && String(m.chapter || "").trim() !== studentChapter) return false;
     if (studentMaterialType && (m.material_type || "Notes") !== studentMaterialType) return false;
-    const searchText = [m.title || "", m.subject || "", m.lesson || "", m.description || ""].join(" ").toLowerCase();
+    const searchText = [m.title || "", m.subject || "", m.chapter || "", m.description || ""].join(" ").toLowerCase();
     return searchText.includes(query.toLowerCase());
   });
 
@@ -1307,7 +1326,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   const adminSearchMatches = materials.filter((m) => {
     const searchText = [
       m.title, m.board, m.exam, m.class_name, m.medium,
-      m.subject, m.lesson, m.material_type, m.description,
+      m.subject, m.chapter, m.material_type, m.description,
       m.is_premium ? "premium subscription paid" : "free"
     ].filter(Boolean).join(" ").toLowerCase();
 
@@ -1667,7 +1686,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       setCategory(nextCategory);
                       setJeeLevel("JEE Main");
                       setSubject("");
-                      setSelectedLesson("");
+                      setSelectedChapter("");
                       setMaterialType(getMaterialTypesFor(nextCategory === "JEE" ? "JEE Main" : nextCategory, "")[0]);
                     }}
                   >
@@ -1682,7 +1701,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <select
                         className="auth-input"
                         value={selectedBoard}
-                        onChange={e => { setSelectedBoard(e.target.value); setSelectedLesson(""); }}
+                        onChange={e => { setSelectedBoard(e.target.value); setSelectedChapter(""); }}
                       >
                         <option>UP Board</option>
                         <option>Bihar Board</option>
@@ -1693,7 +1712,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <select
                         className="auth-input"
                         value={selectedClass}
-                        onChange={e => { setSelectedClass(e.target.value); setSelectedLesson(""); }}
+                        onChange={e => { setSelectedClass(e.target.value); setSelectedChapter(""); }}
                       >
                         {classes.map(x => (
                           <option key={x}>{x}</option>
@@ -1717,7 +1736,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     className="auth-input"
                     required
                     value={subject}
-                    onChange={e => { setSubject(e.target.value); setSelectedLesson(""); setMaterialType(getMaterialTypesFor(effectiveUploadCourse, e.target.value)[0]); }}
+                    onChange={e => { setSubject(e.target.value); setSelectedChapter(""); setMaterialType(getMaterialTypesFor(effectiveUploadCourse, e.target.value)[0]); }}
                   >
                     <option value="">Subject चुनें</option>
                     {uploadSubjects.map(x => (
@@ -1725,16 +1744,22 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     ))}
                   </select>
 
-                  <label>{category === "School" ? "अध्याय / पाठ (वैकल्पिक)" : "Topic / Unit (Optional)"}</label>
-                  <input className="auth-input" list="studyhub-lesson-options" value={selectedLesson} onChange={e => setSelectedLesson(e.target.value.slice(0, 180))} placeholder={category === "School" ? "अध्याय का नाम चुनें या लिखें" : "टॉपिक चुनें या लिखें"} maxLength={180} />
-                  <datalist id="studyhub-lesson-options">{uploadLessonSuggestions.map(lesson => <option key={lesson} value={lesson} />)}</datalist>
-                  <small>अध्याय/टॉपिक का नाम लिखें। विद्यार्थी इसी नाम से सामग्री खोज पाएँगे।</small>
+                  <label>Chapter / अध्याय *</label>
+                  <select className="auth-input" value={selectedChapter} onChange={e => setSelectedChapter(e.target.value)} required>
+                    <option value="">अध्याय चुनें</option>
+                    {uploadChapterEntries.map(ch => {
+                      const value = ch.en || ch.hi;
+                      return <option key={`${ch.number}-${value}`} value={value}>{getChapterLabel(ch, selectedMedium)}</option>;
+                    })}
+                    {uploadChapterSuggestions.filter(value => !uploadChapterEntries.some(ch => (ch.en || ch.hi) === value)).map((value, index) => <option key={value} value={value}>{uploadChapterEntries.length + index + 1}. {value}</option>)}
+                  </select>
+                  <small>पहले चुने गए Subject के अध्याय ही दिखेंगे।
 
                   <label>Medium / भाषा *</label>
                   <select
                     className="auth-input"
                     value={selectedMedium}
-                    onChange={e => { setSelectedMedium(e.target.value); setSelectedLesson(""); }}
+                    onChange={e => { setSelectedMedium(e.target.value); setSelectedChapter(""); }}
                     required
                   >
                     {mediums.map(x => (
@@ -2224,7 +2249,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           {item.class_name || ""}
                           {item.medium ? ` • ${item.medium}` : ""}
                           {item.subject ? ` • ${item.subject}` : ""}
-                          {item.lesson ? ` • ${item.lesson}` : ""}
+                          {item.chapter ? ` • ${item.chapter}` : ""}
                           {` • ${item.material_type || "Notes"}`}
                         </small>
                         <span className={item.is_premium ? "premium-label" : "free-label"}>
@@ -2414,8 +2439,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           : fromJee ? "jee-level" : "section"
                       );
                       if (fromJee) setStudentSection("JEE");
-                    } else if (studentStep === "lessons") setStudentStep("subject");
-                    else if (studentStep === "materials") setStudentStep("lessons");
+                    } else if (studentStep === "chapters") setStudentStep("subject");
+                    else if (studentStep === "materials") setStudentStep("chapters");
                     else if (studentStep === "pdfs") setStudentStep("materials");
                   }}
                 >
@@ -2439,7 +2464,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     onClick={() => {
                       setStudentSection(item);
                       setStudentSubject("");
-                      setStudentLesson("");
+                      setStudentChapter("");
                       setStudentMaterialType("");
                       setStudentMaterialTypeSearch("");
                       setShowAllMaterialTypes(false);
@@ -2514,7 +2539,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         onClick={() => {
                           setStudentClass(c);
                           setStudentSubject("");
-                          setStudentLesson("");
+                          setStudentChapter("");
                           setStudentMaterialType("");
                           setQuery("");
                           setStudentStep("subject");
@@ -2543,7 +2568,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                             onClick={() => {
                               setStudentMedium(m);
                               setStudentSubject("");
-                              setStudentLesson("");
+                              setStudentChapter("");
                               setStudentMaterialType("");
                             }}
                           >
@@ -2562,11 +2587,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         className={studentSubject === sub ? "student-card student-subject-card selected" : "student-card student-subject-card"}
                         onClick={() => {
                           setStudentSubject(sub);
-                          setStudentLesson("");
+                          setStudentChapter("");
                           setStudentMaterialType("");
                           setStudentMaterialTypeSearch("");
                           setShowAllMaterialTypes(false);
-                          setStudentStep("lessons");
+                          setStudentStep("chapters");
                         }}
                       >
                         <span className="student-emoji student-subject-emoji">{getSubjectVisual(sub).emoji}</span>
@@ -2607,9 +2632,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           className={studentSubject === sub ? "student-card student-subject-card selected" : "student-card student-subject-card"}
                           onClick={() => {
                             setStudentSubject(sub);
-                            setStudentLesson("");
+                            setStudentChapter("");
                             setStudentMaterialType("");
-                            setStudentStep("lessons");
+                            setStudentStep("chapters");
                           }}
                         >
                           <span className="student-emoji">📚</span>
@@ -2621,15 +2646,14 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   </>
                 )}
 
-              {studentStep === "lessons" && studentSubject && (
+              {studentStep === "chapters" && studentSubject && (
                 <>
-                  <div className="study-section-title"><span>📖 CHOOSE YOUR CHAPTER / TOPIC</span><h3>अध्याय / टॉपिक चुनें</h3><p>यहाँ वही अध्याय दिखेंगे जिनके लिए STUDY HUB पर सामग्री उपलब्ध है।</p></div>
+                  <div className="study-section-title"><span>📖 CHOOSE YOUR CHAPTER</span><h3>{studentMedium === "Hindi" ? "अध्याय चुनें" : "Choose a Chapter"}</h3><p>{studentMedium === "Hindi" ? "अध्याय संख्या और नाम के अनुसार चुनें।" : "Select a numbered chapter for this subject."}</p></div>
                   <div className="student-grid">
-                    <button type="button" className="student-card student-subject-card" onClick={() => { setStudentLesson(""); setStudentStep("materials"); }}><span className="student-emoji">📚</span><b>सभी अध्याय / टॉपिक</b><small>इस विषय की सभी सामग्री देखें</small></button>
-                    <button type="button" className="student-card student-subject-card" onClick={() => { setStudentLesson("__none__"); setStudentStep("materials"); }}><span className="student-emoji">🗂️</span><b>बिना अध्याय वाली सामग्री</b><small>पुरानी या सामान्य सामग्री</small></button>
-                    {availableStudentLessons.map(lesson => <button type="button" key={lesson} className="student-card student-subject-card" onClick={() => { setStudentLesson(lesson); setStudentStep("materials"); }}><span className="student-emoji">📘</span><b>{lesson}</b><small>अध्याय-वार Study Material</small></button>)}
+                    <button type="button" className="student-card student-subject-card" onClick={() => { setStudentChapter(""); setStudentStep("materials"); }}><span className="student-emoji">📚</span><b>{studentMedium === "Hindi" ? "सभी अध्याय" : "All Chapters"}</b><small>{studentMedium === "Hindi" ? "इस विषय की सभी सामग्री देखें" : "View all material for this subject"}</small></button>
+                    {availableStudentChapters.map(chapter => <button type="button" key={`${chapter.number}-${chapter.value}`} className="student-card student-subject-card" onClick={() => { setStudentChapter(chapter.value); setStudentStep("materials"); }}><span className="student-emoji">📘</span><b>{getChapterLabel(chapter, studentMedium)}</b><small>{studentMedium === "Hindi" ? "अध्याय-वार सामग्री" : "Chapter-wise materials"}</small></button>)}
                   </div>
-                  {availableStudentLessons.length === 0 && <p className="empty">अभी इस विषय के लिए अध्याय-वार सामग्री उपलब्ध नहीं है। Owner द्वारा अध्याय का नाम जोड़कर सामग्री Upload करने पर वह यहाँ दिखेगी।</p>}
+                  {availableStudentChapters.length === 0 && <p className="empty">{studentMedium === "Hindi" ? "इस विषय की अध्याय सूची अभी उपलब्ध नहीं है।" : "The chapter list for this subject is not available yet."}</p>}
                 </>
               )}
 
@@ -2657,7 +2681,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       )}
                     </div>
                     {(() => {
-                      const allTypes = getMaterialTypesFor(studentSection, studentSubject);
+                      const allTypes = getMaterialTypesFor(["UP Board", "Bihar Board", "CBSE"].includes(studentSection) ? "School" : studentCourseKey, studentSubject);
                       const searchText = studentMaterialTypeSearch.trim().toLowerCase();
                       const matchingTypes = allTypes.filter(type => type.toLowerCase().includes(searchText));
                       const displayedTypes = showAllMaterialTypes || searchText ? matchingTypes : matchingTypes.slice(0, 6);
@@ -2762,7 +2786,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
                       <div className="material-info">
                         <b>{item.title}</b>
-                        <small>{item.board || item.exam || ""} {" • "} {item.class_name || ""} {item.subject ? ` • ${item.subject}` : ""} {item.lesson ? ` • ${item.lesson}` : ""}</small>
+                        <small>{item.board || item.exam || ""} {" • "} {item.class_name || ""} {item.subject ? ` • ${item.subject}` : ""} {item.chapter ? ` • ${item.chapter}` : ""}</small>
                         <span className={item.is_premium ? "premium-label" : "free-label"}>
                           {item.is_premium ? t("premium") : t("free")}
                         </span>
