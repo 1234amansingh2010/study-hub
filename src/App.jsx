@@ -1472,11 +1472,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <select className="auth-input" value={studentClassFilter}
                     onChange={e => { setStudentClassFilter(e.target.value); setShowRegisteredStudents(true); }}>
                     <option value="All">All Classes</option>
-                    <option>Class 9</option>
-                    <option>Class 10</option>
-                    <option>Class 11</option>
-                    <option>Class 12</option>
-                    <option>12th Pass Out</option>
+                    {classes.map(option => <option key={option}>{option}</option>)}
                   </select>
                   <select className="auth-input" value={studentCourseFilter}
                     onChange={e => { setStudentCourseFilter(e.target.value); setShowRegisteredStudents(true); }}>
