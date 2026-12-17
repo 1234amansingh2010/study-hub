@@ -39,7 +39,10 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
         if (item.target_type === "board") return profile.board === item.target_board;
         if (item.target_type === "class") return profile.class_name === item.target_class;
         if (item.target_type === "board_class") return profile.board === item.target_board && profile.class_name === item.target_class;
-        if (item.target_type === "course") return profile.course === item.target_course;
+        if (item.target_type === "course") {
+          const normalizeCourse = value => String(value || "").toLowerCase().replace(/\\s+preparation$/i, "").replace(/[^a-z0-9]+/g, " ").trim();
+          return normalizeCourse(profile.course) === normalizeCourse(item.target_course);
+        }
         return false;
       });
 
