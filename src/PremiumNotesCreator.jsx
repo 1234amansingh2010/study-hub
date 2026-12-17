@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { BOARDS, CLASSES, UPLOAD_COURSES, MEDIUMS, getSubjectsForCourse, getMaterialTypesFor } from "./courseCatalog";
+import { supabase } from "./lib/supabase";
 
 const themes = [
  {name:"Royal Gold",accent:"#c49a42",ink:"#17213a",soft:"#f8f2e5"},
@@ -32,6 +33,8 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
  const [drafts,setDrafts]=useState(()=>read("studyhub-studio-drafts",[]));
  const [draftName,setDraftName]=useState("");
  const [pdfBusy,setPdfBusy]=useState(false);
+ const [aiCommand,setAiCommand]=useState("");
+ const [aiBusy,setAiBusy]=useState(false);
  const theme=themes[themeIndex%themes.length];
  const effective=category==="School"?"School":course;
  const subjects=useMemo(()=>category==="School"?(getSubjectsForBoard?.(board,className)||getSubjectsForCourse("School",className)):getSubjectsForCourse(effective,className),[category,board,className,effective,getSubjectsForBoard]);
@@ -143,6 +146,29 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
   return new File([blob],(title||chapter||"study-material").replace(/[^a-z0-9-_]/gi,"_")+".pdf",{type:"application/pdf"});
  };
  const download=()=>{try{setPdfBusy(true);const file=createPdfFile();const url=URL.createObjectURL(file);const link=document.createElement("a");link.href=url;link.download=file.name;link.style.display="none";document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);setNotice("PDF तैयार है। मोबाइल के Downloads फ़ोल्डर में देखें।");}catch(error){setNotice(error?.message||"PDF तैयार नहीं हो सकी।");}finally{setPdfBusy(false);}};
+ const generateWithAI=async()=>{
+  try{
+   if(!subject||!chapter||!materialType)throw new Error("पहले Board/Course, Class, Medium, Subject, Chapter और Material Type चुनें।");
+   if(aiCommand.trim().length<12)throw new Error("AI को कम से कम एक स्पष्ट command दें।");
+   setAiBusy(true);setNotice("AI आपके लिए Study Material तैयार कर रहा है…");
+   const {data:{session}}=await supabase.auth.getSession();
+   if(!session?.access_token)throw new Error("Owner/Admin account से login करें।");
+   const response=await fetch("/api/ai-study-material",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+    body:JSON.stringify({command:aiCommand,selection})
+   });
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||"AI generation असफल रही।");
+   if(!Array.isArray(result.sections)||!result.sections.length)throw new Error("AI ने खाली material लौटाया। दोबारा प्रयास करें।");
+   setTitle(result.title||title||chapter);
+   setSections(result.sections.map((section,index)=>({...section,id:Date.now()+index})));
+   setTab("preview");
+   const notes=Array.isArray(result.qualityNotes)&&result.qualityNotes.length?" कृपया जाँचें: "+result.qualityNotes.join(" | "):"";
+   setNotice("AI Study Material तैयार है। Preview जाँचें, फिर PDF Download या Direct Upload करें।"+notes);
+  }catch(error){setNotice(error?.message||"AI से material तैयार नहीं हो सका।");}
+  finally{setAiBusy(false);}
+ };
  const saveDraft=()=>{const name=draftName.trim()||title.trim()||chapter.trim()||"Untitled Draft";const draft={id:Date.now(),name,selection:{category,board,course,className,medium,subject,chapter,materialType,title},sections,themeIndex,code,updatedAt:new Date().toISOString()};setDrafts(prev=>[draft,...prev.filter(x=>x.name!==name)].slice(0,30));setNotice("Draft सुरक्षित हो गया।");};
  const loadDraft=d=>{const s=d.selection||{};setCategory(s.category||"School");setBoard(s.board||BOARDS[0]);setCourse(s.course||"JEE Main");setClassName(s.className||"Class 10");setMedium(s.medium||"Hindi");setSubject(s.subject||"");setChapter(s.chapter||"");setMaterialType(s.materialType||"");setTitle(s.title||"");setSections(d.sections||starter);setThemeIndex(d.themeIndex||0);setCode(d.code||"");setTab("content");setNotice(d.name+" Draft खुल गया।");};
  return <main className="premium-studio">
@@ -159,7 +185,19 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,getChapterEntri
  <div className="studio-field"><label>Material Title</label><input value={title} onChange={e=>setTitle(e.target.value)} placeholder="अपना शीर्षक लिखें"/></div>
  </div><p className="studio-help">School में Board और Class के अनुसार Subject/Chapter आएँगे। Competitive category में Course/Exam और Level के अनुसार विकल्प आएँगे। अगला विकल्प पिछले चयन के बाद खुलेगा।</p></section>
  <section className="studio-panel"><div className="studio-row"><h3 style={{color:"#f0d28e"}}>Drafts · अपना काम सुरक्षित रखें</h3><input value={draftName} onChange={e=>setDraftName(e.target.value)} placeholder="Draft का नाम" style={{maxWidth:220,padding:10,borderRadius:8}}/><button className="studio-btn primary" onClick={saveDraft}>Save Draft</button></div><div className="studio-saved">{drafts.map(d=><button key={d.id} onClick={()=>loadDraft(d)}>↗ {d.name}</button>)}</div><p className="studio-note">Draft इसी मोबाइल/ब्राउज़र में सुरक्षित रहेगा।</p></section>
- <nav className="studio-tabs">{[["select","01 Selection"],["content","02 Content"],["design","03 Design"],["preview","04 Preview"],["code","05 Code Mode"]].map(([v,l])=><button key={v} className={tab===v?"active":""} onClick={()=>setTab(v)}>{l}</button>)}</nav>
+ <nav className="studio-tabs">{[["select","01 Selection"],["ai","✦ AI Creator"],["content","02 Content"],["design","03 Design"],["preview","04 Preview"],["code","05 Code Mode"]].map(([v,l])=><button key={v} className={tab===v?"active":""} onClick={()=>setTab(v)}>{l}</button>)}</nav>
+ {tab==="ai"&&<section className="studio-panel">
+  <div className="studio-row"><h3 style={{color:"#f0d28e",marginTop:0}}>✦ STUDY HUB AI Study Material Creator</h3><span className="studio-note">Owner / Admin only</span></div>
+  <p className="studio-help">ऊपर चुने गए Board, Class, Medium, Subject, Chapter और Material Type के अनुसार AI पूरा कंटेंट बनाएगा। आपको Notes खुद टाइप नहीं करने होंगे।</p>
+  <div className="studio-field"><label>अपनी Command लिखें</label><textarea rows={6} value={aiCommand} onChange={e=>setAiCommand(e.target.value)} placeholder="उदाहरण: इस अध्याय के सभी concepts को आसान भाषा में समझाओ। सभी जरूरी definitions, formulas के अर्थ और SI units, step-by-step derivations, 5 solved numericals, 10 MCQ उत्तर व explanation सहित, short/long questions और quick revision शामिल करो। Hindi Medium में परीक्षा उपयोगी Premium Notes बनाओ।"/></div>
+  <div className="studio-saved" style={{marginTop:10}}>
+   <button type="button" onClick={()=>setAiCommand("इस पूरे अध्याय के आसान और विस्तृत Hindi Medium notes बनाओ। सभी मुख्य concepts, definitions, जरूरी सूत्र और उनके अर्थ, SI units, step-by-step derivations, 5 हल किए हुए numericals, 10 MCQ उत्तर व explanation सहित, महत्वपूर्ण short/long questions और quick revision शामिल करो। गलत या अपुष्ट जानकारी मत जोड़ना।")}>✦ Complete Chapter Notes</button>
+   <button type="button" onClick={()=>setAiCommand("इस अध्याय की formula sheet बनाओ। हर formula के साथ सभी symbols का अर्थ, SI unit, लागू होने की condition और एक छोटा solved example दो। अंत में common mistakes और quick revision जोड़ो।")}>📐 Formula Sheet</button>
+   <button type="button" onClick={()=>setAiCommand("इस अध्याय के लिए exam-oriented question bank बनाओ: MCQ, very short, short और long answer questions, सभी के सही उत्तर और जरूरी explanations सहित।")}>❓ Question Bank</button>
+  </div>
+  <div className="studio-actions" style={{marginTop:14}}><button className="studio-btn primary" disabled={aiBusy} onClick={generateWithAI}>{aiBusy?"✦ AI काम कर रहा है…":"✦ Generate Complete Study Material"}</button></div>
+  <p className="studio-note">AI content को Preview में जाँचें। परीक्षा में उपयोग से पहले शिक्षक/आधिकारिक पाठ्यक्रम से तथ्य, सूत्र और उत्तर verify करें। AI request पर Cloudflare Workers AI usage लागू हो सकता है।</p>
+ </section>}
  <iframe title="PDF render source" aria-hidden="true" tabIndex={-1} sandbox="allow-same-origin" id="studio-code-preview" srcDoc={code} style={{position:"fixed",left:"-10000px",top:0,width:794,height:1123,border:0,pointerEvents:"none"}} />
  {tab==="content"&&<section className="studio-panel"><div className="studio-row"><h3 style={{color:"#f0d28e"}}>Step-by-step Content Builder</h3><button className="studio-btn" onClick={()=>setSections(p=>[...p,{id:Date.now(),heading:"नई Heading",body:"यहाँ समझाएँ..."}])}>＋ Add Section</button></div>{sections.map((s,i)=><div className="studio-edit" key={s.id}><b>Section {i+1}</b><input value={s.heading} onChange={e=>setSections(p=>p.map(x=>x.id===s.id?{...x,heading:e.target.value}:x))}/><textarea value={s.body} onChange={e=>update(s.id,"body",e.target.value)}/><button className="studio-btn" onClick={()=>setSections(p=>p.filter(x=>x.id!==s.id))}>Remove</button></div>)}</section>}
  {tab==="design"&&<section className="studio-panel"><h3 style={{color:"#f0d28e"}}>Design Gallery · Try different looks</h3><div className="studio-row">{themes.map((t,i)=><button className="studio-btn" key={t.name} onClick={()=>setThemeIndex(i)} style={{borderColor:t.accent}}>{t.name}</button>)}<button className="studio-btn primary" onClick={()=>setThemeIndex((themeIndex+1)%themes.length)}>↻ Next Look</button></div><div className="studio-grid" style={{marginTop:12}}><div className="studio-field"><label>Saved Design Name</label><input value={themeName} onChange={e=>setThemeName(e.target.value)} placeholder="My Favourite Look"/></div><button className="studio-btn primary" onClick={saveTheme}>☆ Save Current Look</button></div><h4>My Saved Looks</h4><div className="studio-saved">{saved.map(x=><button key={x.name} onClick={()=>setThemeIndex(x.index)}>{x.name}</button>)}</div></section>}
