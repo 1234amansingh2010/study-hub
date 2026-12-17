@@ -294,6 +294,8 @@ const [originalPriceInput, setOriginalPriceInput] = useState("");
 const [discountPriceInput, setDiscountPriceInput] = useState("");
 const [priceIsPremium, setPriceIsPremium] = useState(true);
 const [priceSaving, setPriceSaving] = useState(false);
+const [downloadEnabled, setDownloadEnabled] = useState(true);
+const [downloadSavingId, setDownloadSavingId] = useState("");
 
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("School");
@@ -1094,6 +1096,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         file_type: pdf.type,
         preview_file_url: previewPath,
         is_premium: premium,
+        download_enabled: downloadEnabled,
         original_price: premium ? uploadOriginalPrice : null,
         discount_price: premium ? uploadDiscountPrice : null
       }).select("id").single();
@@ -1159,6 +1162,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       setSubject("");
       setPdf(null);
       setPremium(false);
+      setDownloadEnabled(true);
       setOriginalPriceInput("");
       setDiscountPriceInput("");
       e.target.reset();
@@ -1248,6 +1252,45 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     }
 
     await refreshMaterials();
+  }
+
+  async function toggleMaterialDownload(item) {
+    if (profile?.role !== "owner") return;
+    setDownloadSavingId(item.id);
+    try {
+      const { error } = await supabase.from("materials")
+        .update({ download_enabled: !Boolean(item.download_enabled) })
+        .eq("id", item.id);
+      if (error) throw error;
+      await refreshMaterials();
+      setMessage(!item.download_enabled ? "Download ON कर दिया गया।" : "Download OFF कर दिया गया।");
+    } catch (error) {
+      setMessage(error.message || "Download setting update नहीं हुई।");
+    } finally {
+      setDownloadSavingId("");
+    }
+  }
+
+  async function downloadMaterial(item) {
+    if (!item.download_enabled) {
+      setMessage("इस Material का Download Owner ने बंद किया है।");
+      return;
+    }
+    const { data, error } = await supabase.storage
+      .from("study-materials")
+      .createSignedUrl(item.file_url, 60, { download: item.title || true });
+    if (error || !data?.signedUrl) {
+      setMessage(item.is_premium
+        ? "Premium Access आवश्यक है।"
+        : (error?.message || "Download नहीं हो सका।"));
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = data.signedUrl;
+    link.download = item.title || "study-material";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
 
   async function openMaterial(item) {
@@ -1764,6 +1807,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     {t("premiumMaterial")}
                   </label>
 
+                  <label className="premium-check">
+                    <input type="checkbox" checked={downloadEnabled} onChange={e => setDownloadEnabled(e.target.checked)} />
+                    <FileText size={18} />
+                    Allow students to download this material
+                  </label>
+
                   {premium && (
                     <div className="upload-price-fields">
                       <div className="upload-price-heading">👑 Premium Material Price (INR ₹)</div>
@@ -2256,8 +2305,16 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         <FileText size={17} />
                         View PDF
                       </button>
+                      {item.download_enabled && (
+                        <button type="button" className="icon-btn" onClick={() => downloadMaterial(item)}>
+                          ⬇ Download
+                        </button>
+                      )}
                       {profile?.role === "owner" && (
                         <div className="owner-price-editor">
+                          <button type="button" className="icon-btn" disabled={downloadSavingId === item.id} onClick={() => toggleMaterialDownload(item)}>
+                            {downloadSavingId === item.id ? "Saving..." : item.download_enabled ? "⬇ Download ON" : "🔒 Download OFF"}
+                          </button>
                           <div className="price-current">
                             <b>{item.is_premium ? "Premium" : "Free"}</b>
                             {item.is_premium && (
@@ -2347,6 +2404,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       >
                         <Trash2 size={17} />
                       </button>
+                      {item.download_enabled && (
+                        <button type="button" className="icon-btn" onClick={() => downloadMaterial(item)} title="Download material">
+                          ⬇ Download
+                        </button>
+                      )}
                     </article>
                   ))}
 
