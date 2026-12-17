@@ -182,6 +182,14 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const effectiveUploadCourse = category === "JEE" ? jeeLevel : category;
   const uploadSubjects = getSubjectsForCourse(effectiveUploadCourse, selectedClass);
   const materialTypes = getMaterialTypesFor(effectiveUploadCourse, subject);
+  const uploadLessonSuggestions = [...new Set(materials
+    .filter(item => category === "School"
+      ? item.board === selectedBoard && item.class_name === selectedClass
+      : item.exam === effectiveUploadCourse)
+    .filter(item => !subject || item.subject === subject)
+    .filter(item => !item.medium || item.medium === selectedMedium)
+    .map(item => String(item.lesson || "").trim())
+    .filter(Boolean))].sort((a, b) => a.localeCompare(b, "hi"));
 
 
   const [query, setQuery] = useState("");
@@ -1718,7 +1726,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   </select>
 
                   <label>{category === "School" ? "अध्याय / पाठ (वैकल्पिक)" : "Topic / Unit (Optional)"}</label>
-                  <input className="auth-input" value={selectedLesson} onChange={e => setSelectedLesson(e.target.value.slice(0, 180))} placeholder={category === "School" ? "जैसे: वास्तविक संख्याएँ" : "जैसे: Kinematics / Thermodynamics"} maxLength={180} />
+                  <input className="auth-input" list="studyhub-lesson-options" value={selectedLesson} onChange={e => setSelectedLesson(e.target.value.slice(0, 180))} placeholder={category === "School" ? "अध्याय का नाम चुनें या लिखें" : "टॉपिक चुनें या लिखें"} maxLength={180} />
+                  <datalist id="studyhub-lesson-options">{uploadLessonSuggestions.map(lesson => <option key={lesson} value={lesson} />)}</datalist>
                   <small>अध्याय/टॉपिक का नाम लिखें। विद्यार्थी इसी नाम से सामग्री खोज पाएँगे।</small>
 
                   <label>Medium / भाषा *</label>
@@ -2215,6 +2224,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           {item.class_name || ""}
                           {item.medium ? ` • ${item.medium}` : ""}
                           {item.subject ? ` • ${item.subject}` : ""}
+                          {item.lesson ? ` • ${item.lesson}` : ""}
                           {` • ${item.material_type || "Notes"}`}
                         </small>
                         <span className={item.is_premium ? "premium-label" : "free-label"}>
@@ -2752,7 +2762,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
                       <div className="material-info">
                         <b>{item.title}</b>
-                        <small>{item.board || item.exam || ""} {" • "} {item.class_name || item.subject || ""}</small>
+                        <small>{item.board || item.exam || ""} {" • "} {item.class_name || ""} {item.subject ? ` • ${item.subject}` : ""} {item.lesson ? ` • ${item.lesson}` : ""}</small>
                         <span className={item.is_premium ? "premium-label" : "free-label"}>
                           {item.is_premium ? t("premium") : t("free")}
                         </span>
