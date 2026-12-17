@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="STUDY HUB premium golden emblem">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4b0"/><stop offset=".28" stop-color="#f7d66b"/><stop offset=".62" stop-color="#c58a20"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#34250b"/><stop offset="1" stop-color="#090b16"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="64" cy="64" r="59" fill="url(#bg)" stroke="url(#gold)" stroke-width="3"/>
+<circle cx="64" cy="64" r="51" fill="none" stroke="#e7bd53" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M28 45 64 29l36 16-36 16z" fill="url(#gold)" stroke="#fff0a0" stroke-width="1.2" filter="url(#glow)"/>
+<path d="M42 54v16c13 10 31 10 44 0V54L64 64z" fill="#d9a93d" stroke="#fff0a0" stroke-width="1.5"/>
+<path d="M99 47v22" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="99" cy="73" r="4" fill="url(#gold)"/>
+<path d="M36 84q28 18 56 0M43 91q21 13 42 0" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="m25 64-5 5m83-5 5 5" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+<path d="M64 12v7m0 90v7M12 64h7m90 0h7" stroke="#f7d66b" stroke-width="1.5" opacity=".75"/>
+</svg>
