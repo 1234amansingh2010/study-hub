@@ -622,11 +622,11 @@ const [priceSaving, setPriceSaving] = useState(false);
         }
 
         if (!email.trim()) throw new Error("email_required");
-        if (password.length < 6) throw new Error("Password कम से कम 6 अक्षरों का होना चाहिए।");
+        if (password.length < 6) throw new Error("password_too_short");
 
         if (mode === "register") {
           if (!name.trim()) throw new Error("name_required");
-          if (password !== confirmPassword) throw new Error("दोनों Password एक जैसे नहीं हैं।");
+          if (password !== confirmPassword) throw new Error("passwords_no_match");
           const { data, error } = await supabase.auth.signUp({
             email: email.trim(),
             password,
@@ -641,7 +641,7 @@ const [priceSaving, setPriceSaving] = useState(false);
             setMode("login");
             setPassword("");
             setConfirmPassword("");
-            setMessage("यह Gmail पहले से Registered है। अब Login करें या Password याद नहीं है तो Forgot Password चुनें।");
+            setMessage(t("accountExists"));
           } else if (data.session) {
             await loadProfile(data.user);
             setMessage(t("registrationSuccess"));
@@ -654,20 +654,20 @@ const [priceSaving, setPriceSaving] = useState(false);
           const { data: p, error: pe } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
           if (pe || !p || p.role !== "student") {
             await supabase.auth.signOut();
-            throw new Error("Access Denied: यह Student Account नहीं है।");
+            throw new Error("student_account_required");
           }
           await loadProfile(data.user);
           setMessage(t("loginSuccess"));
         }
       } else {
-        if (mode !== "login") throw new Error("केवल Student Registration और Password Reset कर सकता है।");
+        if (mode !== "login") throw new Error("authError");
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         const { data: p, error: pe } = await supabase
           .from("profiles").select("role").eq("id", data.user.id).single();
         if (pe || !p || p.role !== portal) {
           await supabase.auth.signOut();
-          throw new Error("Access Denied: गलत Login Portal या अधिकार।");
+          throw new Error("authError");
         }
         setMessage("Login सफल!");
       }
@@ -1478,7 +1478,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <option>Class 12</option>
                     <option>12th Pass Out</option>
                   </select>
-                  <select className="auth-input" value={studentCourseFilter>
+                  <select className="auth-input" value={studentCourseFilter}
                     onChange={e => { setStudentCourseFilter(e.target.value); setShowRegisteredStudents(true); }}>
                     <option value="All">All Courses</option>
                     <option>Class 9–10 Foundation</option>
