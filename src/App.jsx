@@ -74,25 +74,6 @@ function getMaterialVisual(type = "Notes") {
   return { emoji: "📘", tone: "gold" };
 }
 
-const examSubjects = {
-  "JEE": ["Physics", "Chemistry", "Mathematics"],
-  "JEE Main": ["Physics", "Chemistry", "Mathematics"],
-  "JEE Advanced": ["Physics", "Chemistry", "Mathematics"],
-  "NEET": ["Physics", "Chemistry", "Botany", "Zoology"],
-  "NDA": ["Mathematics", "English", "Physics", "Chemistry", "General Science", "History", "Geography", "Current Affairs"],
-  "CUET": ["Hindi", "English", "General Aptitude Test", "Physics", "Chemistry", "Mathematics", "Biology", "Accountancy", "Business Studies", "Economics", "History", "Geography", "Political Science", "Computer Science"],
-  "UPSC": ["History", "Geography", "Polity", "Economy", "Science and Technology", "Environment", "Current Affairs"]
-};
-
-const schoolSubjects = [
-  "Hindi", "English", "Mathematics", "Science",
-  "Social Science", "Physics", "Chemistry", "Biology",
-  "Accountancy", "Business Studies", "Economics",
-  "History", "Geography", "Political Science",
-  "Computer Science", "Sanskrit"
-];
-
-
 function isPasswordRecoveryUrl() {
   const query = new URLSearchParams(window.location.search);
   const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
@@ -2435,6 +2416,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       setStudentSection(item);
                       setStudentSubject("");
                       setStudentMaterialType("");
+                      setStudentMaterialTypeSearch("");
+                      setShowAllMaterialTypes(false);
                       setQuery("");
                       setStudentStep(
                         item === "UP Board" || item === "Bihar Board" || item === "CBSE"
@@ -2553,6 +2536,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         onClick={() => {
                           setStudentSubject(sub);
                           setStudentMaterialType("");
+                          setStudentMaterialTypeSearch("");
+                          setShowAllMaterialTypes(false);
                           setStudentStep("materials");
                         }}
                       >
