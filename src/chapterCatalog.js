@@ -14763,6 +14763,18 @@ const UPSC_SUBJECT_ALIASES = {
   "Science and Technology": ["General Studies III"], Environment: ["General Studies III"],
   "Current Affairs": ["General Studies"], Ethics: ["General Studies IV"], Essay: ["Essay"],
 };
+const CANONICAL_SUBJECTS = {
+  "हिंदी": "Hindi", "सामान्य हिंदी": "General Hindi", "गणित": "Mathematics", "विज्ञान": "Science",
+  "सामाजिक विज्ञान": "Social Science", "अंग्रेजी": "English", "अंग्रेज़ी": "English", "संस्कृत": "Sanskrit",
+  "भौतिक विज्ञान": "Physics", "रसायन विज्ञान": "Chemistry", "जीव विज्ञान": "Biology",
+  "इतिहास": "History", "भूगोल": "Geography", "नागरिक शास्त्र": "Civics",
+  "राजनीति विज्ञान": "Political Science", "अर्थशास्त्र": "Economics", "लेखाशास्त्र": "Accountancy",
+  "व्यावसायिक अध्ययन": "Business Studies", "समाजशास्त्र": "Sociology", "मनोविज्ञान": "Psychology"
+};
+export function getSubjectsForBoard(board, className) {
+  const subjects = Object.keys(CHAPTER_CATALOG.boards[board]?.[className] || {});
+  return [...new Set(subjects.map(name => CANONICAL_SUBJECTS[name] || name))];
+}
 export function getChapterEntries({ board, course, className, subject }) {
   const root = board ? CHAPTER_CATALOG.boards[board] : CHAPTER_CATALOG.courses[course || ""];
   const aliases = course === "UPSC" ? (UPSC_SUBJECT_ALIASES[subject] || SUBJECT_ALIASES[subject] || [subject]) : (SUBJECT_ALIASES[subject] || [subject]);
