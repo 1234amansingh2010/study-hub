@@ -93,8 +93,8 @@ Deno.serve(async (req) => {
                 new Date(userData.user.banned_until) > new Date()
               ? "Banned"
               : "Active",
-            can_upload: permission?.can_upload ?? true,
-            can_delete: permission?.can_delete ?? true,
+            can_upload: permission?.can_upload ?? false,
+            can_delete: permission?.can_delete ?? false,
             can_view_premium: permission?.can_view_premium ?? false,
           };
         })
