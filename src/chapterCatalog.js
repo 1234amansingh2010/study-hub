@@ -12442,6 +12442,76 @@ export const CHAPTER_CATALOG = {
     },
     "CUET": {
       "Class 12": {
+        "Hindi": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "Reading Comprehension (अपठित गद्यांश): Factual, Narrative, and Literary passages",
+            "section": "Language Test"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "Verbal Ability (भाषिक योग्यता): Sentence completion, Rearranging the parts",
+            "section": "Language Test"
+          },
+          {
+            "number": 3,
+            "en": "Choosing the correct word",
+            "hi": null,
+            "section": "Language Test"
+          },
+          {
+            "number": 4,
+            "en": "Synonyms and Antonyms",
+            "hi": "पर्यायवाची और विलोम शब्द",
+            "section": "Language Test"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "Vocabulary (शब्दावली): Idioms & Phrases (मुहावरे एवं लोकोक्तियाँ), One-word substitution",
+            "section": "Language Test"
+          }
+        ],
+        "General Test": [
+          {
+            "number": 1,
+            "en": "General Knowledge & Current Affairs: History, Geography, Polity, Science, Sports, Awards, Recent National & International events",
+            "hi": null,
+            "section": "General Test"
+          },
+          {
+            "number": 2,
+            "en": "General Mental Ability & Logical Reasoning: Analogy, Coding-Decoding, Blood Relations, Direction Sense, Syllogism, Number & Alphabet Series, Seating Arrangement",
+            "hi": null,
+            "section": "General Test"
+          },
+          {
+            "number": 3,
+            "en": "Numerical Ability & Quantitative Aptitude (Class 8 level): Number System, Percentage, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Time & Work, Time Speed & Distance, Average, Mensuration, Algebra, Geometry, Statistics",
+            "hi": null,
+            "section": "General Test"
+          },
+          {
+            "number": 4,
+            "en": "Numerical Ability & Quantitative Aptitude",
+            "hi": null,
+            "section": "Section"
+          },
+          {
+            "number": 5,
+            "en": "General Knowledge & Current Affairs",
+            "hi": null,
+            "section": "Section"
+          },
+          {
+            "number": 6,
+            "en": "General Mental Ability & Logical Reasoning",
+            "hi": null,
+            "section": "Section"
+          }
+        ],
         "Physics": [
           {
             "number": 1,
@@ -12579,8 +12649,8 @@ export const CHAPTER_CATALOG = {
         "Biology": [
           {
             "number": 1,
-            "en": null,
-            "hi": "Reproduction (जनन"
+            "en": "Reproduction",
+            "hi": "जनन – Organisms, Flowering Plants, Human, Reproductive Health"
           },
           {
             "number": 2,
@@ -12601,6 +12671,26 @@ export const CHAPTER_CATALOG = {
             "number": 5,
             "en": "Ecology and Environment",
             "hi": "पारिस्थितिकी और पर्यावरण"
+          }
+        ],
+        "Mathematics / Applied Mathematics": [
+          {
+            "number": 1,
+            "en": "Algebra (Matrices & Determinants), Calculus (Continuity, Differentiability, Integrals), Differential Equations, Probability Distributions, Linear Programming",
+            "hi": null,
+            "section": "Section A (Common)"
+          },
+          {
+            "number": 2,
+            "en": "Relations & Functions, Inverse Trigonometric Functions, Vectors & 3D Geometry, Applications of Derivatives & Integrals",
+            "hi": null,
+            "section": "Section B1 (Core Maths)"
+          },
+          {
+            "number": 3,
+            "en": "Numbers, Quantification, Financial Mathematics, Index Numbers, Time Series",
+            "hi": null,
+            "section": "Section B2 (Applied Maths)"
           }
         ],
         "Accountancy": [
@@ -12675,6 +12765,26 @@ export const CHAPTER_CATALOG = {
             "number": 8,
             "en": "Entrepreneurship Development",
             "hi": null
+          }
+        ],
+        "Economics / Business Economics": [
+          {
+            "number": 1,
+            "en": "Introduction, Consumer Behaviour and Demand",
+            "hi": null,
+            "section": "Microeconomics"
+          },
+          {
+            "number": 2,
+            "en": "National Income and Related Aggregates, Determination of Income and Employment, Money and Banking, Government Budget and the Economy, Balance of Payments",
+            "hi": null,
+            "section": "Macroeconomics"
+          },
+          {
+            "number": 3,
+            "en": "Development Experience (1947–90), Economic Reforms since 1991, Current Challenges (Poverty, Human Capital, Rural Development, Employment, Infrastructure, Sustainable Development), Comparison with Neighbours",
+            "hi": null,
+            "section": "Indian Economic Development"
           }
         ],
         "History": [
@@ -12754,6 +12864,28 @@ export const CHAPTER_CATALOG = {
             "hi": null
           }
         ],
+        "Political Science": [
+          {
+            "number": 1,
+            "en": "Era of One-Party Dominance, Nation-Building, Politics of Planned Development, India’s External Relations, Challenges to Congress System, Crisis of Democratic Order, Regional Aspirations, Recent Developments in Indian Politics",
+            "hi": null,
+            "section": "Politics in India Since Independence"
+          },
+          {
+            "number": 2,
+            "en": "Cold War Era, Disintegration of the ‘Second World’, US Dominance, Alternative Centres of Economic & Political Power, South Asia in Post-Cold War Era, International Organisations, Security in Contemporary World, Environment & Natural Resources, Globalisation",
+            "hi": null,
+            "section": "Contemporary World Politics"
+          }
+        ],
+        "Geography": [
+          {
+            "number": 1,
+            "en": "Nature & Scope, People (Population), Human Activities (Primary, Secondary, Tertiary), Transport, Communication & Trade, Human Settlements",
+            "hi": null,
+            "section": "Fundamentals of Human Geography"
+          }
+        ],
         "Sociology": [
           {
             "number": 1,
@@ -12831,6 +12963,32 @@ export const CHAPTER_CATALOG = {
             "number": 8,
             "en": "Psychology and Life / Developing Psychological Skills",
             "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Python, SQL, Database Concepts, Computer Networks, Exception & File Handling, Data Structures (Stacks, Queues), Pandas & Matplotlib (for IP).",
+            "hi": null,
+            "section": "Computer Science / Informatics Practices"
+          },
+          {
+            "number": 10,
+            "en": "Judiciary, Topics in Law (Property, Contracts, Torts), Arbitration, Human Rights, Legal Profession, International Law.",
+            "hi": null,
+            "section": "Legal Studies"
+          },
+          {
+            "number": 11,
+            "en": "Sociological Aspects, Training Methods, Sports Nutrition, Biomechanics, Psychology & Sports, Yoga, Sports Injuries.",
+            "hi": null,
+            "section": "Physical Education"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "Language Test",
+            "hi": null,
+            "section": "Section"
           }
         ]
       }
@@ -12899,289 +13057,289 @@ export const CHAPTER_CATALOG = {
             "section": "Algebra (बीजगणित)"
           },
           {
-            "number": 1,
+            "number": 11,
             "en": "Types of Matrices & Operations on Matrices",
             "hi": null,
             "section": "Matrices and Determinants (आव्यूह और सारणिक)"
           },
           {
-            "number": 2,
+            "number": 12,
             "en": "Determinant of a Matrix & Basic Properties",
             "hi": null,
             "section": "Matrices and Determinants (आव्यूह और सारणिक)"
           },
           {
-            "number": 3,
+            "number": 13,
             "en": "Adjoint and Inverse of a Square Matrix",
             "hi": null,
             "section": "Matrices and Determinants (आव्यूह और सारणिक)"
           },
           {
-            "number": 4,
+            "number": 14,
             "en": "Applications: Solution of a system of linear equations in 2 or 3 unknowns",
             "hi": null,
             "section": "Matrices and Determinants (आव्यूह और सारणिक)"
           },
           {
-            "number": 1,
+            "number": 15,
             "en": "Angles and their measures in Degrees and Radians",
             "hi": null,
             "section": "Trigonometry (त्रिकोणमिति)"
           },
           {
-            "number": 2,
+            "number": 16,
             "en": "Trigonometric Ratios & Identities",
             "hi": null,
             "section": "Trigonometry (त्रिकोणमिति)"
           },
           {
-            "number": 3,
+            "number": 17,
             "en": "Sum and Difference Formulae, Multiple & Sub-multiple angles",
             "hi": null,
             "section": "Trigonometry (त्रिकोणमिति)"
           },
           {
-            "number": 4,
+            "number": 18,
             "en": "Inverse Trigonometric Functions",
             "hi": null,
             "section": "Trigonometry (त्रिकोणमिति)"
           },
           {
-            "number": 5,
+            "number": 19,
             "en": "Applications: Heights and Distances",
             "hi": null,
             "section": "Trigonometry (त्रिकोणमिति)"
           },
           {
-            "number": 6,
+            "number": 20,
             "en": "Properties of Triangles",
             "hi": null,
             "section": "Trigonometry (त्रिकोणमिति)"
           },
           {
-            "number": 1,
+            "number": 21,
             "en": "Rectangular Cartesian Coordinate System & Distance Formula",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 2,
+            "number": 22,
             "en": "Equation of a Line (Various forms), Angle between two lines, Distance of a point from a line",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 3,
+            "number": 23,
             "en": "Equation of a Circle",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 4,
+            "number": 24,
             "en": "Standard forms of Parabola, Ellipse, and Hyperbola",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 5,
+            "number": 25,
             "en": "Point in Three-Dimensional Space, Distance between two points",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 6,
+            "number": 26,
             "en": "Direction Cosines and Direction Ratios",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 7,
+            "number": 27,
             "en": "Equation of a Plane and a Line in various forms",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 8,
+            "number": 28,
             "en": "Angle between two lines & two planes",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 9,
+            "number": 29,
             "en": "Equation of a Sphere",
             "hi": null,
             "section": "Analytical Geometry of Two and Three Dimensions (निर्देशांक ज्यामिति)"
           },
           {
-            "number": 1,
+            "number": 30,
             "en": "Concept of a Real Valued Function, Domain, Range & Graph",
             "hi": null,
             "section": "Differential Calculus (अवकल कलन)"
           },
           {
-            "number": 2,
+            "number": 31,
             "en": "Composite, One-to-One, Onto & Inverse Functions",
             "hi": null,
             "section": "Differential Calculus (अवकल कलन)"
           },
           {
-            "number": 3,
+            "number": 32,
             "en": "Notion of Limit, Standard Limits & Continuity",
             "hi": null,
             "section": "Differential Calculus (अवकल कलन)"
           },
           {
-            "number": 4,
+            "number": 33,
             "en": "Derivative of a Function at a Point, Geometrical & Physical interpretation",
             "hi": null,
             "section": "Differential Calculus (अवकल कलन)"
           },
           {
-            "number": 5,
+            "number": 34,
             "en": "Derivatives of Sum, Product, Quotient, Composite & Trigonometric functions",
             "hi": null,
             "section": "Differential Calculus (अवकल कलन)"
           },
           {
-            "number": 6,
+            "number": 35,
             "en": "Second Order Derivatives",
             "hi": null,
             "section": "Differential Calculus (अवकल कलन)"
           },
           {
-            "number": 7,
+            "number": 36,
             "en": "Increasing and Decreasing Functions",
             "hi": null,
             "section": "Differential Calculus (अवकल कलन)"
           },
           {
-            "number": 8,
+            "number": 37,
             "en": "Application of Derivatives: Maxima and Minima",
             "hi": null,
             "section": "Differential Calculus (अवकल कलन)"
           },
           {
-            "number": 1,
+            "number": 38,
             "en": "Integration as inverse of Differentiation, Integration by Substitution & by Parts",
             "hi": null,
             "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
           },
           {
-            "number": 2,
+            "number": 39,
             "en": "Standard Integrals",
             "hi": null,
             "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
           },
           {
-            "number": 3,
+            "number": 40,
             "en": "Evaluation of Definite Integrals",
             "hi": null,
             "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
           },
           {
-            "number": 4,
+            "number": 41,
             "en": "Determination of Areas of Plane Regions bounded by Curves",
             "hi": null,
             "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
           },
           {
-            "number": 5,
+            "number": 42,
             "en": "Definition of Order and Degree of a Differential Equation",
             "hi": null,
             "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
           },
           {
-            "number": 6,
+            "number": 43,
             "en": "Formation of Differential Equations & Solution of First Order, First Degree equations",
             "hi": null,
             "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
           },
           {
-            "number": 7,
+            "number": 44,
             "en": "Applications of Differential Equations in Growth & Decay problems",
             "hi": null,
             "section": "Integral Calculus and Differential Equations (समाकलन और अवकल समीकरण)"
           },
           {
-            "number": 1,
+            "number": 45,
             "en": "Vectors in 2D and 3D, Magnitude & Direction",
             "hi": null,
             "section": "Vector Algebra (सदिश बीजगणित)"
           },
           {
-            "number": 2,
+            "number": 46,
             "en": "Unit & Null Vectors, Addition of Vectors, Scalar Multiplication",
             "hi": null,
             "section": "Vector Algebra (सदिश बीजगणित)"
           },
           {
-            "number": 3,
+            "number": 47,
             "en": "Scalar Product (Dot Product) & Vector Product",
             "hi": null,
             "section": "Vector Algebra (सदिश बीजगणित)"
           },
           {
-            "number": 4,
+            "number": 48,
             "en": "Applications: Work done by a Force, Moment of a Force, Geometrical problems",
             "hi": null,
             "section": "Vector Algebra (सदिश बीजगणित)"
           },
           {
-            "number": 1,
+            "number": 49,
             "en": "Classification of Data, Frequency Distribution, Cumulative Frequency",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 2,
+            "number": 50,
             "en": "Graphical Representation",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 3,
+            "number": 51,
             "en": "Measures of Central Tendency: Mean, Median, Mode",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 4,
+            "number": 52,
             "en": "Variance and Standard Deviation",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 5,
+            "number": 53,
             "en": "Correlation and Regression",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 6,
+            "number": 54,
             "en": "Random Experiment, Outcomes, Sample Space, Events",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 7,
+            "number": 55,
             "en": "Complementary, Elementary & Composite Events",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 8,
+            "number": 56,
             "en": "Classical & Statistical Definition of Probability",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 9,
+            "number": 57,
             "en": "Conditional Probability, Bayes’ Theorem",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
           },
           {
-            "number": 10,
+            "number": 58,
             "en": "Random Variable, Binomial Distribution",
             "hi": null,
             "section": "Statistics and Probability (सांख्यिकी और प्रायिकता)"
@@ -13191,327 +13349,404 @@ export const CHAPTER_CATALOG = {
           {
             "number": 1,
             "en": "Grammar and Usage: Spotting Errors, Sentence Improvement, Tenses, Prepositions, Subject-Verb Agreement, Articles, Modals, Active/Passive Voice",
-            "hi": null
+            "hi": null,
+            "section": "English"
           },
           {
             "number": 2,
             "en": null,
-            "hi": "Vocabulary: Synonyms (समानार्थी शब्द), Antonyms"
+            "hi": "Vocabulary: Synonyms (समानार्थी शब्द), Antonyms",
+            "section": "English"
           },
           {
             "number": 3,
             "en": "Idioms and Phrases",
-            "hi": "मुहावरे एवं लोकोक्तियाँ"
+            "hi": "मुहावरे एवं लोकोक्तियाँ",
+            "section": "English"
           },
           {
             "number": 4,
             "en": "Comprehension: Reading passages and answering questions",
-            "hi": null
+            "hi": null,
+            "section": "English"
           },
           {
             "number": 5,
             "en": "Cohesion & Sentence Rearrangement: Ordering of words in a sentence (PQRS) & Ordering of sentences",
-            "hi": null
+            "hi": null,
+            "section": "English"
           },
           {
             "number": 6,
             "en": "Fill in the Blanks: Cloze Test & Single Fillers",
-            "hi": null
-          },
+            "hi": null,
+            "section": "English"
+          }
+        ],
+        "Physics": [
           {
             "number": 1,
             "en": "Physical Properties & States of Matter, Mass, Weight, Volume, Density, Specific Gravity",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 2,
             "en": "Principle of Archimedes, Pressure Barometer",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 3,
             "en": "Motion of Objects, Velocity and Acceleration, Newton’s Laws of Motion, Force and Momentum, Parallelogram of Forces",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 4,
             "en": "Stability and Equilibrium of Bodies, Gravitation",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 5,
             "en": "Elementary ideas of Work, Power and Energy",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 6,
             "en": "Effects of Heat, Measurement of Temperature and Heat, Change of State and Latent Heat, Modes of Transference of Heat",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 7,
             "en": "Sound Waves and their properties, Simple musical instruments",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 8,
             "en": "Rectilinear propagation of Light, Reflection and Refraction, Spherical Mirrors and Lenses, Human Eye",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 9,
             "en": "Natural and Artificial Magnets, Properties of a Magnet, Earth as a Magnet",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 10,
             "en": "Static and Current Electricity, Conductors & Non-conductors, Ohm’s Law, Simple Electrical Circuits, Heating, Lighting & Magnetic effects of Current",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 11,
             "en": "Measurement of Electrical Power, Primary and Secondary Cells, Use of X-Rays",
-            "hi": null
+            "hi": null,
+            "section": "Physics"
           },
           {
             "number": 12,
             "en": "General Principles in the working of: Simple Pendulum, Simple Pulleys, Siphon, Levers, Balloon, Pumps, Hydrometer, Pressure Cooker, Thermos Flask, Gramophone, Telegraphs, Telephone, Periscope, Telescope, Microscope, Mariner’s Compass, Lightning Conductors, Safety Fuses",
-            "hi": null
-          },
+            "hi": null,
+            "section": "Physics"
+          }
+        ],
+        "Chemistry": [
           {
             "number": 1,
             "en": "Physical and Chemical Changes",
-            "hi": null
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 2,
             "en": "Elements, Mixtures and Compounds, Symbols, Formulae & Simple Chemical Equations",
-            "hi": null
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 3,
             "en": "Law of Chemical Combination",
-            "hi": null
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 4,
             "en": "Properties of Air and Water",
-            "hi": null
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 5,
             "en": "Preparation and Properties of Hydrogen, Oxygen, Nitrogen and Carbon dioxide",
-            "hi": null
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 6,
             "en": "Oxidation and Reduction",
-            "hi": null
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 7,
             "en": "Acids, Bases and Salts",
-            "hi": null
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 8,
-            "en": "Carbon",
-            "hi": null
+            "en": "Carbon — different forms",
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 9,
-            "en": "Fertilizers",
-            "hi": null
+            "en": "Fertilizers — Natural and Artificial",
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 10,
             "en": "Material used in the preparation of substances like Soap, Glass, Ink, Paper, Cement, Paints, Safety Matches, and Gun-Powder",
-            "hi": null
+            "hi": null,
+            "section": "Chemistry"
           },
           {
             "number": 11,
             "en": "Elementary ideas about the Structure of Atom, Atomic Equivalent and Molecular Weights, Valency",
-            "hi": null
-          },
+            "hi": null,
+            "section": "Chemistry"
+          }
+        ],
+        "General Science": [
           {
             "number": 1,
             "en": "Difference between the Living and Non-Living",
-            "hi": null
+            "hi": null,
+            "section": "General Science"
           },
           {
             "number": 2,
-            "en": "Basis of Life",
-            "hi": null
+            "en": "Basis of Life — Cells, Protoplasms and Tissues",
+            "hi": null,
+            "section": "General Science"
           },
           {
             "number": 3,
             "en": "Growth and Reproduction in Plants and Animals",
-            "hi": null
+            "hi": null,
+            "section": "General Science"
           },
           {
             "number": 4,
             "en": "Elementary knowledge of Human Body and its important organs",
-            "hi": null
+            "hi": null,
+            "section": "General Science"
           },
           {
             "number": 5,
             "en": "Common Epidemics, their causes and prevention",
-            "hi": null
+            "hi": null,
+            "section": "General Science"
           },
           {
             "number": 6,
-            "en": "Food",
-            "hi": null
+            "en": "Food — Source of Energy for man, Constituents of Food, Balanced Diet",
+            "hi": null,
+            "section": "General Science"
           },
           {
             "number": 7,
-            "en": "The Solar System",
-            "hi": null
+            "en": "The Solar System — Meteors and Comets, Eclipses",
+            "hi": null,
+            "section": "General Science"
           },
           {
             "number": 8,
             "en": "Achievements of Eminent Scientists",
-            "hi": null
-          },
+            "hi": null,
+            "section": "General Science"
+          }
+        ],
+        "History, Freedom Movement etc.": [
           {
             "number": 1,
             "en": "A broad survey of Indian History, with emphasis on Culture and Civilisation",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 2,
             "en": "Freedom Movement in India",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 3,
             "en": "Elementary study of Indian Constitution and Administration",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 4,
             "en": "Elementary knowledge of Five Year Plans of India",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 5,
             "en": "Panchayati Raj, Co-operatives and Community Development",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 6,
             "en": "Bhoodan, Sarvodaya, National Integration and Welfare State",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 7,
             "en": "Basic Teachings of Mahatma Gandhi",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 8,
             "en": "Forces shaping the modern world: Renaissance, Exploration and Discovery",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 9,
             "en": "War of American Independence, French Revolution, Industrial Revolution, Russian Revolution",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 10,
             "en": "Impact of Science and Technology on Society",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 11,
             "en": "Concept of One World, United Nations (UN), Panchsheel, Democracy, Socialism and Communism",
-            "hi": null
+            "hi": null,
+            "section": "History, Freedom Movement etc."
           },
           {
             "number": 12,
             "en": "Role of India in the present world",
-            "hi": null
-          },
+            "hi": null,
+            "section": "History, Freedom Movement etc."
+          }
+        ],
+        "Geography": [
           {
             "number": 1,
             "en": "The Earth, its shape and size",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 2,
             "en": "Latitudes and Longitudes, Concept of Time, International Date Line",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 3,
             "en": "Movements of Earth and their effects",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 4,
             "en": "Origin of Earth, Rocks and their classification",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 5,
-            "en": "Weathering",
-            "hi": null
+            "en": "Weathering — Mechanical and Chemical, Earthquakes and Volcanoes",
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 6,
             "en": "Ocean Currents and Tides",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 7,
             "en": "Atmosphere and its composition, Temperature and Atmospheric Pressure",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 8,
             "en": "Planetary Winds, Cyclones and Anti-cyclones, Humidity, Condensation and Precipitation",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 9,
             "en": "Types of Climate, Major Natural Regions of the World",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 10,
-            "en": "Regional Geography of India",
-            "hi": null
+            "en": "Regional Geography of India — Climate, Natural Vegetation, Mineral & Power resources, Location & distribution of Agricultural and Industrial activities",
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 11,
             "en": "Important Sea Ports and main Sea, Land and Air Routes of India",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 12,
             "en": "Main items of Imports and Exports of India",
-            "hi": null
-          },
+            "hi": null,
+            "section": "Geography"
+          }
+        ],
+        "Current Events": [
           {
             "number": 1,
             "en": "Knowledge of Important events that have happened in India in recent years",
-            "hi": null
+            "hi": null,
+            "section": "Current Events"
           },
           {
             "number": 2,
             "en": "Current important world events",
-            "hi": null
+            "hi": null,
+            "section": "Current Events"
           },
           {
             "number": 3,
-            "en": "Prominent personalities",
-            "hi": null
+            "en": "Prominent personalities — both Indian and International",
+            "hi": null,
+            "section": "Current Events"
           },
           {
             "number": 4,
             "en": "Defence Exercises, New Military Equipment/Missiles (DRDO/ISRO updates), and Awards",
-            "hi": null
+            "hi": null,
+            "section": "Current Events"
           }
         ]
       }
