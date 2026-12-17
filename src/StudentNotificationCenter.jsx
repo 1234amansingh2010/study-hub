@@ -163,7 +163,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
             <span className="sh-notice-kind">{theme.icon} {hi ? theme.label : theme.label}</span>
             {isUnread && <span className="sh-notice-check" title={hi ? "नई सूचना" : "New notification"}>✓</span>}
           </div>
-          <h4 className="sh-notice-heading">{title}</h4>
+          <h4 className="sh-notice-heading" role="button" tabIndex={0} onClick={() => openNotification(item)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") openNotification(item); }}>{title}</h4>
           {body && <p className="sh-notice-body">{body}</p>}
           <div className="sh-notice-meta">{item.sent_at ? new Date(item.sent_at).toLocaleString(hi ? "hi-IN" : "en-IN") : ""}</div>
           <div className="sh-notice-actions">
