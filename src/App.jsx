@@ -2908,8 +2908,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   value={course}
                   onChange={e => setCourse(e.target.value)}
                 >
+                  <option>Class 6–8 Foundation</option>
                   <option>Class 9–10 Foundation</option>
                   <option>Class 11–12 Science</option>
+                  <option>Class 11–12 Commerce</option>
+                  <option>Class 11–12 Humanities</option>
                   <option>JEE Preparation</option>
                   <option>NEET Preparation</option>
                   <option>NDA Preparation</option>
