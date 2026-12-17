@@ -5,6 +5,7 @@ import { supabase } from "./lib/supabase";
 import NotificationManagement from "./NotificationManagement";
 import StudentNotificationCenter from "./StudentNotificationCenter";
 import WebPushPrompt from "./WebPushPrompt";
+import PremiumNotesCreator from "./PremiumNotesCreator";
 import { translations } from "./translations";
 import {
   GraduationCap, ShieldCheck, Crown, Lock,
@@ -136,6 +137,7 @@ const [admins, setAdmins] = useState([]);
 const [adminLoading, setAdminLoading] = useState(false);
 const [showAdmins, setShowAdmins] = useState(false);
 const [showUploadForm, setShowUploadForm] = useState(false);
+const [showNotesCreator, setShowNotesCreator] = useState(false);
 const [showCreateAdminForm, setShowCreateAdminForm] = useState(false);
 const [showPremiumAccessPanel, setShowPremiumAccessPanel] = useState(false);
 
@@ -1439,7 +1441,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         </header>
 
         <main className={profile.role === "owner" ? "owner-main" : ""}>
-          {profile.role === "owner" && showNotificationManagementPage ? (
+          {staff && showNotesCreator ? (
+            <PremiumNotesCreator onBack={() => setShowNotesCreator(false)} />
+          ) : profile.role === "owner" && showNotificationManagementPage ? (
             <NotificationManagement profile={profile} language={language} dark={dark} onBack={() => setShowNotificationManagementPage(false)} />
           ) : profile.role === "owner" && showStudentManagementPage ? (
             <section className="student-management-page">
@@ -1665,6 +1669,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <b>{materials.filter(m => !m.is_premium).length}</b>
                     <small>{t("freePDFs")}</small>
                   </span>
+                </div>
+              </section>
+
+              <section className="section-area pnc-launcher">
+                <div className="section-heading">
+                  <div>
+                    <span className="eyebrow">✦ CREATE PREMIUM CONTENT</span>
+                    <h2>Premium Notes Creator</h2>
+                    <p className="upload-section-subtitle">Notes को professional study book में बदलें, preview करें और PDF बनाएँ।</p>
+                  </div>
+                  <button type="button" className="primary-btn" onClick={() => setShowNotesCreator(true)}>✦ Open Notes Creator</button>
                 </div>
               </section>
 
