@@ -15971,7 +15971,7 @@ export function getSubjectLabel(subject, medium="English") {
     "Political Science":["Political Science","राजनीति विज्ञान"], Economics:["Economics","अर्थशास्त्र"],
     Accountancy:["Accountancy","लेखाशास्त्र"], "Business Studies":["Business Studies","व्यावसायिक अध्ययन"],
     "General Aptitude Test":["General Aptitude Test","सामान्य योग्यता परीक्षा"], "General Test":["General Test","सामान्य परीक्षण"],
-    "General Knowledge":["General Knowledge","सामान्य ज्ञान"], "Science and Technology":["Science and Technology","विज्ञान एवं प्रौद्योगिकी"],
+    "General Knowledge":["General Knowledge","सामान्य ज्ञान"], CSAT:["CSAT","सीसैट"], "Science and Technology":["Science and Technology","विज्ञान एवं प्रौद्योगिकी"],
     Polity:["Polity","राजव्यवस्था"], Economy:["Economy","अर्थव्यवस्था"], Ethics:["Ethics","नीतिशास्त्र"],
     Sociology:["Sociology","समाजशास्त्र"], Psychology:["Psychology","मनोविज्ञान"],
     "Legal Studies":["Legal Studies","विधिक अध्ययन"], "Physical Education":["Physical Education","शारीरिक शिक्षा"]
