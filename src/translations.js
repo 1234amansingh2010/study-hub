@@ -72,7 +72,24 @@ export const translations = {
     yourStudySuccess: "आपकी पढ़ाई, आपकी सफलता!",
     uploadDate: "अपलोड की तारीख और समय",
     confirmDeleteAdmin: "क्या आप इस एडमिन को हटाना चाहते हैं?",
-    confirmDeleteMaterial: "क्या आप यह मटेरियल हटाना चाहते हैं?"
+    confirmDeleteMaterial: "क्या आप यह मटेरियल हटाना चाहते हैं؟",
+    accountExists: "यह अकाउंट पहले से रजिस्टर है। लॉगिन करें।",
+    registrationSuccess: "रजिस्ट्रेशन सफल।",
+    verificationSent: "वेरिफिकेशन ईमेल भेजा गया। Inbox देखें।",
+    loginSuccess: "लॉगिन सफल।",
+    resetRequestSent: "अगर अकाउंट मौजूद है, तो Reset Link भेजा गया है। Inbox देखें।",
+    createNewPassword: "नया पासवर्ड बनाएँ।",
+    passwordUpdated: "पासवर्ड बदल गया।",
+    passwordTooShort: "पासवर्ड कम से कम 6 अक्षरों का रखें।",
+    passwordsNoMatch: "दोनों पासवर्ड मेल नहीं खाते।",
+    resetLinkInvalid: "Reset Link अमान्य या Expired है। नया Link लें।",
+    studentAccountRequired: "यह Student अकाउंट नहीं है।",
+    emailRequired: "ईमेल भरें।",
+    nameRequired: "अपना नाम भरें।",
+    invalidCredentials: "ईमेल या पासवर्ड गलत है।",
+    emailNotVerified: "पहले ईमेल Verify करें।",
+    tryAgainLater: "अभी प्रयास संभव नहीं। बाद में कोशिश करें।",
+    authError: "कुछ गलत हुआ। दोबारा कोशिश करें।"
   },
 
   en: {
@@ -148,6 +165,23 @@ export const translations = {
     yourStudySuccess: "Your studies, your success!",
     uploadDate: "Upload Date and Time",
     confirmDeleteAdmin: "Do you want to delete this admin?",
-    confirmDeleteMaterial: "Do you want to delete this material?"
+    confirmDeleteMaterial: "Do you want to delete this material?",
+    accountExists: "This account is already registered. Please log in.",
+    registrationSuccess: "Registration successful.",
+    verificationSent: "Verification email sent. Check your inbox.",
+    loginSuccess: "Login successful.",
+    resetRequestSent: "If the account exists, a reset link has been sent. Check your inbox.",
+    createNewPassword: "Create a new password.",
+    passwordUpdated: "Password updated.",
+    passwordTooShort: "Use a password with at least 6 characters.",
+    passwordsNoMatch: "Passwords do not match.",
+    resetLinkInvalid: "Reset link is invalid or expired. Request a new link.",
+    studentAccountRequired: "This is not a Student account.",
+    emailRequired: "Enter your email.",
+    nameRequired: "Enter your name.",
+    invalidCredentials: "Incorrect email or password.",
+    emailNotVerified: "Please verify your email first.",
+    tryAgainLater: "Please try again later.",
+    authError: "Something went wrong. Please try again."
   }
 };
