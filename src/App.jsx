@@ -856,6 +856,47 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     setPremiumGrants(data || []);
   }
 
+  async function changeStudentRole(student, nextRole) {
+    if (profile?.role !== "owner" || !student?.id || nextRole !== "admin") return;
+    const label = student.full_name || student.email || "this student";
+    if (!window.confirm(`क्या ${label} को Admin बनाना चाहते हैं? Admin को Owner द्वारा दी गई Admin permissions मिलेंगी।`)) return;
+    setStudentActionLoading(`role:${student.id}`);
+    setMessage("");
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-admins", {
+        body: { action: "set_role", id: student.id, role: nextRole },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      setMessage(data?.message || "Student को Admin बना दिया गया।");
+      await Promise.all([loadPremiumAccessData(), loadAdmins()]);
+    } catch (err) {
+      setMessage(err.message || "Student को Admin नहीं बनाया जा सका।");
+    } finally {
+      setStudentActionLoading("");
+    }
+  }
+
+  async function demoteAdminToStudent(id, name) {
+    if (profile?.role !== "owner" || !id) return;
+    if (!window.confirm(`क्या ${name || "इस Admin"} को वापस Student बनाना चाहते हैं? उसकी Admin permissions हट जाएँगी।`)) return;
+    setAdminLoading(true);
+    setMessage("");
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-admins", {
+        body: { action: "set_role", id, role: "student" },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      setMessage(data?.message || "Admin को वापस Student बना दिया गया।");
+      await Promise.all([loadAdmins(), loadPremiumAccessData()]);
+    } catch (err) {
+      setMessage(err.message || "Admin role update नहीं हुआ।");
+    } finally {
+      setAdminLoading(false);
+    }
+  }
+
   async function manageStudentAccount(student, action) {
     if (profile?.role !== "owner" || !student?.id) return;
     const label = student.full_name || student.email || "this student";
@@ -1599,6 +1640,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         </span>
                         <small className="student-id-text">Student ID: {s.id}</small>
                         <div className="student-account-actions">
+                          <button type="button" className="primary-btn"
+                            disabled={studentActionLoading === `role:${s.id}` || s.status === "Unknown"}
+                            onClick={() => changeStudentRole(s, "admin")}>
+                            {studentActionLoading === `role:${s.id}` ? "Making Admin..." : "Make Admin"}
+                          </button>
                           {s.status === "Blocked" ? (
                             <button type="button" className="student-unblock-btn"
                               disabled={studentActionLoading.endsWith(s.id)}
@@ -2030,6 +2076,14 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
       <br />
 
+      <button
+        type="button"
+        className="primary-btn"
+        disabled={adminLoading}
+        onClick={() => demoteAdminToStudent(admin.id, admin.full_name)}
+      >
+        Make Student
+      </button>
       <button
         type="button"
         className="primary-btn"
