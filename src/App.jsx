@@ -1989,13 +1989,13 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       <label>
         <input
           type="checkbox"
-          checked={admin.can_upload ?? true}
+          checked={admin.can_upload ?? false}
           disabled={adminLoading}
           onChange={(e) =>
             updateAdminPermissions(
               admin.id,
               e.target.checked,
-              admin.can_delete ?? true,
+              admin.can_delete ?? false,
               admin.can_view_premium ?? false
             )
           }
@@ -2008,12 +2008,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       <label>
         <input
           type="checkbox"
-          checked={admin.can_delete ?? true}
+          checked={admin.can_delete ?? false}
           disabled={adminLoading}
           onChange={(e) =>
             updateAdminPermissions(
               admin.id,
-              admin.can_upload ?? true,
+              admin.can_upload ?? false,
               e.target.checked,
               admin.can_view_premium ?? false
             )
@@ -2032,8 +2032,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           onChange={(e) =>
             updateAdminPermissions(
               admin.id,
-              admin.can_upload ?? true,
-              admin.can_delete ?? true,
+              admin.can_upload ?? false,
+              admin.can_delete ?? false,
               e.target.checked
             )
           }
