@@ -1,3581 +1,5267 @@
-// Generated from the user's supplied syllabus reference files. Verify official updates before labeling as official.
+// Generated from the user's supplied syllabus reference files. This data is not independently verified as the current official syllabus.
 export const CHAPTER_CATALOG = {
   "boards": {
     "UP Board": {
       "Class 6": {
-        "हिंदी": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "चिर महान",
-            "en": null
+            "en": null,
+            "hi": "चिर महान"
           },
           {
             "number": 2,
-            "hi": "अपना स्थान स्वयं बनाइए",
-            "en": null
+            "en": null,
+            "hi": "अपना स्थान स्वयं बनाइए"
           },
           {
             "number": 3,
-            "hi": "बापू के पत्र",
-            "en": null
+            "en": null,
+            "hi": "बापू के पत्र"
           },
           {
             "number": 4,
-            "hi": "नीति के दोहे",
-            "en": null
+            "en": null,
+            "hi": "नीति के दोहे"
           },
           {
             "number": 5,
-            "hi": "मैं तो वही खिलौना लूँगा",
-            "en": null
+            "en": null,
+            "hi": "मैं तो वही खिलौना लूँगा"
           },
           {
             "number": 6,
-            "hi": "आओ, फिर से दिया जलाएँ",
-            "en": null
+            "en": null,
+            "hi": "आओ, फिर से दिया जलाएँ"
           },
           {
             "number": 7,
-            "hi": "माँ, कह एक कहानी",
-            "en": null
+            "en": null,
+            "hi": "माँ, कह एक कहानी"
           },
           {
             "number": 8,
-            "hi": "कलम आज उनकी जय बोल",
-            "en": null
+            "en": null,
+            "hi": "कलम आज उनकी जय बोल"
           },
           {
             "number": 9,
-            "hi": "दो कलाकार",
-            "en": null
+            "en": null,
+            "hi": "दो कलाकार"
           },
           {
             "number": 10,
-            "hi": "अहिंसा की विजय",
-            "en": null
+            "en": null,
+            "hi": "अहिंसा की विजय"
           },
           {
             "number": 11,
-            "hi": "समर्पण",
-            "en": null
+            "en": null,
+            "hi": "समर्पण"
           },
           {
             "number": 12,
-            "hi": "बाल लीला",
-            "en": null
+            "en": null,
+            "hi": "बाल लीला"
           },
           {
             "number": 13,
-            "hi": "श्रम की प्रतिष्ठा",
-            "en": null
+            "en": null,
+            "hi": "श्रम की प्रतिष्ठा"
           },
           {
             "number": 14,
-            "hi": "लोकगीत",
-            "en": null
+            "en": null,
+            "hi": "लोकगीत"
           },
           {
             "number": 15,
-            "hi": "तूफानों की ओर",
-            "en": null
+            "en": null,
+            "hi": "तूफानों की ओर"
           },
           {
             "number": 16,
-            "hi": "पत्र-लेखन और व्याकरण",
-            "en": null
+            "en": null,
+            "hi": "पत्र-लेखन और व्याकरण"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "प्राकृतिक संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "प्राकृतिक संख्याएँ"
           },
           {
             "number": 2,
-            "hi": "पूर्ण संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "पूर्ण संख्याएँ"
           },
           {
             "number": 3,
-            "hi": "पूर्णांक",
-            "en": null
+            "en": null,
+            "hi": "पूर्णांक"
           },
           {
             "number": 4,
-            "hi": "सांख्यिकी",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
           },
           {
             "number": 5,
-            "hi": "बीजगणितीय अवधारणा",
-            "en": null
+            "en": null,
+            "hi": "बीजगणितीय अवधारणा"
           },
           {
             "number": 6,
-            "hi": "रेखीय समीकरण",
-            "en": null
+            "en": null,
+            "hi": "रेखीय समीकरण"
           },
           {
             "number": 7,
-            "hi": "वाणिज्य गणित",
-            "en": null
+            "en": null,
+            "hi": "वाणिज्य गणित"
           },
           {
             "number": 8,
-            "hi": "कोण",
-            "en": null
+            "en": null,
+            "hi": "कोण"
           },
           {
             "number": 9,
-            "hi": "लम्ब और समान्तर रेखाएँ",
-            "en": null
+            "en": null,
+            "hi": "लम्ब और समान्तर रेखाएँ"
           },
           {
             "number": 10,
-            "hi": "लघुत्तम समापवर्त्य एवं महत्तम समापवर्तक",
-            "en": null
+            "en": null,
+            "hi": "लघुत्तम समापवर्त्य एवं महत्तम समापवर्तक"
           },
           {
             "number": 11,
-            "hi": "समीकरण",
-            "en": null
+            "en": null,
+            "hi": "समीकरण"
           },
           {
             "number": 12,
-            "hi": "वाणिज्य गणित",
-            "en": null
+            "en": null,
+            "hi": "वाणिज्य गणित"
           },
           {
             "number": 13,
-            "hi": "त्रिभुज",
-            "en": null
+            "en": null,
+            "hi": "त्रिभुज"
           },
           {
             "number": 14,
-            "hi": "वृत्त",
-            "en": null
+            "en": null,
+            "hi": "वृत्त"
           },
           {
             "number": 15,
-            "hi": "क्षेत्रमिति",
-            "en": null
+            "en": null,
+            "hi": "क्षेत्रमिति"
           }
         ],
-        "विज्ञान": [
+        "Science": [
           {
             "number": 1,
-            "hi": "दैनिक जीवन में विज्ञान",
-            "en": null
+            "en": null,
+            "hi": "दैनिक जीवन में विज्ञान"
           },
           {
             "number": 2,
-            "hi": "पदार्थ एवं पदार्थ के समूह",
-            "en": null
+            "en": null,
+            "hi": "पदार्थ एवं पदार्थ के समूह"
           },
           {
             "number": 3,
-            "hi": "पदार्थों का पृथक्करण",
-            "en": null
+            "en": null,
+            "hi": "पदार्थों का पृथक्करण"
           },
           {
             "number": 4,
-            "hi": "पास-पड़ोस में होने वाले परिवर्तन",
-            "en": null
+            "en": null,
+            "hi": "पास-पड़ोस में होने वाले परिवर्तन"
           },
           {
             "number": 5,
-            "hi": "तन्तु से वस्त्र तक",
-            "en": null
+            "en": null,
+            "hi": "तन्तु से वस्त्र तक"
           },
           {
             "number": 6,
-            "hi": "जीव जगत",
-            "en": null
+            "en": null,
+            "hi": "जीव जगत"
           },
           {
             "number": 7,
-            "hi": "जीवों में अनुकूलन",
-            "en": null
+            "en": null,
+            "hi": "जीवों में अनुकूलन"
           },
           {
             "number": 8,
-            "hi": "जन्तु की संरचना व कार्य",
-            "en": null
+            "en": null,
+            "hi": "जन्तु की संरचना व कार्य"
           },
           {
             "number": 9,
-            "hi": "भोजन एवं स्वास्थ्य",
-            "en": null
+            "en": null,
+            "hi": "भोजन एवं स्वास्थ्य"
           },
           {
             "number": 10,
-            "hi": "स्वास्थ्य एवं स्वच्छता",
-            "en": null
+            "en": null,
+            "hi": "स्वास्थ्य एवं स्वच्छता"
           },
           {
             "number": 11,
-            "hi": "मापन",
-            "en": null
+            "en": null,
+            "hi": "मापन"
           },
           {
             "number": 12,
-            "hi": "गति",
-            "en": null
+            "en": null,
+            "hi": "गति"
           },
           {
             "number": 13,
-            "hi": "ऊर्जा",
-            "en": null
+            "en": null,
+            "hi": "ऊर्जा"
           },
           {
             "number": 14,
-            "hi": "प्रकाश",
-            "en": null
+            "en": null,
+            "hi": "प्रकाश"
           },
           {
             "number": 15,
-            "hi": "वायु",
-            "en": null
+            "en": null,
+            "hi": "वायु"
           },
           {
             "number": 16,
-            "hi": "जल",
-            "en": null
+            "en": null,
+            "hi": "जल"
           },
           {
             "number": 17,
-            "hi": "कम्प्यूटर",
-            "en": null
+            "en": null,
+            "hi": "कम्प्यूटर"
           }
         ]
       },
       "Class 7": {
-        "हिंदी": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "जागो जीवन के प्रभात",
-            "en": null
+            "en": null,
+            "hi": "जागो जीवन के प्रभात"
           },
           {
             "number": 2,
-            "hi": "राजधर्म",
-            "en": null
+            "en": null,
+            "hi": "राजधर्म"
           },
           {
             "number": 3,
-            "hi": "वीर अभिमन्यु",
-            "en": null
+            "en": null,
+            "hi": "वीर अभिमन्यु"
           },
           {
             "number": 4,
-            "hi": "बहता पानी निर्मला",
-            "en": null
+            "en": null,
+            "hi": "बहता पानी निर्मला"
           },
           {
             "number": 5,
-            "hi": "निज भाषा उन्नति",
-            "en": null
+            "en": null,
+            "hi": "निज भाषा उन्नति"
           },
           {
             "number": 6,
-            "hi": "साँप और बाज",
-            "en": null
+            "en": null,
+            "hi": "साँप और बाज"
           },
           {
             "number": 7,
-            "hi": "बाल लीला",
-            "en": null
+            "en": null,
+            "hi": "बाल लीला"
           },
           {
             "number": 8,
-            "hi": "स्कूल मुझे अच्छा लगा",
-            "en": null
+            "en": null,
+            "hi": "स्कूल मुझे अच्छा लगा"
           },
           {
             "number": 9,
-            "hi": "उस रात की बात",
-            "en": null
+            "en": null,
+            "hi": "उस रात की बात"
           },
           {
             "number": 10,
-            "hi": "राखी का मूल्य",
-            "en": null
+            "en": null,
+            "hi": "राखी का मूल्य"
           },
           {
             "number": 11,
-            "hi": "कलम या कि तलवार",
-            "en": null
+            "en": null,
+            "hi": "कलम या कि तलवार"
           },
           {
             "number": 12,
-            "hi": "नहीं कुछ इससे बढ़कर",
-            "en": null
+            "en": null,
+            "hi": "नहीं कुछ इससे बढ़कर"
           },
           {
             "number": 13,
-            "hi": "छोटा जादूगर",
-            "en": null
+            "en": null,
+            "hi": "छोटा जादूगर"
           },
           {
             "number": 14,
-            "hi": "जीवन के रंग",
-            "en": null
+            "en": null,
+            "hi": "जीवन के रंग"
           },
           {
             "number": 15,
-            "hi": "पद और दोहे",
-            "en": null
+            "en": null,
+            "hi": "पद और दोहे"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "परिमेय संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "परिमेय संख्याएँ"
           },
           {
             "number": 2,
-            "hi": "घातांक",
-            "en": null
+            "en": null,
+            "hi": "घातांक"
           },
           {
             "number": 3,
-            "hi": "सांख्यिकी",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
           },
           {
             "number": 4,
-            "hi": "रचनाएँ",
-            "en": null
+            "en": null,
+            "hi": "रचनाएँ"
           },
           {
             "number": 5,
-            "hi": "त्रिभुज",
-            "en": null
+            "en": null,
+            "hi": "त्रिभुज"
           },
           {
             "number": 6,
-            "hi": "रेखीय समीकरण",
-            "en": null
+            "en": null,
+            "hi": "रेखीय समीकरण"
           },
           {
             "number": 7,
-            "hi": "वाणिज्य गणित",
-            "en": null
+            "en": null,
+            "hi": "वाणिज्य गणित"
           },
           {
             "number": 8,
-            "hi": "व्यंजकों का गुणनफल एवं सर्वसमिकाएँ",
-            "en": null
+            "en": null,
+            "hi": "व्यंजकों का गुणनफल एवं सर्वसमिकाएँ"
           },
           {
             "number": 9,
-            "hi": "व्यंजकों का गुणनखण्ड",
-            "en": null
+            "en": null,
+            "hi": "व्यंजकों का गुणनखण्ड"
           },
           {
             "number": 10,
-            "hi": "चतुर्भुज",
-            "en": null
+            "en": null,
+            "hi": "चतुर्भुज"
           },
           {
             "number": 11,
-            "hi": "वृत्त",
-            "en": null
+            "en": null,
+            "hi": "वृत्त"
           },
           {
             "number": 12,
-            "hi": "क्षेत्रमिति",
-            "en": null
+            "en": null,
+            "hi": "क्षेत्रमिति"
           },
           {
             "number": 13,
-            "hi": "मानसिक अभ्यास",
-            "en": null
+            "en": null,
+            "hi": "मानसिक अभ्यास"
           }
         ],
-        "विज्ञान": [
+        "Science": [
           {
             "number": 1,
-            "hi": "मानव, विज्ञान और प्रौद्योगिकी",
-            "en": null
+            "en": null,
+            "hi": "मानव, विज्ञान और प्रौद्योगिकी"
           },
           {
             "number": 2,
-            "hi": "रेशों से वस्त्र तक",
-            "en": null
+            "en": null,
+            "hi": "रेशों से वस्त्र तक"
           },
           {
             "number": 3,
-            "hi": "पदार्थ की संरचना एवं प्रकृति",
-            "en": null
+            "en": null,
+            "hi": "पदार्थ की संरचना एवं प्रकृति"
           },
           {
             "number": 4,
-            "hi": "भौतिक एवं रासायनिक परिवर्तन",
-            "en": null
+            "en": null,
+            "hi": "भौतिक एवं रासायनिक परिवर्तन"
           },
           {
             "number": 5,
-            "hi": "ऊष्मा एवं ताप",
-            "en": null
+            "en": null,
+            "hi": "ऊष्मा एवं ताप"
           },
           {
             "number": 6,
-            "hi": "पौधों में पोषण",
-            "en": null
+            "en": null,
+            "hi": "पौधों में पोषण"
           },
           {
             "number": 7,
-            "hi": "जन्तुओं में पोषण",
-            "en": null
+            "en": null,
+            "hi": "जन्तुओं में पोषण"
           },
           {
             "number": 8,
-            "hi": "जीवों में श्वसन",
-            "en": null
+            "en": null,
+            "hi": "जीवों में श्वसन"
           },
           {
             "number": 9,
-            "hi": "जन्तुओं एवं पौधों में परिवहन",
-            "en": null
+            "en": null,
+            "hi": "जन्तुओं एवं पौधों में परिवहन"
           },
           {
             "number": 10,
-            "hi": "जीवों में उत्सर्जन",
-            "en": null
+            "en": null,
+            "hi": "जीवों में उत्सर्जन"
           },
           {
             "number": 11,
-            "hi": "पौधों में जनन",
-            "en": null
+            "en": null,
+            "hi": "पौधों में जनन"
           },
           {
             "number": 12,
-            "hi": "लाभदायक एवं हानिकारक पौधे तथा जन्तु",
-            "en": null
+            "en": null,
+            "hi": "लाभदायक एवं हानिकारक पौधे तथा जन्तु"
           },
           {
             "number": 13,
-            "hi": "भोजन, स्वास्थ्य व रोग",
-            "en": null
+            "en": null,
+            "hi": "भोजन, स्वास्थ्य व रोग"
           },
           {
             "number": 14,
-            "hi": "ध्वनि",
-            "en": null
+            "en": null,
+            "hi": "ध्वनि"
           },
           {
             "number": 15,
-            "hi": "ऊर्जा",
-            "en": null
+            "en": null,
+            "hi": "ऊर्जा"
           },
           {
             "number": 16,
-            "hi": "प्रकाश",
-            "en": null
+            "en": null,
+            "hi": "प्रकाश"
           },
           {
             "number": 17,
-            "hi": "बल एवं यंत्र",
-            "en": null
+            "en": null,
+            "hi": "बल एवं यंत्र"
           },
           {
             "number": 18,
-            "hi": "स्थिर विद्युत",
-            "en": null
+            "en": null,
+            "hi": "स्थिर विद्युत"
           },
           {
             "number": 19,
-            "hi": "जल",
-            "en": null
+            "en": null,
+            "hi": "जल"
           },
           {
             "number": 20,
-            "hi": "वायु",
-            "en": null
+            "en": null,
+            "hi": "वायु"
           },
           {
             "number": 21,
-            "hi": "कम्प्यूटर",
-            "en": null
+            "en": null,
+            "hi": "कम्प्यूटर"
           }
         ]
       },
       "Class 8": {
-        "हिंदी": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "वीणावादिनी वर दे",
-            "en": null
+            "en": null,
+            "hi": "वीणावादिनी वर दे"
           },
           {
             "number": 2,
-            "hi": "काकी",
-            "en": null
+            "en": null,
+            "hi": "काकी"
           },
           {
             "number": 3,
-            "hi": "सच्ची वीरता",
-            "en": null
+            "en": null,
+            "hi": "सच्ची वीरता"
           },
           {
             "number": 4,
-            "hi": "पेड़ों के संग बढ़ना सीखो",
-            "en": null
+            "en": null,
+            "hi": "पेड़ों के संग बढ़ना सीखो"
           },
           {
             "number": 5,
-            "hi": "अपराजिता",
-            "en": null
+            "en": null,
+            "hi": "अपराजिता"
           },
           {
             "number": 6,
-            "hi": "बिहारी के दोहे",
-            "en": null
+            "en": null,
+            "hi": "बिहारी के दोहे"
           },
           {
             "number": 7,
-            "hi": "जूलिया",
-            "en": null
+            "en": null,
+            "hi": "जूलिया"
           },
           {
             "number": 8,
-            "hi": "झाँसी की रानी",
-            "en": null
+            "en": null,
+            "hi": "झाँसी की रानी"
           },
           {
             "number": 9,
-            "hi": "मैं और मेरा देश",
-            "en": null
+            "en": null,
+            "hi": "मैं और मेरा देश"
           },
           {
             "number": 10,
-            "hi": "भक्ति के पद",
-            "en": null
+            "en": null,
+            "hi": "भक्ति के पद"
           },
           {
             "number": 11,
-            "hi": "आत्मनिर्भरता",
-            "en": null
+            "en": null,
+            "hi": "आत्मनिर्भरता"
           },
           {
             "number": 12,
-            "hi": "पहरुए, सावधान रहना",
-            "en": null
+            "en": null,
+            "hi": "पहरुए, सावधान रहना"
           },
           {
             "number": 13,
-            "hi": "शक्ति और क्षमा",
-            "en": null
+            "en": null,
+            "hi": "शक्ति और क्षमा"
           },
           {
             "number": 14,
-            "hi": "कर्मवीर",
-            "en": null
+            "en": null,
+            "hi": "कर्मवीर"
           },
           {
             "number": 15,
-            "hi": "मुक्त गगन में",
-            "en": null
+            "en": null,
+            "hi": "मुक्त गगन में"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "परिमेय संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "परिमेय संख्याएँ"
           },
           {
             "number": 2,
-            "hi": "वर्गमूल",
-            "en": null
+            "en": null,
+            "hi": "वर्गमूल"
           },
           {
             "number": 3,
-            "hi": "घनमूल",
-            "en": null
+            "en": null,
+            "hi": "घनमूल"
           },
           {
             "number": 4,
-            "hi": "सर्वसमिकाएँ",
-            "en": null
+            "en": null,
+            "hi": "सर्वसमिकाएँ"
           },
           {
             "number": 5,
-            "hi": "बीजीय व्यंजकों का भाग एवं गुणनखण्ड",
-            "en": null
+            "en": null,
+            "hi": "बीजीय व्यंजकों का भाग एवं गुणनखण्ड"
           },
           {
             "number": 6,
-            "hi": "संख्याओं से खेल",
-            "en": null
+            "en": null,
+            "hi": "संख्याओं से खेल"
           },
           {
             "number": 7,
-            "hi": "युगपत समीकरण",
-            "en": null
+            "en": null,
+            "hi": "युगपत समीकरण"
           },
           {
             "number": 8,
-            "hi": "वर्ग समीकरण",
-            "en": null
+            "en": null,
+            "hi": "वर्ग समीकरण"
           },
           {
             "number": 9,
-            "hi": "समान्तर रेखाएँ",
-            "en": null
+            "en": null,
+            "hi": "समान्तर रेखाएँ"
           },
           {
             "number": 10,
-            "hi": "चतुर्भुज की रचनाएँ",
-            "en": null
+            "en": null,
+            "hi": "चतुर्भुज की रचनाएँ"
           },
           {
             "number": 11,
-            "hi": "वाणिज्य गणित",
-            "en": null
+            "en": null,
+            "hi": "वाणिज्य गणित"
           },
           {
             "number": 12,
-            "hi": "बैंकिंग",
-            "en": null
+            "en": null,
+            "hi": "बैंकिंग"
           },
           {
             "number": 13,
-            "hi": "वृत्त और चक्रीय चतुर्भुज",
-            "en": null
+            "en": null,
+            "hi": "वृत्त और चक्रीय चतुर्भुज"
           },
           {
             "number": 14,
-            "hi": "वृत्त की स्पर्श रेखाएँ",
-            "en": null
+            "en": null,
+            "hi": "वृत्त की स्पर्श रेखाएँ"
           },
           {
             "number": 15,
-            "hi": "सांख्यिकी",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
           },
           {
             "number": 16,
-            "hi": "संभावना",
-            "en": null
+            "en": null,
+            "hi": "संभावना"
           },
           {
             "number": 17,
-            "hi": "कार्तीय तल",
-            "en": null
+            "en": null,
+            "hi": "कार्तीय तल"
           },
           {
             "number": 18,
-            "hi": "क्षेत्रमिति",
-            "en": null
+            "en": null,
+            "hi": "क्षेत्रमिति"
           }
         ],
-        "विज्ञान": [
+        "Science": [
           {
             "number": 1,
-            "hi": "विज्ञान एवं तकनीकी के क्षेत्र में नवीनतम प्रगति",
-            "en": null
+            "en": null,
+            "hi": "विज्ञान एवं तकनीकी के क्षेत्र में नवीनतम प्रगति"
           },
           {
             "number": 2,
-            "hi": "मानव निर्मित वस्तुएँ",
-            "en": null
+            "en": null,
+            "hi": "मानव निर्मित वस्तुएँ"
           },
           {
             "number": 3,
-            "hi": "परमाणु की संरचना",
-            "en": null
+            "en": null,
+            "hi": "परमाणु की संरचना"
           },
           {
             "number": 4,
-            "hi": "खनिज एवं धातु",
-            "en": null
+            "en": null,
+            "hi": "खनिज एवं धातु"
           },
           {
             "number": 5,
-            "hi": "सूक्ष्मजीवों का सामान्य परिचय एवं वर्गीकरण",
-            "en": null
+            "en": null,
+            "hi": "सूक्ष्मजीवों का सामान्य परिचय एवं वर्गीकरण"
           },
           {
             "number": 6,
-            "hi": "कोशिका से अंगतंत्र तक",
-            "en": null
+            "en": null,
+            "hi": "कोशिका से अंगतंत्र तक"
           },
           {
             "number": 7,
-            "hi": "जन्तुओं में जनन",
-            "en": null
+            "en": null,
+            "hi": "जन्तुओं में जनन"
           },
           {
             "number": 8,
-            "hi": "किशोरावस्था",
-            "en": null
+            "en": null,
+            "hi": "किशोरावस्था"
           },
           {
             "number": 9,
-            "hi": "दिव्यांगता",
-            "en": null
+            "en": null,
+            "hi": "दिव्यांगता"
           },
           {
             "number": 10,
-            "hi": "फसल उत्पादन",
-            "en": null
+            "en": null,
+            "hi": "फसल उत्पादन"
           },
           {
             "number": 11,
-            "hi": "बल तथा दाब",
-            "en": null
+            "en": null,
+            "hi": "बल तथा दाब"
           },
           {
             "number": 12,
-            "hi": "प्रकाश एवं प्रकाश यंत्र",
-            "en": null
+            "en": null,
+            "hi": "प्रकाश एवं प्रकाश यंत्र"
           },
           {
             "number": 13,
-            "hi": "विद्युत धारा",
-            "en": null
+            "en": null,
+            "hi": "विद्युत धारा"
           },
           {
             "number": 14,
-            "hi": "चुम्बकत्व",
-            "en": null
+            "en": null,
+            "hi": "चुम्बकत्व"
           },
           {
             "number": 15,
-            "hi": "कार्बन एवं उसके यौगिक",
-            "en": null
+            "en": null,
+            "hi": "कार्बन एवं उसके यौगिक"
           },
           {
             "number": 16,
-            "hi": "ऊर्जा के वैकल्पिक स्रोत",
-            "en": null
+            "en": null,
+            "hi": "ऊर्जा के वैकल्पिक स्रोत"
           },
           {
             "number": 17,
-            "hi": "कम्प्यूटर",
-            "en": null
+            "en": null,
+            "hi": "कम्प्यूटर"
           }
         ]
       },
       "Class 9": {
-        "गणित": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "संख्या पद्धति",
-            "en": null
+            "en": null,
+            "hi": "बात",
+            "section": "गद्य खंड"
           },
           {
             "number": 2,
-            "hi": "बहुपद",
-            "en": null
+            "en": null,
+            "hi": "स्मृति",
+            "section": "गद्य खंड"
           },
           {
             "number": 3,
-            "hi": "निर्देशांक ज्यामिति",
-            "en": null
+            "en": null,
+            "hi": "धर्म की आड़",
+            "section": "गद्य खंड"
           },
           {
             "number": 4,
-            "hi": "दो चरों वाले रैखिक समीकरण",
-            "en": null
+            "en": null,
+            "hi": "मंत्र",
+            "section": "गद्य खंड"
           },
           {
             "number": 5,
-            "hi": "यूक्लिड की ज्यामिति का परिचय",
-            "en": null
+            "en": null,
+            "hi": "गुरु नानकदेव",
+            "section": "गद्य खंड"
           },
           {
             "number": 6,
-            "hi": "रेखाएँ और कोण",
-            "en": null
+            "en": null,
+            "hi": "गिल्लू",
+            "section": "गद्य खंड"
           },
           {
             "number": 7,
-            "hi": "त्रिभुज",
-            "en": null
+            "en": null,
+            "hi": "निष्ठा मूर्ति कस्तूरबा",
+            "section": "गद्य खंड"
           },
           {
             "number": 8,
-            "hi": "चतुर्भुज",
-            "en": null
+            "en": null,
+            "hi": "तोता",
+            "section": "गद्य खंड"
           },
           {
             "number": 9,
-            "hi": "वृत्त",
-            "en": null
+            "en": null,
+            "hi": "सड़क सुरक्षा एवं यातायात के नियम।",
+            "section": "गद्य खंड"
           },
           {
-            "number": 10,
-            "hi": "हीरोन का सूत्र",
-            "en": null
+            "number": 1,
+            "en": null,
+            "hi": "साखी",
+            "section": "पद्य खंड"
           },
           {
-            "number": 11,
-            "hi": "पृष्ठीय क्षेत्रफल और आयतन",
-            "en": null
+            "number": 2,
+            "en": null,
+            "hi": "पदावली",
+            "section": "पद्य खंड"
           },
           {
-            "number": 12,
-            "hi": "सांख्यिकी",
-            "en": null
+            "number": 3,
+            "en": null,
+            "hi": "दोहे",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "पंचवटी",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "पुनर्मिलन",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "पथ की पहचान",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "अच्छा होता (केदारनाथ अग्रवाल)।",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "वंदना",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "सदाचारः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "पुरुषोत्तमः रामः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "सिद्धिमंत्रः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "सुभाषितानि",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "परमहंसः रामकृष्णः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "कृष्णः गोपालनन्दनः।",
+            "section": "संस्कृत खंड"
           }
         ],
-        "विज्ञान": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "हमारे आस-पास के पदार्थ",
-            "en": null
+            "en": null,
+            "hi": "संख्या पद्धति"
           },
           {
             "number": 2,
-            "hi": "क्या हमारे आस-पास के पदार्थ शुद्ध हैं",
-            "en": null
+            "en": null,
+            "hi": "बहुपद"
           },
           {
             "number": 3,
-            "hi": "परमाणु एवं अणु",
-            "en": null
+            "en": null,
+            "hi": "निर्देशांक ज्यामिति"
           },
           {
             "number": 4,
-            "hi": "परमाणु की संरचना",
-            "en": null
+            "en": null,
+            "hi": "दो चरों वाले रैखिक समीकरण"
           },
           {
             "number": 5,
-            "hi": "जीवन की मौलिक इकाई",
-            "en": null
+            "en": null,
+            "hi": "यूक्लिड की ज्यामिति का परिचय"
           },
           {
             "number": 6,
-            "hi": "ऊतक",
-            "en": null
+            "en": null,
+            "hi": "रेखाएँ और कोण"
           },
           {
             "number": 7,
-            "hi": "गति",
-            "en": null
+            "en": null,
+            "hi": "त्रिभुज"
           },
           {
             "number": 8,
-            "hi": "बल तथा गति के नियम",
-            "en": null
+            "en": null,
+            "hi": "चतुर्भुज"
           },
           {
             "number": 9,
-            "hi": "गुरुत्वाकर्षण",
-            "en": null
+            "en": null,
+            "hi": "वृत्त"
           },
           {
             "number": 10,
-            "hi": "कार्य तथा ऊर्जा",
-            "en": null
+            "en": null,
+            "hi": "हीरोन का सूत्र"
           },
           {
             "number": 11,
-            "hi": "ध्वनि",
-            "en": null
+            "en": null,
+            "hi": "पृष्ठीय क्षेत्रफल और आयतन"
           },
           {
             "number": 12,
-            "hi": "खाद्य संसाधनों में सुधार",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
+          }
+        ],
+        "Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "हमारे आस-पास के पदार्थ"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "क्या हमारे आस-पास के पदार्थ शुद्ध हैं"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "परमाणु एवं अणु"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "परमाणु की संरचना"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "जीवन की मौलिक इकाई"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "ऊतक"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "गति"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "बल तथा गति के नियम"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "गुरुत्वाकर्षण"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "कार्य तथा ऊर्जा"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "ध्वनि"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "खाद्य संसाधनों में सुधार"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "The Fun They Had",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "The Sound of Music",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "The Little Girl",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "A Truly Beautiful Mind",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "The Snake and the Mirror",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "My Childhood",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "Reach for the Top",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "Kathmandu",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "If I Were You.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 1,
+            "en": "The Road Not Taken",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 2,
+            "en": "Wind",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 3,
+            "en": "Rain on the Roof",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 4,
+            "en": "The Lake Isle of Innisfree",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 5,
+            "en": "A Legend of the Northland",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 6,
+            "en": "No Men Are Foreign",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 7,
+            "en": "On Killing a Tree",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 8,
+            "en": "A Slumber Did My Spirit Seal.",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 1,
+            "en": "The Lost Child",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 2,
+            "en": "The Adventures of Toto",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 3,
+            "en": "Iswaran the Storyteller",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 4,
+            "en": "In the Kingdom of Fools",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 5,
+            "en": "The Happy Prince",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 6,
+            "en": "The Last Leaf",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 7,
+            "en": "A House Is Not a Home",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 8,
+            "en": "The Beggar.",
+            "hi": null,
+            "section": "Supplementary"
           }
         ]
       },
       "Class 10": {
-        "गणित": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "वास्तविक संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "मित्रता",
+            "section": "गद्य खंड"
           },
           {
             "number": 2,
-            "hi": "बहुपद",
-            "en": null
+            "en": null,
+            "hi": "ममता",
+            "section": "गद्य खंड"
           },
           {
             "number": 3,
-            "hi": "दो चर वाले रैखिक समीकरण युग्म",
-            "en": null
+            "en": null,
+            "hi": "क्या लिखूँ",
+            "section": "गद्य खंड"
           },
           {
             "number": 4,
-            "hi": "द्विघात समीकरण",
-            "en": null
+            "en": null,
+            "hi": "भारतीय संस्कृति",
+            "section": "गद्य खंड"
           },
           {
             "number": 5,
-            "hi": "समांतर श्रेढ़ियाँ",
-            "en": null
+            "en": null,
+            "hi": "ईर्ष्या तू न गयी मेरे मन से",
+            "section": "गद्य खंड"
           },
           {
             "number": 6,
-            "hi": "त्रिभुज",
-            "en": null
+            "en": null,
+            "hi": "अजंता",
+            "section": "गद्य खंड"
           },
           {
             "number": 7,
-            "hi": "निर्देशांक ज्यामिति",
-            "en": null
+            "en": null,
+            "hi": "पानी में चंदा और चाँद पर आदमी।",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "पद",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "धनुष भंग / वन पथ पर",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "सवैये / कवित्त",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "भक्ति / नीति",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "स्वदेश प्रेम",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "भारत-माता का मंदिर यह",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "हिमालय से",
+            "section": "पद्य खंड"
           },
           {
             "number": 8,
-            "hi": "त्रिकोणमिति का परिचय",
-            "en": null
+            "en": null,
+            "hi": "झाँसी की रानी की समाधि पर",
+            "section": "पद्य खंड"
           },
           {
             "number": 9,
-            "hi": "त्रिकोणमिति के कुछ अनुप्रयोग",
-            "en": null
+            "en": null,
+            "hi": "हल्दीघाटी।",
+            "section": "पद्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "वाराणसी",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "अन्योक्तिविलासः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "वीरः वीरेण पूज्यते",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "प्रबुद्धो ग्रामीणः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "देशभक्तः चन्द्रशेखरः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "केन किं वर्धते",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "आरुणि-श्वेतकेतु-संवादः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "भारतीय संस्कृतिः",
+            "section": "संस्कृत खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "जीवन-सूत्राणि।",
+            "section": "संस्कृत खंड"
+          }
+        ],
+        "Mathematics": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "वास्तविक संख्याएँ"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "बहुपद"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "दो चर वाले रैखिक समीकरण युग्म"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "द्विघात समीकरण"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "समांतर श्रेढ़ियाँ"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "त्रिभुज"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "निर्देशांक ज्यामिति"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "त्रिकोणमिति का परिचय"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "त्रिकोणमिति के कुछ अनुप्रयोग"
           },
           {
             "number": 10,
-            "hi": "वृत्त",
-            "en": null
+            "en": null,
+            "hi": "वृत्त"
           },
           {
             "number": 11,
-            "hi": "वृत्तों से संबंधित क्षेत्रफल",
-            "en": null
+            "en": null,
+            "hi": "वृत्तों से संबंधित क्षेत्रफल"
           },
           {
             "number": 12,
-            "hi": "पृष्ठीय क्षेत्रफल और आयतन",
-            "en": null
+            "en": null,
+            "hi": "पृष्ठीय क्षेत्रफल और आयतन"
           },
           {
             "number": 13,
-            "hi": "सांख्यिकी",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
           },
           {
             "number": 14,
-            "hi": "प्रायिकता",
-            "en": null
+            "en": null,
+            "hi": "प्रायिकता"
           }
         ],
-        "विज्ञान": [
+        "Science": [
           {
             "number": 1,
-            "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
-            "en": null
+            "en": null,
+            "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण"
           },
           {
             "number": 2,
-            "hi": "अम्ल, क्षारक एवं लवण",
-            "en": null
+            "en": null,
+            "hi": "अम्ल, क्षारक एवं लवण"
           },
           {
             "number": 3,
-            "hi": "धातु एवं अधातु",
-            "en": null
+            "en": null,
+            "hi": "धातु एवं अधातु"
           },
           {
             "number": 4,
-            "hi": "कार्बन एवं उसके यौगिक",
-            "en": null
+            "en": null,
+            "hi": "कार्बन एवं उसके यौगिक"
           },
           {
             "number": 5,
-            "hi": "जैव प्रक्रम",
-            "en": null
+            "en": null,
+            "hi": "जैव प्रक्रम"
           },
           {
             "number": 6,
-            "hi": "नियंत्रण एवं समन्वय",
-            "en": null
+            "en": null,
+            "hi": "नियंत्रण एवं समन्वय"
           },
           {
             "number": 7,
-            "hi": "जीव जनन कैसे करते हैं",
-            "en": null
+            "en": null,
+            "hi": "जीव जनन कैसे करते हैं"
           },
           {
             "number": 8,
-            "hi": "आनुवंशिकता",
-            "en": null
+            "en": null,
+            "hi": "आनुवंशिकता"
           },
           {
             "number": 9,
-            "hi": "प्रकाश",
-            "en": null
+            "en": null,
+            "hi": "प्रकाश"
           },
           {
             "number": 10,
-            "hi": "मानव नेत्र तथा रंगबिरंगा संसार",
-            "en": null
+            "en": null,
+            "hi": "मानव नेत्र तथा रंगबिरंगा संसार"
           },
           {
             "number": 11,
-            "hi": "विद्युत",
-            "en": null
+            "en": null,
+            "hi": "विद्युत"
           },
           {
             "number": 12,
-            "hi": "विद्युत धारा के चुंबकीय प्रभाव",
-            "en": null
+            "en": null,
+            "hi": "विद्युत धारा के चुंबकीय प्रभाव"
           },
           {
             "number": 13,
-            "hi": "हमारा पर्यावरण",
-            "en": null
+            "en": null,
+            "hi": "हमारा पर्यावरण"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "A Letter to God",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Nelson Mandela",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "Two Stories about Flying",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "From the Diary of Anne Frank",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Glimpses of India",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "Mijbil the Otter",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "Madam Rides the Bus",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "The Sermon at Benares",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "The Proposal.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 1,
+            "en": "Dust of Snow",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 2,
+            "en": "Fire and Ice",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 3,
+            "en": "A Tiger in the Zoo",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 4,
+            "en": "How to Tell Wild Animals",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 5,
+            "en": "The Ball Poem",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 6,
+            "en": "Amanda!",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 7,
+            "en": "The Trees",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 8,
+            "en": "Fog",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 9,
+            "en": "The Tale of Custard the Dragon",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 10,
+            "en": "For Anne Gregory.",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 1,
+            "en": "A Triumph of Surgery",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 2,
+            "en": "The Thief’s Story",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 3,
+            "en": "The Midnight Visitor",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 4,
+            "en": "A Question of Trust",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 5,
+            "en": "Footprints without Feet",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 6,
+            "en": "The Making of a Scientist",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 7,
+            "en": "The Necklace",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 8,
+            "en": "Bholi",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 9,
+            "en": "The Book That Saved the Earth.",
+            "hi": null,
+            "section": "Supplementary"
           }
         ]
       },
       "Class 11": {
-        "भौतिक विज्ञान": [
+        "Physics": [
           {
             "number": 1,
-            "hi": "मात्रक एवं मापन",
-            "en": null
+            "en": null,
+            "hi": "मात्रक एवं मापन"
           },
           {
             "number": 2,
-            "hi": "सरल रेखा में गति",
-            "en": null
+            "en": null,
+            "hi": "सरल रेखा में गति"
           },
           {
             "number": 3,
-            "hi": "समतल में गति",
-            "en": null
+            "en": null,
+            "hi": "समतल में गति"
           },
           {
             "number": 4,
-            "hi": "गति के नियम",
-            "en": null
+            "en": null,
+            "hi": "गति के नियम"
           },
           {
             "number": 5,
-            "hi": "कार्य, ऊर्जा और शक्ति",
-            "en": null
+            "en": null,
+            "hi": "कार्य, ऊर्जा और शक्ति"
           },
           {
             "number": 6,
-            "hi": "कणों के निकाय तथा घूर्णी गति",
-            "en": null
+            "en": null,
+            "hi": "कणों के निकाय तथा घूर्णी गति"
           },
           {
             "number": 7,
-            "hi": "गुरुत्वाकर्षण",
-            "en": null
+            "en": null,
+            "hi": "गुरुत्वाकर्षण"
           },
           {
             "number": 8,
-            "hi": "ठोसों के यांत्रिक गुण",
-            "en": null
+            "en": null,
+            "hi": "ठोसों के यांत्रिक गुण"
           },
           {
             "number": 9,
-            "hi": "तरलों के यांत्रिक गुण",
-            "en": null
+            "en": null,
+            "hi": "तरलों के यांत्रिक गुण"
           },
           {
             "number": 10,
-            "hi": "द्रव्य के तापीय गुण",
-            "en": null
+            "en": null,
+            "hi": "द्रव्य के तापीय गुण"
           },
           {
             "number": 11,
-            "hi": "ऊष्मागतिकी",
-            "en": null
+            "en": null,
+            "hi": "ऊष्मागतिकी"
           },
           {
             "number": 12,
-            "hi": "अणुगति सिद्धांत",
-            "en": null
+            "en": null,
+            "hi": "अणुगति सिद्धांत"
           },
           {
             "number": 13,
-            "hi": "दोलन",
-            "en": null
+            "en": null,
+            "hi": "दोलन"
           },
           {
             "number": 14,
-            "hi": "तरंगें",
-            "en": null
+            "en": null,
+            "hi": "तरंगें"
           }
         ],
-        "रसायन विज्ञान": [
+        "Chemistry": [
           {
             "number": 1,
-            "hi": "रसायन विज्ञान की कुछ मूल अवधारणाएँ",
-            "en": null
+            "en": null,
+            "hi": "रसायन विज्ञान की कुछ मूल अवधारणाएँ"
           },
           {
             "number": 2,
-            "hi": "परमाणु की संरचना",
-            "en": null
+            "en": null,
+            "hi": "परमाणु की संरचना"
           },
           {
             "number": 3,
-            "hi": "तत्वों का वर्गीकरण एवं गुणधर्मों में आवर्तिता",
-            "en": null
+            "en": null,
+            "hi": "तत्वों का वर्गीकरण एवं गुणधर्मों में आवर्तिता"
           },
           {
             "number": 4,
-            "hi": "रासायनिक आबंधन तथा आण्विक संरचना",
-            "en": null
+            "en": null,
+            "hi": "रासायनिक आबंधन तथा आण्विक संरचना"
           },
           {
             "number": 5,
-            "hi": "ऊष्मागतिकी",
-            "en": null
+            "en": null,
+            "hi": "ऊष्मागतिकी"
           },
           {
             "number": 6,
-            "hi": "साम्यावस्था",
-            "en": null
+            "en": null,
+            "hi": "साम्यावस्था"
           },
           {
             "number": 7,
-            "hi": "अपचयोपचय अभिक्रियाएँ",
-            "en": null
+            "en": null,
+            "hi": "अपचयोपचय अभिक्रियाएँ"
           },
           {
             "number": 8,
-            "hi": "कार्बनिक रसायन: कुछ आधारभूत सिद्धांत तथा तकनीकें",
-            "en": null
+            "en": null,
+            "hi": "कार्बनिक रसायन: कुछ आधारभूत सिद्धांत तथा तकनीकें"
           },
           {
             "number": 9,
-            "hi": "हाइड्रोकार्बन",
-            "en": null
+            "en": null,
+            "hi": "हाइड्रोकार्बन"
           }
         ],
-        "जीव विज्ञान": [
+        "Biology": [
           {
             "number": 1,
-            "hi": "जीव जगत",
-            "en": null
+            "en": null,
+            "hi": "जीव जगत"
           },
           {
             "number": 2,
-            "hi": "जीव जगत का वर्गीकरण",
-            "en": null
+            "en": null,
+            "hi": "जीव जगत का वर्गीकरण"
           },
           {
             "number": 3,
-            "hi": "वनस्पति जगत",
-            "en": null
+            "en": null,
+            "hi": "वनस्पति जगत"
           },
           {
             "number": 4,
-            "hi": "प्राणि जगत",
-            "en": null
+            "en": null,
+            "hi": "प्राणि जगत"
           },
           {
             "number": 5,
-            "hi": "पुष्पी पादपों की आकारिकी",
-            "en": null
+            "en": null,
+            "hi": "पुष्पी पादपों की आकारिकी"
           },
           {
             "number": 6,
-            "hi": "पुष्पी पादपों का शारीर",
-            "en": null
+            "en": null,
+            "hi": "पुष्पी पादपों का शारीर"
           },
           {
             "number": 7,
-            "hi": "प्राणियों में संरचनात्मक संगठन",
-            "en": null
+            "en": null,
+            "hi": "प्राणियों में संरचनात्मक संगठन"
           },
           {
             "number": 8,
-            "hi": "कोशिका: जीवन की इकाई",
-            "en": null
+            "en": null,
+            "hi": "कोशिका: जीवन की इकाई"
           },
           {
             "number": 9,
-            "hi": "जैव अणु",
-            "en": null
+            "en": null,
+            "hi": "जैव अणु"
           },
           {
             "number": 10,
-            "hi": "कोशिका चक्र और कोशिका विभाजन",
-            "en": null
+            "en": null,
+            "hi": "कोशिका चक्र और कोशिका विभाजन"
           },
           {
             "number": 11,
-            "hi": "उच्च पादपों में प्रकाश संश्लेषण",
-            "en": null
+            "en": null,
+            "hi": "उच्च पादपों में प्रकाश संश्लेषण"
           },
           {
             "number": 12,
-            "hi": "पादप में श्वसन",
-            "en": null
+            "en": null,
+            "hi": "पादप में श्वसन"
           },
           {
             "number": 13,
-            "hi": "पादप वृद्धि एवं परिवर्धन",
-            "en": null
+            "en": null,
+            "hi": "पादप वृद्धि एवं परिवर्धन"
           },
           {
             "number": 14,
-            "hi": "श्वसन और गैसों का विनिमय",
-            "en": null
+            "en": null,
+            "hi": "श्वसन और गैसों का विनिमय"
           },
           {
             "number": 15,
-            "hi": "शरीर द्रव तथा परिसंचरण",
-            "en": null
+            "en": null,
+            "hi": "शरीर द्रव तथा परिसंचरण"
           },
           {
             "number": 16,
-            "hi": "उत्सर्जी उत्पाद एवं उनका निष्कासन",
-            "en": null
+            "en": null,
+            "hi": "उत्सर्जी उत्पाद एवं उनका निष्कासन"
           },
           {
             "number": 17,
-            "hi": "गमन एवं संचलन",
-            "en": null
+            "en": null,
+            "hi": "गमन एवं संचलन"
           },
           {
             "number": 18,
-            "hi": "तंत्रिकीय नियंत्रण एवं समन्वय",
-            "en": null
+            "en": null,
+            "hi": "तंत्रिकीय नियंत्रण एवं समन्वय"
           },
           {
             "number": 19,
-            "hi": "रासायनिक समन्वय तथा एकीकरण",
-            "en": null
+            "en": null,
+            "hi": "रासायनिक समन्वय तथा एकीकरण"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "समुच्चय",
-            "en": null
+            "en": null,
+            "hi": "समुच्चय"
           },
           {
             "number": 2,
-            "hi": "संबंध एवं फलन",
-            "en": null
+            "en": null,
+            "hi": "संबंध एवं फलन"
           },
           {
             "number": 3,
-            "hi": "त्रिकोणमितीय फलन",
-            "en": null
+            "en": null,
+            "hi": "त्रिकोणमितीय फलन"
           },
           {
             "number": 4,
-            "hi": "सम्मिश्र संख्याएँ और द्विघातीय समीकरण",
-            "en": null
+            "en": null,
+            "hi": "सम्मिश्र संख्याएँ और द्विघातीय समीकरण"
           },
           {
             "number": 5,
-            "hi": "रैखिक असमिकाएँ",
-            "en": null
+            "en": null,
+            "hi": "रैखिक असमिकाएँ"
           },
           {
             "number": 6,
-            "hi": "क्रमचय और संचय",
-            "en": null
+            "en": null,
+            "hi": "क्रमचय और संचय"
           },
           {
             "number": 7,
-            "hi": "द्विपद प्रमेय",
-            "en": null
+            "en": null,
+            "hi": "द्विपद प्रमेय"
           },
           {
             "number": 8,
-            "hi": "अनुक्रम तथा श्रेणी",
-            "en": null
+            "en": null,
+            "hi": "अनुक्रम तथा श्रेणी"
           },
           {
             "number": 9,
-            "hi": "सरल रेखाएँ",
-            "en": null
+            "en": null,
+            "hi": "सरल रेखाएँ"
           },
           {
             "number": 10,
-            "hi": "शंकु परिच्छेद",
-            "en": null
+            "en": null,
+            "hi": "शंकु परिच्छेद"
           },
           {
             "number": 11,
-            "hi": "त्रिविमीय ज्यामिति का परिचय",
-            "en": null
+            "en": null,
+            "hi": "त्रिविमीय ज्यामिति का परिचय"
           },
           {
             "number": 12,
-            "hi": "सीमा और अवकलज",
-            "en": null
+            "en": null,
+            "hi": "सीमा और अवकलज"
           },
           {
             "number": 13,
-            "hi": "सांख्यिकी",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
           },
           {
             "number": 14,
-            "hi": "प्रायिकता",
-            "en": null
+            "en": null,
+            "hi": "प्रायिकता"
           }
         ],
-        "इतिहास": [
+        "History": [
           {
             "number": 1,
-            "hi": "लेखन कला और शहरी जीवन",
-            "en": null
+            "en": null,
+            "hi": "लेखन कला और शहरी जीवन"
           },
           {
             "number": 2,
-            "hi": "तीन महाद्वीपों में फैला हुआ साम्राज्य",
-            "en": null
+            "en": null,
+            "hi": "तीन महाद्वीपों में फैला हुआ साम्राज्य"
           },
           {
             "number": 3,
-            "hi": "यायावर साम्राज्य",
-            "en": null
+            "en": null,
+            "hi": "यायावर साम्राज्य"
           },
           {
             "number": 4,
-            "hi": "तीन वर्ग",
-            "en": null
+            "en": null,
+            "hi": "तीन वर्ग"
           },
           {
             "number": 5,
-            "hi": "बदलती हुई सांस्कृतिक परंपराएँ",
-            "en": null
+            "en": null,
+            "hi": "बदलती हुई सांस्कृतिक परंपराएँ"
           },
           {
             "number": 6,
-            "hi": "मूल निवासियों का विस्थापन",
-            "en": null
+            "en": null,
+            "hi": "मूल निवासियों का विस्थापन"
           },
           {
             "number": 7,
-            "hi": "आधुनिकीकरण के रास्ते",
-            "en": null
+            "en": null,
+            "hi": "आधुनिकीकरण के रास्ते"
           }
         ],
-        "लेखाशास्त्र": [
+        "Accountancy": [
           {
             "number": 1,
-            "hi": "लेखांकन: एक परिचय",
-            "en": null
+            "en": null,
+            "hi": "लेखांकन: एक परिचय"
           },
           {
             "number": 2,
-            "hi": "लेखांकन के सैद्धांतिक आधार",
-            "en": null
+            "en": null,
+            "hi": "लेखांकन के सैद्धांतिक आधार"
           },
           {
             "number": 3,
-            "hi": "लेन-देनों का अभिलेखन",
-            "en": null
+            "en": null,
+            "hi": "लेन-देनों का अभिलेखन"
           },
           {
             "number": 4,
-            "hi": "बैंक समाधान विवरण",
-            "en": null
+            "en": null,
+            "hi": "बैंक समाधान विवरण"
           },
           {
             "number": 5,
-            "hi": "तलपट एवं अशुद्धियों का शोधन",
-            "en": null
+            "en": null,
+            "hi": "तलपट एवं अशुद्धियों का शोधन"
           },
           {
             "number": 6,
-            "hi": "ह्रास, प्रावधान और संचय",
-            "en": null
+            "en": null,
+            "hi": "ह्रास, प्रावधान और संचय"
           },
           {
             "number": 7,
-            "hi": "वित्तीय विवरण",
-            "en": null
+            "en": null,
+            "hi": "वित्तीय विवरण"
           }
         ]
       },
       "Class 12": {
-        "भौतिक विज्ञान": [
+        "Physics": [
           {
             "number": 1,
-            "hi": "वैद्युत आवेश तथा क्षेत्र",
-            "en": null
+            "en": null,
+            "hi": "वैद्युत आवेश तथा क्षेत्र"
           },
           {
             "number": 2,
-            "hi": "स्थिरवैद्युत विभव तथा धारिता",
-            "en": null
+            "en": null,
+            "hi": "स्थिरवैद्युत विभव तथा धारिता"
           },
           {
             "number": 3,
-            "hi": "विद्युत धारा",
-            "en": null
+            "en": null,
+            "hi": "विद्युत धारा"
           },
           {
             "number": 4,
-            "hi": "गतिमान आवेश और चुंबकत्व",
-            "en": null
+            "en": null,
+            "hi": "गतिमान आवेश और चुंबकत्व"
           },
           {
             "number": 5,
-            "hi": "चुंबकत्व एवं द्रव्य",
-            "en": null
+            "en": null,
+            "hi": "चुंबकत्व एवं द्रव्य"
           },
           {
             "number": 6,
-            "hi": "वैद्युतचुंबकीय प्रेरण",
-            "en": null
+            "en": null,
+            "hi": "वैद्युतचुंबकीय प्रेरण"
           },
           {
             "number": 7,
-            "hi": "प्रत्यावर्ती धारा",
-            "en": null
+            "en": null,
+            "hi": "प्रत्यावर्ती धारा"
           },
           {
             "number": 8,
-            "hi": "वैद्युतचुंबकीय तरंगें",
-            "en": null
+            "en": null,
+            "hi": "वैद्युतचुंबकीय तरंगें"
           },
           {
             "number": 9,
-            "hi": "किरण प्रकाशिकी एवं प्रकाशिक यंत्र",
-            "en": null
+            "en": null,
+            "hi": "किरण प्रकाशिकी एवं प्रकाशिक यंत्र"
           },
           {
             "number": 10,
-            "hi": "तरंग-प्रकाशिकी",
-            "en": null
+            "en": null,
+            "hi": "तरंग-प्रकाशिकी"
           },
           {
             "number": 11,
-            "hi": "विकिरण तथा द्रव्य की द्वैत प्रकृति",
-            "en": null
+            "en": null,
+            "hi": "विकिरण तथा द्रव्य की द्वैत प्रकृति"
           },
           {
             "number": 12,
-            "hi": "परमाणु",
-            "en": null
+            "en": null,
+            "hi": "परमाणु"
           },
           {
             "number": 13,
-            "hi": "नाभिक",
-            "en": null
+            "en": null,
+            "hi": "नाभिक"
           },
           {
             "number": 14,
-            "hi": "अर्धचालक इलेक्ट्रॉनिकी",
-            "en": null
+            "en": null,
+            "hi": "अर्धचालक इलेक्ट्रॉनिकी"
           }
         ],
-        "रसायन विज्ञान": [
+        "Chemistry": [
           {
             "number": 1,
-            "hi": "विलयन",
-            "en": null
+            "en": null,
+            "hi": "विलयन"
           },
           {
             "number": 2,
-            "hi": "वैद्युतरसायन",
-            "en": null
+            "en": null,
+            "hi": "वैद्युतरसायन"
           },
           {
             "number": 3,
-            "hi": "रासायनिक बलगतिकी",
-            "en": null
+            "en": null,
+            "hi": "रासायनिक बलगतिकी"
           },
           {
             "number": 4,
-            "hi": "d- एवं f- ब्लॉक के तत्व",
-            "en": null
+            "en": null,
+            "hi": "d- एवं f- ब्लॉक के तत्व"
           },
           {
             "number": 5,
-            "hi": "उपसहसंयोजन यौगिक",
-            "en": null
+            "en": null,
+            "hi": "उपसहसंयोजन यौगिक"
           },
           {
             "number": 6,
-            "hi": "हैलोऐल्केन तथा हैलोऐरीन",
-            "en": null
+            "en": null,
+            "hi": "हैलोऐल्केन तथा हैलोऐरीन"
           },
           {
             "number": 7,
-            "hi": "ऐल्कोहॉल, फीनॉल एवं ईथर",
-            "en": null
+            "en": null,
+            "hi": "ऐल्कोहॉल, फीनॉल एवं ईथर"
           },
           {
             "number": 8,
-            "hi": "ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल",
-            "en": null
+            "en": null,
+            "hi": "ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल"
           },
           {
             "number": 9,
-            "hi": "ऐमीन",
-            "en": null
+            "en": null,
+            "hi": "ऐमीन"
           },
           {
             "number": 10,
-            "hi": "जैव-अणु",
-            "en": null
+            "en": null,
+            "hi": "जैव-अणु"
           }
         ],
-        "जीव विज्ञान": [
+        "Biology": [
           {
             "number": 1,
-            "hi": "पुष्पी पादपों में लैंगिक जनन",
-            "en": null
+            "en": null,
+            "hi": "पुष्पी पादपों में लैंगिक जनन"
           },
           {
             "number": 2,
-            "hi": "मानव जनन",
-            "en": null
+            "en": null,
+            "hi": "मानव जनन"
           },
           {
             "number": 3,
-            "hi": "जनन स्वास्थ्य",
-            "en": null
+            "en": null,
+            "hi": "जनन स्वास्थ्य"
           },
           {
             "number": 4,
-            "hi": "वंशागति तथा विविधता के सिद्धांत",
-            "en": null
+            "en": null,
+            "hi": "वंशागति तथा विविधता के सिद्धांत"
           },
           {
             "number": 5,
-            "hi": "वंशागति के आण्विक आधार",
-            "en": null
+            "en": null,
+            "hi": "वंशागति के आण्विक आधार"
           },
           {
             "number": 6,
-            "hi": "विकास",
-            "en": null
+            "en": null,
+            "hi": "विकास"
           },
           {
             "number": 7,
-            "hi": "मानव स्वास्थ्य तथा रोग",
-            "en": null
+            "en": null,
+            "hi": "मानव स्वास्थ्य तथा रोग"
           },
           {
             "number": 8,
-            "hi": "मानव कल्याण में सूक्ष्मजीव",
-            "en": null
+            "en": null,
+            "hi": "मानव कल्याण में सूक्ष्मजीव"
           },
           {
             "number": 9,
-            "hi": "जैव प्रौद्योगिकी",
-            "en": null
+            "en": null,
+            "hi": "जैव प्रौद्योगिकी"
           },
           {
             "number": 10,
-            "hi": "जैव प्रौद्योगिकी एवं उसके उपयोग",
-            "en": null
+            "en": null,
+            "hi": "जैव प्रौद्योगिकी एवं उसके उपयोग"
           },
           {
             "number": 11,
-            "hi": "जीव और समष्टियाँ",
-            "en": null
+            "en": null,
+            "hi": "जीव और समष्टियाँ"
           },
           {
             "number": 12,
-            "hi": "पारितंत्र",
-            "en": null
+            "en": null,
+            "hi": "पारितंत्र"
           },
           {
             "number": 13,
-            "hi": "जैव विविधता एवं संरक्षण",
-            "en": null
+            "en": null,
+            "hi": "जैव विविधता एवं संरक्षण"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "संबंध एवं फलन",
-            "en": null
+            "en": null,
+            "hi": "संबंध एवं फलन"
           },
           {
             "number": 2,
-            "hi": "प्रतिलोम त्रिकोणमितीय फलन",
-            "en": null
+            "en": null,
+            "hi": "प्रतिलोम त्रिकोणमितीय फलन"
           },
           {
             "number": 3,
-            "hi": "आव्यूह",
-            "en": null
+            "en": null,
+            "hi": "आव्यूह"
           },
           {
             "number": 4,
-            "hi": "सारणिक",
-            "en": null
+            "en": null,
+            "hi": "सारणिक"
           },
           {
             "number": 5,
-            "hi": "सांतत्य तथा अवकलनीयता",
-            "en": null
+            "en": null,
+            "hi": "सांतत्य तथा अवकलनीयता"
           },
           {
             "number": 6,
-            "hi": "अवकलज के अनुप्रयोग",
-            "en": null
+            "en": null,
+            "hi": "अवकलज के अनुप्रयोग"
           },
           {
             "number": 7,
-            "hi": "समाकलन",
-            "en": null
+            "en": null,
+            "hi": "समाकलन"
           },
           {
             "number": 8,
-            "hi": "समाकलनों के अनुप्रयोग",
-            "en": null
+            "en": null,
+            "hi": "समाकलनों के अनुप्रयोग"
           },
           {
             "number": 9,
-            "hi": "अवकल समीकरण",
-            "en": null
+            "en": null,
+            "hi": "अवकल समीकरण"
           },
           {
             "number": 10,
-            "hi": "सदिश बीजगणित",
-            "en": null
+            "en": null,
+            "hi": "सदिश बीजगणित"
           },
           {
             "number": 11,
-            "hi": "त्रिविमीय ज्यामिति",
-            "en": null
+            "en": null,
+            "hi": "त्रिविमीय ज्यामिति"
           },
           {
             "number": 12,
-            "hi": "रैखिक प्रोग्रामन",
-            "en": null
+            "en": null,
+            "hi": "रैखिक प्रोग्रामन"
           },
           {
             "number": 13,
-            "hi": "प्रायिकता",
-            "en": null
+            "en": null,
+            "hi": "प्रायिकता"
           }
         ],
-        "इतिहास": [
+        "English": [
           {
             "number": 1,
-            "hi": "ईंटें, मनके तथा अस्थियाँ",
-            "en": null
+            "en": "The Last Lesson",
+            "hi": null,
+            "section": "Prose (Flamingo)"
           },
           {
             "number": 2,
-            "hi": "राजा, किसान और नगर",
-            "en": null
+            "en": "Lost Spring",
+            "hi": null,
+            "section": "Prose (Flamingo)"
           },
           {
             "number": 3,
-            "hi": "बंधुत्व, जाति तथा वर्ग",
-            "en": null
+            "en": "Deep Water",
+            "hi": null,
+            "section": "Prose (Flamingo)"
           },
           {
             "number": 4,
-            "hi": "विचारक, विश्वास और इमारतें",
-            "en": null
+            "en": "The Rattrap",
+            "hi": null,
+            "section": "Prose (Flamingo)"
           },
           {
             "number": 5,
-            "hi": "यात्रियों के नज़रिए",
-            "en": null
+            "en": "Indigo",
+            "hi": null,
+            "section": "Prose (Flamingo)"
           },
           {
             "number": 6,
-            "hi": "भक्ति-सूफी परंपराएँ",
-            "en": null
+            "en": "Poets and Pancakes",
+            "hi": null,
+            "section": "Prose (Flamingo)"
           },
           {
             "number": 7,
-            "hi": "एक साम्राज्य की राजधानी: विजयनगर",
-            "en": null
+            "en": "The Interview",
+            "hi": null,
+            "section": "Prose (Flamingo)"
           },
           {
             "number": 8,
-            "hi": "किसान, ज़मींदार और राज्य",
-            "en": null
+            "en": "Going Places.",
+            "hi": null,
+            "section": "Prose (Flamingo)"
+          },
+          {
+            "number": 1,
+            "en": "My Mother at Sixty-Six",
+            "hi": null,
+            "section": "Poetry (Flamingo)"
+          },
+          {
+            "number": 2,
+            "en": "Keeping Quiet",
+            "hi": null,
+            "section": "Poetry (Flamingo)"
+          },
+          {
+            "number": 3,
+            "en": "A Thing of Beauty",
+            "hi": null,
+            "section": "Poetry (Flamingo)"
+          },
+          {
+            "number": 4,
+            "en": "A Roadside Stand",
+            "hi": null,
+            "section": "Poetry (Flamingo)"
+          },
+          {
+            "number": 5,
+            "en": "Aunt Jennifer’s Tigers.",
+            "hi": null,
+            "section": "Poetry (Flamingo)"
+          },
+          {
+            "number": 1,
+            "en": "The Third Level",
+            "hi": null,
+            "section": "Supplementary (Vistas)"
+          },
+          {
+            "number": 2,
+            "en": "The Tiger King",
+            "hi": null,
+            "section": "Supplementary (Vistas)"
+          },
+          {
+            "number": 3,
+            "en": "Journey to the End of the Earth",
+            "hi": null,
+            "section": "Supplementary (Vistas)"
+          },
+          {
+            "number": 4,
+            "en": "The Enemy",
+            "hi": null,
+            "section": "Supplementary (Vistas)"
+          },
+          {
+            "number": 5,
+            "en": "On the Face of It",
+            "hi": null,
+            "section": "Supplementary (Vistas)"
+          },
+          {
+            "number": 6,
+            "en": "Memories of Childhood.",
+            "hi": null,
+            "section": "Supplementary (Vistas)"
+          }
+        ],
+        "History": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "ईंटें, मनके तथा अस्थियाँ"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "राजा, किसान और नगर"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "बंधुत्व, जाति तथा वर्ग"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "विचारक, विश्वास और इमारतें"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "यात्रियों के नज़रिए"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "भक्ति-सूफी परंपराएँ"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "एक साम्राज्य की राजधानी: विजयनगर"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "किसान, ज़मींदार और राज्य"
           },
           {
             "number": 9,
-            "hi": "उपनिवेशवाद और देहात",
-            "en": null
+            "en": null,
+            "hi": "उपनिवेशवाद और देहात"
           },
           {
             "number": 10,
-            "hi": "विद्रोही और राज",
-            "en": null
+            "en": null,
+            "hi": "विद्रोही और राज"
           },
           {
             "number": 11,
-            "hi": "महात्मा गांधी और राष्ट्रीय आंदोलन",
-            "en": null
+            "en": null,
+            "hi": "महात्मा गांधी और राष्ट्रीय आंदोलन"
           },
           {
             "number": 12,
-            "hi": "संविधान का निर्माण",
-            "en": null
+            "en": null,
+            "hi": "संविधान का निर्माण"
           }
         ],
-        "लेखाशास्त्र": [
+        "Accountancy": [
           {
             "number": 1,
-            "hi": "साझेदारी लेखांकन: आधारभूत अवधारणाएँ",
-            "en": null
+            "en": null,
+            "hi": "साझेदारी लेखांकन: आधारभूत अवधारणाएँ"
           },
           {
             "number": 2,
-            "hi": "साझेदारी फर्म का पुनर्गठन",
-            "en": null
+            "en": null,
+            "hi": "साझेदारी फर्म का पुनर्गठन"
           },
           {
             "number": 3,
-            "hi": "साझेदारी फर्म का विघटन",
-            "en": null
+            "en": null,
+            "hi": "साझेदारी फर्म का विघटन"
           },
           {
             "number": 4,
-            "hi": "अंश पूँजी के लिए लेखांकन",
-            "en": null
+            "en": null,
+            "hi": "अंश पूँजी के लिए लेखांकन"
           },
           {
             "number": 5,
-            "hi": "ऋणपत्रों का निर्गमन एवं मोचन",
-            "en": null
+            "en": null,
+            "hi": "ऋणपत्रों का निर्गमन एवं मोचन"
           },
           {
             "number": 6,
-            "hi": "कंपनी के वित्तीय विवरण",
-            "en": null
+            "en": null,
+            "hi": "कंपनी के वित्तीय विवरण"
           },
           {
             "number": 7,
-            "hi": "वित्तीय विवरणों का विश्लेषण",
-            "en": null
+            "en": null,
+            "hi": "वित्तीय विवरणों का विश्लेषण"
           },
           {
             "number": 8,
-            "hi": "लेखांकन अनुपात",
-            "en": null
+            "en": null,
+            "hi": "लेखांकन अनुपात"
           },
           {
             "number": 9,
-            "hi": "रोकड़ प्रवाह विवरण",
-            "en": null
+            "en": null,
+            "hi": "रोकड़ प्रवाह विवरण"
           }
         ]
       }
     },
     "Bihar Board": {
       "Class 6": {
-        "हिंदी": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "अरमान",
-            "en": null
+            "en": null,
+            "hi": "अरमान"
           },
           {
             "number": 2,
-            "hi": "असली याचक",
-            "en": null
+            "en": null,
+            "hi": "असली याचक"
           },
           {
             "number": 3,
-            "hi": "चिड़िया",
-            "en": null
+            "en": null,
+            "hi": "चिड़िया"
           },
           {
             "number": 4,
-            "hi": "हॉकी का जादूगर",
-            "en": null
+            "en": null,
+            "hi": "हॉकी का जादूगर"
           },
           {
             "number": 5,
-            "hi": "हार की जीत",
-            "en": null
+            "en": null,
+            "hi": "हार की जीत"
           },
           {
             "number": 6,
-            "hi": "तुम कल्पना करो",
-            "en": null
+            "en": null,
+            "hi": "तुम कल्पना करो"
           },
           {
             "number": 7,
-            "hi": "पिता का पत्र पुत्र के नाम",
-            "en": null
+            "en": null,
+            "hi": "पिता का पत्र पुत्र के नाम"
           },
           {
             "number": 8,
-            "hi": "मंत्र",
-            "en": null
+            "en": null,
+            "hi": "मंत्र"
           },
           {
             "number": 9,
-            "hi": "बाल लीला",
-            "en": null
+            "en": null,
+            "hi": "बाल लीला"
           },
           {
             "number": 10,
-            "hi": "भीष्म की प्रतिज्ञा",
-            "en": null
+            "en": null,
+            "hi": "भीष्म की प्रतिज्ञा"
           },
           {
             "number": 11,
-            "hi": "सरजू भैया",
-            "en": null
+            "en": null,
+            "hi": "सरजू भैया"
           },
           {
             "number": 12,
-            "hi": "रहीम के दोहे",
-            "en": null
+            "en": null,
+            "hi": "रहीम के दोहे"
           },
           {
             "number": 13,
-            "hi": "दादा की घड़ी",
-            "en": null
+            "en": null,
+            "hi": "दादा की घड़ी"
           },
           {
             "number": 14,
-            "hi": "बसंती हवा",
-            "en": null
+            "en": null,
+            "hi": "बसंती हवा"
           },
           {
             "number": 15,
-            "hi": "जो देखकर भी नहीं देखते",
-            "en": null
+            "en": null,
+            "hi": "जो देखकर भी नहीं देखते"
           },
           {
             "number": 16,
-            "hi": "फसलों के त्योहार",
-            "en": null
+            "en": null,
+            "hi": "फसलों के त्योहार"
           },
           {
             "number": 17,
-            "hi": "शेर और लड़का",
-            "en": null
+            "en": null,
+            "hi": "शेर और लड़का"
           },
           {
             "number": 18,
-            "hi": "झांसी की रानी",
-            "en": null
+            "en": null,
+            "hi": "झांसी की रानी"
           },
           {
             "number": 19,
-            "hi": "बापू",
-            "en": null
+            "en": null,
+            "hi": "बापू"
           },
           {
             "number": 20,
-            "hi": "साइकिल की सवारी",
-            "en": null
+            "en": null,
+            "hi": "साइकिल की सवारी"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "संख्याओं की समझ",
-            "en": null
+            "en": null,
+            "hi": "संख्याओं की समझ"
           },
           {
             "number": 2,
-            "hi": "पूर्ण संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "पूर्ण संख्याएँ"
           },
           {
             "number": 3,
-            "hi": "पूर्णांक की समझ",
-            "en": null
+            "en": null,
+            "hi": "पूर्णांक की समझ"
           },
           {
             "number": 4,
-            "hi": "आधारभूत ज्यामितीय अवधारणाएँ",
-            "en": null
+            "en": null,
+            "hi": "आधारभूत ज्यामितीय अवधारणाएँ"
           },
           {
             "number": 5,
-            "hi": "प्रारंभिक आकारों को समझना",
-            "en": null
+            "en": null,
+            "hi": "प्रारंभिक आकारों को समझना"
           },
           {
             "number": 6,
-            "hi": "संख्याओं के साथ खेलना",
-            "en": null
+            "en": null,
+            "hi": "संख्याओं के साथ खेलना"
           },
           {
             "number": 7,
-            "hi": "भिन्न",
-            "en": null
+            "en": null,
+            "hi": "भिन्न"
           },
           {
             "number": 8,
-            "hi": "दशमलव",
-            "en": null
+            "en": null,
+            "hi": "दशमलव"
           },
           {
             "number": 9,
-            "hi": "आंकड़ों का प्रबंधन",
-            "en": null
+            "en": null,
+            "hi": "आंकड़ों का प्रबंधन"
           },
           {
             "number": 10,
-            "hi": "क्षेत्रमिति",
-            "en": null
+            "en": null,
+            "hi": "क्षेत्रमिति"
           },
           {
             "number": 11,
-            "hi": "बीजगणित",
-            "en": null
+            "en": null,
+            "hi": "बीजगणित"
           },
           {
             "number": 12,
-            "hi": "अनुपात और समानुपात",
-            "en": null
+            "en": null,
+            "hi": "अनुपात और समानुपात"
           },
           {
             "number": 13,
-            "hi": "सममिति",
-            "en": null
+            "en": null,
+            "hi": "सममिति"
           },
           {
             "number": 14,
-            "hi": "प्रायोगिक ज्यामिति",
-            "en": null
+            "en": null,
+            "hi": "प्रायोगिक ज्यामिति"
           }
         ],
-        "विज्ञान": [
+        "Science": [
           {
             "number": 1,
-            "hi": "भोजन कहाँ से आता है?",
-            "en": null
+            "en": null,
+            "hi": "भोजन कहाँ से आता है?"
           },
           {
             "number": 2,
-            "hi": "भोजन के घटक",
-            "en": null
+            "en": null,
+            "hi": "भोजन के घटक"
           },
           {
             "number": 3,
-            "hi": "तन्तु से वस्त्र तक",
-            "en": null
+            "en": null,
+            "hi": "तन्तु से वस्त्र तक"
           },
           {
             "number": 4,
-            "hi": "विभिन्न प्रकार के पदार्थ",
-            "en": null
+            "en": null,
+            "hi": "विभिन्न प्रकार के पदार्थ"
           },
           {
             "number": 5,
-            "hi": "पृथक्करण",
-            "en": null
+            "en": null,
+            "hi": "पृथक्करण"
           },
           {
             "number": 6,
-            "hi": "पदार्थ में परिवर्तन",
-            "en": null
+            "en": null,
+            "hi": "पदार्थ में परिवर्तन"
           },
           {
             "number": 7,
-            "hi": "पेड़-पौधों की दुनिया",
-            "en": null
+            "en": null,
+            "hi": "पेड़-पौधों की दुनिया"
           },
           {
             "number": 8,
-            "hi": "फूलों से जान-पहचान",
-            "en": null
+            "en": null,
+            "hi": "फूलों से जान-पहचान"
           },
           {
             "number": 9,
-            "hi": "जन्तुओं में गति",
-            "en": null
+            "en": null,
+            "hi": "जन्तुओं में गति"
           },
           {
             "number": 10,
-            "hi": "सजीव और निर्जीव",
-            "en": null
+            "en": null,
+            "hi": "सजीव और निर्जीव"
           },
           {
             "number": 11,
-            "hi": "सजीवों में अनुकूलन",
-            "en": null
+            "en": null,
+            "hi": "सजीवों में अनुकूलन"
           },
           {
             "number": 12,
-            "hi": "दूरी मापन एवं गति",
-            "en": null
+            "en": null,
+            "hi": "दूरी मापन एवं गति"
           },
           {
             "number": 13,
-            "hi": "प्रकाश",
-            "en": null
+            "en": null,
+            "hi": "प्रकाश"
           },
           {
             "number": 14,
-            "hi": "बल्ब जलाओ जगमग-जगमग",
-            "en": null
+            "en": null,
+            "hi": "बल्ब जलाओ जगमग-जगमग"
           },
           {
             "number": 15,
-            "hi": "चुम्बक",
-            "en": null
+            "en": null,
+            "hi": "चुम्बक"
           },
           {
             "number": 16,
-            "hi": "जल",
-            "en": null
+            "en": null,
+            "hi": "जल"
           },
           {
             "number": 17,
-            "hi": "वायु",
-            "en": null
+            "en": null,
+            "hi": "वायु"
           },
           {
             "number": 18,
-            "hi": "ठोस कचरा प्रबन्धन",
-            "en": null
+            "en": null,
+            "hi": "ठोस कचरा प्रबन्धन"
           }
         ]
       },
       "Class 7": {
-        "हिंदी": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "मानव बनो",
-            "en": null
+            "en": null,
+            "hi": "मानव बनो"
           },
           {
             "number": 2,
-            "hi": "नचिकेता",
-            "en": null
+            "en": null,
+            "hi": "नचिकेता"
           },
           {
             "number": 3,
-            "hi": "पुष्प की अभिलाषा",
-            "en": null
+            "en": null,
+            "hi": "पुष्प की अभिलाषा"
           },
           {
             "number": 4,
-            "hi": "दादी की घड़ी",
-            "en": null
+            "en": null,
+            "hi": "दादी की घड़ी"
           },
           {
             "number": 5,
-            "hi": "वीर कुँवर सिंह",
-            "en": null
+            "en": null,
+            "hi": "वीर कुँवर सिंह"
           },
           {
             "number": 6,
-            "hi": "गंगा स्तुति",
-            "en": null
+            "en": null,
+            "hi": "गंगा स्तुति"
           },
           {
             "number": 7,
-            "hi": "साइकिल की सवारी",
-            "en": null
+            "en": null,
+            "hi": "साइकिल की सवारी"
           },
           {
             "number": 8,
-            "hi": "बचपन के दिन",
-            "en": null
+            "en": null,
+            "hi": "बचपन के दिन"
           },
           {
             "number": 9,
-            "hi": "वर्षा-बहार",
-            "en": null
+            "en": null,
+            "hi": "वर्षा-बहार"
           },
           {
             "number": 10,
-            "hi": "कुंभी",
-            "en": null
+            "en": null,
+            "hi": "कुंभी"
           },
           {
             "number": 11,
-            "hi": "कबीर के दोहे",
-            "en": null
+            "en": null,
+            "hi": "कबीर के दोहे"
           },
           {
             "number": 12,
-            "hi": "संध्या",
-            "en": null
+            "en": null,
+            "hi": "संध्या"
           },
           {
             "number": 13,
-            "hi": "शक्ति और क्षमा",
-            "en": null
+            "en": null,
+            "hi": "शक्ति और क्षमा"
           },
           {
             "number": 14,
-            "hi": "हिमसुता",
-            "en": null
+            "en": null,
+            "hi": "हिमसुता"
           },
           {
             "number": 15,
-            "hi": "सोना",
-            "en": null
+            "en": null,
+            "hi": "सोना"
           },
           {
             "number": 16,
-            "hi": "बूँद",
-            "en": null
+            "en": null,
+            "hi": "बूँद"
           },
           {
             "number": 17,
-            "hi": "मैं और मेरी सवारी",
-            "en": null
+            "en": null,
+            "hi": "मैं और मेरी सवारी"
           },
           {
             "number": 18,
-            "hi": "बुढ़िया",
-            "en": null
+            "en": null,
+            "hi": "बुढ़िया"
           },
           {
             "number": 19,
-            "hi": "बूढ़ी पृथ्वी का दुःख",
-            "en": null
+            "en": null,
+            "hi": "बूढ़ी पृथ्वी का दुःख"
           },
           {
             "number": 20,
-            "hi": "हम सब सुमन एक उपवन के",
-            "en": null
+            "en": null,
+            "hi": "हम सब सुमन एक उपवन के"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "पूर्णांक की समझ",
-            "en": null
+            "en": null,
+            "hi": "पूर्णांक की समझ"
           },
           {
             "number": 2,
-            "hi": "भिन्न",
-            "en": null
+            "en": null,
+            "hi": "भिन्न"
           },
           {
             "number": 3,
-            "hi": "दशमलव भिन्न",
-            "en": null
+            "en": null,
+            "hi": "दशमलव भिन्न"
           },
           {
             "number": 4,
-            "hi": "आंकड़ों का प्रबंधन",
-            "en": null
+            "en": null,
+            "hi": "आंकड़ों का प्रबंधन"
           },
           {
             "number": 5,
-            "hi": "ज्यामितीय आकृतियों की समझ",
-            "en": null
+            "en": null,
+            "hi": "ज्यामितीय आकृतियों की समझ"
           },
           {
             "number": 6,
-            "hi": "त्रिभुज और उसके गुण",
-            "en": null
+            "en": null,
+            "hi": "त्रिभुज और उसके गुण"
           },
           {
             "number": 7,
-            "hi": "सर्वांगसमता",
-            "en": null
+            "en": null,
+            "hi": "सर्वांगसमता"
           },
           {
             "number": 8,
-            "hi": "घातांक",
-            "en": null
+            "en": null,
+            "hi": "घातांक"
           },
           {
             "number": 9,
-            "hi": "बीजीय व्यंजक",
-            "en": null
+            "en": null,
+            "hi": "बीजीय व्यंजक"
           },
           {
             "number": 10,
-            "hi": "राशियों की तुलना",
-            "en": null
+            "en": null,
+            "hi": "राशियों की तुलना"
           },
           {
             "number": 11,
-            "hi": "सरल समीकरण",
-            "en": null
+            "en": null,
+            "hi": "सरल समीकरण"
           },
           {
             "number": 12,
-            "hi": "परिमेय संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "परिमेय संख्याएँ"
           },
           {
             "number": 13,
-            "hi": "ज्यामितीय आकृतियों की रचना",
-            "en": null
+            "en": null,
+            "hi": "ज्यामितीय आकृतियों की रचना"
           },
           {
             "number": 14,
-            "hi": "सममिति",
-            "en": null
+            "en": null,
+            "hi": "सममिति"
           },
           {
             "number": 15,
-            "hi": "परिमाप और क्षेत्रफल",
-            "en": null
+            "en": null,
+            "hi": "परिमाप और क्षेत्रफल"
           },
           {
             "number": 16,
-            "hi": "त्रिविमीय आकृतियों का द्विविमीय निरूपण",
-            "en": null
+            "en": null,
+            "hi": "त्रिविमीय आकृतियों का द्विविमीय निरूपण"
           }
         ],
-        "विज्ञान": [
+        "Science": [
           {
             "number": 1,
-            "hi": "जल और जंगल",
-            "en": null
+            "en": null,
+            "hi": "जल और जंगल"
           },
           {
             "number": 2,
-            "hi": "जन्तुओं में पोषण",
-            "en": null
+            "en": null,
+            "hi": "जन्तुओं में पोषण"
           },
           {
             "number": 3,
-            "hi": "ऊष्मा",
-            "en": null
+            "en": null,
+            "hi": "ऊष्मा"
           },
           {
             "number": 4,
-            "hi": "जलवायु और अनुकूलन",
-            "en": null
+            "en": null,
+            "hi": "जलवायु और अनुकूलन"
           },
           {
             "number": 5,
-            "hi": "पदार्थ में रासायनिक परिवर्तन",
-            "en": null
+            "en": null,
+            "hi": "पदार्थ में रासायनिक परिवर्तन"
           },
           {
             "number": 6,
-            "hi": "पौधों में पोषण",
-            "en": null
+            "en": null,
+            "hi": "पौधों में पोषण"
           },
           {
             "number": 7,
-            "hi": "हवा, आँधी, तूफान",
-            "en": null
+            "en": null,
+            "hi": "हवा, आँधी, तूफान"
           },
           {
             "number": 8,
-            "hi": "मिट्टी",
-            "en": null
+            "en": null,
+            "hi": "मिट्टी"
           },
           {
             "number": 9,
-            "hi": "गंदे जल का निपटान",
-            "en": null
+            "en": null,
+            "hi": "गंदे जल का निपटान"
           },
           {
             "number": 10,
-            "hi": "विद्युत धारा और इसके प्रभाव",
-            "en": null
+            "en": null,
+            "hi": "विद्युत धारा और इसके प्रभाव"
           },
           {
             "number": 11,
-            "hi": "रेशों से वस्त्र तक",
-            "en": null
+            "en": null,
+            "hi": "रेशों से वस्त्र तक"
           },
           {
             "number": 12,
-            "hi": "अम्ल, क्षार और लवण",
-            "en": null
+            "en": null,
+            "hi": "अम्ल, क्षार और लवण"
           },
           {
             "number": 13,
-            "hi": "जीवों में श्वसन",
-            "en": null
+            "en": null,
+            "hi": "जीवों में श्वसन"
           },
           {
             "number": 14,
-            "hi": "पौधों में संवहन",
-            "en": null
+            "en": null,
+            "hi": "पौधों में संवहन"
           },
           {
             "number": 15,
-            "hi": "जीवों में उत्सर्जन",
-            "en": null
+            "en": null,
+            "hi": "जीवों में उत्सर्जन"
           },
           {
             "number": 16,
-            "hi": "प्रकाश",
-            "en": null
+            "en": null,
+            "hi": "प्रकाश"
           },
           {
             "number": 17,
-            "hi": "पौधों में जनन",
-            "en": null
+            "en": null,
+            "hi": "पौधों में जनन"
           },
           {
             "number": 18,
-            "hi": "गति एवं समय",
-            "en": null
+            "en": null,
+            "hi": "गति एवं समय"
           }
         ]
       },
       "Class 8": {
-        "हिंदी": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "तू ज़िन्दा है तो...",
-            "en": null
+            "en": null,
+            "hi": "तू ज़िन्दा है तो..."
           },
           {
             "number": 2,
-            "hi": "ईदगाह",
-            "en": null
+            "en": null,
+            "hi": "ईदगाह"
           },
           {
             "number": 3,
-            "hi": "कर्मवीर",
-            "en": null
+            "en": null,
+            "hi": "कर्मवीर"
           },
           {
             "number": 4,
-            "hi": "बालगोबिन भगत",
-            "en": null
+            "en": null,
+            "hi": "बालगोबिन भगत"
           },
           {
             "number": 5,
-            "hi": "हुंडरू का जलप्रपात",
-            "en": null
+            "en": null,
+            "hi": "हुंडरू का जलप्रपात"
           },
           {
             "number": 6,
-            "hi": "बिहारी के दोहे",
-            "en": null
+            "en": null,
+            "hi": "बिहारी के दोहे"
           },
           {
             "number": 7,
-            "hi": "ठेस",
-            "en": null
+            "en": null,
+            "hi": "ठेस"
           },
           {
             "number": 8,
-            "hi": "बच्चे की दुआ",
-            "en": null
+            "en": null,
+            "hi": "बच्चे की दुआ"
           },
           {
             "number": 9,
-            "hi": "अशोक का शस्त्र त्याग",
-            "en": null
+            "en": null,
+            "hi": "अशोक का शस्त्र त्याग"
           },
           {
             "number": 10,
-            "hi": "ईर्ष्या : तू न गई मेरे मन से",
-            "en": null
+            "en": null,
+            "hi": "ईर्ष्या : तू न गई मेरे मन से"
           },
           {
             "number": 11,
-            "hi": "कबीर के पद",
-            "en": null
+            "en": null,
+            "hi": "कबीर के पद"
           },
           {
             "number": 12,
-            "hi": "विक्रमशिला",
-            "en": null
+            "en": null,
+            "hi": "विक्रमशिला"
           },
           {
             "number": 13,
-            "hi": "दीदी की डायरी",
-            "en": null
+            "en": null,
+            "hi": "दीदी की डायरी"
           },
           {
             "number": 14,
-            "hi": "पीपल",
-            "en": null
+            "en": null,
+            "hi": "पीपल"
           },
           {
             "number": 15,
-            "hi": "दीनबन्धु निराला",
-            "en": null
+            "en": null,
+            "hi": "दीनबन्धु निराला"
           },
           {
             "number": 16,
-            "hi": "खेमा",
-            "en": null
+            "en": null,
+            "hi": "खेमा"
           },
           {
             "number": 17,
-            "hi": "खुशबू रचते हैं हाथ",
-            "en": null
+            "en": null,
+            "hi": "खुशबू रचते हैं हाथ"
           },
           {
             "number": 18,
-            "hi": "हौसले की उड़ान",
-            "en": null
+            "en": null,
+            "hi": "हौसले की उड़ान"
           },
           {
             "number": 19,
-            "hi": "जननायक कर्पूरी ठाकुर",
-            "en": null
+            "en": null,
+            "hi": "जननायक कर्पूरी ठाकुर"
           },
           {
             "number": 20,
-            "hi": "झाँसी की रानी",
-            "en": null
+            "en": null,
+            "hi": "झाँसी की रानी"
           },
           {
             "number": 21,
-            "hi": "चिकित्सा का चक्कर",
-            "en": null
+            "en": null,
+            "hi": "चिकित्सा का चक्कर"
           },
           {
             "number": 22,
-            "hi": "सुदामा चरित",
-            "en": null
+            "en": null,
+            "hi": "सुदामा चरित"
           },
           {
             "number": 23,
-            "hi": "राह भटके हिरन के बच्चे को",
-            "en": null
+            "en": null,
+            "hi": "राह भटके हिरन के बच्चे को"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "परिमेय संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "परिमेय संख्याएँ"
           },
           {
             "number": 2,
-            "hi": "एक चर वाले रैखिक समीकरण",
-            "en": null
+            "en": null,
+            "hi": "एक चर वाले रैखिक समीकरण"
           },
           {
             "number": 3,
-            "hi": "ज्यामितीय आकृतियों की समझ",
-            "en": null
+            "en": null,
+            "hi": "ज्यामितीय आकृतियों की समझ"
           },
           {
             "number": 4,
-            "hi": "आंकड़ों का प्रबंधन",
-            "en": null
+            "en": null,
+            "hi": "आंकड़ों का प्रबंधन"
           },
           {
             "number": 5,
-            "hi": "वर्ग और वर्गमूल",
-            "en": null
+            "en": null,
+            "hi": "वर्ग और वर्गमूल"
           },
           {
             "number": 6,
-            "hi": "घन और घनमूल",
-            "en": null
+            "en": null,
+            "hi": "घन और घनमूल"
           },
           {
             "number": 7,
-            "hi": "ज्यामितीय आकृतियों की रचना",
-            "en": null
+            "en": null,
+            "hi": "ज्यामितीय आकृतियों की रचना"
           },
           {
             "number": 8,
-            "hi": "राशियों की तुलना",
-            "en": null
+            "en": null,
+            "hi": "राशियों की तुलना"
           },
           {
             "number": 9,
-            "hi": "बीजीय व्यंजक एवं सर्वसमिकाएँ",
-            "en": null
+            "en": null,
+            "hi": "बीजीय व्यंजक एवं सर्वसमिकाएँ"
           },
           {
             "number": 10,
-            "hi": "घातांक और घात",
-            "en": null
+            "en": null,
+            "hi": "घातांक और घात"
           },
           {
             "number": 11,
-            "hi": "सीधा और प्रतिलोम समानुपात",
-            "en": null
+            "en": null,
+            "hi": "सीधा और प्रतिलोम समानुपात"
           },
           {
             "number": 12,
-            "hi": "ठोस आकारों का चित्रण",
-            "en": null
+            "en": null,
+            "hi": "ठोस आकारों का चित्रण"
           },
           {
             "number": 13,
-            "hi": "क्षेत्रमिति",
-            "en": null
+            "en": null,
+            "hi": "क्षेत्रमिति"
           },
           {
             "number": 14,
-            "hi": "गुणनखण्ड",
-            "en": null
+            "en": null,
+            "hi": "गुणनखण्ड"
           },
           {
             "number": 15,
-            "hi": "आलेखों से परिचय",
-            "en": null
+            "en": null,
+            "hi": "आलेखों से परिचय"
           },
           {
             "number": 16,
-            "hi": "संख्याओं के साथ खेलना",
-            "en": null
+            "en": null,
+            "hi": "संख्याओं के साथ खेलना"
           }
         ],
-        "विज्ञान": [
+        "Science": [
           {
             "number": 1,
-            "hi": "दहन और ज्वाला",
-            "en": null
+            "en": null,
+            "hi": "दहन और ज्वाला"
           },
           {
             "number": 2,
-            "hi": "तड़ित और भूकंप : प्रकृति के दो भयानक रूप",
-            "en": null
+            "en": null,
+            "hi": "तड़ित और भूकंप : प्रकृति के दो भयानक रूप"
           },
           {
             "number": 3,
-            "hi": "फसल : उत्पादन एवं प्रबंधन",
-            "en": null
+            "en": null,
+            "hi": "फसल : उत्पादन एवं प्रबंधन"
           },
           {
             "number": 4,
-            "hi": "कपड़े तरह-तरह के : रेशे तरह-तरह के",
-            "en": null
+            "en": null,
+            "hi": "कपड़े तरह-तरह के : रेशे तरह-तरह के"
           },
           {
             "number": 5,
-            "hi": "बल से ज़ोर आज़माइश",
-            "en": null
+            "en": null,
+            "hi": "बल से ज़ोर आज़माइश"
           },
           {
             "number": 6,
-            "hi": "घर्षण के कारण",
-            "en": null
+            "en": null,
+            "hi": "घर्षण के कारण"
           },
           {
             "number": 7,
-            "hi": "सूक्ष्मजीवों का संसार : सूक्ष्मदर्शी द्वारा आँखों देखा",
-            "en": null
+            "en": null,
+            "hi": "सूक्ष्मजीवों का संसार : सूक्ष्मदर्शी द्वारा आँखों देखा"
           },
           {
             "number": 8,
-            "hi": "दाब और बल का आपसी संबंध",
-            "en": null
+            "en": null,
+            "hi": "दाब और बल का आपसी संबंध"
           },
           {
             "number": 9,
-            "hi": "ईंधन : हमारी ज़रूरत",
-            "en": null
+            "en": null,
+            "hi": "ईंधन : हमारी ज़रूरत"
           },
           {
             "number": 10,
-            "hi": "विद्युत धारा के रासायनिक प्रभाव",
-            "en": null
+            "en": null,
+            "hi": "विद्युत धारा के रासायनिक प्रभाव"
           },
           {
             "number": 11,
-            "hi": "प्रकाश का खेल",
-            "en": null
+            "en": null,
+            "hi": "प्रकाश का खेल"
           },
           {
             "number": 12,
-            "hi": "पौधों और जन्तुओं का संरक्षण : जैव विविधता",
-            "en": null
+            "en": null,
+            "hi": "पौधों और जन्तुओं का संरक्षण : जैव विविधता"
           },
           {
             "number": 13,
-            "hi": "तारे और सूर्य का परिवार",
-            "en": null
+            "en": null,
+            "hi": "तारे और सूर्य का परिवार"
           },
           {
             "number": 14,
-            "hi": "कोशिकाएँ : हर जीव की आधारभूत संरचना",
-            "en": null
+            "en": null,
+            "hi": "कोशिकाएँ : हर जीव की आधारभूत संरचना"
           },
           {
             "number": 15,
-            "hi": "जन्तुओं में प्रजनन",
-            "en": null
+            "en": null,
+            "hi": "जन्तुओं में प्रजनन"
           },
           {
             "number": 16,
-            "hi": "धातु एवं अधातु",
-            "en": null
+            "en": null,
+            "hi": "धातु एवं अधातु"
           },
           {
             "number": 17,
-            "hi": "किशोरावस्था की ओर",
-            "en": null
+            "en": null,
+            "hi": "किशोरावस्था की ओर"
           },
           {
             "number": 18,
-            "hi": "ध्वनियाँ तरह-तरह की",
-            "en": null
+            "en": null,
+            "hi": "ध्वनियाँ तरह-तरह की"
           },
           {
             "number": 19,
-            "hi": "वायु एवं जल प्रदूषण की समस्या",
-            "en": null
+            "en": null,
+            "hi": "वायु एवं जल प्रदूषण की समस्या"
           }
         ]
       },
       "Class 9": {
-        "गणित": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "संख्या पद्धति",
-            "en": null
+            "en": null,
+            "hi": "कहानी का प्लॉट",
+            "section": "गद्य खंड"
           },
           {
             "number": 2,
-            "hi": "बहुपद",
-            "en": null
+            "en": null,
+            "hi": "भारत का पुरातन विद्यापीठ नालंदा",
+            "section": "गद्य खंड"
           },
           {
             "number": 3,
-            "hi": "निर्देशांक ज्यामिति",
-            "en": null
+            "en": null,
+            "hi": "ग्रामगीत का मर्म",
+            "section": "गद्य खंड"
           },
           {
             "number": 4,
-            "hi": "दो चरों वाले रैखिक समीकरण",
-            "en": null
+            "en": null,
+            "hi": "लाल पान की बेगम",
+            "section": "गद्य खंड"
           },
           {
             "number": 5,
-            "hi": "यूक्लिड की ज्यामिति का परिचय",
-            "en": null
+            "en": null,
+            "hi": "भारतीय चित्रपट: मूक से सवाक् फिल्मों तक",
+            "section": "गद्य खंड"
           },
           {
             "number": 6,
-            "hi": "रेखाएँ और कोण",
-            "en": null
+            "en": null,
+            "hi": "अष्टावक्र",
+            "section": "गद्य खंड"
           },
           {
             "number": 7,
-            "hi": "त्रिभुज",
-            "en": null
+            "en": null,
+            "hi": "टॉलस्टॉय के घर में",
+            "section": "गद्य खंड"
           },
           {
             "number": 8,
-            "hi": "चतुर्भुज",
-            "en": null
+            "en": null,
+            "hi": "पधारो म्हारे देश",
+            "section": "गद्य खंड"
           },
           {
             "number": 9,
-            "hi": "समांतर चतुर्भुजों और त्रिभुजों के क्षेत्रफल",
-            "en": null
+            "en": null,
+            "hi": "रेल यात्रा",
+            "section": "गद्य खंड"
           },
           {
             "number": 10,
-            "hi": "वृत्त",
-            "en": null
+            "en": null,
+            "hi": "निबंध",
+            "section": "गद्य खंड"
           },
           {
             "number": 11,
-            "hi": "रचनाएँ",
-            "en": null
+            "en": null,
+            "hi": "सूखी नदी का पुल",
+            "section": "गद्य खंड"
           },
           {
             "number": 12,
-            "hi": "हीरोन का सूत्र",
-            "en": null
+            "en": null,
+            "hi": "शिक्षा में हेरफेर।",
+            "section": "गद्य खंड"
           },
           {
-            "number": 13,
-            "hi": "पृष्ठीय क्षेत्रफल और आयतन",
-            "en": null
+            "number": 1,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
           },
           {
-            "number": 14,
-            "hi": "सांख्यिकी",
-            "en": null
+            "number": 2,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
           },
           {
-            "number": 15,
-            "hi": "प्रायिकता",
-            "en": null
+            "number": 3,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "पलक पाँवड़े",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "मैं नीर भरी दुःख की बदली",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "आ रही रवि की सवारी",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "पूरा हिन्दुस्तान मिलेगा",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "मेरा ईश्वर",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "रुको बच्चों",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "निम्मो की मौत पर",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "समुद्र",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "कुछ सवाल।",
+            "section": "काव्य खंड"
           }
         ],
-        "विज्ञान": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "हमारे आस-पास के पदार्थ",
-            "en": null
+            "en": null,
+            "hi": "संख्या पद्धति"
           },
           {
             "number": 2,
-            "hi": "क्या हमारे आस-पास के पदार्थ शुद्ध हैं",
-            "en": null
+            "en": null,
+            "hi": "बहुपद"
           },
           {
             "number": 3,
-            "hi": "परमाणु एवं अणु",
-            "en": null
+            "en": null,
+            "hi": "निर्देशांक ज्यामिति"
           },
           {
             "number": 4,
-            "hi": "परमाणु की संरचना",
-            "en": null
+            "en": null,
+            "hi": "दो चरों वाले रैखिक समीकरण"
           },
           {
             "number": 5,
-            "hi": "जीवन की मौलिक इकाई",
-            "en": null
+            "en": null,
+            "hi": "यूक्लिड की ज्यामिति का परिचय"
           },
           {
             "number": 6,
-            "hi": "ऊतक",
-            "en": null
+            "en": null,
+            "hi": "रेखाएँ और कोण"
           },
           {
             "number": 7,
-            "hi": "जीवों में विविधता",
-            "en": null
+            "en": null,
+            "hi": "त्रिभुज"
           },
           {
             "number": 8,
-            "hi": "गति",
-            "en": null
+            "en": null,
+            "hi": "चतुर्भुज"
           },
           {
             "number": 9,
-            "hi": "बल तथा गति के नियम",
-            "en": null
+            "en": null,
+            "hi": "समांतर चतुर्भुजों और त्रिभुजों के क्षेत्रफल"
           },
           {
             "number": 10,
-            "hi": "गुरुत्वाकर्षण",
-            "en": null
+            "en": null,
+            "hi": "वृत्त"
           },
           {
             "number": 11,
-            "hi": "कार्य तथा ऊर्जा",
-            "en": null
+            "en": null,
+            "hi": "रचनाएँ"
           },
           {
             "number": 12,
-            "hi": "ध्वनि",
-            "en": null
+            "en": null,
+            "hi": "हीरोन का सूत्र"
           },
           {
             "number": 13,
-            "hi": "हम बीमार क्यों होते हैं?",
-            "en": null
+            "en": null,
+            "hi": "पृष्ठीय क्षेत्रफल और आयतन"
           },
           {
             "number": 14,
-            "hi": "प्राकृतिक संपदा",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
           },
           {
             "number": 15,
-            "hi": "खाद्य संसाधनों में सुधार",
-            "en": null
+            "en": null,
+            "hi": "प्रायिकता"
+          }
+        ],
+        "Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "हमारे आस-पास के पदार्थ"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "क्या हमारे आस-पास के पदार्थ शुद्ध हैं"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "परमाणु एवं अणु"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "परमाणु की संरचना"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "जीवन की मौलिक इकाई"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "ऊतक"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "जीवों में विविधता"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "गति"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "बल तथा गति के नियम"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "गुरुत्वाकर्षण"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "कार्य तथा ऊर्जा"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "ध्वनि"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "हम बीमार क्यों होते हैं?"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "प्राकृतिक संपदा"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "खाद्य संसाधनों में सुधार"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "Dharm Juddha",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Yayati",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "A Silent Revolution",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "Too Many People Too Few Trees",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Echo and Narcissus",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "The Shehnai of Bismillah Khan",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "Kathmandu",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "My Childhood",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "The Gift of the Magi.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 1,
+            "en": "The Grandmother",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 2,
+            "en": "On His Blindness",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 3,
+            "en": "Blow Blow Thou Winter Wind",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 4,
+            "en": "To Daffodils",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 5,
+            "en": "Sound",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 6,
+            "en": "Self Introduction",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 7,
+            "en": "I am Like Grass",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 8,
+            "en": "Abraham Lincoln’s Letter to His Son’s Teacher.",
+            "hi": null,
+            "section": "Poetry"
           }
         ]
       },
       "Class 10": {
-        "गणित": [
+        "Hindi": [
           {
             "number": 1,
-            "hi": "वास्तविक संख्याएँ",
-            "en": null
+            "en": null,
+            "hi": "श्रम विभाजन और जाति प्रथा",
+            "section": "गद्य खंड"
           },
           {
             "number": 2,
-            "hi": "बहुपद",
-            "en": null
+            "en": null,
+            "hi": "विष के दाँत",
+            "section": "गद्य खंड"
           },
           {
             "number": 3,
-            "hi": "दो चर वाले रैखिक समीकरण युग्म",
-            "en": null
+            "en": null,
+            "hi": "भारत से हम क्या सीखें",
+            "section": "गद्य खंड"
           },
           {
             "number": 4,
-            "hi": "द्विघात समीकरण",
-            "en": null
+            "en": null,
+            "hi": "नाखून क्यों बढ़ते हैं",
+            "section": "गद्य खंड"
           },
           {
             "number": 5,
-            "hi": "समांतर श्रेढ़ियाँ",
-            "en": null
+            "en": null,
+            "hi": "नागरी लिपि",
+            "section": "गद्य खंड"
           },
           {
             "number": 6,
-            "hi": "त्रिभुज",
-            "en": null
+            "en": null,
+            "hi": "बहादुर",
+            "section": "गद्य खंड"
           },
           {
             "number": 7,
-            "hi": "निर्देशांक ज्यामिति",
-            "en": null
+            "en": null,
+            "hi": "परंपरा का मूल्यांकन",
+            "section": "गद्य खंड"
           },
           {
             "number": 8,
-            "hi": "त्रिकोणमिति का परिचय",
-            "en": null
+            "en": null,
+            "hi": "जित-जित मैं निरखत हूँ",
+            "section": "गद्य खंड"
           },
           {
             "number": 9,
-            "hi": "त्रिकोणमिति के कुछ अनुप्रयोग",
-            "en": null
+            "en": null,
+            "hi": "आविन्यों",
+            "section": "गद्य खंड"
           },
           {
             "number": 10,
-            "hi": "वृत्त",
-            "en": null
+            "en": null,
+            "hi": "मछली",
+            "section": "गद्य खंड"
           },
           {
             "number": 11,
-            "hi": "रचनाएँ",
-            "en": null
+            "en": null,
+            "hi": "नौबतखाने में इबादत",
+            "section": "गद्य खंड"
           },
           {
             "number": 12,
-            "hi": "वृत्तों से संबंधित क्षेत्रफल",
-            "en": null
+            "en": null,
+            "hi": "शिक्षा और संस्कृति।",
+            "section": "गद्य खंड"
           },
           {
-            "number": 13,
-            "hi": "पृष्ठीय क्षेत्रफल और आयतन",
-            "en": null
+            "number": 1,
+            "en": null,
+            "hi": "राम नाम बिनु बिरथे जगि जनमा",
+            "section": "काव्य खंड"
           },
           {
-            "number": 14,
-            "hi": "सांख्यिकी",
-            "en": null
+            "number": 2,
+            "en": null,
+            "hi": "प्रेम-अयनि श्री राधिका",
+            "section": "काव्य खंड"
           },
           {
-            "number": 15,
-            "hi": "प्रायिकता",
-            "en": null
+            "number": 3,
+            "en": null,
+            "hi": "अति सूधो सनेह को मारग है",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "स्वदेशी",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "भारतमाता",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "जनतंत्र का जन्म",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "हिरोशिमा",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "एक वृक्ष की हत्या",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "हमारी नींद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "अक्षर-ज्ञान",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "लौटकर आऊँगा फिर",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "मेरे बिना तुम प्रभु।",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "दही वाली मंगम्मा",
+            "section": "वर्णिका (पूरक)"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "ढहते विश्वास",
+            "section": "वर्णिका (पूरक)"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "माँ",
+            "section": "वर्णिका (पूरक)"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "नगर",
+            "section": "वर्णिका (पूरक)"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "धरती कब तक घूमेगी।",
+            "section": "वर्णिका (पूरक)"
           }
         ],
-        "विज्ञान": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
-            "en": null
+            "en": null,
+            "hi": "वास्तविक संख्याएँ"
           },
           {
             "number": 2,
-            "hi": "अम्ल, क्षारक एवं लवण",
-            "en": null
+            "en": null,
+            "hi": "बहुपद"
           },
           {
             "number": 3,
-            "hi": "धातु एवं अधातु",
-            "en": null
+            "en": null,
+            "hi": "दो चर वाले रैखिक समीकरण युग्म"
           },
           {
             "number": 4,
-            "hi": "कार्बन एवं उसके यौगिक",
-            "en": null
+            "en": null,
+            "hi": "द्विघात समीकरण"
           },
           {
             "number": 5,
-            "hi": "तत्वों का आवर्त वर्गीकरण",
-            "en": null
+            "en": null,
+            "hi": "समांतर श्रेढ़ियाँ"
           },
           {
             "number": 6,
-            "hi": "जैव प्रक्रम",
-            "en": null
+            "en": null,
+            "hi": "त्रिभुज"
           },
           {
             "number": 7,
-            "hi": "नियंत्रण एवं समन्वय",
-            "en": null
+            "en": null,
+            "hi": "निर्देशांक ज्यामिति"
           },
           {
             "number": 8,
-            "hi": "जीव जनन कैसे करते हैं",
-            "en": null
+            "en": null,
+            "hi": "त्रिकोणमिति का परिचय"
           },
           {
             "number": 9,
-            "hi": "आनुवंशिकता एवं जैव विकास",
-            "en": null
+            "en": null,
+            "hi": "त्रिकोणमिति के कुछ अनुप्रयोग"
           },
           {
             "number": 10,
-            "hi": "प्रकाश",
-            "en": null
+            "en": null,
+            "hi": "वृत्त"
           },
           {
             "number": 11,
-            "hi": "मानव नेत्र तथा रंगबिरंगा संसार",
-            "en": null
+            "en": null,
+            "hi": "रचनाएँ"
           },
           {
             "number": 12,
-            "hi": "विद्युत",
-            "en": null
+            "en": null,
+            "hi": "वृत्तों से संबंधित क्षेत्रफल"
           },
           {
             "number": 13,
-            "hi": "विद्युत धारा के चुंबकीय प्रभाव",
-            "en": null
+            "en": null,
+            "hi": "पृष्ठीय क्षेत्रफल और आयतन"
           },
           {
             "number": 14,
-            "hi": "ऊर्जा के स्रोत",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
           },
           {
             "number": 15,
-            "hi": "हमारा पर्यावरण",
-            "en": null
+            "en": null,
+            "hi": "प्रायिकता"
+          }
+        ],
+        "Science": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "अम्ल, क्षारक एवं लवण"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "धातु एवं अधातु"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "कार्बन एवं उसके यौगिक"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "तत्वों का आवर्त वर्गीकरण"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "जैव प्रक्रम"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "नियंत्रण एवं समन्वय"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "जीव जनन कैसे करते हैं"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "आनुवंशिकता एवं जैव विकास"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "प्रकाश"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "मानव नेत्र तथा रंगबिरंगा संसार"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "विद्युत"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "विद्युत धारा के चुंबकीय प्रभाव"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "ऊर्जा के स्रोत"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "हमारा पर्यावरण"
           },
           {
             "number": 16,
-            "hi": "प्राकृतिक संसाधनों का प्रबंधन",
-            "en": null
+            "en": null,
+            "hi": "प्राकृतिक संसाधनों का प्रबंधन"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "The Pace for Living",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Me and the Ecology Bit",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "Gillu",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "What is Wrong with Indian Films",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Acceptance Speech",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "Once Upon a Time",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "The Unity of Indian Culture",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "Little Girls Wiser Than Men.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 1,
+            "en": "God Made the Country",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 2,
+            "en": "Ode on Solitude",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 3,
+            "en": "Polythene Bag",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 4,
+            "en": "Thinner than a Crescent",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 5,
+            "en": "The Empty Heart",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 6,
+            "en": "Koel",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 7,
+            "en": "The Sleeping Porter",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 8,
+            "en": "Martha.",
+            "hi": null,
+            "section": "Poetry"
           }
         ]
       },
       "Class 11": {
-        "भौतिक विज्ञान": [
+        "Physics": [
           {
             "number": 1,
-            "hi": "भौतिक जगत",
-            "en": null
+            "en": null,
+            "hi": "भौतिक जगत"
           },
           {
             "number": 2,
-            "hi": "मात्रक एवं मापन",
-            "en": null
+            "en": null,
+            "hi": "मात्रक एवं मापन"
           },
           {
             "number": 3,
-            "hi": "सरल रेखा में गति",
-            "en": null
+            "en": null,
+            "hi": "सरल रेखा में गति"
           },
           {
             "number": 4,
-            "hi": "समतल में गति",
-            "en": null
+            "en": null,
+            "hi": "समतल में गति"
           },
           {
             "number": 5,
-            "hi": "गति के नियम",
-            "en": null
+            "en": null,
+            "hi": "गति के नियम"
           },
           {
             "number": 6,
-            "hi": "कार्य, ऊर्जा और शक्ति",
-            "en": null
+            "en": null,
+            "hi": "कार्य, ऊर्जा और शक्ति"
           },
           {
             "number": 7,
-            "hi": "कणों के निकाय तथा घूर्णी गति",
-            "en": null
+            "en": null,
+            "hi": "कणों के निकाय तथा घूर्णी गति"
           },
           {
             "number": 8,
-            "hi": "गुरुत्वाकर्षण",
-            "en": null
+            "en": null,
+            "hi": "गुरुत्वाकर्षण"
           },
           {
             "number": 9,
-            "hi": "ठोसों के यांत्रिक गुण",
-            "en": null
+            "en": null,
+            "hi": "ठोसों के यांत्रिक गुण"
           },
           {
             "number": 10,
-            "hi": "तरलों के यांत्रिक गुण",
-            "en": null
+            "en": null,
+            "hi": "तरलों के यांत्रिक गुण"
           },
           {
             "number": 11,
-            "hi": "द्रव्य के तापीय गुण",
-            "en": null
+            "en": null,
+            "hi": "द्रव्य के तापीय गुण"
           },
           {
             "number": 12,
-            "hi": "ऊष्मागतिकी",
-            "en": null
+            "en": null,
+            "hi": "ऊष्मागतिकी"
           },
           {
             "number": 13,
-            "hi": "अणुगति सिद्धांत",
-            "en": null
+            "en": null,
+            "hi": "अणुगति सिद्धांत"
           },
           {
             "number": 14,
-            "hi": "दोलन",
-            "en": null
+            "en": null,
+            "hi": "दोलन"
           },
           {
             "number": 15,
-            "hi": "तरंगें",
-            "en": null
+            "en": null,
+            "hi": "तरंगें"
           }
         ],
-        "रसायन विज्ञान": [
+        "Chemistry": [
           {
             "number": 1,
-            "hi": "रसायन विज्ञान की कुछ मूल अवधारणाएँ",
-            "en": null
+            "en": null,
+            "hi": "रसायन विज्ञान की कुछ मूल अवधारणाएँ"
           },
           {
             "number": 2,
-            "hi": "परमाणु की संरचना",
-            "en": null
+            "en": null,
+            "hi": "परमाणु की संरचना"
           },
           {
             "number": 3,
-            "hi": "तत्वों का वर्गीकरण एवं गुणधर्मों में आवर्तिता",
-            "en": null
+            "en": null,
+            "hi": "तत्वों का वर्गीकरण एवं गुणधर्मों में आवर्तिता"
           },
           {
             "number": 4,
-            "hi": "रासायनिक आबंधन तथा आण्विक संरचना",
-            "en": null
+            "en": null,
+            "hi": "रासायनिक आबंधन तथा आण्विक संरचना"
           },
           {
             "number": 5,
-            "hi": "द्रव्य की अवस्थाएँ",
-            "en": null
+            "en": null,
+            "hi": "द्रव्य की अवस्थाएँ"
           },
           {
             "number": 6,
-            "hi": "ऊष्मागतिकी",
-            "en": null
+            "en": null,
+            "hi": "ऊष्मागतिकी"
           },
           {
             "number": 7,
-            "hi": "साम्यावस्था",
-            "en": null
+            "en": null,
+            "hi": "साम्यावस्था"
           },
           {
             "number": 8,
-            "hi": "अपचयोपचय अभिक्रियाएँ",
-            "en": null
+            "en": null,
+            "hi": "अपचयोपचय अभिक्रियाएँ"
           },
           {
             "number": 9,
-            "hi": "हाइड्रोजन",
-            "en": null
+            "en": null,
+            "hi": "हाइड्रोजन"
           },
           {
             "number": 10,
-            "hi": "s-ब्लॉक तत्व",
-            "en": null
+            "en": null,
+            "hi": "s-ब्लॉक तत्व"
           },
           {
             "number": 11,
-            "hi": "कुछ p-ब्लॉक तत्व",
-            "en": null
+            "en": null,
+            "hi": "कुछ p-ब्लॉक तत्व"
           },
           {
             "number": 12,
-            "hi": "कार्बनिक रसायन: कुछ आधारभूत सिद्धांत तथा तकनीकें",
-            "en": null
+            "en": null,
+            "hi": "कार्बनिक रसायन: कुछ आधारभूत सिद्धांत तथा तकनीकें"
           },
           {
             "number": 13,
-            "hi": "हाइड्रोकार्बन",
-            "en": null
+            "en": null,
+            "hi": "हाइड्रोकार्बन"
           },
           {
             "number": 14,
-            "hi": "पर्यावरणीय रसायन",
-            "en": null
+            "en": null,
+            "hi": "पर्यावरणीय रसायन"
           }
         ],
-        "जीव विज्ञान": [
+        "Biology": [
           {
             "number": 1,
-            "hi": "जीव जगत",
-            "en": null
+            "en": null,
+            "hi": "जीव जगत"
           },
           {
             "number": 2,
-            "hi": "जीव जगत का वर्गीकरण",
-            "en": null
+            "en": null,
+            "hi": "जीव जगत का वर्गीकरण"
           },
           {
             "number": 3,
-            "hi": "वनस्पति जगत",
-            "en": null
+            "en": null,
+            "hi": "वनस्पति जगत"
           },
           {
             "number": 4,
-            "hi": "प्राणि जगत",
-            "en": null
+            "en": null,
+            "hi": "प्राणि जगत"
           },
           {
             "number": 5,
-            "hi": "पुष्पी पादपों की आकारिकी",
-            "en": null
+            "en": null,
+            "hi": "पुष्पी पादपों की आकारिकी"
           },
           {
             "number": 6,
-            "hi": "पुष्पी पादपों का शारीर",
-            "en": null
+            "en": null,
+            "hi": "पुष्पी पादपों का शारीर"
           },
           {
             "number": 7,
-            "hi": "प्राणियों में संरचनात्मक संगठन",
-            "en": null
+            "en": null,
+            "hi": "प्राणियों में संरचनात्मक संगठन"
           },
           {
             "number": 8,
-            "hi": "कोशिका: जीवन की इकाई",
-            "en": null
+            "en": null,
+            "hi": "कोशिका: जीवन की इकाई"
           },
           {
             "number": 9,
-            "hi": "जैव अणु",
-            "en": null
+            "en": null,
+            "hi": "जैव अणु"
           },
           {
             "number": 10,
-            "hi": "कोशिका चक्र और कोशिका विभाजन",
-            "en": null
+            "en": null,
+            "hi": "कोशिका चक्र और कोशिका विभाजन"
           },
           {
             "number": 11,
-            "hi": "पौधों में परिवहन",
-            "en": null
+            "en": null,
+            "hi": "पौधों में परिवहन"
           },
           {
             "number": 12,
-            "hi": "खनिज पोषण",
-            "en": null
+            "en": null,
+            "hi": "खनिज पोषण"
           },
           {
             "number": 13,
-            "hi": "उच्च पादपों में प्रकाश संश्लेषण",
-            "en": null
+            "en": null,
+            "hi": "उच्च पादपों में प्रकाश संश्लेषण"
           },
           {
             "number": 14,
-            "hi": "पादप में श्वसन",
-            "en": null
+            "en": null,
+            "hi": "पादप में श्वसन"
           },
           {
             "number": 15,
-            "hi": "पादप वृद्धि एवं परिवर्धन",
-            "en": null
+            "en": null,
+            "hi": "पादप वृद्धि एवं परिवर्धन"
           },
           {
             "number": 16,
-            "hi": "पाचन एवं अवशोषण",
-            "en": null
+            "en": null,
+            "hi": "पाचन एवं अवशोषण"
           },
           {
             "number": 17,
-            "hi": "श्वसन और गैसों का विनिमय",
-            "en": null
+            "en": null,
+            "hi": "श्वसन और गैसों का विनिमय"
           },
           {
             "number": 18,
-            "hi": "शरीर द्रव तथा परिसंचरण",
-            "en": null
+            "en": null,
+            "hi": "शरीर द्रव तथा परिसंचरण"
           },
           {
             "number": 19,
-            "hi": "उत्सर्जी उत्पाद एवं उनका निष्कासन",
-            "en": null
+            "en": null,
+            "hi": "उत्सर्जी उत्पाद एवं उनका निष्कासन"
           },
           {
             "number": 20,
-            "hi": "गमन एवं संचलन",
-            "en": null
+            "en": null,
+            "hi": "गमन एवं संचलन"
           },
           {
             "number": 21,
-            "hi": "तंत्रिकीय नियंत्रण एवं समन्वय",
-            "en": null
+            "en": null,
+            "hi": "तंत्रिकीय नियंत्रण एवं समन्वय"
           },
           {
             "number": 22,
-            "hi": "रासायनिक समन्वय तथा एकीकरण",
-            "en": null
+            "en": null,
+            "hi": "रासायनिक समन्वय तथा एकीकरण"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "समुच्चय",
-            "en": null
+            "en": null,
+            "hi": "समुच्चय"
           },
           {
             "number": 2,
-            "hi": "संबंध एवं फलन",
-            "en": null
+            "en": null,
+            "hi": "संबंध एवं फलन"
           },
           {
             "number": 3,
-            "hi": "त्रिकोणमितीय फलन",
-            "en": null
+            "en": null,
+            "hi": "त्रिकोणमितीय फलन"
           },
           {
             "number": 4,
-            "hi": "गणितीय आगमन का सिद्धांत",
-            "en": null
+            "en": null,
+            "hi": "गणितीय आगमन का सिद्धांत"
           },
           {
             "number": 5,
-            "hi": "सम्मिश्र संख्याएँ और द्विघातीय समीकरण",
-            "en": null
+            "en": null,
+            "hi": "सम्मिश्र संख्याएँ और द्विघातीय समीकरण"
           },
           {
             "number": 6,
-            "hi": "रैखिक असमिकाएँ",
-            "en": null
+            "en": null,
+            "hi": "रैखिक असमिकाएँ"
           },
           {
             "number": 7,
-            "hi": "क्रमचय और संचय",
-            "en": null
+            "en": null,
+            "hi": "क्रमचय और संचय"
           },
           {
             "number": 8,
-            "hi": "द्विपद प्रमेय",
-            "en": null
+            "en": null,
+            "hi": "द्विपद प्रमेय"
           },
           {
             "number": 9,
-            "hi": "अनुक्रम तथा श्रेणी",
-            "en": null
+            "en": null,
+            "hi": "अनुक्रम तथा श्रेणी"
           },
           {
             "number": 10,
-            "hi": "सरल रेखाएँ",
-            "en": null
+            "en": null,
+            "hi": "सरल रेखाएँ"
           },
           {
             "number": 11,
-            "hi": "शंकु परिच्छेद",
-            "en": null
+            "en": null,
+            "hi": "शंकु परिच्छेद"
           },
           {
             "number": 12,
-            "hi": "त्रिविमीय ज्यामिति का परिचय",
-            "en": null
+            "en": null,
+            "hi": "त्रिविमीय ज्यामिति का परिचय"
           },
           {
             "number": 13,
-            "hi": "सीमा और अवकलज",
-            "en": null
+            "en": null,
+            "hi": "सीमा और अवकलज"
           },
           {
             "number": 14,
-            "hi": "गणितीय विवेचन",
-            "en": null
+            "en": null,
+            "hi": "गणितीय विवेचन"
           },
           {
             "number": 15,
-            "hi": "सांख्यिकी",
-            "en": null
+            "en": null,
+            "hi": "सांख्यिकी"
           },
           {
             "number": 16,
-            "hi": "प्रायिकता",
-            "en": null
+            "en": null,
+            "hi": "प्रायिकता"
+          }
+        ],
+        "Hindi": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "पूस की रात",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "कविता की परख",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "आँखों देखा गदर",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "बेजोड़ गायिका: लता मंगेशकर",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "चलचित्र",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "मेरी वियतनाम यात्रा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "सिक्का बदल गया",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "उत्तरी स्वप्न परी: हरी क्रांति",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "एक दीक्षांत भाषण",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "सूर्य",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "भोगे हुए दिन",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "गाँव के बच्चों की शिक्षा।",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "भारत-दुर्दशा",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "झंकार",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "तोड़ती पत्थर",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "बहुत दिनों के बाद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "गालिब",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "जगरनाथ",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "पृथ्वी",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "मातृभूमि।",
+            "section": "काव्य खंड"
           }
         ]
       },
       "Class 12": {
-        "भौतिक विज्ञान": [
+        "Physics": [
           {
             "number": 1,
-            "hi": "वैद्युत आवेश तथा क्षेत्र",
-            "en": null
+            "en": null,
+            "hi": "वैद्युत आवेश तथा क्षेत्र"
           },
           {
             "number": 2,
-            "hi": "स्थिरवैद्युत विभव तथा धारिता",
-            "en": null
+            "en": null,
+            "hi": "स्थिरवैद्युत विभव तथा धारिता"
           },
           {
             "number": 3,
-            "hi": "विद्युत धारा",
-            "en": null
+            "en": null,
+            "hi": "विद्युत धारा"
           },
           {
             "number": 4,
-            "hi": "गतिमान आवेश और चुंबकत्व",
-            "en": null
+            "en": null,
+            "hi": "गतिमान आवेश और चुंबकत्व"
           },
           {
             "number": 5,
-            "hi": "चुंबकत्व एवं द्रव्य",
-            "en": null
+            "en": null,
+            "hi": "चुंबकत्व एवं द्रव्य"
           },
           {
             "number": 6,
-            "hi": "वैद्युतचुंबकीय प्रेरण",
-            "en": null
+            "en": null,
+            "hi": "वैद्युतचुंबकीय प्रेरण"
           },
           {
             "number": 7,
-            "hi": "प्रत्यावर्ती धारा",
-            "en": null
+            "en": null,
+            "hi": "प्रत्यावर्ती धारा"
           },
           {
             "number": 8,
-            "hi": "वैद्युतचुंबकीय तरंगें",
-            "en": null
+            "en": null,
+            "hi": "वैद्युतचुंबकीय तरंगें"
           },
           {
             "number": 9,
-            "hi": "किरण प्रकाशिकी एवं प्रकाशिक यंत्र",
-            "en": null
+            "en": null,
+            "hi": "किरण प्रकाशिकी एवं प्रकाशिक यंत्र"
           },
           {
             "number": 10,
-            "hi": "तरंग-प्रकाशिकी",
-            "en": null
+            "en": null,
+            "hi": "तरंग-प्रकाशिकी"
           },
           {
             "number": 11,
-            "hi": "विकिरण तथा द्रव्य की द्वैत प्रकृति",
-            "en": null
+            "en": null,
+            "hi": "विकिरण तथा द्रव्य की द्वैत प्रकृति"
           },
           {
             "number": 12,
-            "hi": "परमाणु",
-            "en": null
+            "en": null,
+            "hi": "परमाणु"
           },
           {
             "number": 13,
-            "hi": "नाभिक",
-            "en": null
+            "en": null,
+            "hi": "नाभिक"
           },
           {
             "number": 14,
-            "hi": "अर्धचालक इलेक्ट्रॉनिकी",
-            "en": null
+            "en": null,
+            "hi": "अर्धचालक इलेक्ट्रॉनिकी"
           },
           {
             "number": 15,
-            "hi": "संचार व्यवस्था",
-            "en": null
+            "en": null,
+            "hi": "संचार व्यवस्था"
           }
         ],
-        "रसायन विज्ञान": [
+        "Chemistry": [
           {
             "number": 1,
-            "hi": "ठोस अवस्था",
-            "en": null
+            "en": null,
+            "hi": "ठोस अवस्था"
           },
           {
             "number": 2,
-            "hi": "विलयन",
-            "en": null
+            "en": null,
+            "hi": "विलयन"
           },
           {
             "number": 3,
-            "hi": "वैद्युतरसायन",
-            "en": null
+            "en": null,
+            "hi": "वैद्युतरसायन"
           },
           {
             "number": 4,
-            "hi": "रासायनिक बलगतिकी",
-            "en": null
+            "en": null,
+            "hi": "रासायनिक बलगतिकी"
           },
           {
             "number": 5,
-            "hi": "पृष्ठ रसायन",
-            "en": null
+            "en": null,
+            "hi": "पृष्ठ रसायन"
           },
           {
             "number": 6,
-            "hi": "तत्वों के निष्कर्षण के सिद्धांत एवं प्रक्रम",
-            "en": null
+            "en": null,
+            "hi": "तत्वों के निष्कर्षण के सिद्धांत एवं प्रक्रम"
           },
           {
             "number": 7,
-            "hi": "p- ब्लॉक के तत्व",
-            "en": null
+            "en": null,
+            "hi": "p- ब्लॉक के तत्व"
           },
           {
             "number": 8,
-            "hi": "d- एवं f- ब्लॉक के तत्व",
-            "en": null
+            "en": null,
+            "hi": "d- एवं f- ब्लॉक के तत्व"
           },
           {
             "number": 9,
-            "hi": "उपसहसंयोजन यौगिक",
-            "en": null
+            "en": null,
+            "hi": "उपसहसंयोजन यौगिक"
           },
           {
             "number": 10,
-            "hi": "हैलोऐल्केन तथा हैलोऐरीन",
-            "en": null
+            "en": null,
+            "hi": "हैलोऐल्केन तथा हैलोऐरीन"
           },
           {
             "number": 11,
-            "hi": "ऐल्कोहॉल, फीनॉल एवं ईथर",
-            "en": null
+            "en": null,
+            "hi": "ऐल्कोहॉल, फीनॉल एवं ईथर"
           },
           {
             "number": 12,
-            "hi": "ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल",
-            "en": null
+            "en": null,
+            "hi": "ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल"
           },
           {
             "number": 13,
-            "hi": "ऐमीन",
-            "en": null
+            "en": null,
+            "hi": "ऐमीन"
           },
           {
             "number": 14,
-            "hi": "जैव-अणु",
-            "en": null
+            "en": null,
+            "hi": "जैव-अणु"
           },
           {
             "number": 15,
-            "hi": "बहुलक",
-            "en": null
+            "en": null,
+            "hi": "बहुलक"
           },
           {
             "number": 16,
-            "hi": "दैनिक जीवन में रसायन",
-            "en": null
+            "en": null,
+            "hi": "दैनिक जीवन में रसायन"
           }
         ],
-        "जीव विज्ञान": [
+        "Biology": [
           {
             "number": 1,
-            "hi": "जीवों में जनन",
-            "en": null
+            "en": null,
+            "hi": "जीवों में जनन"
           },
           {
             "number": 2,
-            "hi": "पुष्पी पादपों में लैंगिक जनन",
-            "en": null
+            "en": null,
+            "hi": "पुष्पी पादपों में लैंगिक जनन"
           },
           {
             "number": 3,
-            "hi": "मानव जनन",
-            "en": null
+            "en": null,
+            "hi": "मानव जनन"
           },
           {
             "number": 4,
-            "hi": "जनन स्वास्थ्य",
-            "en": null
+            "en": null,
+            "hi": "जनन स्वास्थ्य"
           },
           {
             "number": 5,
-            "hi": "वंशागति तथा विविधता के सिद्धांत",
-            "en": null
+            "en": null,
+            "hi": "वंशागति तथा विविधता के सिद्धांत"
           },
           {
             "number": 6,
-            "hi": "वंशागति के आण्विक आधार",
-            "en": null
+            "en": null,
+            "hi": "वंशागति के आण्विक आधार"
           },
           {
             "number": 7,
-            "hi": "विकास",
-            "en": null
+            "en": null,
+            "hi": "विकास"
           },
           {
             "number": 8,
-            "hi": "मानव स्वास्थ्य तथा रोग",
-            "en": null
+            "en": null,
+            "hi": "मानव स्वास्थ्य तथा रोग"
           },
           {
             "number": 9,
-            "hi": "खाद्य उत्पादन में वृद्धि की कार्यनीति",
-            "en": null
+            "en": null,
+            "hi": "खाद्य उत्पादन में वृद्धि की कार्यनीति"
           },
           {
             "number": 10,
-            "hi": "मानव कल्याण में सूक्ष्मजीव",
-            "en": null
+            "en": null,
+            "hi": "मानव कल्याण में सूक्ष्मजीव"
           },
           {
             "number": 11,
-            "hi": "जैव प्रौद्योगिकी",
-            "en": null
+            "en": null,
+            "hi": "जैव प्रौद्योगिकी"
           },
           {
             "number": 12,
-            "hi": "जैव प्रौद्योगिकी एवं उसके उपयोग",
-            "en": null
+            "en": null,
+            "hi": "जैव प्रौद्योगिकी एवं उसके उपयोग"
           },
           {
             "number": 13,
-            "hi": "जीव और समष्टियाँ",
-            "en": null
+            "en": null,
+            "hi": "जीव और समष्टियाँ"
           },
           {
             "number": 14,
-            "hi": "पारितंत्र",
-            "en": null
+            "en": null,
+            "hi": "पारितंत्र"
           },
           {
             "number": 15,
-            "hi": "जैव विविधता एवं संरक्षण",
-            "en": null
+            "en": null,
+            "hi": "जैव विविधता एवं संरक्षण"
           },
           {
             "number": 16,
-            "hi": "पर्यावरण के मुद्दे",
-            "en": null
+            "en": null,
+            "hi": "पर्यावरण के मुद्दे"
           }
         ],
-        "गणित": [
+        "Mathematics": [
           {
             "number": 1,
-            "hi": "संबंध एवं फलन",
-            "en": null
+            "en": null,
+            "hi": "संबंध एवं फलन"
           },
           {
             "number": 2,
-            "hi": "प्रतिलोम त्रिकोणमितीय फलन",
-            "en": null
+            "en": null,
+            "hi": "प्रतिलोम त्रिकोणमितीय फलन"
           },
           {
             "number": 3,
-            "hi": "आव्यूह",
-            "en": null
+            "en": null,
+            "hi": "आव्यूह"
           },
           {
             "number": 4,
-            "hi": "सारणिक",
-            "en": null
+            "en": null,
+            "hi": "सारणिक"
           },
           {
             "number": 5,
-            "hi": "सांतत्य तथा अवकलनीयता",
-            "en": null
+            "en": null,
+            "hi": "सांतत्य तथा अवकलनीयता"
           },
           {
             "number": 6,
-            "hi": "अवकलज के अनुप्रयोग",
-            "en": null
+            "en": null,
+            "hi": "अवकलज के अनुप्रयोग"
           },
           {
             "number": 7,
-            "hi": "समाकलन",
-            "en": null
+            "en": null,
+            "hi": "समाकलन"
           },
           {
             "number": 8,
-            "hi": "समाकलनों के अनुप्रयोग",
-            "en": null
+            "en": null,
+            "hi": "समाकलनों के अनुप्रयोग"
           },
           {
             "number": 9,
-            "hi": "अवकल समीकरण",
-            "en": null
+            "en": null,
+            "hi": "अवकल समीकरण"
           },
           {
             "number": 10,
-            "hi": "सदिश बीजगणित",
-            "en": null
+            "en": null,
+            "hi": "सदिश बीजगणित"
           },
           {
             "number": 11,
-            "hi": "त्रिविमीय ज्यामिति",
-            "en": null
+            "en": null,
+            "hi": "त्रिविमीय ज्यामिति"
           },
           {
             "number": 12,
-            "hi": "रैखिक प्रोग्रामन",
-            "en": null
+            "en": null,
+            "hi": "रैखिक प्रोग्रामन"
           },
           {
             "number": 13,
-            "hi": "प्रायिकता",
-            "en": null
+            "en": null,
+            "hi": "प्रायिकता"
+          }
+        ],
+        "Hindi": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "बातचीत",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "उसने कहा था",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "संपूर्ण क्रांति",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "अर्धनारीश्वर",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "रोज",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "एक लेख और एक पत्र",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "ओ सदानीरा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "सिपाही की माँ",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "प्रगीत और समाज",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "जूठन",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "हँसते हुए मेरा अकेलापन",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "तिरिछ",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "शिक्षा (जे. कृष्णमूर्ति)।",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "कड़बक",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "पद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "छप्पय",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "कवित्त",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "तुमुल कोलाहल कलह में",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "पुत्र-वियोग",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "उषा",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "जन-जन का चेहरा एक",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "अधिनायक",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "प्यारे नन्हे बेटे को",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "हार-जीत",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "गाँव का घर (ज्ञानेंद्रपति)।",
+            "section": "काव्य खंड"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "Indian Civilization and Culture",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Bharat is My Home",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "A Pinch of Snuff",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "I Have a Dream",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Ideas That Have Helped Mankind",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "The Artist",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "A Child is Born",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "How Free is the Press",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "The Earth",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 10,
+            "en": "India Through a Traveller’s Eyes",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 11,
+            "en": "A Marriage Proposal.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 1,
+            "en": "Sweetest Love I Do Not Goe",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 2,
+            "en": "Song of Myself",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 3,
+            "en": "Now the Leaves are Falling Fast",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 4,
+            "en": "Ode to Autumn",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 5,
+            "en": "An Epitaph",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 6,
+            "en": "The Soldier",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 7,
+            "en": "Macavity: The Mystery Cat",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 8,
+            "en": "Fire-Hymn",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 9,
+            "en": "Snake",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 10,
+            "en": "My Grandmother’s House.",
+            "hi": null,
+            "section": "Poetry"
           }
         ]
       }
@@ -3682,8 +5368,8 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 8,
-            "hi": "Light, Shadows and Reflections (प्रकाश",
-            "en": null
+            "en": null,
+            "hi": "Light, Shadows and Reflections (प्रकाश"
           },
           {
             "number": 9,
@@ -3701,162 +5387,344 @@ export const CHAPTER_CATALOG = {
             "hi": "हमारे चारों ओर वायु"
           }
         ],
-        "History": [
+        "Social Science": [
           {
             "number": 1,
             "en": "What",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 2,
             "en": "Where",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 3,
             "en": "How and When?",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 4,
             "en": "From Hunting–Gathering to Growing Food",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 5,
             "en": "In the Earliest Cities",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 6,
             "en": "What Books and Burials Tell Us",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 7,
             "en": "Kingdoms",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 8,
             "en": "Kings and an Early Republic",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 9,
             "en": "New Questions and Ideas",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 10,
             "en": "From a Kingdom to an Empire",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 11,
             "en": "Villages",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 12,
             "en": "Towns and Trade",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 13,
             "en": "New Empires and Kingdoms",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 14,
             "en": "Buildings",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 15,
             "en": "Paintings and Books.",
-            "hi": null
-          }
-        ],
-        "Geography": [
+            "hi": null,
+            "section": "History"
+          },
           {
             "number": 1,
             "en": "The Earth in the Solar System",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 2,
             "en": "Globe: Latitudes and Longitudes",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 3,
             "en": "Motions of the Earth",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 4,
             "en": "Maps",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 5,
             "en": "Major Domains of the Earth",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 6,
             "en": "Our Country",
-            "hi": null
-          }
-        ],
-        "Civics": [
+            "hi": null,
+            "section": "Geography"
+          },
           {
             "number": 1,
             "en": "Understanding Diversity",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 2,
             "en": "Diversity and Discrimination",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 3,
             "en": "What is Government?",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 4,
             "en": "Panchayati Raj",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 5,
             "en": "Rural Administration",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 6,
             "en": "Urban Administration",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 7,
             "en": "Rural Livelihoods",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 8,
             "en": "Urban Livelihoods.",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "Who Did Patrick’s Homework?",
+            "hi": null,
+            "section": "Honeysuckle (Prose)"
+          },
+          {
+            "number": 2,
+            "en": "How the Dog Found Himself a New Master!",
+            "hi": null,
+            "section": "Honeysuckle (Prose)"
+          },
+          {
+            "number": 3,
+            "en": "Taro’s Reward",
+            "hi": null,
+            "section": "Honeysuckle (Prose)"
+          },
+          {
+            "number": 4,
+            "en": "An Indian–American Woman in Space: Kalpana Chawla",
+            "hi": null,
+            "section": "Honeysuckle (Prose)"
+          },
+          {
+            "number": 5,
+            "en": "A Different Kind of School",
+            "hi": null,
+            "section": "Honeysuckle (Prose)"
+          },
+          {
+            "number": 6,
+            "en": "Who I Am",
+            "hi": null,
+            "section": "Honeysuckle (Prose)"
+          },
+          {
+            "number": 7,
+            "en": "Fair Play",
+            "hi": null,
+            "section": "Honeysuckle (Prose)"
+          },
+          {
+            "number": 8,
+            "en": "The Banyan Tree.",
+            "hi": null,
+            "section": "Honeysuckle (Prose)"
+          },
+          {
+            "number": 1,
+            "en": "A Tale of Two Birds",
+            "hi": null,
+            "section": "A Pact with the Sun (Supplementary)"
+          },
+          {
+            "number": 2,
+            "en": "The Friendly Mongoose",
+            "hi": null,
+            "section": "A Pact with the Sun (Supplementary)"
+          },
+          {
+            "number": 3,
+            "en": "The Shepherd’s Treasure",
+            "hi": null,
+            "section": "A Pact with the Sun (Supplementary)"
+          },
+          {
+            "number": 4,
+            "en": "Tansen",
+            "hi": null,
+            "section": "A Pact with the Sun (Supplementary)"
+          },
+          {
+            "number": 5,
+            "en": "The Monkey and the Crocodile",
+            "hi": null,
+            "section": "A Pact with the Sun (Supplementary)"
+          },
+          {
+            "number": 6,
+            "en": "The Wonder Called Sleep",
+            "hi": null,
+            "section": "A Pact with the Sun (Supplementary)"
+          },
+          {
+            "number": 7,
+            "en": "A Pact with the Sun.",
+            "hi": null,
+            "section": "A Pact with the Sun (Supplementary)"
           }
         ],
         "Hindi": [
           {
             "number": 1,
-            "hi": "वह चिड़िया जो, 2. बचपन, 3. नादान दोस्त, 4. चाँद से थोड़ी-सी गप्पें, 5. साथी हाथ बढ़ाना, 6. ऐसे-ऐसे, 7. टिकट-अलबम, 8. झाँसी की रानी, 9. जो देखकर भी नहीं देखते, 10. संसार पुस्तक है, 11. मैं सबसे छोटी होऊँ, 12. लोकगीत, 13. नौकर, 14. वन के मार्ग में।",
-            "en": null
+            "en": null,
+            "hi": "वह चिड़िया जो"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "बचपन"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "नादान दोस्त"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "चाँद से थोड़ी-सी गप्पें"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "साथी हाथ बढ़ाना"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "ऐसे-ऐसे"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "टिकट-अलबम"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "झाँसी की रानी"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "जो देखकर भी नहीं देखते"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "संसार पुस्तक है"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "मैं सबसे छोटी होऊँ"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "लोकगीत"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "नौकर"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "वन के मार्ग में।"
           }
         ]
       },
@@ -3995,137 +5863,319 @@ export const CHAPTER_CATALOG = {
             "hi": "अपशिष्ट जल की कहानी"
           }
         ],
-        "History": [
+        "Social Science": [
           {
             "number": 1,
             "en": "Tracing Changes Through a Thousand Years",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 2,
             "en": "Kings and Kingdoms",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 3,
             "en": "Delhi: 12th to 15th Century",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 4,
             "en": "The Mughals",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 5,
             "en": "Tribes",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 6,
             "en": "Nomads and Settled Communities",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 7,
             "en": "Devotional Paths to the Divine",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 8,
             "en": "The Making of Regional Cultures",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 9,
             "en": "Eighteenth-Century Political Formations.",
-            "hi": null
-          }
-        ],
-        "Geography": [
+            "hi": null,
+            "section": "History"
+          },
           {
             "number": 1,
             "en": "Environment",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 2,
             "en": "Inside Our Earth",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 3,
             "en": "Our Changing Earth",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 4,
             "en": "Air",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 5,
             "en": "Water",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 6,
             "en": "Human Environment Interactions",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 7,
             "en": "Life in the Deserts.",
-            "hi": null
-          }
-        ],
-        "Civics": [
+            "hi": null,
+            "section": "Geography"
+          },
           {
             "number": 1,
             "en": "On Equality",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 2,
             "en": "Role of the Government in Health",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 3,
             "en": "How the State Government Works",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 4,
             "en": "Growing up as Boys and Girls",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 5,
             "en": "Women Change the World",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 6,
             "en": "Understanding Media",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 7,
             "en": "Markets Around Us",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 8,
             "en": "A Shirt in the Market.",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "Three Questions",
+            "hi": null,
+            "section": "Honeycomb (Prose)"
+          },
+          {
+            "number": 2,
+            "en": "A Gift of Chappals",
+            "hi": null,
+            "section": "Honeycomb (Prose)"
+          },
+          {
+            "number": 3,
+            "en": "Gopal and the Hilsa Fish",
+            "hi": null,
+            "section": "Honeycomb (Prose)"
+          },
+          {
+            "number": 4,
+            "en": "The Ashes That Made Trees Bloom",
+            "hi": null,
+            "section": "Honeycomb (Prose)"
+          },
+          {
+            "number": 5,
+            "en": "Quality",
+            "hi": null,
+            "section": "Honeycomb (Prose)"
+          },
+          {
+            "number": 6,
+            "en": "Expert Detectives",
+            "hi": null,
+            "section": "Honeycomb (Prose)"
+          },
+          {
+            "number": 7,
+            "en": "The Invention of Vita-Wonk",
+            "hi": null,
+            "section": "Honeycomb (Prose)"
+          },
+          {
+            "number": 8,
+            "en": "A Homage to Our Brave Soldiers.",
+            "hi": null,
+            "section": "Honeycomb (Prose)"
+          },
+          {
+            "number": 1,
+            "en": "The Tiny Teacher",
+            "hi": null,
+            "section": "An Alien Hand (Supplementary)"
+          },
+          {
+            "number": 2,
+            "en": "Bringing up Kari",
+            "hi": null,
+            "section": "An Alien Hand (Supplementary)"
+          },
+          {
+            "number": 3,
+            "en": "Golu Grows a Nose",
+            "hi": null,
+            "section": "An Alien Hand (Supplementary)"
+          },
+          {
+            "number": 4,
+            "en": "Chandni",
+            "hi": null,
+            "section": "An Alien Hand (Supplementary)"
+          },
+          {
+            "number": 5,
+            "en": "The Bear Story",
+            "hi": null,
+            "section": "An Alien Hand (Supplementary)"
+          },
+          {
+            "number": 6,
+            "en": "A Tiger in the House",
+            "hi": null,
+            "section": "An Alien Hand (Supplementary)"
+          },
+          {
+            "number": 7,
+            "en": "An Alien Hand.",
+            "hi": null,
+            "section": "An Alien Hand (Supplementary)"
           }
         ],
         "Hindi": [
           {
             "number": 1,
-            "hi": "हम पंछी उन्मुक्त गगन के, 2. हिमालय की बेटियाँ, 3. कठपुतली, 4. मिठाईवाला, 5. पापा खो गए, 6. शाम-एक किसान, 7. अपूर्व अनुभव, 8. रहीम के दोहे, 9. एक तिनका, 10. खानपान की बदलती तस्वीर, 11. नीलकंठ, 12. भोर और बरखा, 13. वीर कुँवर सिंह, 14. संघर्ष के कारण मैं तुनुकमिज़ाज हो गया: धनराज, 15. आश्रम का अनुमानित व्यय।",
-            "en": null
+            "en": null,
+            "hi": "हम पंछी उन्मुक्त गगन के"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "हिमालय की बेटियाँ"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "कठपुतली"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "मिठाईवाला"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "पापा खो गए"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "शाम-एक किसान"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "अपूर्व अनुभव"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "रहीम के दोहे"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "एक तिनका"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "खानपान की बदलती तस्वीर"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "नीलकंठ"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "भोर और बरखा"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "वीर कुँवर सिंह"
+          },
+          {
+            "number": 14,
+            "en": null,
+            "hi": "संघर्ष के कारण मैं तुनुकमिज़ाज हो गया: धनराज"
+          },
+          {
+            "number": 15,
+            "en": null,
+            "hi": "आश्रम का अनुमानित व्यय।"
           }
         ]
       },
@@ -4264,157 +6314,339 @@ export const CHAPTER_CATALOG = {
             "hi": "प्रकाश"
           }
         ],
-        "History": [
+        "Social Science": [
           {
             "number": 1,
             "en": "How",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 2,
             "en": "When and Where",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 3,
             "en": "From Trade to Territory",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 4,
             "en": "Ruling the Countryside",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 5,
             "en": "Tribals",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 6,
             "en": "Dikus and the Vision of a Golden Age",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 7,
             "en": "When People Rebel 1857 and After",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 8,
             "en": "Civilising the \"Native\"",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 9,
             "en": "Educating the Nation",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 10,
             "en": "Women",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 11,
             "en": "Caste and Reform",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 12,
             "en": "The Making of the National Movement: 1870s–1947.",
-            "hi": null
-          }
-        ],
-        "Geography": [
+            "hi": null,
+            "section": "History"
+          },
           {
             "number": 1,
             "en": "Resources",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 2,
             "en": "Land",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 3,
             "en": "Soil",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 4,
             "en": "Water",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 5,
             "en": "Natural Vegetation and Wildlife Resources",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 6,
             "en": "Agriculture",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 7,
             "en": "Industries",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 8,
             "en": "Human Resources.",
-            "hi": null
-          }
-        ],
-        "Civics": [
+            "hi": null,
+            "section": "Geography"
+          },
           {
             "number": 1,
             "en": "The Indian Constitution",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 2,
             "en": "Understanding Secularism",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 3,
             "en": "Parliament and the Making of Laws",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 4,
             "en": "Judiciary",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 5,
             "en": "Understanding Marginalisation",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 6,
             "en": "Confronting Marginalisation",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 7,
             "en": "Public Facilities",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
           },
           {
             "number": 8,
             "en": "Law and Social Justice.",
-            "hi": null
+            "hi": null,
+            "section": "Civics"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "The Best Christmas Present in the World",
+            "hi": null,
+            "section": "Honeydew (Prose)"
+          },
+          {
+            "number": 2,
+            "en": "The Tsunami",
+            "hi": null,
+            "section": "Honeydew (Prose)"
+          },
+          {
+            "number": 3,
+            "en": "Glimpses of the Past",
+            "hi": null,
+            "section": "Honeydew (Prose)"
+          },
+          {
+            "number": 4,
+            "en": "Bepin Choudhury’s Lapse of Memory",
+            "hi": null,
+            "section": "Honeydew (Prose)"
+          },
+          {
+            "number": 5,
+            "en": "The Summit Within",
+            "hi": null,
+            "section": "Honeydew (Prose)"
+          },
+          {
+            "number": 6,
+            "en": "This is Jody’s Fawn",
+            "hi": null,
+            "section": "Honeydew (Prose)"
+          },
+          {
+            "number": 7,
+            "en": "A Visit to Cambridge",
+            "hi": null,
+            "section": "Honeydew (Prose)"
+          },
+          {
+            "number": 8,
+            "en": "A Short Monsoon Diary.",
+            "hi": null,
+            "section": "Honeydew (Prose)"
+          },
+          {
+            "number": 1,
+            "en": "How the Camel Got His Hump",
+            "hi": null,
+            "section": "It So Happened (Supplementary)"
+          },
+          {
+            "number": 2,
+            "en": "Children at Work",
+            "hi": null,
+            "section": "It So Happened (Supplementary)"
+          },
+          {
+            "number": 3,
+            "en": "The Selfish Giant",
+            "hi": null,
+            "section": "It So Happened (Supplementary)"
+          },
+          {
+            "number": 4,
+            "en": "The Treasure Within",
+            "hi": null,
+            "section": "It So Happened (Supplementary)"
+          },
+          {
+            "number": 5,
+            "en": "Princess September",
+            "hi": null,
+            "section": "It So Happened (Supplementary)"
+          },
+          {
+            "number": 6,
+            "en": "The Fight",
+            "hi": null,
+            "section": "It So Happened (Supplementary)"
+          },
+          {
+            "number": 7,
+            "en": "Jalebis",
+            "hi": null,
+            "section": "It So Happened (Supplementary)"
+          },
+          {
+            "number": 8,
+            "en": "Ancient Education System of India.",
+            "hi": null,
+            "section": "It So Happened (Supplementary)"
           }
         ],
         "Hindi": [
           {
             "number": 1,
-            "hi": "लाख की चूड़ियाँ, 2. बस की यात्रा, 3. दीवानों की हस्ती, 4. भगवान के डाकिये, 5. क्या निराश हुआ जाए, 6. यह सबसे कठिन समय नहीं, 7. कबीर की साखियाँ, 8. सुदामा चरित, 9. जहाँ पहिया है, 10. अकबरी लोटा, 11. सूर के पद, 12. पानी की कहानी, 13. बाज और साँप।",
-            "en": null
+            "en": null,
+            "hi": "लाख की चूड़ियाँ"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "बस की यात्रा"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "दीवानों की हस्ती"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "भगवान के डाकिये"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "क्या निराश हुआ जाए"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "यह सबसे कठिन समय नहीं"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "कबीर की साखियाँ"
+          },
+          {
+            "number": 8,
+            "en": null,
+            "hi": "सुदामा चरित"
+          },
+          {
+            "number": 9,
+            "en": null,
+            "hi": "जहाँ पहिया है"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "अकबरी लोटा"
+          },
+          {
+            "number": 11,
+            "en": null,
+            "hi": "सूर के पद"
+          },
+          {
+            "number": 12,
+            "en": null,
+            "hi": "पानी की कहानी"
+          },
+          {
+            "number": 13,
+            "en": null,
+            "hi": "बाज और साँप।"
           }
         ]
       },
@@ -4543,112 +6775,376 @@ export const CHAPTER_CATALOG = {
             "hi": "खाद्य संसाधनों में सुधार"
           }
         ],
-        "History": [
+        "Social Science": [
           {
             "number": 1,
             "en": "The French Revolution",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 2,
             "en": "Socialism in Europe and the Russian Revolution",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 3,
             "en": "Nazism and the Rise of Hitler",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 4,
             "en": "Forest Society and Colonialism",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 5,
             "en": "Pastoralists in the Modern World.",
-            "hi": null
-          }
-        ],
-        "Geography": [
+            "hi": null,
+            "section": "History"
+          },
           {
             "number": 1,
             "en": "India",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 2,
             "en": "Physical Features of India",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 3,
             "en": "Drainage",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 4,
             "en": "Climate",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 5,
             "en": "Natural Vegetation and Wildlife",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 6,
             "en": "Population.",
-            "hi": null
-          }
-        ],
-        "Political Science": [
+            "hi": null,
+            "section": "Geography"
+          },
           {
             "number": 1,
             "en": "What is Democracy? Why Democracy?",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 2,
             "en": "Constitutional Design",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 3,
             "en": "Electoral Politics",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 4,
             "en": "Working of Institutions",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 5,
             "en": "Democratic Rights.",
-            "hi": null
-          }
-        ],
-        "Economics": [
+            "hi": null,
+            "section": "Political Science"
+          },
           {
             "number": 1,
             "en": "The Story of Village Palampur",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
           },
           {
             "number": 2,
             "en": "People as Resource",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
           },
           {
             "number": 3,
             "en": "Poverty as a Challenge",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
           },
           {
             "number": 4,
             "en": "Food Security in India.",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "The Fun They Had",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 2,
+            "en": "The Sound of Music",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 3,
+            "en": "The Little Girl",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 4,
+            "en": "A Truly Beautiful Mind",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 5,
+            "en": "The Snake and the Mirror",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 6,
+            "en": "My Childhood",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 7,
+            "en": "Reach for the Top",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 8,
+            "en": "Kathmandu",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 9,
+            "en": "If I Were You.",
+            "hi": null,
+            "section": "Prose (Beehive)"
+          },
+          {
+            "number": 1,
+            "en": "The Road Not Taken",
+            "hi": null,
+            "section": "Poetry (Beehive)"
+          },
+          {
+            "number": 2,
+            "en": "Wind",
+            "hi": null,
+            "section": "Poetry (Beehive)"
+          },
+          {
+            "number": 3,
+            "en": "Rain on the Roof",
+            "hi": null,
+            "section": "Poetry (Beehive)"
+          },
+          {
+            "number": 4,
+            "en": "The Lake Isle of Innisfree",
+            "hi": null,
+            "section": "Poetry (Beehive)"
+          },
+          {
+            "number": 5,
+            "en": "A Legend of the Northland",
+            "hi": null,
+            "section": "Poetry (Beehive)"
+          },
+          {
+            "number": 6,
+            "en": "No Men Are Foreign",
+            "hi": null,
+            "section": "Poetry (Beehive)"
+          },
+          {
+            "number": 7,
+            "en": "On Killing a Tree",
+            "hi": null,
+            "section": "Poetry (Beehive)"
+          },
+          {
+            "number": 8,
+            "en": "A Slumber Did My Spirit Seal.",
+            "hi": null,
+            "section": "Poetry (Beehive)"
+          },
+          {
+            "number": 1,
+            "en": "The Lost Child",
+            "hi": null,
+            "section": "Supplementary (Moments)"
+          },
+          {
+            "number": 2,
+            "en": "The Adventures of Toto",
+            "hi": null,
+            "section": "Supplementary (Moments)"
+          },
+          {
+            "number": 3,
+            "en": "Iswaran the Storyteller",
+            "hi": null,
+            "section": "Supplementary (Moments)"
+          },
+          {
+            "number": 4,
+            "en": "In the Kingdom of Fools",
+            "hi": null,
+            "section": "Supplementary (Moments)"
+          },
+          {
+            "number": 5,
+            "en": "The Happy Prince",
+            "hi": null,
+            "section": "Supplementary (Moments)"
+          },
+          {
+            "number": 6,
+            "en": "The Last Leaf",
+            "hi": null,
+            "section": "Supplementary (Moments)"
+          },
+          {
+            "number": 7,
+            "en": "A House Is Not a Home",
+            "hi": null,
+            "section": "Supplementary (Moments)"
+          },
+          {
+            "number": 8,
+            "en": "The Beggar.",
+            "hi": null,
+            "section": "Supplementary (Moments)"
+          }
+        ],
+        "Hindi": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "दो बैलों की कथा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "ल्हासा की ओर",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "उपभोक्तावाद की संस्कृति",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "साँवले सपनों की याद",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "प्रेमचंद के फटे जूते",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "मेरे बचपन के दिन।",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "साखियाँ एवं सबद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "वाख",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "सवैये",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "कैदी और कोकिला",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "ग्राम श्री",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "मेघ आए",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 7,
+            "en": null,
+            "hi": "बच्चे काम पर जा रहे हैं।",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "इस जल प्रलय में",
+            "section": "कृतिका"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "मेरे संग की औरतें",
+            "section": "कृतिका"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "रीढ़ की हड्डी।",
+            "section": "कृतिका"
           }
         ]
       },
@@ -4792,127 +7288,406 @@ export const CHAPTER_CATALOG = {
             "hi": "हमारा पर्यावरण"
           }
         ],
-        "History": [
+        "Social Science": [
           {
             "number": 1,
             "en": "The Rise of Nationalism in Europe",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 2,
             "en": "Nationalism in India",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 3,
             "en": "The Making of a Global World",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 4,
             "en": "The Age of Industrialisation",
-            "hi": null
+            "hi": null,
+            "section": "History"
           },
           {
             "number": 5,
             "en": "Print Culture and the Modern World.",
-            "hi": null
-          }
-        ],
-        "Geography": [
+            "hi": null,
+            "section": "History"
+          },
           {
             "number": 1,
             "en": "Resources and Development",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 2,
             "en": "Forest and Wildlife Resources",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 3,
             "en": "Water Resources",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 4,
             "en": "Agriculture",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 5,
             "en": "Minerals and Energy Resources",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 6,
             "en": "Manufacturing Industries",
-            "hi": null
+            "hi": null,
+            "section": "Geography"
           },
           {
             "number": 7,
             "en": "Lifelines of National Economy.",
-            "hi": null
-          }
-        ],
-        "Political Science": [
+            "hi": null,
+            "section": "Geography"
+          },
           {
             "number": 1,
             "en": "Power Sharing",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 2,
             "en": "Federalism",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 3,
             "en": "Gender",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 4,
             "en": "Religion and Caste",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 5,
             "en": "Political Parties",
-            "hi": null
+            "hi": null,
+            "section": "Political Science"
           },
           {
             "number": 6,
             "en": "Outcomes of Democracy.",
-            "hi": null
-          }
-        ],
-        "Economics": [
+            "hi": null,
+            "section": "Political Science"
+          },
           {
             "number": 1,
             "en": "Development",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
           },
           {
             "number": 2,
             "en": "Sectors of the Indian Economy",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
           },
           {
             "number": 3,
             "en": "Money and Credit",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
           },
           {
             "number": 4,
             "en": "Globalisation and the Indian Economy",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
           },
           {
             "number": 5,
             "en": "Consumer Rights.",
-            "hi": null
+            "hi": null,
+            "section": "Economics"
+          }
+        ],
+        "English": [
+          {
+            "number": 1,
+            "en": "A Letter to God",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 2,
+            "en": "Nelson Mandela: Long Walk to Freedom",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 3,
+            "en": "Two Stories about Flying",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 4,
+            "en": "From the Diary of Anne Frank",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 5,
+            "en": "Glimpses of India",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 6,
+            "en": "Mijbil the Otter",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 7,
+            "en": "Madam Rides the Bus",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 8,
+            "en": "The Sermon at Benares",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 9,
+            "en": "The Proposal.",
+            "hi": null,
+            "section": "Prose"
+          },
+          {
+            "number": 1,
+            "en": "Dust of Snow",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 2,
+            "en": "Fire and Ice",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 3,
+            "en": "A Tiger in the Zoo",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 4,
+            "en": "How to Tell Wild Animals",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 5,
+            "en": "The Ball Poem",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 6,
+            "en": "Amanda!",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 7,
+            "en": "The Trees",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 8,
+            "en": "Fog",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 9,
+            "en": "The Tale of Custard the Dragon",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 10,
+            "en": "For Anne Gregory.",
+            "hi": null,
+            "section": "Poetry"
+          },
+          {
+            "number": 1,
+            "en": "A Triumph of Surgery",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 2,
+            "en": "The Thief’s Story",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 3,
+            "en": "The Midnight Visitor",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 4,
+            "en": "A Question of Trust",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 5,
+            "en": "Footprints without Feet",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 6,
+            "en": "The Making of a Scientist",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 7,
+            "en": "The Necklace",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 8,
+            "en": "Bholi",
+            "hi": null,
+            "section": "Supplementary"
+          },
+          {
+            "number": 9,
+            "en": "The Book That Saved the Earth.",
+            "hi": null,
+            "section": "Supplementary"
+          }
+        ],
+        "Hindi": [
+          {
+            "number": 1,
+            "en": null,
+            "hi": "नेताजी का चश्मा",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "बालगोबिन भगत",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "लखनवी अंदाज़",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "एक कहानी यह भी",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "नौबतखाने में इबादत",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "संस्कृति।",
+            "section": "गद्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "सूरदास के पद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "राम-लक्ष्मण-परशुराम संवाद",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "आत्मकथ्य",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 4,
+            "en": null,
+            "hi": "उत्साह / अट नहीं रही है",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 5,
+            "en": null,
+            "hi": "यह दंतुरहित मुस्कान / फसल",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "संगतकार।",
+            "section": "काव्य खंड"
+          },
+          {
+            "number": 1,
+            "en": null,
+            "hi": "माता का अँचल",
+            "section": "कृतिका"
+          },
+          {
+            "number": 2,
+            "en": null,
+            "hi": "साना-साना हाथ जोड़ि",
+            "section": "कृतिका"
+          },
+          {
+            "number": 3,
+            "en": null,
+            "hi": "मैं क्यों लिखता हूँ?",
+            "section": "कृतिका"
           }
         ]
       },
@@ -4920,49 +7695,419 @@ export const CHAPTER_CATALOG = {
         "Physics": [
           {
             "number": 1,
-            "en": "Units and Measurements, 2. Motion in a Straight Line, 3. Motion in a Plane, 4. Laws of Motion, 5. Work, Energy and Power, 6. System of Particles and Rotational Motion, 7. Gravitation, 8. Mechanical Properties of Solids, 9. Mechanical Properties of Fluids, 10. Thermal Properties of Matter, 11. Thermodynamics, 12. Kinetic Theory, 13. Oscillations, 14. Waves.",
+            "en": "Units and Measurements",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Motion in a Straight Line",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Motion in a Plane",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Laws of Motion",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Work, Energy and Power",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "System of Particles and Rotational Motion",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Gravitation",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Mechanical Properties of Solids",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Mechanical Properties of Fluids",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Thermal Properties of Matter",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Thermodynamics",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Kinetic Theory",
+            "hi": null
+          },
+          {
+            "number": 13,
+            "en": "Oscillations",
+            "hi": null
+          },
+          {
+            "number": 14,
+            "en": "Waves.",
             "hi": null
           }
         ],
         "Chemistry": [
           {
             "number": 1,
-            "en": "Some Basic Concepts of Chemistry, 2. Structure of Atom, 3. Classification of Elements and Periodicity in Properties, 4. Chemical Bonding and Molecular Structure, 5. Thermodynamics, 6. Equilibrium, 7. Redox Reactions, 8. Organic Chemistry: Some Basic Principles and Techniques, 9. Hydrocarbons.",
+            "en": "Some Basic Concepts of Chemistry",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Structure of Atom",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Classification of Elements and Periodicity in Properties",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Chemical Bonding and Molecular Structure",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Thermodynamics",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Equilibrium",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Redox Reactions",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Organic Chemistry: Some Basic Principles and Techniques",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Hydrocarbons.",
             "hi": null
           }
         ],
         "Biology": [
           {
             "number": 1,
-            "en": "The Living World, 2. Biological Classification, 3. Plant Kingdom, 4. Animal Kingdom, 5. Morphology of Flowering Plants, 6. Anatomy of Flowering Plants, 7. Structural Organisation in Animals, 8. Cell: The Unit of Life, 9. Biomolecules, 10. Cell Cycle and Cell Division, 11. Photosynthesis in Higher Plants, 12. Respiration in Plants, 13. Plant Growth and Development, 14. Breathing and Exchange of Gases, 15. Body Fluids and Circulation, 16. Excretory Products and their Elimination, 17. Locomotion and Movement, 18. Neural Control and Coordination, 19. Chemical Coordination and Integration.",
+            "en": "The Living World",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Biological Classification",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Plant Kingdom",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Animal Kingdom",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Morphology of Flowering Plants",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Anatomy of Flowering Plants",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Structural Organisation in Animals",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Cell: The Unit of Life",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Biomolecules",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Cell Cycle and Cell Division",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Photosynthesis in Higher Plants",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Respiration in Plants",
+            "hi": null
+          },
+          {
+            "number": 13,
+            "en": "Plant Growth and Development",
+            "hi": null
+          },
+          {
+            "number": 14,
+            "en": "Breathing and Exchange of Gases",
+            "hi": null
+          },
+          {
+            "number": 15,
+            "en": "Body Fluids and Circulation",
+            "hi": null
+          },
+          {
+            "number": 16,
+            "en": "Excretory Products and their Elimination",
+            "hi": null
+          },
+          {
+            "number": 17,
+            "en": "Locomotion and Movement",
+            "hi": null
+          },
+          {
+            "number": 18,
+            "en": "Neural Control and Coordination",
+            "hi": null
+          },
+          {
+            "number": 19,
+            "en": "Chemical Coordination and Integration.",
             "hi": null
           }
         ],
         "Mathematics": [
           {
             "number": 1,
-            "en": "Sets, 2. Relations and Functions, 3. Trigonometric Functions, 4. Complex Numbers and Quadratic Equations, 5. Linear Inequalities, 6. Permutations and Combinations, 7. Binomial Theorem, 8. Sequences and Series, 9. Straight Lines, 10. Conic Sections, 11. Introduction to Three Dimensional Geometry, 12. Limits and Derivatives, 13. Statistics, 14. Probability.",
+            "en": "Sets",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Relations and Functions",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Trigonometric Functions",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Complex Numbers and Quadratic Equations",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Linear Inequalities",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Permutations and Combinations",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Binomial Theorem",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Sequences and Series",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Straight Lines",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Conic Sections",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Introduction to Three Dimensional Geometry",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Limits and Derivatives",
+            "hi": null
+          },
+          {
+            "number": 13,
+            "en": "Statistics",
+            "hi": null
+          },
+          {
+            "number": 14,
+            "en": "Probability.",
             "hi": null
           }
         ],
         "History": [
           {
             "number": 1,
-            "en": "Writing and City Life, 2. An Empire Across Three Continents, 3. Nomadic Empires, 4. The Three Orders, 5. Changing Cultural Traditions, 6. Displacing Indigenous Peoples, 7. Paths to Modernisation.",
+            "en": "Writing and City Life",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "An Empire Across Three Continents",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Nomadic Empires",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "The Three Orders",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Changing Cultural Traditions",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Displacing Indigenous Peoples",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Paths to Modernisation.",
             "hi": null
           }
         ],
         "Accountancy": [
           {
             "number": 1,
-            "en": "Introduction to Accounting, 2. Theory Base of Accounting, 3. Recording of Transactions (I & II), 4. Bank Reconciliation Statement, 5. Trial Balance and Rectification of Errors, 6. Depreciation, Provisions and Reserves, 7. Financial Statements (I & II).",
+            "en": "Introduction to Accounting",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Theory Base of Accounting",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Recording of Transactions",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Bank Reconciliation Statement",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Trial Balance and Rectification of Errors",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Depreciation, Provisions and Reserves",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Financial Statements (I & II).",
             "hi": null
           }
         ],
         "Business Studies": [
           {
             "number": 1,
-            "en": "Business, Trade and Commerce, 2. Forms of Business Organisation, 3. Private, Public and Global Enterprises, 4. Business Services, 5. Emerging Modes of Business, 6. Social Responsibilities of Business and Business Ethics, 7. Formation of a Company, 8. Sources of Business Finance, 9. MSME and Business Entrepreneurship, 10. Internal Trade, 11. International Business.",
+            "en": "Business, Trade and Commerce",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Forms of Business Organisation",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Private, Public and Global Enterprises",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Business Services",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Emerging Modes of Business",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Social Responsibilities of Business and Business Ethics",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Formation of a Company",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Sources of Business Finance",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "MSME and Business Entrepreneurship",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Internal Trade",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "International Business.",
             "hi": null
           }
         ]
@@ -4971,49 +8116,429 @@ export const CHAPTER_CATALOG = {
         "Physics": [
           {
             "number": 1,
-            "en": "Electric Charges and Fields, 2. Electrostatic Potential and Capacitance, 3. Current Electricity, 4. Moving Charges and Magnetism, 5. Magnetism and Matter, 6. Electromagnetic Induction, 7. Alternating Current, 8. Electromagnetic Waves, 9. Ray Optics and Optical Instruments, 10. Wave Optics, 11. Dual Nature of Radiation and Matter, 12. Atoms, 13. Nuclei, 14. Semiconductor Electronics.",
+            "en": "Electric Charges and Fields",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Electrostatic Potential and Capacitance",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Current Electricity",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Moving Charges and Magnetism",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Magnetism and Matter",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Electromagnetic Induction",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Alternating Current",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Electromagnetic Waves",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Ray Optics and Optical Instruments",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Wave Optics",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Dual Nature of Radiation and Matter",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Atoms",
+            "hi": null
+          },
+          {
+            "number": 13,
+            "en": "Nuclei",
+            "hi": null
+          },
+          {
+            "number": 14,
+            "en": "Semiconductor Electronics.",
             "hi": null
           }
         ],
         "Chemistry": [
           {
             "number": 1,
-            "en": "Solutions, 2. Electrochemistry, 3. Chemical Kinetics, 4. The d- and f- Block Elements, 5. Coordination Compounds, 6. Haloalkanes and Haloarenes, 7. Alcohols, Phenols and Ethers, 8. Aldehydes, Ketones and Carboxylic Acids, 9. Amines, 10. Biomolecules.",
+            "en": "Solutions",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Electrochemistry",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Chemical Kinetics",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "The d- and f- Block Elements",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Coordination Compounds",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Haloalkanes and Haloarenes",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Alcohols, Phenols and Ethers",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Aldehydes, Ketones and Carboxylic Acids",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Amines",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Biomolecules.",
             "hi": null
           }
         ],
         "Biology": [
           {
             "number": 1,
-            "en": "Sexual Reproduction in Flowering Plants, 2. Human Reproduction, 3. Reproductive Health, 4. Principles of Inheritance and Variation, 5. Molecular Basis of Inheritance, 6. Evolution, 7. Human Health and Disease, 8. Microbes in Human Welfare, 9. Biotechnology: Principles and Processes, 10. Biotechnology and its Applications, 11. Organisms and Populations, 12. Ecosystem, 13. Biodiversity and Conservation.",
+            "en": "Sexual Reproduction in Flowering Plants",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Human Reproduction",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Reproductive Health",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Principles of Inheritance and Variation",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Molecular Basis of Inheritance",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Evolution",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Human Health and Disease",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Microbes in Human Welfare",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Biotechnology: Principles and Processes",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Biotechnology and its Applications",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Organisms and Populations",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Ecosystem",
+            "hi": null
+          },
+          {
+            "number": 13,
+            "en": "Biodiversity and Conservation.",
             "hi": null
           }
         ],
         "Mathematics": [
           {
             "number": 1,
-            "en": "Relations and Functions, 2. Inverse Trigonometric Functions, 3. Matrices, 4. Determinants, 5. Continuity and Differentiability, 6. Application of Derivatives, 7. Integrals, 8. Application of Integrals, 9. Differential Equations, 10. Vector Algebra, 11. Three Dimensional Geometry, 12. Linear Programming, 13. Probability.",
+            "en": "Relations and Functions",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Inverse Trigonometric Functions",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Matrices",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Determinants",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Continuity and Differentiability",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Application of Derivatives",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Integrals",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Application of Integrals",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Differential Equations",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Vector Algebra",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Three Dimensional Geometry",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Linear Programming",
+            "hi": null
+          },
+          {
+            "number": 13,
+            "en": "Probability.",
             "hi": null
           }
         ],
         "History": [
           {
             "number": 1,
-            "en": "Bricks, Beads and Bones, 2. Kings, Farmers and Towns, 3. Kinship, Caste and Class, 4. Thinkers, Beliefs and Buildings, 5. Through the Eyes of Travellers, 6. Bhakti–Sufi Traditions, 7. An Imperial Capital: Vijayanagara, 8. Peasants, Zamindars and the State, 9. Colonialism and the Countryside, 10. Rebels and the Raj, 11. Mahatma Gandhi and the Nationalist Movement, 12. Framing the Constitution.",
+            "en": "Bricks, Beads and Bones",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Kings, Farmers and Towns",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Kinship, Caste and Class",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Thinkers, Beliefs and Buildings",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Through the Eyes of Travellers",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Bhakti–Sufi Traditions",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "An Imperial Capital: Vijayanagara",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Peasants, Zamindars and the State",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Colonialism and the Countryside",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Rebels and the Raj",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Mahatma Gandhi and the Nationalist Movement",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Framing the Constitution.",
             "hi": null
           }
         ],
         "Accountancy": [
           {
             "number": 1,
-            "en": "Accounting for Partnership: Basic Concepts, 2. Reconstitution of a Partnership Firm (Admission & Retirement/Death), 3. Dissolution of Partnership Firm, 4. Accounting for Share Capital, 5. Issue and Redemption of Debentures, 6. Financial Statements of a Company, 7. Analysis of Financial Statements, 8. Accounting Ratios, 9. Cash Flow Statement.",
+            "en": "Accounting for Partnership: Basic Concepts",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Reconstitution of a Partnership Firm",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Dissolution of Partnership Firm",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Accounting for Share Capital",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Issue and Redemption of Debentures",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Financial Statements of a Company",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Analysis of Financial Statements",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Accounting Ratios",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Cash Flow Statement.",
             "hi": null
           }
         ],
         "Business Studies": [
           {
             "number": 1,
-            "en": "Nature and Significance of Management, 2. Principles of Management, 3. Business Environment, 4. Planning, 5. Organising, 6. Staffing, 7. Directing, 8. Controlling, 9. Financial Management, 10. Financial Markets, 11. Marketing, 12. Consumer Protection.",
+            "en": "Nature and Significance of Management",
+            "hi": null
+          },
+          {
+            "number": 2,
+            "en": "Principles of Management",
+            "hi": null
+          },
+          {
+            "number": 3,
+            "en": "Business Environment",
+            "hi": null
+          },
+          {
+            "number": 4,
+            "en": "Planning",
+            "hi": null
+          },
+          {
+            "number": 5,
+            "en": "Organising",
+            "hi": null
+          },
+          {
+            "number": 6,
+            "en": "Staffing",
+            "hi": null
+          },
+          {
+            "number": 7,
+            "en": "Directing",
+            "hi": null
+          },
+          {
+            "number": 8,
+            "en": "Controlling",
+            "hi": null
+          },
+          {
+            "number": 9,
+            "en": "Financial Management",
+            "hi": null
+          },
+          {
+            "number": 10,
+            "en": "Financial Markets",
+            "hi": null
+          },
+          {
+            "number": 11,
+            "en": "Marketing",
+            "hi": null
+          },
+          {
+            "number": 12,
+            "en": "Consumer Protection.",
             "hi": null
           }
         ]
@@ -5088,85 +8613,6 @@ export const CHAPTER_CATALOG = {
             "number": 13,
             "en": "Waves",
             "hi": "तरंगें"
-          }
-        ]
-      },
-      "Class 12": {
-        "Physics": [
-          {
-            "number": 14,
-            "en": "Electrostatics",
-            "hi": "स्थिरवैद्युतिकी"
-          },
-          {
-            "number": 15,
-            "en": "Capacitance",
-            "hi": "धारिता"
-          },
-          {
-            "number": 16,
-            "en": "Current Electricity",
-            "hi": "विद्युत धारा"
-          },
-          {
-            "number": 17,
-            "en": "Moving Charges and Magnetism",
-            "hi": "गतिमान आवेश और चुंबकत्व"
-          },
-          {
-            "number": 18,
-            "en": "Magnetism and Matter",
-            "hi": "चुंबकत्व एवं द्रव्य"
-          },
-          {
-            "number": 19,
-            "en": "Electromagnetic Induction",
-            "hi": "वैद्युतचुंबकीय प्रेरण"
-          },
-          {
-            "number": 20,
-            "en": "Alternating Current",
-            "hi": "प्रत्यावर्ती धारा"
-          },
-          {
-            "number": 21,
-            "en": "Electromagnetic Waves",
-            "hi": "वैद्युतचुंबकीय तरंगें"
-          },
-          {
-            "number": 22,
-            "en": "Ray Optics and Optical Instruments",
-            "hi": "किरण प्रकाशिकी"
-          },
-          {
-            "number": 23,
-            "en": "Wave Optics",
-            "hi": "तरंग प्रकाशिकी"
-          },
-          {
-            "number": 24,
-            "en": "Dual Nature of Radiation and Matter",
-            "hi": "विकिरण तथा द्रव्य की द्वैत प्रकृति"
-          },
-          {
-            "number": 25,
-            "en": "Atoms",
-            "hi": "परमाणु"
-          },
-          {
-            "number": 26,
-            "en": "Nuclei",
-            "hi": "नाभिक"
-          },
-          {
-            "number": 27,
-            "en": "Semiconductor Electronics",
-            "hi": "अर्धचालक इलेक्ट्रॉनिकी"
-          },
-          {
-            "number": 28,
-            "en": "Experimental Skills",
-            "hi": "प्रायोगिक कौशल"
           }
         ],
         "Chemistry": [
@@ -5373,6 +8819,85 @@ export const CHAPTER_CATALOG = {
             "hi": "प्रायिकता"
           }
         ]
+      },
+      "Class 12": {
+        "Physics": [
+          {
+            "number": 14,
+            "en": "Electrostatics",
+            "hi": "स्थिरवैद्युतिकी"
+          },
+          {
+            "number": 15,
+            "en": "Capacitance",
+            "hi": "धारिता"
+          },
+          {
+            "number": 16,
+            "en": "Current Electricity",
+            "hi": "विद्युत धारा"
+          },
+          {
+            "number": 17,
+            "en": "Moving Charges and Magnetism",
+            "hi": "गतिमान आवेश और चुंबकत्व"
+          },
+          {
+            "number": 18,
+            "en": "Magnetism and Matter",
+            "hi": "चुंबकत्व एवं द्रव्य"
+          },
+          {
+            "number": 19,
+            "en": "Electromagnetic Induction",
+            "hi": "वैद्युतचुंबकीय प्रेरण"
+          },
+          {
+            "number": 20,
+            "en": "Alternating Current",
+            "hi": "प्रत्यावर्ती धारा"
+          },
+          {
+            "number": 21,
+            "en": "Electromagnetic Waves",
+            "hi": "वैद्युतचुंबकीय तरंगें"
+          },
+          {
+            "number": 22,
+            "en": "Ray Optics and Optical Instruments",
+            "hi": "किरण प्रकाशिकी"
+          },
+          {
+            "number": 23,
+            "en": "Wave Optics",
+            "hi": "तरंग प्रकाशिकी"
+          },
+          {
+            "number": 24,
+            "en": "Dual Nature of Radiation and Matter",
+            "hi": "विकिरण तथा द्रव्य की द्वैत प्रकृति"
+          },
+          {
+            "number": 25,
+            "en": "Atoms",
+            "hi": "परमाणु"
+          },
+          {
+            "number": 26,
+            "en": "Nuclei",
+            "hi": "नाभिक"
+          },
+          {
+            "number": 27,
+            "en": "Semiconductor Electronics",
+            "hi": "अर्धचालक इलेक्ट्रॉनिकी"
+          },
+          {
+            "number": 28,
+            "en": "Experimental Skills",
+            "hi": "प्रायोगिक कौशल"
+          }
+        ]
       }
     },
     "NEET": {
@@ -5410,8 +8935,8 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 7,
-            "hi": "Structural Organisation in Animals (प्राणियों में संरचनात्मक संगठन",
-            "en": null
+            "en": null,
+            "hi": "Structural Organisation in Animals (प्राणियों में संरचनात्मक संगठन"
           },
           {
             "number": 8,
@@ -5525,6 +9050,108 @@ export const CHAPTER_CATALOG = {
             "en": "Oscillations and Waves",
             "hi": "दोलन एवं तरंगें"
           }
+        ],
+        "Chemistry": [
+          {
+            "number": 1,
+            "en": "Some Basic Concepts in Chemistry",
+            "hi": "रसायन विज्ञान की कुछ मूल अवधारणाएँ"
+          },
+          {
+            "number": 2,
+            "en": "Atomic Structure",
+            "hi": "परमाणु की संरचना"
+          },
+          {
+            "number": 3,
+            "en": "Chemical Bonding and Molecular Structure",
+            "hi": "रासायनिक आबंधन और आण्विक संरचना"
+          },
+          {
+            "number": 4,
+            "en": "Chemical Thermodynamics",
+            "hi": "रासायनिक ऊष्मागतिकी"
+          },
+          {
+            "number": 5,
+            "en": "Solutions",
+            "hi": "विलयन"
+          },
+          {
+            "number": 6,
+            "en": null,
+            "hi": "Equilibrium (साम्यावस्था"
+          },
+          {
+            "number": 7,
+            "en": "Redox Reactions and Electrochemistry",
+            "hi": "अपचयोपचय और वैद्युतरसायन"
+          },
+          {
+            "number": 8,
+            "en": "Chemical Kinetics",
+            "hi": "रासायनिक बलगतिकी"
+          },
+          {
+            "number": 9,
+            "en": "Classification of Elements and Periodicity in Properties",
+            "hi": "तत्वों का वर्गीकरण और आवर्तिता"
+          },
+          {
+            "number": 10,
+            "en": null,
+            "hi": "p-Block Elements (p-ब्लॉक तत्व"
+          },
+          {
+            "number": 11,
+            "en": "d- and f-Block Elements",
+            "hi": "d- एवं f-ब्लॉक तत्व"
+          },
+          {
+            "number": 12,
+            "en": "Coordination Compounds",
+            "hi": "उपसहसंयोजन यौगिक"
+          },
+          {
+            "number": 13,
+            "en": "Purification and Characterisation of Organic Compounds",
+            "hi": "कार्बनिक यौगिकों का शोधन और अभिलक्षणन"
+          },
+          {
+            "number": 14,
+            "en": "Some Basic Principles of Organic Chemistry (GOC)",
+            "hi": "कार्बनिक रसायन के मूल सिद्धांत"
+          },
+          {
+            "number": 15,
+            "en": "Hydrocarbons",
+            "hi": "हाइड्रोकार्बन"
+          },
+          {
+            "number": 16,
+            "en": "Organic Compounds Containing Halogens",
+            "hi": "हैलोऐल्केन और हैलोऐरीन"
+          },
+          {
+            "number": 17,
+            "en": "Organic Compounds Containing Oxygen",
+            "hi": "ऐल्कोहॉल, फीनॉल, ईथर, ऐल्डिहाइड, कीटोन, कार्बोक्सिलिक अम्ल"
+          },
+          {
+            "number": 18,
+            "en": "Organic Compounds Containing Nitrogen",
+            "hi": "ऐमीन और डाइएजोनियम लवण"
+          },
+          {
+            "number": 19,
+            "en": "Biomolecules",
+            "hi": "जैव-अणु"
+          },
+          {
+            "number": 20,
+            "en": null,
+            "hi": "Principles Related to Practical Chemistry (प्रायोगिक रसायन के सिद्धांत"
+          }
         ]
       },
       "Class 12": {
@@ -5571,8 +9198,8 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 28,
-            "hi": "Biotechnology: Principles and Processes (जैव प्रौद्योगिकी",
-            "en": null
+            "en": null,
+            "hi": "Biotechnology: Principles and Processes (जैव प्रौद्योगिकी"
           },
           {
             "number": 29,
@@ -5638,128 +9265,33 @@ export const CHAPTER_CATALOG = {
           },
           {
             "number": 19,
-            "hi": "Electronic Devices (अर्धचालक इलेक्ट्रॉनिकी",
-            "en": null
+            "en": null,
+            "hi": "Electronic Devices (अर्धचालक इलेक्ट्रॉनिकी"
           },
           {
             "number": 20,
-            "hi": "Experimental Skills (प्रायोगिक कौशल",
-            "en": null
-          }
-        ],
-        "Chemistry": [
-          {
-            "number": 1,
-            "en": "Some Basic Concepts in Chemistry",
-            "hi": "रसायन विज्ञान की कुछ मूल अवधारणाएँ"
-          },
-          {
-            "number": 2,
-            "en": "Atomic Structure",
-            "hi": "परमाणु की संरचना"
-          },
-          {
-            "number": 3,
-            "en": "Chemical Bonding and Molecular Structure",
-            "hi": "रासायनिक आबंधन और आण्विक संरचना"
-          },
-          {
-            "number": 4,
-            "en": "Chemical Thermodynamics",
-            "hi": "रासायनिक ऊष्मागतिकी"
-          },
-          {
-            "number": 5,
-            "en": "Solutions",
-            "hi": "विलयन"
-          },
-          {
-            "number": 6,
-            "hi": "Equilibrium (साम्यावस्था",
-            "en": null
-          },
-          {
-            "number": 7,
-            "en": "Redox Reactions and Electrochemistry",
-            "hi": "अपचयोपचय और वैद्युतरसायन"
-          },
-          {
-            "number": 8,
-            "en": "Chemical Kinetics",
-            "hi": "रासायनिक बलगतिकी"
-          },
-          {
-            "number": 9,
-            "en": "Classification of Elements and Periodicity in Properties",
-            "hi": "तत्वों का वर्गीकरण और आवर्तिता"
-          },
-          {
-            "number": 10,
-            "hi": "p-Block Elements (p-ब्लॉक तत्व",
-            "en": null
-          },
-          {
-            "number": 11,
-            "en": "d- and f-Block Elements",
-            "hi": "d- एवं f-ब्लॉक तत्व"
-          },
-          {
-            "number": 12,
-            "en": "Coordination Compounds",
-            "hi": "उपसहसंयोजन यौगिक"
-          },
-          {
-            "number": 13,
-            "en": "Purification and Characterisation of Organic Compounds",
-            "hi": "कार्बनिक यौगिकों का शोधन और अभिलक्षणन"
-          },
-          {
-            "number": 14,
-            "en": "Some Basic Principles of Organic Chemistry (GOC)",
-            "hi": "कार्बनिक रसायन के मूल सिद्धांत"
-          },
-          {
-            "number": 15,
-            "en": "Hydrocarbons",
-            "hi": "हाइड्रोकार्बन"
-          },
-          {
-            "number": 16,
-            "en": "Organic Compounds Containing Halogens",
-            "hi": "हैलोऐल्केन और हैलोऐरीन"
-          },
-          {
-            "number": 17,
-            "en": "Organic Compounds Containing Oxygen",
-            "hi": "ऐल्कोहॉल, फीनॉल, ईथर, ऐल्डिहाइड, कीटोन, कार्बोक्सिलिक अम्ल"
-          },
-          {
-            "number": 18,
-            "en": "Organic Compounds Containing Nitrogen",
-            "hi": "ऐमीन और डाइएजोनियम लवण"
-          },
-          {
-            "number": 19,
-            "en": "Biomolecules",
-            "hi": "जैव-अणु"
-          },
-          {
-            "number": 20,
-            "hi": "Principles Related to Practical Chemistry (प्रायोगिक रसायन के सिद्धांत",
-            "en": null
+            "en": null,
+            "hi": "Experimental Skills (प्रायोगिक कौशल"
           }
         ]
       }
-    }
+    },
+    "CUET": {},
+    "NDA": {},
+    "UPSC": {}
   },
   "sourceNotes": {
-    "UP Board": "User-provided UP Board chapter list; class 6–12.",
-    "Bihar Board": "User-provided Bihar Board chapter list; class 6–12.",
-    "CBSE": "User-provided CBSE chapter list; class 6–12.",
-    "JEE": "User-provided JEE Main & Advanced chapter list.",
-    "NEET": "User-provided NEET chapter list."
+    "UP": "User-provided syllabus reference; not independently verified as official.",
+    "Bihar": "User-provided syllabus reference; not independently verified as official.",
+    "CBSE": "User-provided syllabus reference; not independently verified as official.",
+    "JEE": "User-provided syllabus reference; not independently verified as official.",
+    "NEET": "User-provided syllabus reference; not independently verified as official.",
+    "CUET": "User-provided syllabus reference; not independently verified as official.",
+    "NDA": "User-provided syllabus reference; not independently verified as official.",
+    "UPSC": "User-provided syllabus reference; not independently verified as official."
   }
 };
+
 
 const SUBJECT_ALIASES = {
   Hindi: ["Hindi", "हिंदी"], "हिंदी": ["हिंदी", "Hindi"],
