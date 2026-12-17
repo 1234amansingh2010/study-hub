@@ -13999,11 +13999,11 @@ export const CHAPTER_CATALOG = {
 };
 
 const SUBJECT_ALIASES = {
-  Hindi: ["Hindi", "हिंदी"], "हिंदी": ["हिंदी", "Hindi"],
+  Hindi: ["Hindi", "हिंदी"], "हिंदी": ["हिंदी", "Hindi"], "General Hindi": ["General Hindi", "सामान्य हिंदी", "हिंदी"],
   Mathematics: ["Mathematics", "गणित"], "गणित": ["गणित", "Mathematics"],
   Science: ["Science", "विज्ञान"], "विज्ञान": ["विज्ञान", "Science"],
   "Social Science": ["Social Science", "सामाजिक विज्ञान"], "सामाजिक विज्ञान": ["सामाजिक विज्ञान", "Social Science"],
-  English: ["English", "अंग्रेजी", "अंग्रेज़ी"], "अंग्रेजी": ["अंग्रेजी", "अंग्रेज़ी", "English"],
+  English: ["English", "अंग्रेजी", "अंग्रेज़ी"], "अंग्रेजी": ["अंग्रेजी", "अंग्रेज़ी", "English"], "अंग्रेज़ी": ["अंग्रेज़ी", "अंग्रेजी", "English"],
   Sanskrit: ["Sanskrit", "संस्कृत"], "संस्कृत": ["संस्कृत", "Sanskrit"],
   Physics: ["Physics", "भौतिक विज्ञान"], "भौतिक विज्ञान": ["भौतिक विज्ञान", "Physics"],
   Chemistry: ["Chemistry", "रसायन विज्ञान"], "रसायन विज्ञान": ["रसायन विज्ञान", "Chemistry"],
@@ -14014,32 +14014,47 @@ const SUBJECT_ALIASES = {
   "Political Science": ["Political Science", "राजनीति विज्ञान"], "राजनीति विज्ञान": ["राजनीति विज्ञान", "Political Science"],
   Economics: ["Economics", "अर्थशास्त्र"], "अर्थशास्त्र": ["अर्थशास्त्र", "Economics"],
   Accountancy: ["Accountancy", "लेखाशास्त्र"], "लेखाशास्त्र": ["लेखाशास्त्र", "Accountancy"],
+  "Business Studies": ["Business Studies", "व्यावसायिक अध्ययन"], "व्यावसायिक अध्ययन": ["व्यावसायिक अध्ययन", "Business Studies"],
+};
+const UPSC_SUBJECT_ALIASES = {
+  History: ["General Studies I"], Geography: ["General Studies I"],
+  Polity: ["General Studies II"], Economy: ["General Studies III"],
+  "Science and Technology": ["General Studies III"], Environment: ["General Studies III"],
+  "Current Affairs": ["General Studies"], Ethics: ["General Studies IV"], Essay: ["Essay"],
 };
 export function getChapterEntries({ board, course, className, subject }) {
-  const key = course || "";
-  const root = board ? CHAPTER_CATALOG.boards[board] : CHAPTER_CATALOG.courses[key];
-  const subjects = SUBJECT_ALIASES[subject] || [subject];
-  const entries = subjects.flatMap(name => root?.[className]?.[name] || []);
+  const root = board ? CHAPTER_CATALOG.boards[board] : CHAPTER_CATALOG.courses[course || ""];
+  const aliases = course === "UPSC" ? (UPSC_SUBJECT_ALIASES[subject] || SUBJECT_ALIASES[subject] || [subject]) : (SUBJECT_ALIASES[subject] || [subject]);
+  let entries = aliases.flatMap(name => root?.[className]?.[name] || []);
+  if (!entries.length && !board && (course === "JEE" || course === "NEET")) {
+    const fallbackClass = className === "Class 12" ? "Class 11" : "Class 12";
+    entries = aliases.flatMap(name => root?.[fallbackClass]?.[name] || []);
+  }
   const seen = new Set();
   return entries.sort((a,b)=>a.number-b.number).filter(item => {
-    const id = `${item.number}|${item.en || ""}|${item.hi || ""}`;
+    const id = `${item.number}|${item.en || ""}|${item.hi || ""}|${item.section || ""}`;
     if (seen.has(id)) return false;
     seen.add(id); return true;
   });
 }
 export function getChapterLabel(chapter, medium="English") {
   const name = medium === "Hindi" ? (chapter.hi || chapter.en) : (chapter.en || chapter.hi);
-  return name ? `${chapter.number}. ${name}` : String(chapter.number);
+  const section = chapter.section ? `${chapter.section} · ` : "";
+  return name ? `${chapter.number}. ${section}${name}` : String(chapter.number);
 }
 export function getSubjectLabel(subject, medium="English") {
   const pairs = {
-    Hindi:["Hindi","हिंदी"], Mathematics:["Mathematics","गणित"], Science:["Science","विज्ञान"],
+    Hindi:["Hindi","हिंदी"], "General Hindi":["General Hindi","सामान्य हिंदी"], Mathematics:["Mathematics","गणित"], Science:["Science","विज्ञान"],
     "Social Science":["Social Science","सामाजिक विज्ञान"], English:["English","अंग्रेज़ी"], Sanskrit:["Sanskrit","संस्कृत"],
     Physics:["Physics","भौतिक विज्ञान"], Chemistry:["Chemistry","रसायन विज्ञान"], Biology:["Biology","जीव विज्ञान"],
     History:["History","इतिहास"], Geography:["Geography","भूगोल"], Civics:["Civics","नागरिक शास्त्र"],
     "Political Science":["Political Science","राजनीति विज्ञान"], Economics:["Economics","अर्थशास्त्र"],
     Accountancy:["Accountancy","लेखाशास्त्र"], "Business Studies":["Business Studies","व्यावसायिक अध्ययन"],
-    "General Aptitude Test":["General Aptitude Test","सामान्य योग्यता परीक्षा"]
+    "General Aptitude Test":["General Aptitude Test","सामान्य योग्यता परीक्षा"], "General Test":["General Test","सामान्य परीक्षण"],
+    "General Knowledge":["General Knowledge","सामान्य ज्ञान"], "Science and Technology":["Science and Technology","विज्ञान एवं प्रौद्योगिकी"],
+    Polity:["Polity","राजव्यवस्था"], Economy:["Economy","अर्थव्यवस्था"], Ethics:["Ethics","नीतिशास्त्र"],
+    Sociology:["Sociology","समाजशास्त्र"], Psychology:["Psychology","मनोविज्ञान"],
+    "Legal Studies":["Legal Studies","विधिक अध्ययन"], "Physical Education":["Physical Education","शारीरिक शिक्षा"]
   };
   const pair=pairs[subject];
   return pair ? pair[medium==="Hindi"?1:0] : subject;
