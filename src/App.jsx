@@ -342,6 +342,16 @@ const [priceSaving, setPriceSaving] = useState(false);
     studentCourseFilter !== "All";
 
   async function loadProfile(user) {
+    const { data: accountStatus, error: accountStatusError } = await supabase.functions.invoke(
+      "manage-students",
+      { body: { action: "check_self" } }
+    );
+    if (!accountStatusError && accountStatus?.blocked) {
+      await supabase.auth.signOut();
+      setProfile(null);
+      setMessage("यह Student Account Owner द्वारा Block किया गया है।");
+      return;
+    }
     const { data, error } = await supabase
       .from("profiles")
       .select("id,full_name,role,board,mobile,class_name,course")
