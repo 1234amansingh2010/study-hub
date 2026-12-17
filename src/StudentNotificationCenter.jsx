@@ -130,13 +130,14 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       .sh-notice-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#dc2626;color:white;font-size:16px;font-weight:1000;box-shadow:0 0 0 0 #f87171;animation:shRedFlash .75s ease-in-out infinite alternate}
       .sh-notice-read{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#15803d;color:#fff;font-weight:900}
       @keyframes shRedFlash{from{transform:scale(.86);box-shadow:0 0 0 0 #f8717170,0 0 5px #f87171}to{transform:scale(1.12);box-shadow:0 0 0 7px #f8717100,0 0 18px #f87171}}
-      @media(max-width:480px){.sh-notice-center{right:-6px!important;top:calc(100% + 8px)!important;width:min(320px,calc(100vw - 24px))!important}.sh-notice-title{gap:6px}.sh-notice-title h3{font-size:14px!important}.sh-notice-tools button{padding:6px!important;font-size:9px!important}.sh-notice-count{font-size:10px;padding:3px 6px}}
+      @media(max-width:480px){.sh-notice-center{left:8px!important;right:8px!important;top:6vh!important;bottom:6vh!important;width:auto!important;max-width:none!important}.sh-notice-title{gap:6px}.sh-notice-title h3{font-size:14px!important}.sh-notice-tools button{padding:6px!important;font-size:9px!important}.sh-notice-count{font-size:10px;padding:3px 6px}}
       @media(prefers-reduced-motion:reduce){.sh-notice-check{animation:none}}
     `}</style>
     <button type="button" className="sh-notice-trigger" onClick={() => setExpanded(value => !value)} aria-label={hi ? "सूचनाएँ खोलें" : "Open notifications"} aria-expanded={expanded}>
       🔔{unread > 0 && <span className="sh-notice-trigger-badge">{unread > 99 ? "99+" : unread}</span>}
     </button>
-    {expanded && <section className="category-card sh-notice-center">
+    {expanded && <button type="button" className="sh-notice-backdrop" aria-label={hi ? "सूचनाएँ बंद करें" : "Close notifications"} onClick={() => setExpanded(false)} />}
+    {expanded && <section role="dialog" aria-modal="true" aria-label={hi ? "मेरी सूचनाएँ" : "My notifications"} className="category-card sh-notice-center">
     <div className="sh-notice-head">
       <div className="sh-notice-title">
         <div className="sh-notice-bell">🔔</div>
