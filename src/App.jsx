@@ -1278,7 +1278,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     return (
       <div className="golden-splash">
         <div className="splash-glow" />
-        <img src="/brand-logo.svg" alt="STUDY HUB Crown Logo" />
+        <div className="logo-assembly" aria-label="STUDY HUB logo assembling">
+          {Array.from({ length: 9 }, (_, i) => <span key={i} className={`logo-piece piece-${i + 1}`} />)}
+          <img className="assembled-logo" src="/brand-logo.svg" alt="STUDY HUB Crown Logo" />
+        </div>
         <h1>STUDY <span>HUB</span></h1>
         <p>LEARN • GROW • SUCCEED</p>
         <div className="splash-loader"><span /></div>
