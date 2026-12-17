@@ -547,7 +547,14 @@ export default function NotificationManagement({ profile, language = "hi", onBac
             </select>
           </label>
         )}
-        {form.target_type === "course" && field("target_course", "🎯 Course Name (जैसे: JEE Main, NEET, NDA)")}
+        {form.target_type === "course" && (
+          <label style={styles.label}>🎯 Course Name
+            <select style={styles.input} required value={form.target_course} onChange={e => setField("target_course", e.target.value)}>
+              <option value="">Select Course</option>
+              {["Class 6–8 Foundation", "Class 9–10 Foundation", "Class 11–12 Science", "Class 11–12 Commerce", "Class 11–12 Humanities", "JEE Preparation", "NEET Preparation", "NDA Preparation", "CUET Preparation", "UPSC"].map(course => <option key={course} value={course}>{course}</option>)}
+            </select>
+          </label>
+        )}
 
         {field("action_url", "🔗 Optional Action URL (किसी सामग्री या पेज का लिंक)")}
         <label style={styles.label}>🕒 Schedule Time (भविष्य की तारीख और समय चुनें)
