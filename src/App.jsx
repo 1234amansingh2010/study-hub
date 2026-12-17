@@ -177,6 +177,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const [selectedMedium, setSelectedMedium] = useState("Hindi");
   const [materialType, setMaterialType] = useState("Notes");
   const [selectedChapter, setSelectedChapter] = useState("");
+  const [customChapterName, setCustomChapterName] = useState("");
   const [studentMedium, setStudentMedium] = useState("Hindi");
   const [studentSubject, setStudentSubject] = useState("");
   const [studentChapter, setStudentChapter] = useState("");
@@ -931,7 +932,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
   function resetUploadForm() {
     setTitle(""); setCategory("School"); setJeeLevel("JEE Main"); setSelectedClass("Class 10");
-    setSelectedBoard("UP Board"); setSubject(""); setSelectedChapter(""); setSelectedMedium("Hindi");
+    setSelectedBoard("UP Board"); setSubject(""); setSelectedChapter(""); setCustomChapterName(""); setSelectedMedium("Hindi");
     setMaterialType(getMaterialTypesFor("School", "")[0]); setPdf(null); setPremium(false); setDownloadEnabled(true);
     setOriginalPriceInput(""); setDiscountPriceInput(""); setMessage("");
     const fileInput = document.querySelector(".upload-form input[type='file']");
@@ -940,6 +941,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
   async function uploadMaterial(e) {
     e.preventDefault();
+    const chapterToSave = selectedChapter === "__other__" ? customChapterName.trim() : selectedChapter.trim();
+    if (!chapterToSave) {
+      setMessage("पहले सही Chapter चुनें या नया Chapter लिखें।");
+      return;
+    }
 
     if (!pdf) {
       setMessage("पहले PDF या Image चुनें।");
@@ -1037,7 +1043,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         class_name: category === "School" ? selectedClass : null,
         medium: selectedMedium,
         subject,
-        chapter: selectedChapter || null,
+        chapter: chapterToSave || null,
         exam: category === "School" ? null : effectiveUploadCourse,
         material_type: materialType,
         file_url: path,
@@ -1072,8 +1078,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           action: "create",
           title_hi: "नया स्टडी मटेरियल उपलब्ध है",
           title_en: "New Study Material Available",
-          body_hi: `${title} - ${subject}${selectedChapter ? `, ${selectedChapter}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} अब उपलब्ध है।`,
-          body_en: `${title} - ${subject}${selectedChapter.trim() ? `, ${selectedChapter.trim()}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} is now available.`,
+          body_hi: `${title} - ${subject}${chapterToSave ? `, ${chapterToSave}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} अब उपलब्ध है।`,
+          body_en: `${title} - ${subject}${chapterToSave ? `, ${chapterToSave}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} is now available.`,
           category: "material",
           target_type: targetType,
           target_board: category === "School" ? selectedBoard : null,
@@ -1110,6 +1116,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       setTitle("");
       setSubject("");
       setSelectedChapter("");
+      setCustomChapterName("");
       setPdf(null);
       setPremium(false);
       setDownloadEnabled(true);
@@ -1785,15 +1792,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   </select>
 
                   <label>Chapter / अध्याय *</label>
-                  <select className="auth-input" value={selectedChapter} onChange={e => setSelectedChapter(e.target.value)} required>
+                  <select className="auth-input" value={selectedChapter} onChange={e => { setSelectedChapter(e.target.value); setCustomChapterName(""); }} required>
                     <option value="">अध्याय चुनें</option>
                     {uploadChapterEntries.map(ch => {
                       const value = ch.en || ch.hi;
                       return <option key={`${ch.number}-${value}`} value={value}>{getChapterLabel(ch, selectedMedium)}</option>;
                     })}
                     {uploadChapterSuggestions.filter(value => !uploadChapterEntries.some(ch => (ch.en || ch.hi) === value)).map((value, index) => <option key={value} value={value}>{uploadChapterEntries.length + index + 1}. {value}</option>)}
+                    <option value="__other__">Other / नया Chapter लिखें</option>
                   </select>
-                  <small>पहले चुने गए Subject के अध्याय ही दिखेंगे।</small>
+                  {selectedChapter === "__other__" && <input className="auth-input" value={customChapterName} onChange={e => setCustomChapterName(e.target.value.slice(0,180))} placeholder={selectedMedium === "Hindi" ? "नए अध्याय का नाम लिखें" : "Enter chapter name"} maxLength={180} required />}
+                  <small>पहले चुने गए Subject के अध्याय ही दिखेंगे। सूची में न हो तो Other चुनकर नाम लिखें।</small>
 
                   <label>Material Type *</label>
                   <select
@@ -2458,7 +2467,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <button type="button" onClick={() => { if (studentSection === "JEE Main" || studentSection === "JEE Advanced") setStudentSection("JEE"); setStudentSubject(""); setStudentChapter(""); setStudentMaterialType(""); setStudentStep("section"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fbbf24",fontWeight:800}}>{studentMedium === "Hindi" ? "कोर्स" : "Course"}: {studentSection}</button>
                   {studentStep !== "jee-level" && <><span>›</span><button type="button" onClick={() => { setStudentSubject(""); setStudentChapter(""); setStudentMaterialType(""); setStudentStep(["UP Board","Bihar Board","CBSE"].includes(studentSection) ? "class" : "subject"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{studentMedium === "Hindi" ? "कक्षा" : "Class"}: {studentClass}</button></>}
                   {studentSubject && <><span>›</span><button type="button" onClick={() => { setStudentChapter(""); setStudentMaterialType(""); setStudentStep("subject"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{getSubjectLabel(studentSubject,studentMedium)}</button></>}
-                  {studentChapter && studentChapter !== "__none__" && <><span>›</span><button type="button" onClick={() => { setStudentMaterialType(""); setStudentStep("chapters"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff",maxWidth:180,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{studentChapter}</button></>}
+                  {studentChapter && studentChapter !== "__none__" && <><span>›</span><button type="button" onClick={() => { setStudentMaterialType(""); setStudentStep("chapters"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff",maxWidth:180,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{selectedChapterEntry ? getChapterLabel(selectedChapterEntry, studentMedium) : studentChapter}</button></>}
                   {studentMaterialType && <><span>›</span><button type="button" onClick={() => setStudentStep("materials")} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fff"}}>{studentMaterialType}</button></>}
                 </nav>
               )}
