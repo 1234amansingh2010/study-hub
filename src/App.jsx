@@ -163,6 +163,7 @@ const [showNotificationManagementPage, setShowNotificationManagementPage] = useS
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
 const [liveMaterial, setLiveMaterial] = useState(null);
+const [liveViewSavingId, setLiveViewSavingId] = useState(null);
 const [editingLiveMaterial, setEditingLiveMaterial] = useState(null);
 
 const [editingMaterialId, setEditingMaterialId] = useState(null);
@@ -340,11 +341,25 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
   async function toggleLiveView(item) {
     if (profile?.role !== "owner") { setMessage("Live View केवल Owner बदल सकता है।"); return; }
-    const next = !item.live_view_enabled;
-    const { data, error } = await supabase.from("materials").update({ live_view_enabled: next }).eq("id", item.id).select("id,live_view_enabled").single();
-    if (error) { setMessage(error.message); return; }
-    setMaterials(list => list.map(row => row.id === item.id ? { ...row, live_view_enabled: data.live_view_enabled } : row));
-    setMessage(next ? "Live View ON है।" : "Live View OFF है।");
+    if (liveViewSavingId) return;
+    const next = item.live_view_enabled !== true;
+    setLiveViewSavingId(item.id);
+    try {
+      const { error } = await supabase
+        .from("materials")
+        .update({ live_view_enabled: next, live_updated_at: new Date().toISOString() })
+        .eq("id", item.id)
+        .eq("is_live_html", true);
+      if (error) throw error;
+      setMaterials(list => list.map(row => row.id === item.id ? { ...row, live_view_enabled: next } : row));
+      if (!next && liveMaterial?.id === item.id) setLiveMaterial(null);
+      setMessage(next ? "✅ Live View ON — अब Students और Admins इसे देख सकेंगे।" : "🔒 Live View OFF — अब Students और Admins इसे नहीं देख सकेंगे।");
+      await refreshMaterials();
+    } catch (error) {
+      setMessage("Live View बदल नहीं सका: " + (error?.message || "कृपया फिर कोशिश करें।"));
+    } finally {
+      setLiveViewSavingId(null);
+    }
   }
 
   async function refreshMaterials() {
@@ -1398,7 +1413,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   });
 
   const visibleStudentMaterials = studentMaterials.filter(
-    item => Boolean(item.is_premium) === (studentAccessType === "Premium")
+    item => Boolean(item.is_premium) === (studentAccessType === "Premium") && (item.is_live_html !== true || item.live_view_enabled === true)
   );
 
   const adminSearchMatches = materials.filter((m) => {
@@ -2415,8 +2430,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         <button type="button" className="icon-btn" onClick={() => { setEditingLiveMaterial(item); setShowNotesCreator(true); }}>
                           ✎ Edit Code
                         </button>
-                        <button type="button" className="icon-btn" onClick={() => toggleLiveView(item)}>
-                          Live View: {item.live_view_enabled ? "ON · Turn OFF" : "OFF · Turn ON"}
+                        <button type="button" className="icon-btn" disabled={liveViewSavingId === item.id} onClick={() => toggleLiveView(item)}>
+                          {liveViewSavingId === item.id ? "Saving…" : item.live_view_enabled === true ? "👁️ Live View ON · Turn OFF" : "🚫 Live View OFF · Turn ON"}
                         </button>
                         </>
                       )}
