@@ -22,7 +22,7 @@ const starter = [
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
 const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,getChapterEntries,getChapterLabel,getSubjectsForBoard}) {
+export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,initialLiveMaterial,getChapterEntries,getChapterLabel,getSubjectsForBoard}) {
  const [category,setCategory]=useState("School"),[board,setBoard]=useState(BOARDS[0]),[course,setCourse]=useState("JEE Main");
  const [className,setClassName]=useState("Class 10"),[medium,setMedium]=useState("Hindi"),[subject,setSubject]=useState("");
  const [chapter,setChapter]=useState(""),[materialType,setMaterialType]=useState(""),[title,setTitle]=useState("");
@@ -36,6 +36,7 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,g
  const [aiCommand,setAiCommand]=useState("");
  const [aiBusy,setAiBusy]=useState(false);
  const theme=themes[themeIndex%themes.length];
+ useEffect(()=>{if(!initialLiveMaterial)return;const item=initialLiveMaterial;setCategory(item.board?"School":(item.exam==="JEE Main"||item.exam==="JEE Advanced"?"JEE":item.exam||"School"));setBoard(item.board||BOARDS[0]);setCourse(item.exam||"JEE Main");setClassName(item.class_name||"Class 10");setMedium(item.medium||"Hindi");setSubject(item.subject||"");setChapter(item.chapter||"");setMaterialType(item.material_type||"Notes");setTitle(item.title||"");setCode(item.live_html_content||"");setTab("code");setNotice("Saved Live Material खुल गया। बदलाव करके Update Publish करें।");},[initialLiveMaterial?.id]);
  const effective=category==="School"?"School":course;
  const subjects=useMemo(()=>category==="School"?(getSubjectsForBoard?.(board,className)||getSubjectsForCourse("School",className)):getSubjectsForCourse(effective,className),[category,board,className,effective,getSubjectsForBoard]);
  const chapters=useMemo(()=>getChapterEntries?.({board:category==="School"?board:null,course:category==="JEE"?"JEE":effective,className,subject})||[],[category,board,effective,className,subject,getChapterEntries]);
@@ -169,7 +170,7 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,g
   }catch(error){setNotice(error?.message||"AI से material तैयार नहीं हो सका।");}
   finally{setAiBusy(false);}
  };
- const publishLive=async()=>{try{if(!subject||!chapter||!materialType)throw new Error("पहले Subject, Chapter और Material Type चुनें।");if(!code.trim())throw new Error("पहले Code लिखें।");if(!onPublishLive)throw new Error("Live Publish सुविधा उपलब्ध नहीं है।");setPdfBusy(true);setNotice("Live Material Publish हो रहा है…");await onPublishLive(selection,code);setNotice("Live Material सफलतापूर्वक Publish हो गया।");}catch(error){setNotice(error?.message||"Live Publish नहीं हो सका।");}finally{setPdfBusy(false);}};
+ const publishLive=async()=>{try{if(!subject||!chapter||!materialType)throw new Error("पहले Subject, Chapter और Material Type चुनें।");if(!code.trim())throw new Error("पहले Code लिखें।");if(!onPublishLive)throw new Error("Live Publish सुविधा उपलब्ध नहीं है।");setPdfBusy(true);setNotice("Live Material Publish हो रहा है…");await onPublishLive(selection,code,initialLiveMaterial?.id);setNotice("Live Material सफलतापूर्वक Publish हो गया।");}catch(error){setNotice(error?.message||"Live Publish नहीं हो सका।");}finally{setPdfBusy(false);}};
  const saveDraft=()=>{const name=draftName.trim()||title.trim()||chapter.trim()||"Untitled Draft";const draft={id:Date.now(),name,selection:{category,board,course,className,medium,subject,chapter,materialType,title},sections,themeIndex,code,updatedAt:new Date().toISOString()};setDrafts(prev=>[draft,...prev.filter(x=>x.name!==name)].slice(0,30));setNotice("Draft सुरक्षित हो गया।");};
  const loadDraft=d=>{const s=d.selection||{};setCategory(s.category||"School");setBoard(s.board||BOARDS[0]);setCourse(s.course||"JEE Main");setClassName(s.className||"Class 10");setMedium(s.medium||"Hindi");setSubject(s.subject||"");setChapter(s.chapter||"");setMaterialType(s.materialType||"");setTitle(s.title||"");setSections(d.sections||starter);setThemeIndex(d.themeIndex||0);setCode(d.code||"");setTab("content");setNotice(d.name+" Draft खुल गया।");};
  return <main className="premium-studio">
