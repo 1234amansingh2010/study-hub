@@ -163,6 +163,7 @@ const [showNotificationManagementPage, setShowNotificationManagementPage] = useS
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
 const [liveMaterial, setLiveMaterial] = useState(null);
+const [editingLiveMaterial, setEditingLiveMaterial] = useState(null);
 
 const [editingMaterialId, setEditingMaterialId] = useState(null);
 const [originalPriceInput, setOriginalPriceInput] = useState("");
@@ -304,10 +305,9 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     setProfile(data);
   }
 
-  async function publishLiveMaterial(selection, html) {
+  async function publishLiveMaterial(selection, html, existingId) {
     if (profile?.role !== "owner" && profile?.role !== "admin") throw new Error("केवल Owner/Admin Live Material Publish कर सकते हैं।");
-    const liveKey = "live-html:" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-    const { data, error } = await supabase.from("materials").insert({
+    const payload = {
       title: selection.title || selection.chapter || "Live Study Material",
       description: selection.subject || "",
       board: selection.category === "School" ? selection.board : null,
@@ -317,7 +317,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
       chapter: selection.chapter || null,
       exam: selection.category === "School" ? null : selection.course,
       material_type: selection.materialType || "Live Notes",
-      file_url: liveKey,
+      file_url: existingId ? undefined : ("live-html:" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)),
       file_type: "text/html",
       is_premium: false,
       download_enabled: false,
@@ -325,11 +325,17 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
       live_html_content: html,
       live_view_enabled: true,
       live_updated_at: new Date().toISOString()
-    }).select("*").single();
+    };
+    if (existingId) delete payload.file_url;
+    const query = existingId
+      ? supabase.from("materials").update(payload).eq("id", existingId)
+      : supabase.from("materials").insert(payload);
+    const { data, error } = await query.select("*").single();
     if (error) throw error;
-    setMaterials(current => [data, ...current]);
+    setMaterials(current => existingId ? current.map(row => row.id === existingId ? data : row) : [data, ...current]);
+    setEditingLiveMaterial(null);
     setShowNotesCreator(false);
-    setMessage("Live Study Material Publish हो गया। Students इसे वेबसाइट पर पढ़ सकेंगे।");
+    setMessage(existingId ? "Live Material अपडेट हो गया।" : "Live Study Material Publish हो गया।");
   }
 
   async function toggleLiveView(item) {
@@ -1488,7 +1494,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         <main className={profile.role === "owner" ? "owner-main" : ""}>
           {staff && showNotesCreator ? (
             <PremiumNotesCreator
-              onBack={() => setShowNotesCreator(false)}
+              onBack={() => { setShowNotesCreator(false); setEditingLiveMaterial(null); }}
+              initialLiveMaterial={editingLiveMaterial}
               onPublishLive={publishLiveMaterial}
               getChapterEntries={getChapterEntries}
               getChapterLabel={getChapterLabel}
@@ -2404,11 +2411,16 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         </button>
                       )}
                       {item.is_live_html && profile?.role === "owner" && (
+                        <>
+                        <button type="button" className="icon-btn" onClick={() => { setEditingLiveMaterial(item); setShowNotesCreator(true); }}>
+                          ✎ Edit Code
+                        </button>
                         <button type="button" className="icon-btn" onClick={() => toggleLiveView(item)}>
                           Live View: {item.live_view_enabled ? "ON · Turn OFF" : "OFF · Turn ON"}
                         </button>
+                        </>
                       )}
-                      {profile?.role === "owner" && (
+                      {profile?.role === "owner" && !item.is_live_html && (
                         <div className="owner-price-editor">
                           <button type="button" className="icon-btn" disabled={downloadSavingId === item.id} onClick={() => toggleMaterialDownload(item)}>
                             {downloadSavingId === item.id ? "Saving..." : item.download_enabled ? "Download: ON · Turn OFF" : "Download: OFF · Turn ON"}
