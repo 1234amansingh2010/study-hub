@@ -345,16 +345,22 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     const next = item.live_view_enabled !== true;
     setLiveViewSavingId(item.id);
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("materials")
         .update({ live_view_enabled: next, live_updated_at: new Date().toISOString() })
         .eq("id", item.id)
-        .eq("is_live_html", true);
+        .eq("is_live_html", true)
+        .select("id, live_view_enabled")
+        .single();
       if (error) throw error;
-      setMaterials(list => list.map(row => row.id === item.id ? { ...row, live_view_enabled: next } : row));
-      if (!next && liveMaterial?.id === item.id) setLiveMaterial(null);
-      setMessage(next ? "✅ Live View ON — अब Students और Admins इसे देख सकेंगे।" : "🔒 Live View OFF — अब Students और Admins इसे नहीं देख सकेंगे।");
-      await refreshMaterials();
+      if (!data || data.live_view_enabled !== next) {
+        throw new Error("Database ने Live View का नया status confirm नहीं किया।");
+      }
+      setMaterials(list => list.map(row => row.id === item.id ? { ...row, live_view_enabled: data.live_view_enabled } : row));
+      if (!data.live_view_enabled && liveMaterial?.id === item.id) setLiveMaterial(null);
+      setMessage(data.live_view_enabled
+        ? "✅ Live View ON — अब Students और Admins इसे देख सकेंगे।"
+        : "🔒 Live View OFF — अब Students और Admins इसे नहीं देख सकेंगे।");
     } catch (error) {
       setMessage("Live View बदल नहीं सका: " + (error?.message || "कृपया फिर कोशिश करें।"));
     } finally {
