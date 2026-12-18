@@ -558,7 +558,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
         } else {
           const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
           if (error) throw error;
-          const { data: p, error: pe } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
+          const { data: p, error: pe } = await supabase.from("profiles").select("role,student_access").eq("id", data.user.id).single();
           if (pe || !p || !(p.role === "student" || p.role === "owner" || (p.role === "admin" && p.student_access === true))) {
             await supabase.auth.signOut();
             throw new Error("student_account_required");
