@@ -162,6 +162,7 @@ const [showStudentManagementPage, setShowStudentManagementPage] = useState(false
 const [showNotificationManagementPage, setShowNotificationManagementPage] = useState(false);
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
+const [liveMaterial, setLiveMaterial] = useState(null);
 
 const [editingMaterialId, setEditingMaterialId] = useState(null);
 const [originalPriceInput, setOriginalPriceInput] = useState("");
@@ -301,6 +302,43 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     sessionStorage.setItem("studyhub-active-portal", requestedPortal);
     if (expectedPortal === "student") window.history.replaceState({}, document.title, window.location.pathname);
     setProfile(data);
+  }
+
+  async function publishLiveMaterial(selection, html) {
+    if (profile?.role !== "owner" && profile?.role !== "admin") throw new Error("केवल Owner/Admin Live Material Publish कर सकते हैं।");
+    const liveKey = "live-html:" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    const { data, error } = await supabase.from("materials").insert({
+      title: selection.title || selection.chapter || "Live Study Material",
+      description: selection.subject || "",
+      board: selection.category === "School" ? selection.board : null,
+      class_name: selection.className || null,
+      medium: selection.medium || "Hindi",
+      subject: selection.subject || null,
+      chapter: selection.chapter || null,
+      exam: selection.category === "School" ? null : selection.course,
+      material_type: selection.materialType || "Live Notes",
+      file_url: liveKey,
+      file_type: "text/html",
+      is_premium: false,
+      download_enabled: false,
+      is_live_html: true,
+      live_html_content: html,
+      live_view_enabled: true,
+      live_updated_at: new Date().toISOString()
+    }).select("*").single();
+    if (error) throw error;
+    setMaterials(current => [data, ...current]);
+    setShowNotesCreator(false);
+    setMessage("Live Study Material Publish हो गया। Students इसे वेबसाइट पर पढ़ सकेंगे।");
+  }
+
+  async function toggleLiveView(item) {
+    if (profile?.role !== "owner") { setMessage("Live View केवल Owner बदल सकता है।"); return; }
+    const next = !item.live_view_enabled;
+    const { data, error } = await supabase.from("materials").update({ live_view_enabled: next }).eq("id", item.id).select("id,live_view_enabled").single();
+    if (error) { setMessage(error.message); return; }
+    setMaterials(list => list.map(row => row.id === item.id ? { ...row, live_view_enabled: data.live_view_enabled } : row));
+    setMessage(next ? "Live View ON है।" : "Live View OFF है।");
   }
 
   async function refreshMaterials() {
@@ -1451,6 +1489,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           {staff && showNotesCreator ? (
             <PremiumNotesCreator
               onBack={() => setShowNotesCreator(false)}
+              onPublishLive={publishLiveMaterial}
               getChapterEntries={getChapterEntries}
               getChapterLabel={getChapterLabel}
               getSubjectsForBoard={getSubjectsForBoard}
@@ -2947,6 +2986,16 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </section>
           )}
 
+          {liveMaterial && (
+          <div role="dialog" aria-modal="true" aria-label="Live Study Material" style={{position:"fixed",inset:0,zIndex:99999,background:"#070b16",display:"flex",flexDirection:"column"}}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,padding:"12px 16px",background:"linear-gradient(110deg,#151d35,#39264d)",color:"#fff",borderBottom:"1px solid #c49a42"}}>
+              <div><b>✦ STUDY HUB</b><div style={{fontSize:12,opacity:.8}}>{liveMaterial.title}</div></div>
+              <button type="button" onClick={()=>setLiveMaterial(null)} style={{border:0,borderRadius:9,padding:"10px 14px",fontWeight:800,background:"#e8c779",color:"#211a28"}}>✕ Close</button>
+            </div>
+            <iframe title={liveMaterial.title || "Live Study Material"} sandbox="allow-scripts" srcDoc={liveMaterial.live_html_content || "<h2>Material unavailable</h2>"} style={{width:"100%",height:"100%",border:0,background:"#fff"}} />
+          </div>
+        )}
+        
           {message && (
             <p className="status-message auth-status-message" role="status" aria-live="polite">{message}</p>
           )}
