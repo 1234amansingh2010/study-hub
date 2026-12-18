@@ -114,7 +114,7 @@ export default function App() {
 
   const [dark, setDark] = useState(true);
   const recoveryOnFirstRender = isPasswordRecoveryUrl();
-  const [portal, setPortal] = useState("student");
+  const [portal, setPortal] = useState(() => sessionStorage.getItem("studyhub-active-portal") || "student");
   const [mode, setMode] = useState(recoveryOnFirstRender ? "reset" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -228,7 +228,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     }
   }, [showNotificationManagementPage, showStudentManagementPage]);
 
-  const staff = profile
+  const staff = profile && portal !== "student"
     ? ["owner", "admin"].includes(profile.role)
     : false;
 
@@ -270,7 +270,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     }
     const { data, error } = await supabase
       .from("profiles")
-      .select("id,full_name,role,board,mobile,class_name,course")
+      .select("id,full_name,role,student_access,board,mobile,class_name,course")
       .eq("id", user.id)
       .single();
 
@@ -282,19 +282,24 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     }
 
     const expectedPortal = new URLSearchParams(window.location.search).get("auth_portal");
+    const requestedPortal = expectedPortal || sessionStorage.getItem("studyhub-active-portal") || portal;
+    const canUseStudentPortal = data.role === "student" || data.role === "owner" || (data.role === "admin" && data.student_access === true);
+    const canUseAdminPortal = data.role === "admin" || data.role === "owner";
+    const portalAllowed = requestedPortal === "student" ? canUseStudentPortal : requestedPortal === "admin" ? canUseAdminPortal : data.role === "owner";
 
-    if (expectedPortal === "student" && data.role !== "student") {
+    if (!portalAllowed) {
       await supabase.auth.signOut();
       setProfile(null);
-      setMessage("Access Denied: Student Portal में केवल Student Login कर सकता है।");
+      setMessage(requestedPortal === "student"
+        ? "इस खाते को Student Login की अनुमति नहीं है।"
+        : "इस Login Category की अनुमति नहीं है।");
       window.history.replaceState({}, document.title, window.location.pathname);
       return;
     }
 
-    if (expectedPortal === "student") {
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
-
+    setPortal(requestedPortal);
+    sessionStorage.setItem("studyhub-active-portal", requestedPortal);
+    if (expectedPortal === "student") window.history.replaceState({}, document.title, window.location.pathname);
     setProfile(data);
   }
 
@@ -363,7 +368,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     if (profile && mode !== "reset") {
       refreshMaterials();
 
-      if (profile.role === "student") {
+      if (portal === "student" && (profile.role === "student" || profile.role === "owner" || profile.student_access === true)) {
         loadMyPremiumGrants();
       } else {
         setPremiumGrants([]);
@@ -371,11 +376,11 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     } else {
       setPremiumGrants([]);
     }
-  }, [profile]);
+  }, [profile, portal]);
 
   // Android Push Registration + Notification Interaction
   useEffect(() => {
-    if (!profile || profile.role !== "student") return;
+    if (!profile || portal !== "student" || !(profile.role === "student" || profile.role === "owner" || profile.student_access === true)) return;
     if (Capacitor.getPlatform() !== "android") return;
 
     let active = true;
@@ -481,7 +486,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
       handles.forEach((handle) => handle.remove());
       handles = [];
     };
-  }, [profile?.id, profile?.role]);
+  }, [profile?.id, profile?.role, profile?.student_access, portal]);
 
   async function handleAuth(e) {
     e.preventDefault();
@@ -554,7 +559,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
           const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
           if (error) throw error;
           const { data: p, error: pe } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
-          if (pe || !p || p.role !== "student") {
+          if (pe || !p || !(p.role === "student" || p.role === "owner" || (p.role === "admin" && p.student_access === true))) {
             await supabase.auth.signOut();
             throw new Error("student_account_required");
           }
@@ -567,7 +572,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
         if (error) throw error;
         const { data: p, error: pe } = await supabase
           .from("profiles").select("role").eq("id", data.user.id).single();
-        if (pe || !p || p.role !== portal) {
+        if (pe || !p || !(p.role === portal || (portal === "admin" && p.role === "owner"))) {
           await supabase.auth.signOut();
           throw new Error("authError");
         }
@@ -741,7 +746,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
 
   async function loadMyPremiumGrants() {
-    if (!profile?.id || profile.role !== "student") return;
+    if (!profile?.id || portal !== "student" || !(profile.role === "student" || profile.role === "owner" || profile.student_access === true)) return;
 
     const { data, error } = await supabase
       .from("premium_access_grants")
@@ -1294,6 +1299,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
   async function logout() {
     await supabase.auth.signOut();
+    sessionStorage.removeItem("studyhub-active-portal");
+    setPortal("student");
     setProfile(null);
     setEmail("");
     setPassword("");
@@ -1417,7 +1424,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </div>
             <div>
               <h2>STUDY <span>HUB</span></h2>
-              <small>{profile.role.toUpperCase()} PANEL</small>
+              <small>{portal.toUpperCase()} PANEL</small>
             </div>
           </div>
 
@@ -1645,7 +1652,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </section>
           ) : (
             <>
-          {profile.role !== "student" && (
+          {portal !== "student" && (
           <section className="hero">
             <div className="hero-content">
               <div className="welcome">
@@ -3011,6 +3018,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 }
                 onClick={() => {
                   setPortal(r);
+                  sessionStorage.setItem("studyhub-active-portal", r);
                   setMode("login");
                   setMessage("");
                 }}
