@@ -2392,15 +2392,20 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <button
                         type="button"
                         className="icon-btn"
-                        onClick={() => openMaterial(item)}
-                        title="View PDF"
+                        onClick={() => item.is_live_html ? setLiveMaterial(item) : openMaterial(item)}
+                        title={item.is_live_html ? "View Live Notes" : "View PDF"}
                       >
                         <FileText size={17} />
-                        View PDF
+                        {item.is_live_html ? "View Live Notes" : "View PDF"}
                       </button>
-                      {item.download_enabled && (
+                      {!item.is_live_html && item.download_enabled && (
                         <button type="button" className="icon-btn" onClick={() => downloadMaterial(item)}>
                           ⬇ Download
+                        </button>
+                      )}
+                      {item.is_live_html && profile?.role === "owner" && (
+                        <button type="button" className="icon-btn" onClick={() => toggleLiveView(item)}>
+                          Live View: {item.live_view_enabled ? "ON · Turn OFF" : "OFF · Turn ON"}
                         </button>
                       )}
                       {profile?.role === "owner" && (
@@ -2946,9 +2951,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
                       <button
                         className={item.is_premium && profile?.role !== "owner" ? "locked-btn" : "icon-btn"}
-                        onClick={() => openMaterial(item)}
+                        onClick={() => item.is_live_html ? (item.live_view_enabled ? setLiveMaterial(item) : setMessage("यह Live Material अभी Owner ने बंद किया है।")) : openMaterial(item)}
                       >
-                        {item.is_premium && profile?.role === "owner"
+                        {item.is_live_html ? "✨ LIVE NOTES खोलें" : item.is_premium && profile?.role === "owner"
                           ? "VIEW ORIGINAL"
                           : item.is_premium
                             ? <><Lock size={16} /> UNLOCK PREMIUM</>
