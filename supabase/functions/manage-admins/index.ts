@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
     if (body.action === "list") {
       const { data: admins, error } = await supabase
         .from("profiles")
-        .select("id, full_name, role")
+        .select("id, full_name, role, student_access")
         .eq("role", "admin");
 
       if (error) {
@@ -85,6 +85,7 @@ Deno.serve(async (req) => {
             id: admin.id,
             full_name: admin.full_name,
             role: admin.role,
+            student_access: admin.student_access === true,
             email: userData?.user?.email || "Unavailable",
             created_at: userData?.user?.created_at || null,
             status: userError
@@ -112,7 +113,7 @@ Deno.serve(async (req) => {
 
       const { data: target, error: targetError } = await supabase
         .from("profiles")
-        .select("id, role")
+        .select("id, role, student_access")
         .eq("id", id)
         .single();
 
@@ -125,7 +126,7 @@ Deno.serve(async (req) => {
 
       const { data: updated, error: updateError } = await supabase
         .from("profiles")
-        .update({ role })
+        .update({ role, student_access: role === "admin" })
         .eq("id", id)
         .eq("role", target.role)
         .select("id, role")
@@ -146,7 +147,7 @@ Deno.serve(async (req) => {
             updated_at: new Date().toISOString(),
           });
         if (permissionError) {
-          await supabase.from("profiles").update({ role: "student" }).eq("id", id);
+          await supabase.from("profiles").update({ role: "student", student_access: false }).eq("id", id);
           return json({ error: "Admin permissions could not be initialized: " + permissionError.message }, 400);
         }
       } else {
@@ -155,14 +156,14 @@ Deno.serve(async (req) => {
           .delete()
           .eq("admin_id", id);
         if (permissionError) {
-          await supabase.from("profiles").update({ role: "admin" }).eq("id", id);
+          await supabase.from("profiles").update({ role: "admin", student_access: true }).eq("id", id);
           return json({ error: "Old Admin permissions could not be removed: " + permissionError.message }, 400);
         }
       }
 
       return json({
         success: true,
-        message: role === "admin" ? "Student successfully promoted to Admin" : "Admin successfully changed back to Student",
+        message: role === "admin" ? "Student promoted to Admin. Both Student and Admin login are now enabled." : "Admin access removed. Student login remains enabled; Admin login is disabled.",
       });
     }
 
