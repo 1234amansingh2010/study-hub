@@ -6,6 +6,7 @@ import NotificationManagement from "./NotificationManagement";
 import StudentNotificationCenter from "./StudentNotificationCenter";
 import WebPushPrompt from "./WebPushPrompt";
 import PremiumNotesCreator from "./PremiumNotesCreator";
+import StudentAISupport from "./StudentAISupport";
 import { translations } from "./translations";
 import {
   GraduationCap, ShieldCheck, Crown, Lock,
@@ -3004,6 +3005,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
                 </div>
               )}
+              <StudentAISupport />
               <footer className="student-support-footer">
                 <div className="student-footer-brand">
                   <span>✦ STUDY HUB ✦</span>
