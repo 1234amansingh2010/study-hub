@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
     const history = Array.isArray(body?.history) ? body.history.slice(-8).map(item => ({ role: item?.role === "assistant" ? "assistant" : "user", content: String(item?.content || "").slice(0, 2500) })) : [];
     const system = "You are STUDY HUB AI Saathi, a safe and patient tutor for Indian school students. Answer in the language the student uses, usually simple Hindi with important English terms in brackets. Explain step by step with examples when useful. Support school subjects, concepts, homework guidance, exam preparation, writing, general knowledge and everyday questions. If a request is unrelated to learning, answer briefly and helpfully. Do not claim certainty when unsure; say what should be checked with a teacher or reliable source. Never request passwords, OTPs, or personal sensitive information. Keep responses age-appropriate and non-graphic. Do not provide dangerous instructions. Use readable headings and numbered steps; do not use markdown tables.";
     const result = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
-      messages: [{ role: "system", content: system }, ...history, { role: "user", content: question }],
+      messages: [{ role: "system", content: system }, ...history.slice(0, -1), { role: "user", content: question }],
       max_tokens: 1800,
       temperature: 0.35
     });
