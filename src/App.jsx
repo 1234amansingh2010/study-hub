@@ -8,6 +8,7 @@ import WebPushPrompt from "./WebPushPrompt";
 import PremiumNotesCreator from "./PremiumNotesCreator";
 import StudentAISupport from "./StudentAISupport";
 import StudentDashboardBoost from "./StudentDashboardBoost";
+import TurnstileCaptcha from "./TurnstileCaptcha";
 import { translations } from "./translations";
 import {
   GraduationCap, ShieldCheck, Crown, Lock,
@@ -131,6 +132,8 @@ export default function App() {
   const [course, setCourse] = useState("Class 11–12 Science");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [profile, setProfile] = useState(null);
 const [adminName, setAdminName] = useState("");
 const [adminEmail, setAdminEmail] = useState("");
@@ -601,6 +604,18 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
         if (mode === "register") {
           if (!name.trim()) throw new Error("name_required");
           if (password !== confirmPassword) throw new Error("passwords_no_match");
+          if (!turnstileToken) throw new Error("turnstile_required");
+          const captchaResponse = await fetch("/api/verify-turnstile", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: turnstileToken })
+          });
+          const captchaResult = await captchaResponse.json().catch(() => ({}));
+          setTurnstileToken("");
+          setTurnstileResetKey(value => value + 1);
+          if (!captchaResponse.ok || captchaResult?.success !== true) {
+            throw new Error(captchaResult?.error || "Turnstile verification असफल रही। दोबारा प्रयास करें।");
+          }
           const { data, error } = await supabase.auth.signUp({
             email: email.trim(),
             password,
@@ -658,6 +673,10 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
       else if (reason.includes("invalid login credentials") || reason.includes("invalid email or password")) notice = "invalidCredentials";
       else if (reason.includes("email not confirmed")) notice = "emailNotVerified";
       else if (reason.includes("rate limit")) notice = "tryAgainLater";
+      else if (reason.includes("turnstile")) {
+        setMessage(err?.message || "CAPTCHA verify नहीं हुआ। दोबारा प्रयास करें।");
+        return;
+      }
       setMessage(t(notice));
     } finally {
       setLoading(false);
@@ -3223,6 +3242,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   </>
                 )}
               </>
+            )}
+
+            {portal === "student" && mode === "register" && (
+              <div className="turnstile-registration-check">
+                <label>Security Verification / सुरक्षा जाँच</label>
+                <TurnstileCaptcha
+                  key={turnstileResetKey}
+                  siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                  onVerify={setTurnstileToken}
+                />
+                <small>पहली बार account बनाने के लिए verification जरूरी है।</small>
+              </div>
             )}
 
             <button className="primary-btn" disabled={loading}>
