@@ -617,6 +617,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
             password,
             options: {
               emailRedirectTo: `${window.location.origin}/?auth_portal=student`,
+              captchaToken: signupCaptchaToken,
               data: {
                 full_name: name.trim(), board, mobile: mobile.trim(),
                 class_name: className, course,
@@ -638,7 +639,13 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
             setMessage(t("verificationSent"));
           }
         } else {
-          const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+          if (!turnstileToken) throw new Error("turnstile_required");
+          const loginCaptchaToken = turnstileToken;
+          setTurnstileToken("");
+          setTurnstileResetKey(value => value + 1);
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email: email.trim(), password, options: { captchaToken: loginCaptchaToken }
+          });
           if (error) throw error;
           const { data: p, error: pe } = await supabase.from("profiles").select("role,student_access").eq("id", data.user.id).single();
           if (pe || !p || !(p.role === "student" || p.role === "owner" || (p.role === "admin" && p.student_access === true))) {
@@ -650,7 +657,13 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
         }
       } else {
         if (mode !== "login") throw new Error("authError");
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (!turnstileToken) throw new Error("turnstile_required");
+        const loginCaptchaToken = turnstileToken;
+        setTurnstileToken("");
+        setTurnstileResetKey(value => value + 1);
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: email.trim(), password, options: { captchaToken: loginCaptchaToken }
+        });
         if (error) throw error;
         const { data: p, error: pe } = await supabase
           .from("profiles").select("role").eq("id", data.user.id).single();
@@ -3237,15 +3250,22 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <div className="password-field"><input className="auth-input" type={showPassword ? "text" : "password"} required minLength={6} value={password} onChange={e => setPassword(e.target.value)} /><button className="password-toggle" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button></div>
                 {(portal === "student" && (mode === "register" || mode === "reset")) && (
                   <>
-                    <label>Confirm Password / पासवर्ड दोबारा डालें</label>
-                    <div className="password-field"><input className="auth-input" type={showConfirmPassword ? "text" : "password"} required minLength={6} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} /><button className="password-toggle" type="button" onClick={() => setShowConfirmPassword(v => !v)} aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}>{showConfirmPassword ? "Hide" : "Show"}</button></div>
-                  </>
-                )}
-              </>
-            )}
-
-            {portal === "student" && (mode === "register" || mode === "forgot") && (
+                    <label>Conf(mode === "login" || (portal === "student" && (mode === "register" || mode === "forgot"))) && (
               <div className="turnstile-registration-check">
+                <label>Website Security Verification / सुरक्षा जाँच</label>
+                <TurnstileCaptcha
+                  key={`${portal}-${mode}-${turnstileResetKey}`}
+                  siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                  action={mode === "register" ? "signup" : mode === "forgot" ? "password-reset" : "login"}
+                  onVerify={setTurnstileToken}
+                />
+                <small>{mode === "register"
+                  ? "नया account बनाने से पहले verification जरूरी है।"
+                  : mode === "forgot"
+                    ? "Password reset link भेजने से पहले verification जरूरी है।"
+                    : "Login और वेबसाइट की सुरक्षा के लिए verification जरूरी है।"}</small>
+              </div>
+            )}">
                 <label>Security Verification / सुरक्षा जाँच</label>
                 <TurnstileCaptcha
                   key={turnstileResetKey}
