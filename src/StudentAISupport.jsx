@@ -46,6 +46,11 @@ export default function StudentAISupport({ profile, language = "hi" }) {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, busy]);
   useEffect(() => {
+    const openFull = () => setExpanded(true);
+    window.addEventListener("studyhub:expand-ai", openFull);
+    return () => window.removeEventListener("studyhub:expand-ai", openFull);
+  }, []);
+  useEffect(() => {
     if (!expanded) return;
     const onKey = event => { if (event.key === "Escape") setExpanded(false); };
     const onPop = () => setExpanded(false);
