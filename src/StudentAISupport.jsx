@@ -1,25 +1,104 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase";
 
-export default function StudentAISupport() {
+const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const SAVED_KEY = "studyhub-ai-saved-replies";
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+    reader.onerror = () => reject(new Error("फ़ाइल पढ़ी नहीं जा सकी।"));
+    reader.readAsDataURL(file);
+  });
+}
+
+export default function StudentAISupport({ profile, language = "hi" }) {
+  const hi = language === "hi";
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [attachments, setAttachments] = useState([]);
+  const [expanded, setExpanded] = useState(false);
+  const [saved, setSaved] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch { return []; }
+  });
+  const [showSaved, setShowSaved] = useState(false);
+  const [thinkingStep, setThinkingStep] = useState(0);
+  const fileRef = useRef(null);
+  const cameraRef = useRef(null);
+  const listRef = useRef(null);
+  const savedKey = useMemo(() => SAVED_KEY + "-" + (profile?.id || "guest"), [profile?.id]);
+
+  useEffect(() => {
+    try { setSaved(JSON.parse(localStorage.getItem(savedKey) || "[]")); } catch { setSaved([]); }
+  }, [savedKey]);
+  useEffect(() => {
+    try { localStorage.setItem(savedKey, JSON.stringify(saved.slice(0, 100))); } catch {}
+  }, [saved, savedKey]);
+  useEffect(() => {
+    if (!busy) { setThinkingStep(0); return; }
+    const timer = window.setInterval(() => setThinkingStep(v => (v + 1) % 4), 1300);
+    return () => window.clearInterval(timer);
+  }, [busy]);
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, busy]);
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = event => { if (event.key === "Escape") setExpanded(false); };
+    const onPop = () => setExpanded(false);
+    window.history.pushState({ studyHubAI: true }, "");
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", onPop);
+    };
+  }, [expanded]);
+
+  async function addFiles(fileList) {
+    const incoming = Array.from(fileList || []);
+    const allowed = incoming.filter(file => file.type.startsWith("image/") || file.type === "application/pdf");
+    if (allowed.length !== incoming.length) setError(hi ? "केवल PDF और फोटो अपलोड कर सकते हैं।" : "Only PDF files and photos are supported.");
+    const next = [];
+    for (const file of allowed) {
+      if (file.size > MAX_FILE_BYTES) { setError(hi ? file.name + " 8 MB से बड़ी है। छोटी फ़ाइल चुनें।" : file.name + " is over 8 MB."); continue; }
+      if (attachments.length + next.length >= 4) { setError(hi ? "एक बार में अधिकतम 4 फ़ाइलें जोड़ें।" : "Attach up to 4 files at once."); break; }
+      try {
+        const data = await fileToBase64(file);
+        next.push({ name: file.name, mimeType: file.type, data, preview: file.type.startsWith("image/") ? URL.createObjectURL(file) : "" });
+      } catch (e) { setError(e.message); }
+    }
+    setAttachments(current => [...current, ...next].slice(0, 4));
+  }
+
+  function removeAttachment(index) {
+    setAttachments(current => {
+      const item = current[index];
+      if (item?.preview) URL.revokeObjectURL(item.preview);
+      return current.filter((_, i) => i !== index);
+    });
+  }
 
   async function ask(event) {
     event.preventDefault();
     const prompt = question.trim();
-    if (!prompt || busy) return;
+    if ((!prompt && !attachments.length) || busy) return;
     if (prompt.length > 2500) { setError("कृपया सवाल 2500 अक्षरों से छोटा रखें।"); return; }
-    setQuestion("");
     setError("");
-    const next = [...messages, { role: "user", content: prompt }];
+    const outgoingFiles = attachments.map(({ name, mimeType, data }) => ({ name, mimeType, data }));
+    const visibleUser = { role: "user", content: prompt || (hi ? "इस फ़ाइल को समझाइए।" : "Please explain this attachment."), files: outgoingFiles.map(f => ({ name: f.name, mimeType: f.mimeType })) };
+    const next = [...messages, visibleUser];
     setMessages(next);
+    setQuestion("");
+    setAttachments([]);
+    busy && setBusy(false);
     setBusy(true);
     try {
       const { data, error: invokeError } = await supabase.functions.invoke("gemini-ai", {
-        body: { mode: "support", question: prompt, history: next.slice(-8) }
+        body: { mode: "support", question: visibleUser.content, history: next.slice(-4).map(({role,content})=>({role,content})), attachments: outgoingFiles }
       });
       if (invokeError) {
         const detail = await invokeError.context?.json?.().catch(() => null);
@@ -28,27 +107,78 @@ export default function StudentAISupport() {
       if (data?.error) throw new Error(data.error);
       setMessages(current => [...current, { role: "assistant", content: data?.answer || "जवाब उपलब्ध नहीं है।" }]);
     } catch (err) {
-      setError(err.message || "AI से संपर्क नहीं हो सका।");
+      const detail = err?.message || "";
+      if (/busy|overload|503|429|high demand|unavailable/i.test(detail)) {
+        setError(hi ? "अभी AI पर बहुत सवाल आ रहे हैं। आपका सवाल सुरक्षित है—थोड़ी देर बाद फिर भेजें।" : "The AI is receiving many requests right now. Please try again shortly.");
+      } else setError(detail || "AI से संपर्क नहीं हो सका।");
     } finally { setBusy(false); }
   }
 
-  return <section className="student-ai-support" style={{ margin: "18px 0", padding: 16, borderRadius: 18, background: "linear-gradient(135deg,#17152b,#25334b)", border: "1px solid #c49a42", color: "#fff" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-      <span style={{ fontSize: 28 }}>🤖</span>
-      <div><b style={{ fontSize: 19 }}>STUDY HUB AI साथी</b><div style={{ color: "#d9d9e7", fontSize: 12 }}>पढ़ाई से जुड़ा कोई भी सवाल पूछें • हिन्दी और English</div></div>
+  function saveReply(message, index) {
+    const entry = { id: String(Date.now()) + "-" + index, content: message.content, savedAt: new Date().toISOString() };
+    setSaved(current => [entry, ...current].slice(0, 100));
+  }
+  function isSaved(message) { return saved.some(item => item.content === message.content); }
+
+  const thinkingLabels = hi
+    ? ["आपका सवाल पढ़ रहा हूँ…", "सही तरीका खोज रहा हूँ…", "जवाब तैयार कर रहा हूँ…", "एक बार जाँच रहा हूँ…"]
+    : ["Reading your question…", "Finding the right approach…", "Preparing an explanation…", "Checking the answer…"];
+
+  return <section className={"student-ai-support" + (expanded ? " sh-ai-expanded" : "")} style={{ margin: "18px 0", padding: 16, borderRadius: 18, background: "linear-gradient(135deg,#17152b,#25334b)", border: "1px solid #c49a42", color: "#fff" }}>
+    <style>{`
+      .student-ai-support .sh-ai-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .student-ai-support .sh-ai-expand{margin-left:auto;border:1px solid #d9bd75;border-radius:10px;padding:8px 11px;background:#ffffff12;color:#fff;font-weight:800}
+      .student-ai-support .sh-ai-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+      .student-ai-support .sh-ai-suggestions button,.student-ai-support .sh-ai-tool{border:1px solid #a88c55;border-radius:20px;padding:7px 10px;background:#ffffff12;color:white}
+      .student-ai-support .sh-ai-messages{max-height:360px;overflow-y:auto;display:grid;gap:10px;overscroll-behavior:contain}
+      .student-ai-support .sh-ai-compose{display:flex;gap:8px;align-items:end;margin-top:14px;flex-wrap:wrap}
+      .student-ai-support .sh-ai-compose textarea{flex:1;min-width:160px;resize:vertical;border-radius:10px;padding:11px;color:#17213a}
+      .student-ai-support .sh-ai-send{border:0;border-radius:10px;padding:12px 15px;background:#e3c477;color:#211a28;font-weight:900}
+      .student-ai-support .sh-ai-tools{display:flex;gap:7px;flex-wrap:wrap}
+      .student-ai-support .sh-ai-file{display:flex;align-items:center;gap:8px;padding:7px 9px;background:#ffffff12;border:1px solid #ffffff2b;border-radius:10px;font-size:12px;max-width:100%;overflow-wrap:anywhere}
+      .student-ai-support .sh-ai-file img{width:38px;height:38px;object-fit:cover;border-radius:7px}
+      .student-ai-support .sh-ai-thinking{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:linear-gradient(110deg,#172554,#312e81,#164e63);border:1px solid #c4b5fd55}
+      .student-ai-support .sh-ai-orbit{width:40px;height:40px;position:relative;flex:0 0 40px;border:2px solid #ffffff40;border-radius:50%;animation:shAiSpin 2.4s linear infinite}
+      .student-ai-support .sh-ai-orbit:before{content:"";position:absolute;width:9px;height:9px;left:1px;top:4px;border-radius:50%;background:#facc15;box-shadow:0 0 12px #facc15}
+      .student-ai-support .sh-ai-orbit:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fef3c7;font-size:17px}
+      .student-ai-support .sh-ai-spark{animation:shAiPulse 1.1s ease-in-out infinite alternate}
+      .student-ai-support .sh-ai-saved{border:1px solid #d9bd75;border-radius:12px;padding:10px;margin-top:10px;background:#ffffff0d}
+      .student-ai-support.sh-ai-expanded{position:fixed!important;inset:0!important;z-index:10050!important;margin:0!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;border-radius:0!important;padding:calc(14px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))!important;display:flex;flex-direction:column}
+      .sh-ai-expanded .sh-ai-messages{flex:1;max-height:none;min-height:100px}
+      .sh-ai-expanded .sh-ai-compose{flex-shrink:0}
+      @keyframes shAiSpin{to{transform:rotate(360deg)}} @keyframes shAiPulse{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+      @media(prefers-reduced-motion:reduce){.student-ai-support .sh-ai-orbit,.student-ai-support .sh-ai-spark{animation:none}}
+    `}</style>
+    <div className="sh-ai-head">
+      <span style={{fontSize:28}}>🤖</span>
+      <div><b style={{fontSize:19}}>STUDY HUB AI साथी</b><div style={{color:"#d9d9e7",fontSize:12}}>पढ़ाई से जुड़ा कोई भी सवाल पूछें • हिन्दी और English</div></div>
+      <button type="button" className="sh-ai-expand" onClick={() => setExpanded(v=>!v)}>{expanded ? (hi ? "↓ छोटा करें" : "↓ Minimize") : (hi ? "⛶ पूरा खोलें" : "⛶ Expand")}</button>
     </div>
-    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "14px 0" }}>
-      {["इस टॉपिक को आसान भाषा में समझाओ","एक उदाहरण हल करके दिखाओ","मेरे लिए 5 MCQ बनाओ"].map(s => <button type="button" key={s} onClick={() => setQuestion(s)} style={{ border: "1px solid #a88c55", borderRadius: 20, padding: "7px 10px", background: "#ffffff12", color: "white" }}>{s}</button>)}
+    <div className="sh-ai-suggestions">
+      {["इस टॉपिक को आसान भाषा में समझाओ","एक उदाहरण हल करके दिखाओ","मेरे लिए 5 MCQ बनाओ"].map(s=><button type="button" key={s} onClick={()=>setQuestion(s)}>{s}</button>)}
+      <button type="button" onClick={()=>setShowSaved(v=>!v)}>⭐ {hi ? "सेव किए जवाब" : "Saved answers"} ({saved.length})</button>
     </div>
-    <div aria-live="polite" style={{ maxHeight: 360, overflowY: "auto", display: "grid", gap: 10 }}>
-      {messages.map((m, i) => <div key={i} style={{ justifySelf: m.role === "user" ? "end" : "stretch", maxWidth: "95%", whiteSpace: "pre-wrap", padding: 12, borderRadius: 12, background: m.role === "user" ? "#755a2c" : "#ffffff12", lineHeight: 1.6 }}><b>{m.role === "user" ? "आप" : "AI साथी"}</b><div>{m.content}</div></div>)}
-      {busy && <div style={{ color: "#f2d58c" }}>AI जवाब तैयार कर रहा है…</div>}
+    {showSaved && <div className="sh-ai-saved"><b>⭐ {hi ? "सेव किए गए जवाब" : "Saved answers"}</b>{saved.length ? saved.map(item=><div key={item.id} style={{padding:"8px 0",borderBottom:"1px solid #ffffff20",whiteSpace:"pre-wrap"}}>{item.content}<button type="button" onClick={()=>setSaved(v=>v.filter(x=>x.id!==item.id))} style={{float:"right",background:"transparent",color:"#fecaca",border:0}}>हटाएँ</button></div>) : <p>{hi ? "अभी कोई जवाब सेव नहीं है।" : "No saved answers yet."}</p>}</div>}
+    <div ref={listRef} aria-live="polite" className="sh-ai-messages">
+      {messages.map((m,i)=><div key={i} style={{justifySelf:m.role==="user"?"end":"stretch",maxWidth:"96%",whiteSpace:"pre-wrap",padding:12,borderRadius:12,background:m.role==="user"?"#755a2c":"#ffffff12",lineHeight:1.6,overflowWrap:"anywhere"}}>
+        <b>{m.role==="user"?"आप":"AI साथी"}</b><div>{m.content}</div>
+        {m.files?.map(file=><small key={file.name} style={{display:"block",color:"#fde68a"}}>📎 {file.name}</small>)}
+        {m.role==="assistant" && <button type="button" onClick={()=>saveReply(m,i)} disabled={isSaved(m)} style={{marginTop:8,border:"1px solid #d9bd75",borderRadius:8,padding:"5px 9px",background:"#ffffff12",color:"#fff"}}>{isSaved(m) ? "✓ सेव है" : "⭐ जवाब सेव करें"}</button>}
+      </div>)}
+      {busy && <div className="sh-ai-thinking"><div className="sh-ai-orbit"/><div><b className="sh-ai-spark">{thinkingLabels[thinkingStep]}</b><div style={{fontSize:11,color:"#dbeafe",marginTop:3}}>{hi?"थोड़ा समय लग सकता है—आपका जवाब तैयार हो रहा है।":"Please wait while your answer is prepared."}</div></div></div>}
     </div>
-    {error && <p role="alert" style={{ color: "#ffd0d0" }}>{error}</p>}
-    <form onSubmit={ask} style={{ display: "flex", gap: 8, marginTop: 14 }}>
-      <textarea value={question} onChange={e => setQuestion(e.target.value)} maxLength={2500} rows={2} placeholder="अपना सवाल यहाँ लिखें…" aria-label="अपना सवाल लिखें" style={{ flex: 1, minWidth: 0, resize: "vertical", borderRadius: 10, padding: 11, color: "#17213a" }} />
-      <button type="submit" disabled={busy || !question.trim()} style={{ border: 0, borderRadius: 10, padding: "0 15px", background: "#e3c477", color: "#211a28", fontWeight: 900 }}>{busy ? "…" : "पूछें ➤"}</button>
+    {attachments.length>0 && <div style={{display:"flex",gap:7,flexWrap:"wrap",marginTop:10}}>{attachments.map((file,i)=><div className="sh-ai-file" key={file.name+i}>{file.preview?<img src={file.preview} alt="Photo preview"/>:"📄"}<span>{file.name}</span><button type="button" onClick={()=>removeAttachment(i)} aria-label="Remove file" style={{border:0,background:"transparent",color:"#fecaca"}}>×</button></div>)}</div>}
+    {error && <p role="alert" style={{color:"#ffd0d0",fontSize:13}}>{error}</p>}
+    <form onSubmit={ask} className="sh-ai-compose">
+      <textarea value={question} onChange={e=>setQuestion(e.target.value)} maxLength={2500} rows={expanded?3:2} placeholder={hi?"अपना सवाल लिखें या PDF/फोटो जोड़ें…":"Ask a question or attach a PDF/photo…"} aria-label="अपना सवाल लिखें"/>
+      <div className="sh-ai-tools">
+        <input ref={fileRef} type="file" accept="application/pdf,image/*" multiple hidden onChange={e=>{addFiles(e.target.files);e.target.value="";}}/>
+        <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={e=>{addFiles(e.target.files);e.target.value="";}}/>
+        <button type="button" className="sh-ai-tool" onClick={()=>fileRef.current?.click()} title="PDF या फोटो जोड़ें">📎</button>
+        <button type="button" className="sh-ai-tool" onClick={()=>cameraRef.current?.click()} title="कैमरा खोलें">📷</button>
+        <button type="submit" className="sh-ai-send" disabled={busy||(!question.trim()&&!attachments.length)}>{busy?"…":"पूछें ➤"}</button>
+      </div>
     </form>
-    <small style={{ display: "block", marginTop: 8, color: "#cbd5e1" }}>AI के उत्तरों को अपनी किताब और शिक्षक से जाँच लें।</small>
+    <small style={{display:"block",marginTop:8,color:"#cbd5e1"}}>AI के उत्तरों को अपनी किताब और शिक्षक से जाँच लें। PDF/फोटो अधिकतम 8 MB प्रति फ़ाइल; अधिकतम 4 फ़ाइलें।</small>
   </section>;
 }
