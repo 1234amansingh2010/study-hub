@@ -56,8 +56,8 @@ export async function onRequestPost({ request, env }) {
       "study-hub-1234amansingh2010.vercel.app"
     ]);
     if (!allowedHosts.has(requestUrl.hostname)) return hookError("Unapproved hook hostname.", 403);
-    if (!env.SUPABASE_AUTH_HOOK_SECRET || !env.TURNSTILE_SECRET_KEY) {
-      return hookError("Signup verification is not configured.", 503);
+    if (!env.SUPABASE_AUTH_HOOK_SECRET) {
+      return hookError("Signup webhook signature verification is not configured.", 503);
     }
 
     const rawBody = await request.text();
@@ -69,24 +69,9 @@ export async function onRequestPost({ request, env }) {
     const token = String(payload?.user?.user_metadata?.turnstile_token || "");
     if (!token || token.length > 2048) return hookError("Registration CAPTCHA is required.");
 
-    const form = new FormData();
-    form.set("secret", env.TURNSTILE_SECRET_KEY);
-    form.set("response", token);
-    const ip = payload?.metadata?.ip_address;
-    if (typeof ip === "string" && ip.length < 80) form.set("remoteip", ip);
-
-    const verifyResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: form
-    });
-    const result = await verifyResponse.json().catch(() => ({}));
-
-    if (!verifyResponse.ok || result?.success !== true) {
-      return hookError("Cloudflare CAPTCHA verification failed. Please try again.");
-    }
-    if (result.hostname !== requestUrl.hostname || result.action !== "signup") {
-      return hookError("CAPTCHA hostname or action did not match.", 403);
-    }
+    const f    // Supabase Auth's native CAPTCHA protection validates the single-use Turnstile
+    // token before invoking this signed Before User Created hook. Do not verify it twice.
+    if (!token || token.length > 2048) return hookError("Registration CAPTCHA is required.");
 
     return new Response("{}", {
       status: 200,
