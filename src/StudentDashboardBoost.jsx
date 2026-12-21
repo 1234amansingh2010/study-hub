@@ -93,7 +93,7 @@ export default function StudentDashboardBoost({ profile, language = "hi", onBrow
           <p className="sh-boost-sub">{hi ? "छोटे-छोटे नियमित प्रयास आपको अपने लक्ष्य के करीब ले जाते हैं। अपनी आज की पढ़ाई का प्लान पूरा करें।" : "Small, consistent study sessions move you closer to your goals. Complete your plan for today."}</p>
           <div className="sh-boost-actions">
             <button type="button" onClick={onBrowse}>{hi ? "📚 पढ़ाई शुरू करें" : "📚 Explore materials"}</button>
-            <button type="button" className="secondary" onClick={() => document.getElementById("study-hub-ai")?.scrollIntoView({ behavior: "smooth", block: "start" })}>{hi ? "🤖 AI साथी से पूछें" : "🤖 Ask AI साथी"}</button>
+            <button type="button" className="secondary" onClick={() => { document.getElementById("study-hub-ai")?.scrollIntoView({ behavior: "smooth", block: "start" }); window.setTimeout(() => window.dispatchEvent(new Event("studyhub:expand-ai")), 250); }}>{hi ? "🤖 AI साथी से पूछें" : "🤖 Ask AI साथी"}</button>
           </div>
         </div>
         <div className="sh-boost-card sh-boost-progress">
