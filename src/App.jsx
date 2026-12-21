@@ -674,7 +674,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
       else if (reason.includes("email not confirmed")) notice = "emailNotVerified";
       else if (reason.includes("rate limit")) notice = "tryAgainLater";
       else if (reason.includes("turnstile")) {
-        setMessage(err?.message || "CAPTCHA verify नहीं हुआ। दोबारा प्रयास करें।");
+        setMessage(reason === "turnstile_required" ? "पहले Cloudflare CAPTCHA पूरा करें।" : (err?.message || "CAPTCHA verify नहीं हुआ। दोबारा प्रयास करें।"));
         return;
       }
       setMessage(t(notice));
