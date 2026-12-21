@@ -3250,8 +3250,16 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <div className="password-field"><input className="auth-input" type={showPassword ? "text" : "password"} required minLength={6} value={password} onChange={e => setPassword(e.target.value)} /><button className="password-toggle" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button></div>
                 {(portal === "student" && (mode === "register" || mode === "reset")) && (
                   <>
-                    <label>Conf(mode === "login" || (portal === "student" && (mode === "register" || mode === "forgot"))) && (
-              <div className="turnstile-registration-check">
+                    <label>Confirm Password / Password दोबारा लिखें</label>
+                    <div className="password-field">
+                      <input className="auth-input" type={showConfirmPassword ? "text" : "password"} required minLength={6} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
+                      <button className="password-toggle" type="button" onClick={() => setShowConfirmPassword(v => !v)} aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}>{showConfirmPassword ? "Hide" : "Show"}</button>
+                    </div>
+                  </>
+                )}
+              </>
+            )}
+
             {(mode === "login" || (portal === "student" && (mode === "register" || mode === "forgot"))) && (
               <div className="turnstile-registration-check">
                 <label>Website Security Verification / सुरक्षा जाँच</label>
