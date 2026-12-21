@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-export default function TurnstileCaptcha({ siteKey, onVerify }) {
+export default function TurnstileCaptcha({ siteKey, onVerify, action = "signup" }) {
   const containerRef = useRef(null);
   const widgetIdRef = useRef(null);
   const [status, setStatus] = useState("");
@@ -24,7 +24,7 @@ export default function TurnstileCaptcha({ siteKey, onVerify }) {
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
         theme: "auto",
-        action: "signup",
+        action,
         callback: token => { setStatus(""); onVerify(token); },
         "expired-callback": () => { onVerify(""); setStatus("Verification expire हो गई। दोबारा verify करें।"); },
         "error-callback": () => { onVerify(""); setStatus("CAPTCHA load नहीं हुआ। Internet जाँचकर फिर प्रयास करें।"); }
@@ -67,7 +67,7 @@ export default function TurnstileCaptcha({ siteKey, onVerify }) {
         try { window.turnstile.remove(widgetIdRef.current); } catch {}
       }
     };
-  }, [siteKey, onVerify]);
+  }, [siteKey, onVerify, action]);
 
   return (
     <div className="turnstile-widget-wrap">
