@@ -589,8 +589,12 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
         if (mode === "forgot") {
           if (!email.trim()) throw new Error("email_required");
+          if (!turnstileToken) throw new Error("turnstile_required");
+          const resetCaptchaToken = turnstileToken;
+          setTurnstileToken("");
+          setTurnstileResetKey(value => value + 1);
           const { data, error } = await supabase.functions.invoke("student-password-reset", {
-            body: { email: email.trim() }
+            body: { email: email.trim(), captchaToken: resetCaptchaToken }
           });
           if (error) throw error;
           if (data?.error) throw new Error(data.error);
@@ -3240,15 +3244,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </>
             )}
 
-            {portal === "student" && mode === "register" && (
+            {portal === "student" && (mode === "register" || mode === "forgot") && (
               <div className="turnstile-registration-check">
                 <label>Security Verification / सुरक्षा जाँच</label>
                 <TurnstileCaptcha
                   key={turnstileResetKey}
                   siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                  action={mode === "register" ? "signup" : "password-reset"}
                   onVerify={setTurnstileToken}
                 />
-                <small>पहली बार account बनाने के लिए verification जरूरी है।</small>
+                <small>{mode === "register"
+                  ? "पहली बार account बनाने के लिए verification जरूरी है।"
+                  : "Password reset link भेजने से पहले verification जरूरी है।"}</small>
               </div>
             )}
 
@@ -3259,7 +3266,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           </form>
 
           {portal === "student" && mode === "login" && (
-            <button className="open-btn" type="button" onClick={() => { setMode("forgot"); setMessage(""); }}>
+            <button className="open-btn" type="button" onClick={() => { setMode("forgot"); setTurnstileToken(""); setTurnstileResetKey(value => value + 1); setMessage(""); }}>
               Forgot Password?
             </button>
           )}
