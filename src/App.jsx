@@ -3050,7 +3050,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
                 </div>
               )}
-              <div id="study-hub-ai"><StudentAISupport /></div>
+              <div id="study-hub-ai"><StudentAISupport profile={profile} language={language} /></div>
               <footer className="student-support-footer">
                 <div className="student-footer-brand">
                   <span>✦ STUDY HUB ✦</span>
