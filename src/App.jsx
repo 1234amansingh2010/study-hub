@@ -605,23 +605,19 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
           if (!name.trim()) throw new Error("name_required");
           if (password !== confirmPassword) throw new Error("passwords_no_match");
           if (!turnstileToken) throw new Error("turnstile_required");
-          const captchaResponse = await fetch("/api/verify-turnstile", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ token: turnstileToken })
-          });
-          const captchaResult = await captchaResponse.json().catch(() => ({}));
+          const signupCaptchaToken = turnstileToken;
           setTurnstileToken("");
           setTurnstileResetKey(value => value + 1);
-          if (!captchaResponse.ok || captchaResult?.success !== true) {
-            throw new Error(captchaResult?.error || "Turnstile verification असफल रही। दोबारा प्रयास करें।");
-          }
           const { data, error } = await supabase.auth.signUp({
             email: email.trim(),
             password,
             options: {
               emailRedirectTo: `${window.location.origin}/?auth_portal=student`,
-              data: { full_name: name.trim(), board, mobile: mobile.trim(), class_name: className, course }
+              data: {
+                full_name: name.trim(), board, mobile: mobile.trim(),
+                class_name: className, course,
+                turnstile_token: signupCaptchaToken
+              }
             }
           });
           if (error) throw error;
