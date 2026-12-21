@@ -1,121 +1,49 @@
-import React, { useEffect, useMemo, useState } from "react";
-
-const defaults = [
-  { id: "revise", text: "आज का पढ़ा हुआ दोहराएँ", done: false },
-  { id: "practice", text: "कम-से-कम 5 प्रश्न हल करें", done: false },
-  { id: "learn", text: "एक नया टॉपिक समझें", done: false }
-];
-
-function todayKey() {
-  const now = new Date();
-  return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-}
+import React from "react";
 
 export default function StudentDashboardBoost({ profile, language = "hi", onBrowse }) {
   const hi = language === "hi";
-  const storageKey = `studyhub-daily-plan-${profile?.id || "student"}`;
-  const [tasks, setTasks] = useState(defaults);
-  const [newTask, setNewTask] = useState("");
-
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-      if (saved?.date === todayKey() && Array.isArray(saved.tasks)) setTasks(saved.tasks);
-      else setTasks(defaults);
-    } catch {
-      setTasks(defaults);
-    }
-  }, [storageKey]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({ date: todayKey(), tasks }));
-    } catch (error) {
-      console.warn("Daily plan could not be saved:", error);
-    }
-  }, [storageKey, tasks]);
-
-  const completed = tasks.filter(task => task.done).length;
-  const progress = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
-  const greeting = useMemo(() => {
-    const hour = new Date().getHours();
-    if (hi) return hour < 12 ? "शुभ प्रभात" : hour < 17 ? "शुभ दोपहर" : "शुभ संध्या";
-    return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  }, [hi]);
-
-  function addTask(event) {
-    event.preventDefault();
-    const value = newTask.trim();
-    if (!value || tasks.length >= 8) return;
-    setTasks(current => [...current, { id: `task-${Date.now()}`, text: value.slice(0, 90), done: false }]);
-    setNewTask("");
-  }
+  const board = profile?.board || "UP Board";
+  const className = profile?.class_name || "अपनी कक्षा";
+  const course = profile?.course || "";
+  const name = (profile?.full_name || "").trim().split(/\\s+/)[0];
 
   return (
-    <section className="sh-student-boost" aria-label={hi ? "आपका पढ़ाई डैशबोर्ड" : "Your study dashboard"}>
+    <section className="sh-student-boost" aria-label={hi ? "स्टडी मटेरियल डैशबोर्ड" : "Study material dashboard"}>
       <style>{`
-        .sh-student-boost{margin:18px 0 22px;color:#f8fafc}
-        .sh-boost-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr);gap:12px}
-        .sh-boost-card{border:1px solid rgba(226,190,103,.35);border-radius:18px;padding:16px;background:linear-gradient(135deg,#101b35,#20213b 58%,#30213b);box-shadow:0 10px 28px #02061735}
-        .sh-boost-kicker{font-size:10px;letter-spacing:1.4px;font-weight:900;color:#f6d58a}
-        .sh-boost-title{font-size:clamp(19px,4vw,26px);font-weight:950;line-height:1.2;margin:7px 0}
-        .sh-boost-sub{font-size:13px;line-height:1.55;color:#dbe4f4;margin:0}
-        .sh-boost-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-        .sh-boost-actions button{border:1px solid #d9b866;border-radius:11px;padding:9px 12px;background:#f3d58d;color:#20182b;font-weight:900;cursor:pointer}
-        .sh-boost-actions button.secondary{background:#ffffff12;color:#fff;border-color:#ffffff45}
-        .sh-boost-progress{display:flex;align-items:center;gap:14px;height:100%}
-        .sh-boost-ring{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f3c969 var(--progress),#ffffff20 0);position:relative}
-        .sh-boost-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#18213a}
-        .sh-boost-ring strong{position:relative;font-size:17px}
-        .sh-boost-progress h3{font-size:16px;margin:0 0 5px}
-        .sh-boost-progress p{font-size:12px;color:#cbd5e1;margin:0;line-height:1.5}
-        .sh-boost-plan{margin-top:12px}
-        .sh-boost-plan-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-        .sh-boost-plan-head h3{font-size:16px;margin:0}
-        .sh-boost-plan-head span{font-size:11px;color:#f6d58a;font-weight:800}
-        .sh-boost-task-list{display:grid;gap:8px;margin:12px 0}
-        .sh-boost-task{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff16}
-        .sh-boost-task input{width:18px;height:18px;accent-color:#e9bd5f;flex:0 0 auto}
-        .sh-boost-task label{font-size:13px;line-height:1.4;flex:1;overflow-wrap:anywhere;cursor:pointer}
-        .sh-boost-task.done label{text-decoration:line-through;color:#9ca3af}
-        .sh-boost-remove{border:0;background:transparent;color:#cbd5e1;font-size:17px;padding:3px 6px;cursor:pointer}
-        .sh-boost-add{display:flex;gap:8px}
-        .sh-boost-add input{min-width:0;flex:1;border:1px solid #64748b;border-radius:10px;padding:10px;background:#0f172a;color:#fff}
-        .sh-boost-add button{border:1px solid #d9b866;border-radius:10px;padding:0 13px;background:#e7c779;color:#211a28;font-weight:900}
-        .sh-boost-limit{font-size:11px;color:#aab8ce;margin:7px 0 0}
-        @media(max-width:560px){.sh-boost-top{grid-template-columns:1fr}.sh-boost-card{padding:14px}.sh-boost-progress{min-height:76px}}
-        @media(prefers-reduced-motion:reduce){.sh-student-boost *{scroll-behavior:auto!important;transition:none!important}}
+        .sh-student-boost{margin:16px 0 22px;color:#f8fafc}
+        .sh-library-hero{position:relative;overflow:hidden;border:1px solid #c49a42;border-radius:20px;padding:19px;background:radial-gradient(circle at 90% 0%,#55401e66,transparent 38%),linear-gradient(130deg,#101b35,#20213b 58%,#30213b);box-shadow:0 12px 32px #02061744}
+        .sh-library-kicker{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#f6d58a}
+        .sh-library-title{font-size:clamp(21px,4vw,29px);font-weight:950;line-height:1.2;margin:9px 0}
+        .sh-library-sub{font-size:13px;line-height:1.6;color:#dbe4f4;margin:0;max-width:680px}
+        .sh-library-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+        .sh-library-chip{border:1px solid #e7c77966;background:#ffffff10;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:800;color:#ffe7ad}
+        .sh-library-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+        .sh-library-actions button{border:1px solid #e7c779;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#f7dc99,#d6a63c);color:#211a28;font-weight:950;cursor:pointer}
+        .sh-library-actions button.secondary{background:#ffffff12;color:#fff;border-color:#ffffff55}
+        .sh-library-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
+        .sh-library-shortcut{border:1px solid #ffffff20;border-radius:15px;padding:13px;background:linear-gradient(145deg,#17243d,#1d2941);min-width:0}
+        .sh-library-shortcut b{display:block;font-size:13px;color:#fff;margin:5px 0}
+        .sh-library-shortcut span{font-size:11px;color:#cbd5e1;line-height:1.45}
+        @media(max-width:560px){.sh-library-hero{padding:15px}.sh-library-shortcuts{grid-template-columns:1fr}.sh-library-shortcut{display:flex;align-items:center;gap:11px}.sh-library-shortcut>div{font-size:23px}.sh-library-shortcut b{margin:0 0 3px}}
       `}</style>
-      <div className="sh-boost-top">
-        <div className="sh-boost-card">
-          <div className="sh-boost-kicker">✦ YOUR NEXT STEP STARTS TODAY</div>
-          <div className="sh-boost-title">{greeting}! {hi ? "आज कुछ नया सीखें।" : "Make today count."}</div>
-          <p className="sh-boost-sub">{hi ? "छोटे-छोटे नियमित प्रयास आपको अपने लक्ष्य के करीब ले जाते हैं। अपनी आज की पढ़ाई का प्लान पूरा करें।" : "Small, consistent study sessions move you closer to your goals. Complete your plan for today."}</p>
-          <div className="sh-boost-actions">
-            <button type="button" onClick={onBrowse}>{hi ? "📚 पढ़ाई शुरू करें" : "📚 Explore materials"}</button>
-            <button type="button" className="secondary" onClick={() => { document.getElementById("study-hub-ai")?.scrollIntoView({ behavior: "smooth", block: "start" }); window.setTimeout(() => window.dispatchEvent(new Event("studyhub:expand-ai")), 250); }}>{hi ? "🤖 AI साथी से पूछें" : "🤖 Ask AI साथी"}</button>
-          </div>
+      <div className="sh-library-hero">
+        <div className="sh-library-kicker">✦ STUDY HUB DIGITAL LIBRARY</div>
+        <h2 className="sh-library-title">{hi ? `नमस्ते${name ? `, ${name}` : ""}! आपकी पढ़ाई की सामग्री तैयार है।` : `Welcome${name ? `, ${name}` : ""}! Your study library is ready.`}</h2>
+        <p className="sh-library-sub">{hi ? "अपनी कक्षा और बोर्ड के अनुसार Notes, PDF, Formula Sheets, Important Questions और Chapter-wise Study Material खोजें।" : "Find notes, PDFs, formula sheets, important questions and chapter-wise learning resources for your class and board."}</p>
+        <div className="sh-library-meta">
+          <span className="sh-library-chip">📘 {board}</span>
+          <span className="sh-library-chip">🎓 {className}</span>
+          {course && <span className="sh-library-chip">🎯 {course}</span>}
         </div>
-        <div className="sh-boost-card sh-boost-progress">
-          <div className="sh-boost-ring" style={{ "--progress": `${progress}%` }}><strong>{progress}%</strong></div>
-          <div><h3>{hi ? "आज की प्रगति" : "Today's progress"}</h3><p>{completed} / {tasks.length} {hi ? "काम पूरे" : "tasks completed"}<br />{progress === 100 ? (hi ? "शानदार! आज का लक्ष्य पूरा। 🎉" : "Amazing! Daily goal completed. 🎉") : (hi ? "एक-एक कदम आगे बढ़ते रहें।" : "Keep moving one step at a time.")}</p></div>
+        <div className="sh-library-actions">
+          <button type="button" onClick={onBrowse}>{hi ? "📚 सभी Study Materials देखें" : "📚 Explore study materials"}</button>
+          <button type="button" className="secondary" onClick={() => { document.getElementById("study-hub-ai")?.scrollIntoView({behavior:"smooth",block:"start"}); window.dispatchEvent(new Event("studyhub:expand-ai")); }}>{hi ? "🤖 AI से सवाल पूछें" : "🤖 Ask Study AI"}</button>
         </div>
       </div>
-      <div className="sh-boost-card sh-boost-plan" id="sh-daily-plan">
-        <div className="sh-boost-plan-head"><h3>🗓️ {hi ? "मेरा आज का Study Plan" : "My study plan for today"}</h3><span>{hi ? "आज के लक्ष्य" : "DAILY GOALS"}</span></div>
-        <div className="sh-boost-task-list">
-          {tasks.map(task => <div className={`sh-boost-task${task.done ? " done" : ""}`} key={task.id}>
-            <input id={task.id} type="checkbox" checked={task.done} onChange={event => setTasks(current => current.map(item => item.id === task.id ? { ...item, done: event.target.checked } : item))} />
-            <label htmlFor={task.id}>{task.text}</label>
-            <button type="button" className="sh-boost-remove" aria-label={hi ? "लक्ष्य हटाएँ" : "Remove goal"} onClick={() => setTasks(current => current.filter(item => item.id !== task.id))}>×</button>
-          </div>)}
-          {!tasks.length && <p className="sh-boost-sub">{hi ? "आज के लिए अपना पहला लक्ष्य जोड़ें।" : "Add your first goal for today."}</p>}
-        </div>
-        <form className="sh-boost-add" onSubmit={addTask}>
-          <input value={newTask} onChange={event => setNewTask(event.target.value)} maxLength={90} placeholder={hi ? "अपना नया पढ़ाई लक्ष्य लिखें…" : "Add a study goal…"} aria-label={hi ? "नया पढ़ाई लक्ष्य" : "New study goal"} />
-          <button type="submit" disabled={!newTask.trim() || tasks.length >= 8}>{hi ? "＋ जोड़ें" : "＋ Add"}</button>
-        </form>
-        <p className="sh-boost-limit">{hi ? "आप अधिकतम 8 लक्ष्य जोड़ सकते हैं। प्लान इसी डिवाइस पर सेव होता है और हर नए दिन प्रगति फिर शुरू होती है।" : "Add up to 8 goals. Your plan is saved on this device and daily progress resets each new day."}</p>
+      <div className="sh-library-shortcuts" aria-label={hi ? "लाइब्रेरी की सुविधाएँ" : "Library features"}>
+        <div className="sh-library-shortcut"><div>📚</div><section><b>{hi ? "Chapter-wise Library" : "Chapter-wise library"}</b><span>{hi ? "Subject से Chapter और फिर Notes तक आसानी से जाएँ।" : "Browse from subject to chapter and notes."}</span></section></div>
+        <div className="sh-library-shortcut"><div>🔎</div><section><b>{hi ? "तेज़ खोज और Filter" : "Search and filters"}</b><span>{hi ? "अपने काम की PDF और सामग्री जल्दी खोजें।" : "Find the exact PDF or resource quickly."}</span></section></div>
+        <div className="sh-library-shortcut"><div>🔔</div><section><b>{hi ? "नए Material की सूचना" : "New material alerts"}</b><span>{hi ? "नई सामग्री और महत्वपूर्ण अपडेट देखें।" : "Stay updated when new resources arrive."}</span></section></div>
       </div>
     </section>
   );
