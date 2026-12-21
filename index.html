@@ -10,9 +10,75 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="STUDY HUB" />
     <title>STUDY HUB</title>
+    <style>
+      #studyhub-startup-fallback{display:none;position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#090e1d;color:#f7f8ff;padding:28px 18px;font-family:Arial,sans-serif}
+      #studyhub-startup-fallback .panel{max-width:620px;margin:8vh auto;padding:24px;border:1px solid #d4af37;border-radius:18px;background:#141b2e}
+      #studyhub-startup-fallback h1{color:#f4d477;font-size:24px;margin:0 0 12px}
+      #studyhub-startup-fallback p{line-height:1.6;margin:0 0 14px}
+      #studyhub-startup-fallback pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:10px;background:#080d19;color:#ffb4b4;font-size:12px}
+      #studyhub-startup-fallback button{margin:12px 8px 0 0;padding:12px 16px;border:0;border-radius:10px;background:#d4af37;color:#151515;font-weight:700}
+    </style>
+    <script>
+      (function () {
+        var timer;
+        function showStartupFallback(reason) {
+          var panel = document.getElementById('studyhub-startup-fallback');
+          if (!panel) return;
+          panel.style.display = 'block';
+          var detail = document.getElementById('studyhub-startup-error');
+          if (detail && reason) detail.textContent = String(reason).slice(0, 1200);
+          if (timer) clearTimeout(timer);
+        }
+        window.__studyHubShowStartupFallback = showStartupFallback;
+        window.addEventListener('error', function (event) {
+          var target = event.target;
+          if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+            showStartupFallback('Website file load nahi ho payi: ' + (target.src || target.href || 'unknown asset'));
+          } else if (event.message) {
+            showStartupFallback(event.message);
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event.reason && (event.reason.message || event.reason);
+          showStartupFallback(reason || 'Unexpected startup error');
+        });
+        window.addEventListener('load', function () {
+          timer = setTimeout(function () {
+            var root = document.getElementById('root');
+            if (!root || !root.firstElementChild) {
+              showStartupFallback('App start nahi hua. Purani cached website files ho sakti hain.');
+            }
+          }, 18000);
+        });
+        window.studyHubRepairAndReload = async function () {
+          try {
+            if ('serviceWorker' in navigator) {
+              var registrations = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(registrations.map(function (registration) { return registration.unregister(); }));
+            }
+            if ('caches' in window) {
+              var keys = await caches.keys();
+              await Promise.all(keys.map(function (key) { return caches.delete(key); }));
+            }
+          } catch (error) {
+            console.warn('STUDY HUB cache repair:', error);
+          }
+          window.location.replace(window.location.pathname + '?startup_repair=' + Date.now());
+        };
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <section id="studyhub-startup-fallback" role="alert" aria-live="assertive">
+      <div class="panel">
+        <h1>STUDY HUB load nahi ho paya</h1>
+        <p>Website start hote waqt error mila. Neeche <b>Repair &amp; Open</b> dabayein. Isse purani website cache clear hogi; aapka account ya Supabase data delete nahi hoga.</p>
+        <pre id="studyhub-startup-error">Startup error detected.</pre>
+        <button type="button" onclick="window.studyHubRepairAndReload()">Repair &amp; Open</button>
+        <button type="button" onclick="window.location.reload()">Try Again</button>
+      </div>
+    </section>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
