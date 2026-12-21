@@ -144,7 +144,7 @@ export default function StudentAISupport({ profile, language = "hi" }) {
       .student-ai-support .sh-ai-compose{display:flex;gap:8px;align-items:end;margin-top:14px;flex-wrap:wrap}
       .student-ai-support .sh-ai-compose textarea{flex:1;min-width:160px;resize:vertical;border-radius:10px;padding:11px;color:#17213a}
       .student-ai-support .sh-ai-send{border:0;border-radius:10px;padding:12px 15px;background:#e3c477;color:#211a28;font-weight:900}
-      .student-ai-support .sh-ai-tools{display:flex;gap:7px;flex-wrap:wrap}
+      .student-ai-support .sh-ai-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
       .student-ai-support .sh-ai-file{display:flex;align-items:center;gap:8px;padding:7px 9px;background:#ffffff12;border:1px solid #ffffff2b;border-radius:10px;font-size:12px;max-width:100%;overflow-wrap:anywhere}
       .student-ai-support .sh-ai-file img{width:38px;height:38px;object-fit:cover;border-radius:7px}
       .student-ai-support .sh-ai-thinking{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:linear-gradient(110deg,#172554,#312e81,#164e63);border:1px solid #c4b5fd55}
@@ -157,7 +157,7 @@ export default function StudentAISupport({ profile, language = "hi" }) {
       .sh-ai-expanded .sh-ai-messages{flex:1;height:auto;max-height:none;min-height:100px}
       .sh-ai-expanded .sh-ai-bubble{max-width:min(90%,820px)}
       @media(max-width:520px){.student-ai-support .sh-ai-bubble{max-width:92%;font-size:14px;padding:11px 12px}.student-ai-support .sh-ai-messages{height:52vh;min-height:230px}}
-      .sh-ai-expanded .sh-ai-compose{flex-shrink:0}
+      .sh-ai-expanded .sh-ai-compose{flex-shrink:0;display:flex;flex-direction:column;align-items:stretch;padding-bottom:env(safe-area-inset-bottom)}\n      .sh-ai-expanded .sh-ai-compose textarea{width:100%;min-height:76px;box-sizing:border-box;flex:none}\n      .sh-ai-expanded .sh-ai-tools{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}\n      .sh-ai-expanded .sh-ai-tool,.sh-ai-expanded .sh-ai-send{min-height:46px;width:100%;border-radius:12px;font-size:14px}\n      .sh-ai-expanded .sh-ai-tool:focus-visible,.sh-ai-expanded .sh-ai-send:focus-visible{outline:3px solid #facc15;outline-offset:2px}
       @keyframes shAiSpin{to{transform:rotate(360deg)}} @keyframes shAiPulse{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
       @media(prefers-reduced-motion:reduce){.student-ai-support .sh-ai-orbit,.student-ai-support .sh-ai-spark{animation:none}}
     `}</style>
@@ -165,10 +165,6 @@ export default function StudentAISupport({ profile, language = "hi" }) {
       <span style={{fontSize:28}}>🤖</span>
       <div><b style={{fontSize:19}}>STUDY HUB AI साथी</b><div style={{color:"#d9d9e7",fontSize:12}}>पढ़ाई से जुड़ा कोई भी सवाल पूछें • हिन्दी और English</div></div>
       <button type="button" className="sh-ai-expand" onClick={() => setExpanded(v=>!v)}>{expanded ? (hi ? "↓ छोटा करें" : "↓ Minimize") : (hi ? "⛶ पूरा खोलें" : "⛶ Expand")}</button>
-    </div>
-    <div className="sh-ai-suggestions">
-      {["इस टॉपिक को आसान भाषा में समझाओ","एक उदाहरण हल करके दिखाओ","मेरे लिए 5 MCQ बनाओ"].map(s=><button type="button" key={s} onClick={()=>setQuestion(s)}>{s}</button>)}
-      <button type="button" onClick={()=>setShowSaved(v=>!v)}>⭐ {hi ? "सेव किए जवाब" : "Saved answers"} ({saved.length})</button>
     </div>
     {showSaved && <div className="sh-ai-saved"><b>⭐ {hi ? "सेव किए गए जवाब" : "Saved answers"}</b>{saved.length ? saved.map(item=><div key={item.id} style={{padding:"8px 0",borderBottom:"1px solid #ffffff20",whiteSpace:"pre-wrap"}}>{item.content}<button type="button" onClick={()=>setSaved(v=>v.filter(x=>x.id!==item.id))} style={{float:"right",background:"transparent",color:"#fecaca",border:0}}>हटाएँ</button></div>) : <p>{hi ? "अभी कोई जवाब सेव नहीं है।" : "No saved answers yet."}</p>}</div>}
     <div ref={listRef} aria-live="polite" className="sh-ai-messages">
@@ -186,9 +182,9 @@ export default function StudentAISupport({ profile, language = "hi" }) {
       <div className="sh-ai-tools">
         <input ref={fileRef} type="file" accept="application/pdf,image/*" multiple hidden onChange={e=>{addFiles(e.target.files);e.target.value="";}}/>
         <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={e=>{addFiles(e.target.files);e.target.value="";}}/>
-        <button type="button" className="sh-ai-tool" onClick={()=>fileRef.current?.click()} title="PDF या फोटो जोड़ें">📎</button>
-        <button type="button" className="sh-ai-tool" onClick={()=>cameraRef.current?.click()} title="कैमरा खोलें">📷</button>
-        <button type="submit" className="sh-ai-send" disabled={busy||(!question.trim()&&!attachments.length)}>{busy?"…":"पूछें ➤"}</button>
+        <button type="button" className="sh-ai-tool" onClick={()=>fileRef.current?.click()} title="PDF या फोटो चुनें">📎 PDF / फोटो</button>
+        <button type="button" className="sh-ai-tool" onClick={()=>cameraRef.current?.click()} title="कैमरे से फोटो खींचें">📷 फोटो खींचें</button>
+        <button type="submit" className="sh-ai-send" disabled={busy||(!question.trim()&&!attachments.length)}>{busy?"…":"भेजें ➤"}</button>
       </div>
     </form>
     <small style={{display:"block",marginTop:8,color:"#cbd5e1"}}>AI के उत्तरों को अपनी किताब और शिक्षक से जाँच लें। PDF/फोटो अधिकतम 8 MB प्रति फ़ाइल; अधिकतम 4 फ़ाइलें।</small>
