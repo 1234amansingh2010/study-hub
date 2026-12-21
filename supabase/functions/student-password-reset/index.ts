@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
 
     const body = await req.json();
     const { email, captchaToken } = body || {};
-    if (typeof email !== "string" || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim())) {
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return json({ error: "Valid Gmail address enter करें।" }, 400);
     }
     if (typeof captchaToken !== "string" || !captchaToken || captchaToken.length > 2048) {
