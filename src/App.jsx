@@ -3252,9 +3252,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <>
                     <label>Conf(mode === "login" || (portal === "student" && (mode === "register" || mode === "forgot"))) && (
               <div className="turnstile-registration-check">
+            {(mode === "login" || (portal === "student" && (mode === "register" || mode === "forgot"))) && (
+              <div className="turnstile-registration-check">
                 <label>Website Security Verification / सुरक्षा जाँच</label>
                 <TurnstileCaptcha
-                  key={`${portal}-${mode}-${turnstileResetKey}`}
+                  key={portal + "-" + mode + "-" + turnstileResetKey}
                   siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
                   action={mode === "register" ? "signup" : mode === "forgot" ? "password-reset" : "login"}
                   onVerify={setTurnstileToken}
@@ -3264,18 +3266,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   : mode === "forgot"
                     ? "Password reset link भेजने से पहले verification जरूरी है।"
                     : "Login और वेबसाइट की सुरक्षा के लिए verification जरूरी है।"}</small>
-              </div>
-            )}">
-                <label>Security Verification / सुरक्षा जाँच</label>
-                <TurnstileCaptcha
-                  key={turnstileResetKey}
-                  siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
-                  action={mode === "register" ? "signup" : "password-reset"}
-                  onVerify={setTurnstileToken}
-                />
-                <small>{mode === "register"
-                  ? "पहली बार account बनाने के लिए verification जरूरी है।"
-                  : "Password reset link भेजने से पहले verification जरूरी है।"}</small>
               </div>
             )}
 
