@@ -18,16 +18,15 @@ export default function StudentAISupport() {
     setMessages(next);
     setBusy(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) throw new Error("कृपया दोबारा login करें।");
-      const response = await fetch("/api/ai-study-support", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-        body: JSON.stringify({ question: prompt, history: next.slice(-8) })
+      const { data, error: invokeError } = await supabase.functions.invoke("gemini-ai", {
+        body: { mode: "support", question: prompt, history: next.slice(-8) }
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "AI अभी जवाब नहीं दे पाया।");
-      setMessages(current => [...current, { role: "assistant", content: result.answer || "जवाब उपलब्ध नहीं है।" }]);
+      if (invokeError) {
+        const detail = await invokeError.context?.json?.().catch(() => null);
+        throw new Error(detail?.error || invokeError.message || "AI से संपर्क नहीं हो सका।");
+      }
+      if (data?.error) throw new Error(data.error);
+      setMessages(current => [...current, { role: "assistant", content: data?.answer || "जवाब उपलब्ध नहीं है।" }]);
     } catch (err) {
       setError(err.message || "AI से संपर्क नहीं हो सका।");
     } finally { setBusy(false); }
