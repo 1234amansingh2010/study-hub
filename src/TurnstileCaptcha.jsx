@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
+// Turnstile widget supports signup and password-reset verification.
 export default function TurnstileCaptcha({ siteKey, onVerify, action = "signup" }) {
   const containerRef = useRef(null);
   const widgetIdRef = useRef(null);
