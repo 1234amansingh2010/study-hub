@@ -20,28 +20,21 @@ function constantTimeEqual(a, b) {
 async function verifySupabaseHook(request, rawBody, configuredSecret) {
   const secret = String(configuredSecret || "").replace(/^v1,whsec_/, "");
   if (!secret) return false;
-
   const id = request.headers.get("webhook-id") || "";
   const timestamp = request.headers.get("webhook-timestamp") || "";
   const signatures = request.headers.get("webhook-signature") || "";
   if (!id || !timestamp || !signatures) return false;
-
   const seconds = Number(timestamp);
   if (!Number.isFinite(seconds) || Math.abs(Date.now() / 1000 - seconds) > 300) return false;
 
   const key = await crypto.subtle.importKey(
-    "raw",
-    decodeBase64(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
+    "raw", decodeBase64(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
   );
   const signed = new TextEncoder().encode(id + "." + timestamp + "." + rawBody);
   const digest = new Uint8Array(await crypto.subtle.sign("HMAC", key, signed));
   let binary = "";
   for (const byte of digest) binary += String.fromCharCode(byte);
   const expected = btoa(binary);
-
   return signatures.split(" ").some(entry => {
     const parts = entry.split(",");
     return parts.length === 2 && parts[0] === "v1" && constantTimeEqual(parts[1], expected);
@@ -59,7 +52,6 @@ export async function onRequestPost({ request, env }) {
     if (!env.SUPABASE_AUTH_HOOK_SECRET) {
       return hookError("Signup webhook signature verification is not configured.", 503);
     }
-
     const rawBody = await request.text();
     if (rawBody.length > 65536) return hookError("Invalid hook payload.", 413);
     const authentic = await verifySupabaseHook(request, rawBody, env.SUPABASE_AUTH_HOOK_SECRET);
@@ -67,10 +59,7 @@ export async function onRequestPost({ request, env }) {
 
     const payload = JSON.parse(rawBody);
     const token = String(payload?.user?.user_metadata?.turnstile_token || "");
-    if (!token || token.length > 2048) return hookError("Registration CAPTCHA is required.");
-
-    const f    // Supabase Auth's native CAPTCHA protection validates the single-use Turnstile
-    // token before invoking this signed Before User Created hook. Do not verify it twice.
+    // Supabase Auth native CAPTCHA validates this single-use token before invoking the hook.
     if (!token || token.length > 2048) return hookError("Registration CAPTCHA is required.");
 
     return new Response("{}", {
