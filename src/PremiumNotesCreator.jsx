@@ -154,13 +154,14 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
    setAiBusy(true);setNotice("AI आपके लिए Study Material तैयार कर रहा है…");
    const {data:{session}}=await supabase.auth.getSession();
    if(!session?.access_token)throw new Error("Owner/Admin account से login करें।");
-   const response=await fetch("/api/ai-study-material",{
-    method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
-    body:JSON.stringify({command:aiCommand,selection})
+   const {data:result,error:invokeError}=await supabase.functions.invoke("gemini-ai",{
+    body:{mode:"material",command:aiCommand,selection}
    });
-   const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||"AI generation असफल रही।");
+   if(invokeError){
+    const detail=await invokeError.context?.json?.().catch(()=>null);
+    throw new Error(detail?.error||invokeError.message||"AI generation असफल रही।");
+   }
+   if(result?.error)throw new Error(result.error);
    if(!Array.isArray(result.sections)||!result.sections.length)throw new Error("AI ने खाली material लौटाया। दोबारा प्रयास करें।");
    setTitle(result.title||title||chapter);
    setSections(result.sections.map((section,index)=>({...section,id:Date.now()+index})));
