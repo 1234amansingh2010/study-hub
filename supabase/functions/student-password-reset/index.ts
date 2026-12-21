@@ -26,8 +26,7 @@ Deno.serve(async (req) => {
     const url = Deno.env.get("SUPABASE_URL")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     const publicKey = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
-    const turnstileSecret = Deno.env.get("TURNSTILE_SECRET_KEY");
-    if (!serviceKey || !publicKey || !turnstileSecret) {
+    if (!serviceKey || !publicKey) {
       return json({ error: "Password reset security is not configured yet. Please try again later." }, 503);
     }
 
@@ -38,20 +37,6 @@ Deno.serve(async (req) => {
     }
     if (typeof captchaToken !== "string" || !captchaToken || captchaToken.length > 2048) {
       return json({ error: "पहले Cloudflare CAPTCHA पूरा करें।" }, 400);
-    }
-
-    const form = new FormData();
-    form.set("secret", turnstileSecret);
-    form.set("response", captchaToken);
-    const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    if (ip && ip.length < 80) form.set("remoteip", ip);
-    const verifyResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
-    const verification = await verifyResponse.json().catch(() => ({}));
-    if (!verifyResponse.ok || verification?.success !== true) {
-      return json({ error: "CAPTCHA verification failed. कृपया दोबारा verify करें।" }, 400);
-    }
-    if (!allowedHosts.has(verification.hostname) || verification.action !== "password-reset") {
-      return json({ error: "CAPTCHA hostname या action match नहीं हुआ।" }, 403);
     }
 
     const normalized = email.trim().toLowerCase();
@@ -72,6 +57,7 @@ Deno.serve(async (req) => {
         const publicClient = createClient(url, publicKey, { auth: { persistSession: false } });
         const { error } = await publicClient.auth.resetPasswordForEmail(normalized, {
           redirectTo: "https://study-hub-1234amansingh2010.vercel.app/?auth_portal=student&reset_password=true",
+          captchaToken,
         });
         if (error) {
           console.error("Student recovery email request failed:", error.message);
