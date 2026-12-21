@@ -1792,3 +1792,10 @@ footer small{font-size:9px}
 .notification-compose-card textarea{min-height:72px!important}
 .notification-compose-card label{font-size:12px!important;margin-bottom:5px!important}
 @media(max-width:520px){.notification-launch-card{min-height:50px;padding:8px 10px!important;gap:9px}.notification-launch-copy small{font-size:9px}.notification-launch-arrow{font-size:10px}.notification-compose-card{max-width:100%}}
+
+
+/* Cloudflare Turnstile registration verification */
+.turnstile-registration-check { margin: 14px 0 18px; padding: 14px; border: 1px solid rgba(212, 175, 95, .38); border-radius: 14px; background: rgba(212, 175, 95, .06); }
+.turnstile-registration-check > label { display: block; margin-bottom: 10px; font-weight: 700; }
+.turnstile-registration-check > small, .turnstile-widget-wrap > small { display: block; margin-top: 8px; color: var(--muted, #aab1c4); font-size: 12px; }
+.turnstile-widget-wrap { min-height: 66px; overflow: hidden; }
