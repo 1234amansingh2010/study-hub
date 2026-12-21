@@ -135,7 +135,12 @@ export default function StudentAISupport({ profile, language = "hi" }) {
       .student-ai-support .sh-ai-expand{margin-left:auto;border:1px solid #d9bd75;border-radius:10px;padding:8px 11px;background:#ffffff12;color:#fff;font-weight:800}
       .student-ai-support .sh-ai-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
       .student-ai-support .sh-ai-suggestions button,.student-ai-support .sh-ai-tool{border:1px solid #a88c55;border-radius:20px;padding:7px 10px;background:#ffffff12;color:white}
-      .student-ai-support .sh-ai-messages{max-height:360px;overflow-y:auto;display:grid;gap:10px;overscroll-behavior:contain}
+      .student-ai-support .sh-ai-messages{height: min(58vh,560px);min-height:260px;max-height:560px;overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:12px 3px;overscroll-behavior:contain;scrollbar-width:thin;scroll-behavior:smooth}
+      .student-ai-support .sh-ai-bubble{width:fit-content;max-width:min(88%,760px);min-width:0;padding:12px 14px;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;line-height:1.7;font-size:15px;box-shadow:0 3px 12px #0002}
+      .student-ai-support .sh-ai-bubble.user{align-self:flex-end;background:linear-gradient(135deg,#76572a,#9b7436);border-bottom-right-radius:5px}
+      .student-ai-support .sh-ai-bubble.assistant{align-self:flex-start;background:#ffffff12;border:1px solid #ffffff24;border-bottom-left-radius:5px}
+      .student-ai-support .sh-ai-bubble p{margin:7px 0;white-space:pre-wrap}
+      .student-ai-support .sh-ai-bubble .sh-ai-message-text{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
       .student-ai-support .sh-ai-compose{display:flex;gap:8px;align-items:end;margin-top:14px;flex-wrap:wrap}
       .student-ai-support .sh-ai-compose textarea{flex:1;min-width:160px;resize:vertical;border-radius:10px;padding:11px;color:#17213a}
       .student-ai-support .sh-ai-send{border:0;border-radius:10px;padding:12px 15px;background:#e3c477;color:#211a28;font-weight:900}
@@ -149,7 +154,9 @@ export default function StudentAISupport({ profile, language = "hi" }) {
       .student-ai-support .sh-ai-spark{animation:shAiPulse 1.1s ease-in-out infinite alternate}
       .student-ai-support .sh-ai-saved{border:1px solid #d9bd75;border-radius:12px;padding:10px;margin-top:10px;background:#ffffff0d}
       .student-ai-support.sh-ai-expanded{position:fixed!important;inset:0!important;z-index:10050!important;margin:0!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;border-radius:0!important;padding:calc(14px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))!important;display:flex;flex-direction:column}
-      .sh-ai-expanded .sh-ai-messages{flex:1;max-height:none;min-height:100px}
+      .sh-ai-expanded .sh-ai-messages{flex:1;height:auto;max-height:none;min-height:100px}
+      .sh-ai-expanded .sh-ai-bubble{max-width:min(90%,820px)}
+      @media(max-width:520px){.student-ai-support .sh-ai-bubble{max-width:92%;font-size:14px;padding:11px 12px}.student-ai-support .sh-ai-messages{height:52vh;min-height:230px}}
       .sh-ai-expanded .sh-ai-compose{flex-shrink:0}
       @keyframes shAiSpin{to{transform:rotate(360deg)}} @keyframes shAiPulse{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
       @media(prefers-reduced-motion:reduce){.student-ai-support .sh-ai-orbit,.student-ai-support .sh-ai-spark{animation:none}}
@@ -165,8 +172,8 @@ export default function StudentAISupport({ profile, language = "hi" }) {
     </div>
     {showSaved && <div className="sh-ai-saved"><b>⭐ {hi ? "सेव किए गए जवाब" : "Saved answers"}</b>{saved.length ? saved.map(item=><div key={item.id} style={{padding:"8px 0",borderBottom:"1px solid #ffffff20",whiteSpace:"pre-wrap"}}>{item.content}<button type="button" onClick={()=>setSaved(v=>v.filter(x=>x.id!==item.id))} style={{float:"right",background:"transparent",color:"#fecaca",border:0}}>हटाएँ</button></div>) : <p>{hi ? "अभी कोई जवाब सेव नहीं है।" : "No saved answers yet."}</p>}</div>}
     <div ref={listRef} aria-live="polite" className="sh-ai-messages">
-      {messages.map((m,i)=><div key={i} style={{justifySelf:m.role==="user"?"end":"stretch",maxWidth:"96%",whiteSpace:"pre-wrap",padding:12,borderRadius:12,background:m.role==="user"?"#755a2c":"#ffffff12",lineHeight:1.6,overflowWrap:"anywhere"}}>
-        <b>{m.role==="user"?"आप":"AI साथी"}</b><div>{m.content}</div>
+      {messages.map((m,i)=><div key={i} className={"sh-ai-bubble "+(m.role==="user"?"user":"assistant")}>
+        <b style={{display:"block",fontSize:12,marginBottom:6,color:m.role==="user"?"#fff1c2":"#f5d98d"}}>{m.role==="user"?"आप":"🤖 AI साथी"}</b><div className="sh-ai-message-text">{m.content}</div>
         {m.files?.map(file=><small key={file.name} style={{display:"block",color:"#fde68a"}}>📎 {file.name}</small>)}
         {m.role==="assistant" && <button type="button" onClick={()=>saveReply(m,i)} disabled={isSaved(m)} style={{marginTop:8,border:"1px solid #d9bd75",borderRadius:8,padding:"5px 9px",background:"#ffffff12",color:"#fff"}}>{isSaved(m) ? "✓ सेव है" : "⭐ जवाब सेव करें"}</button>}
       </div>)}
