@@ -195,7 +195,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const [studentMaterialTypeSearch, setStudentMaterialTypeSearch] = useState("");
   const [showAllMaterialTypes, setShowAllMaterialTypes] = useState(false);
   const [studentStep, setStudentStep] = useState("section");
-  const [studentAccessType, setStudentAccessType] = useState("Free");
+  const [studentAccessType, setStudentAccessType] = useState("All");
 
   const [selectedBoard, setSelectedBoard] = useState("UP Board");
   const [premium, setPremium] = useState(false);
@@ -1453,7 +1453,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   });
 
   const visibleStudentMaterials = studentMaterials.filter(
-    item => Boolean(item.is_premium) === (studentAccessType === "Premium") && (item.is_live_html !== true || item.live_view_enabled === true)
+    item => (studentAccessType === "All" || Boolean(item.is_premium) === (studentAccessType === "Premium")) &&
+      (item.is_live_html !== true || item.live_view_enabled === true)
   );
 
   const adminSearchMatches = materials.filter((m) => {
@@ -2993,7 +2994,14 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <h3>📚 Explore Study Collections</h3>
                 <p>अपनी पसंद के Study Materials खोजें, सीखें और अपनी तैयारी को बेहतर बनाएँ।</p>
               </div>
-              <div className="class-grid" style={{ marginBottom: 18 }}>
+              <div className="class-grid student-access-tabs" style={{ marginBottom: 18 }}>
+                <button
+                  type="button"
+                  className={studentAccessType === "All" ? "class-btn active" : "class-btn"}
+                  onClick={() => setStudentAccessType("All")}
+                >
+                  ✨ All Materials
+                </button>
                 <button
                   type="button"
                   className={studentAccessType === "Free" ? "class-btn active" : "class-btn"}
@@ -3052,6 +3060,20 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         <span className={item.is_premium ? "premium-label" : "free-label"}>
                           {item.is_premium ? t("premium") : t("free")}
                         </span>
+                        {item.is_premium && (item.original_price != null || item.discount_price != null) && (
+                          <div className="student-premium-pricing">
+                            <div className="student-premium-offer">
+                              <small>आज की कीमत</small>
+                              <strong>₹{Number(item.discount_price ?? item.original_price).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</strong>
+                            </div>
+                            {item.original_price != null && item.discount_price != null && Number(item.original_price) > Number(item.discount_price) && (
+                              <>
+                                <del>₹{Number(item.original_price).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</del>
+                                <b className="student-premium-discount">{Math.round((1 - Number(item.discount_price) / Number(item.original_price)) * 100)}% OFF</b>
+                              </>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <button
