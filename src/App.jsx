@@ -1831,11 +1831,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               <section className="section-area pnc-launcher">
                 <div className="section-heading">
                   <div>
-                    <span className="eyebrow">✦ CREATE PREMIUM CONTENT</span>
-                    <h2>Premium Notes Creator</h2>
+                    <span className="eyebrow">✦ OWNER & ADMIN • AI CONTENT CREATOR</span>
+                    <h2>AI Premium Study Material Creator</h2>
                     <p className="upload-section-subtitle">Notes को professional study book में बदलें, preview करें और PDF बनाएँ।</p>
                   </div>
-                  <button type="button" className="primary-btn" onClick={() => setShowNotesCreator(true)}>✦ Open Notes Creator</button>
+                  <button type="button" className="primary-btn" onClick={() => setShowNotesCreator(true)}>✦ Open AI Content Creator</button>
                 </div>
               </section>
 
