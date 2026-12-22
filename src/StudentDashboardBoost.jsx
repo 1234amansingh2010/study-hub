@@ -40,11 +40,7 @@ export default function StudentDashboardBoost({ profile, language = "hi", onBrow
           <button type="button" className="secondary" onClick={() => { document.getElementById("study-hub-ai")?.scrollIntoView({behavior:"smooth",block:"start"}); window.dispatchEvent(new Event("studyhub:expand-ai")); }}>{hi ? "🤖 AI से सवाल पूछें" : "🤖 Ask Study AI"}</button>
         </div>
       </div>
-      <div className="sh-library-shortcuts" aria-label={hi ? "लाइब्रेरी की सुविधाएँ" : "Library features"}>
-        <div className="sh-library-shortcut"><div>📚</div><section><b>{hi ? "Chapter-wise Library" : "Chapter-wise library"}</b><span>{hi ? "Subject से Chapter और फिर Notes तक आसानी से जाएँ।" : "Browse from subject to chapter and notes."}</span></section></div>
-        <div className="sh-library-shortcut"><div>🔎</div><section><b>{hi ? "तेज़ खोज और Filter" : "Search and filters"}</b><span>{hi ? "अपने काम की PDF और सामग्री जल्दी खोजें।" : "Find the exact PDF or resource quickly."}</span></section></div>
-        <div className="sh-library-shortcut"><div>🔔</div><section><b>{hi ? "नए Material की सूचना" : "New material alerts"}</b><span>{hi ? "नई सामग्री और महत्वपूर्ण अपडेट देखें।" : "Stay updated when new resources arrive."}</span></section></div>
-      </div>
+
     </section>
   );
 }
