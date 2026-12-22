@@ -1496,6 +1496,31 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   }, [materials]);
 
 
+  const handleAppBack = () => {
+    if (liveMaterial) { setLiveMaterial(null); return; }
+    if (showNotesCreator) { setShowNotesCreator(false); setEditingLiveMaterial(null); return; }
+    if (showNotificationManagementPage) { setShowNotificationManagementPage(false); return; }
+    if (showStudentManagementPage) { setShowStudentManagementPage(false); return; }
+    if (showUploadForm) { setShowUploadForm(false); resetUploadForm(); return; }
+    if (showCreateAdminForm) { setShowCreateAdminForm(false); return; }
+    if (showPremiumAccessPanel) { setShowPremiumAccessPanel(false); return; }
+    if (showRegisteredStudents) { setShowRegisteredStudents(false); return; }
+    if (showAdmins) { setShowAdmins(false); return; }
+    if (studentStep !== 'section') {
+      const previous = { pdfs: 'materials', materials: 'chapters', chapters: 'subject', subject: 'section', 'jee-level': 'section', class: 'section' };
+      setStudentStep(previous[studentStep] || 'section'); return;
+    }
+    if (mode === 'register' || mode === 'forgot') { setMode('login'); setMessage(''); setTurnstileToken(''); }
+  };
+
+  useEffect(() => {
+    const onPopState = () => { handleAppBack(); window.history.pushState({ studyHubBackGuard: true }, '', window.location.href); };
+    window.history.pushState({ studyHubBackGuard: true }, '', window.location.href);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  });
+
+
 
   if (showSplash) {
     return (
@@ -1516,6 +1541,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   if (profile) {
     return (
       <div className={dark ? "app dark" : "app light"}>
+      <button type="button" className="studyhub-global-back" onClick={handleAppBack} aria-label="Go back" title="Back">‹ <span>Back</span></button>
         <header className="navbar">
           <div className="brand">
             <div className="brand-icon">
@@ -3092,6 +3118,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
   return (
     <div className={dark ? "app dark" : "app light"}>
+      <button type="button" className="studyhub-global-back" onClick={handleAppBack} aria-label="Go back" title="Back">‹ <span>Back</span></button>
       <header className="navbar">
         <div className="brand">
           <div className="brand-icon">
