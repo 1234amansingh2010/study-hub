@@ -10,7 +10,7 @@ const categoryTheme = (category = "") => {
   return { icon: "🔔", label: "General Notice", colors: ["#172554", "#2563eb"], accent: "#93c5fd" };
 };
 
-export default function StudentNotificationCenter({ profile, language = "hi" }) {
+export default function StudentNotificationCenter({ profile, language = "hi", onOpen }) {
   const [items, setItems] = useState([]);
   const [reads, setReads] = useState(new Set());
   const [busy, setBusy] = useState(false);
@@ -155,7 +155,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       @media(max-width:480px){.sh-notice-center{left:8px!important;right:8px!important;top:6vh!important;bottom:6vh!important;width:auto!important;max-width:none!important}.sh-notice-title{gap:6px}.sh-notice-title h3{font-size:14px!important}.sh-notice-tools button{padding:5px!important;font-size:9px!important}.sh-notice-close{width:28px!important;height:28px!important;min-width:28px!important;font-size:17px!important}.sh-notice-count{font-size:10px;padding:3px 6px}}
       @media(prefers-reduced-motion:reduce){.sh-notice-check{animation:none}}
     `}</style>
-    <button type="button" className="sh-notice-trigger" onClick={() => window.location.assign("/notifications")} aria-label={hi ? "सूचनाएँ खोलें" : "Open notifications"} aria-expanded={expanded}>
+    <button type="button" className="sh-notice-trigger" onClick={() => onOpen?.()} aria-label={hi ? "सूचनाएँ खोलें" : "Open notifications"} aria-expanded={expanded}>
       🔔{unread > 0 && <span className="sh-notice-trigger-badge">{unread > 99 ? "99+" : unread}</span>}
     </button>
     {expanded && <button type="button" className="sh-notice-backdrop" aria-label={hi ? "सूचनाएँ बंद करें" : "Close notifications"} onClick={() => setExpanded(false)} />}
