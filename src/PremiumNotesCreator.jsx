@@ -87,7 +87,8 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
   const beginPage=()=>{
    if(canvas&&y>0)pages.push(canvas.toDataURL("image/jpeg",0.94));
    canvas=document.createElement("canvas");canvas.width=pageW;canvas.height=pageH;
-   ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,pageW,pageH);
+   ctx=canvas.getContext("2d");const paper=ctx.createLinearGradient(0,0,pageW,pageH);paper.addColorStop(0,"#fffdf5");paper.addColorStop(.52,"#f5f8ff");paper.addColorStop(1,"#fff5fb");ctx.fillStyle=paper;ctx.fillRect(0,0,pageW,pageH);
+   ctx.fillStyle="#101d3a";ctx.fillRect(26,26,pageW-52,12);
    ctx.strokeStyle=theme.accent;ctx.lineWidth=7;ctx.strokeRect(22,22,pageW-44,pageH-44);
    ctx.fillStyle="#a77b20";ctx.font="italic bold 16px Georgia, serif";ctx.fillText("OFFICIAL  •  AMAN",margin,pageH-38);
    ctx.strokeStyle=theme.accent;ctx.globalAlpha=.65;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(margin,pageH-58);ctx.lineTo(pageW-margin,pageH-58);ctx.stroke();ctx.globalAlpha=1;
@@ -106,8 +107,10 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
   };
   beginPage();
   ctx.fillStyle=theme.ink;ctx.font="bold 30px Arial";ctx.fillText("STUDY HUB",margin,y);y+=48;
-  const coverGrad=ctx.createLinearGradient(margin,y,margin+contentW,y+100);coverGrad.addColorStop(0,theme.accent);coverGrad.addColorStop(1,"#312e81");
-  ctx.fillStyle=coverGrad;ctx.fillRect(margin,y-8,contentW,12);y+=8;
+  const coverGrad=ctx.createLinearGradient(margin,y,margin+contentW,y+112);coverGrad.addColorStop(0,"#10234a");coverGrad.addColorStop(.52,theme.accent);coverGrad.addColorStop(1,"#6d28a8");
+  ctx.fillStyle=coverGrad;ctx.fillRect(margin,y-20,contentW,92);
+  ctx.fillStyle="#fff4c2";ctx.font="bold 27px Arial";ctx.textAlign="center";ctx.fillText("✦ "+(materialType||"PREMIUM STUDY MATERIAL")+" ✦",pageW/2,y+13,{maxWidth:contentW-24});ctx.textAlign="left";
+  y+=91;
   writeWrapped(title||chapter||"Study Material","bold 29px Arial",theme.ink);y+=8;
   writeWrapped((category==="School"?board:effective)+"  •  "+className+"  •  "+medium,"bold 16px Arial","#6b7280");y+=12;
   writeWrapped("Subject: "+subject+"  |  Chapter: "+chapter,"bold 16px Arial","#374151");y+=20;
@@ -115,12 +118,14 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
   sections.forEach((section,index)=>{
    const [pale,bright]=sectionColors[index%sectionColors.length];
    const heading=cleanBrandText(section.heading),body=cleanBrandText(section.body);
-   ensure(104);ctx.fillStyle=pale;ctx.fillRect(margin,y-24,contentW,48);
-   ctx.fillStyle=bright;ctx.fillRect(margin,y-24,9,48);
-   ctx.beginPath();ctx.arc(margin+29,y,14,0,Math.PI*2);ctx.fillStyle=bright;ctx.fill();
-   ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.textAlign="center";ctx.fillText(String(index+1).padStart(2,"0"),margin+29,y+5);ctx.textAlign="left";
-   writeWrapped(heading,"bold 21px Arial",theme.ink,54);y+=13;
-   writeWrapped(body,"17px Arial","#20283a",12);y+=24;
+   ensure(118);ctx.fillStyle="rgba(18,30,58,.08)";ctx.fillRect(margin+4,y-19,contentW,7);
+   ctx.fillStyle=pale;ctx.fillRect(margin,y-26,contentW,58);
+   ctx.fillStyle=bright;ctx.fillRect(margin,y-26,contentW,8);
+   ctx.fillStyle=bright;ctx.fillRect(margin,y-18,10,50);
+   ctx.beginPath();ctx.arc(margin+31,y+5,16,0,Math.PI*2);ctx.fillStyle=bright;ctx.fill();
+   ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.textAlign="center";ctx.fillText(String(index+1).padStart(2,"0"),margin+31,y+10);ctx.textAlign="left";
+   writeWrapped(heading,"bold 22px Arial",theme.ink,58);y+=16;
+   writeWrapped(body,"bold 17px Arial","#20283a",14);y+=27;
    ensure(10);ctx.strokeStyle=bright;ctx.globalAlpha=.38;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(margin+10,y-8);ctx.lineTo(pageW-margin-10,y-8);ctx.stroke();ctx.globalAlpha=1;
   });
   if(y>0)pages.push(canvas.toDataURL("image/jpeg",0.94));
@@ -195,6 +200,9 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
   <p className="studio-help">ऊपर चुने गए Board, Class, Medium, Subject, Chapter और Material Type के अनुसार AI पूरा कंटेंट बनाएगा। आपको Notes खुद टाइप नहीं करने होंगे।</p>
   <div className="studio-field"><label>अपनी Command लिखें</label><textarea rows={6} value={aiCommand} onChange={e=>setAiCommand(e.target.value)} placeholder="उदाहरण: इस अध्याय के सभी concepts को आसान भाषा में समझाओ। सभी जरूरी definitions, formulas के अर्थ और SI units, step-by-step derivations, 5 solved numericals, 10 MCQ उत्तर व explanation सहित, short/long questions और quick revision शामिल करो। Hindi Medium में परीक्षा उपयोगी Premium Notes बनाओ।"/></div>
   <div className="studio-saved" style={{marginTop:10}}>
+   <button type="button" onClick={()=>setAiCommand("इस अध्याय की अत्यंत आकर्षक, बहुत रंगीन और परीक्षा-उपयोगी Formula + Definition Sheet बनाओ। पाठ्यक्रम के हर महत्वपूर्ण सूत्र को अलग रंगीन कार्ड में दिखाओ। हर सूत्र के ठीक नीचे सभी symbols का अर्थ, SI unit, dimensions (जहाँ लागू हों), उपयोग की condition और एक छोटा उदाहरण दो। जरूरी laws, definitions, diagrams/graph descriptions, comparison tables, common mistakes और quick revision शामिल करो। कोई महत्वपूर्ण formula या definition न छोड़ो; सूत्रों को दोबारा जाँचो। कंटेंट में OFFICIAL AMAN बिल्कुल न लिखना؛ ब्रांडिंग PDF footer में خود لگے گی।")}>📐 Formula + Definition Sheet</button>
+   <button type="button" onClick={()=>setAiCommand("इस अध्याय की complete Definition Sheet बनाओ। हर महत्वपूर्ण शब्द, नियम, सिद्धांत और वैज्ञानिक पद की सटीक, सरल और परीक्षा-उपयोगी परिभाषा दो। जहाँ जरूरी हो सूत्र, प्रतीकों का अर्थ, SI मात्रक, उदाहरण, अंतर और रंगीन revision tables शामिल करो। syllabus का कोई जरूरी term न छोड़ो। कंटेंट में OFFICIAL AMAN बिल्कुल न लिखना؛ ब्रांडिंग PDF footer में خود لگے گی।")}>📚 Definition Sheet</button>
+   <button type="button" onClick={()=>setAiCommand("इस अध्याय के सभी महत्वपूर्ण सूत्र, definitions, SI units, dimensions, laws और exam points की colourful quick revision sheet बनाओ। हर formula का symbol meaning और उपयोग की condition दो।")}>⚡ Quick Revision Sheet</button>
    <button type="button" onClick={()=>setAiCommand("इस पूरे अध्याय के आसान और विस्तृत Hindi Medium notes बनाओ। सभी मुख्य concepts, definitions, जरूरी सूत्र और उनके अर्थ, SI units, step-by-step derivations, 5 हल किए हुए numericals, 10 MCQ उत्तर व explanation सहित, महत्वपूर्ण short/long questions और quick revision शामिल करो। गलत या अपुष्ट जानकारी मत जोड़ना।")}>✦ Complete Chapter Notes</button>
    <button type="button" onClick={()=>setAiCommand("इस अध्याय की formula sheet बनाओ। हर formula के साथ सभी symbols का अर्थ, SI unit, लागू होने की condition और एक छोटा solved example दो। अंत में common mistakes और quick revision जोड़ो।")}>📐 Formula Sheet</button>
    <button type="button" onClick={()=>setAiCommand("इस अध्याय के लिए exam-oriented question bank बनाओ: MCQ, very short, short और long answer questions, सभी के सही उत्तर और जरूरी explanations सहित।")}>❓ Question Bank</button>
