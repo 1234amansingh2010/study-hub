@@ -1540,6 +1540,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     );
   }
 
+  if (window.location.pathname === "/notifications" && profile?.role === "student") {
+    return <StudentNotificationsPage profile={profile} language={language} />;
+  }
+
   if (profile) {
     return (
       <div className={dark ? "app dark" : "app light"}>
@@ -3139,10 +3143,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         </main>
       </div>
     );
-  }
-
-  if (window.location.pathname === "/notifications" && profile?.role === "student") {
-    return <StudentNotificationsPage profile={profile} language={language} />;
   }
 
   return (
