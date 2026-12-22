@@ -7,6 +7,7 @@ import StudentNotificationCenter from "./StudentNotificationCenter";
 import StudentNotificationsPage from "./StudentNotificationsPage";
 import WebPushPrompt from "./WebPushPrompt";
 import PremiumNotesCreator from "./PremiumNotesCreator";
+import ClaudeMaterialStudio from "./ClaudeMaterialStudio";
 import StudentAISupport from "./StudentAISupport";
 import StudentDashboardBoost from "./StudentDashboardBoost";
 import TurnstileCaptcha from "./TurnstileCaptcha";
@@ -145,6 +146,7 @@ const [adminLoading, setAdminLoading] = useState(false);
 const [showAdmins, setShowAdmins] = useState(false);
 const [showUploadForm, setShowUploadForm] = useState(false);
 const [showNotesCreator, setShowNotesCreator] = useState(false);
+const [showClaudeStudio, setShowClaudeStudio] = useState(false);
 const [showCreateAdminForm, setShowCreateAdminForm] = useState(false);
 const [showPremiumAccessPanel, setShowPremiumAccessPanel] = useState(false);
 
@@ -1502,6 +1504,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   const handleAppBack = () => {
     if (showStudentNotificationsPage) { setShowStudentNotificationsPage(false); window.history.replaceState({}, document.title, "/"); return; }
     if (liveMaterial) { setLiveMaterial(null); return; }
+    if (showClaudeStudio) { setShowClaudeStudio(false); setEditingLiveMaterial(null); return; }
     if (showNotesCreator) { setShowNotesCreator(false); setEditingLiveMaterial(null); return; }
     if (showNotificationManagementPage) { setShowNotificationManagementPage(false); return; }
     if (showStudentManagementPage) { setShowStudentManagementPage(false); return; }
@@ -1522,7 +1525,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     window.history.pushState({ studyHubBackGuard: true }, '', window.location.href);
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [showStudentNotificationsPage, liveMaterial, showNotesCreator, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
+  }, [showStudentNotificationsPage, liveMaterial, showNotesCreator, showClaudeStudio, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
 
 
 
@@ -1581,7 +1584,33 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         </header>
 
         <main className={profile.role === "owner" ? "owner-main" : ""}>
-          {staff && showNotesCreator ? (
+          {staff && showClaudeStudio ? (
+            <ClaudeMaterialStudio
+              onBack={() => { setShowClaudeStudio(false); setEditingLiveMaterial(null); }}
+              initialLiveMaterial={editingLiveMaterial}
+              onPublishLive={publishLiveMaterial}
+              getChapterEntries={getChapterEntries}
+              getChapterLabel={getChapterLabel}
+              getSubjectsForBoard={getSubjectsForBoard}
+              onOpenUpload={(selection, generatedFile) => {
+                setCategory(selection.category);
+                if (selection.category === "JEE") setJeeLevel(selection.course);
+                setSelectedBoard(selection.board || "UP Board");
+                setSelectedClass(selection.className);
+                setSubject(selection.subject);
+                setSelectedMedium(selection.medium);
+                setMaterialType(selection.materialType);
+                setTitle(selection.title || "");
+                if (generatedFile) setPdf(generatedFile);
+                const entries = getChapterEntries({ board: selection.category === "School" ? selection.board : null, course: selection.category === "JEE" ? "JEE" : selection.course, className: selection.className, subject: selection.subject });
+                const match = entries.find(ch => [ch.en, ch.hi, getChapterLabel(ch, selection.medium)].filter(Boolean).includes(selection.chapter));
+                if (match) { setSelectedChapter(match.en || match.hi); setCustomChapterName(""); }
+                else { setSelectedChapter("__other__"); setCustomChapterName(selection.chapter || ""); }
+                setShowClaudeStudio(false);
+                setShowUploadForm(true);
+              }}
+            />
+          ) : staff && showNotesCreator ? (
             <PremiumNotesCreator
               onBack={() => { setShowNotesCreator(false); setEditingLiveMaterial(null); }}
               initialLiveMaterial={editingLiveMaterial}
@@ -1833,6 +1862,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <b>{materials.filter(m => !m.is_premium).length}</b>
                     <small>{t("freePDFs")}</small>
                   </span>
+                </div>
+              </section>
+
+              <section className="section-area pnc-launcher">
+                <div className="section-heading">
+                  <div>
+                    <span className="eyebrow">✦ OWNER & ADMIN • ANTHROPIC CLAUDE</span>
+                    <h2>Claude AI Study Material Studio</h2>
+                    <p className="upload-section-subtitle">Claude से Material बनाओ, HTML और CSS अलग edit करो, Preview देखो और Live Publish करो।</p>
+                  </div>
+                  <button type="button" className="primary-btn" onClick={() => setShowClaudeStudio(true)}>✦ Open Claude AI Studio</button>
                 </div>
               </section>
 
