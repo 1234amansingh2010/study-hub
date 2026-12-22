@@ -99,6 +99,7 @@ export default function App() {
   const getSubjectsForBoard = (boardName, classValue) => chapterCatalogModule?.getSubjectsForBoard(boardName, classValue) || getSubjectsForCourse("School", classValue);
 
   const [showSplash, setShowSplash] = useState(true);
+  const [showStudentNotificationsPage, setShowStudentNotificationsPage] = useState(false);
   const [language, setLanguage] = useState(
     () => localStorage.getItem("studyhub-language") || "hi"
   );
@@ -1499,6 +1500,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
 
   const handleAppBack = () => {
+    if (showStudentNotificationsPage) { setShowStudentNotificationsPage(false); window.history.replaceState({}, document.title, "/"); return; }
     if (liveMaterial) { setLiveMaterial(null); return; }
     if (showNotesCreator) { setShowNotesCreator(false); setEditingLiveMaterial(null); return; }
     if (showNotificationManagementPage) { setShowNotificationManagementPage(false); return; }
@@ -1520,7 +1522,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     window.history.pushState({ studyHubBackGuard: true }, '', window.location.href);
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [liveMaterial, showNotesCreator, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
+  }, [showStudentNotificationsPage, liveMaterial, showNotesCreator, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
 
 
 
@@ -1540,8 +1542,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     );
   }
 
-  if (window.location.pathname === "/notifications" && profile?.role === "student") {
-    return <StudentNotificationsPage profile={profile} language={language} />;
+  if ((showStudentNotificationsPage || window.location.pathname === "/notifications") && profile?.role === "student") {
+    return <StudentNotificationsPage profile={profile} language={language} onBack={() => { setShowStudentNotificationsPage(false); window.history.replaceState({}, document.title, "/"); }} />;
   }
 
   if (profile) {
@@ -2639,7 +2641,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     WELCOME, FUTURE ACHIEVER, <strong>{profile.full_name || t("student")}</strong> ✨
                   </h2>
                   <div className="student-welcome-notification">
-                    <StudentNotificationCenter profile={profile} language={language} />
+                    <StudentNotificationCenter profile={profile} language={language} onOpen={() => { setShowStudentNotificationsPage(true); window.history.pushState({ studyHubNotifications: true }, "", "/notifications"); }} />
                   </div>
                 </div>
                 <p>
