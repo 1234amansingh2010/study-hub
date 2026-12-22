@@ -10,6 +10,7 @@ import PremiumNotesCreator from "./PremiumNotesCreator";
 import ClaudeMaterialStudio from "./ClaudeMaterialStudio";
 import StudentAISupport from "./StudentAISupport";
 import StudentDashboardBoost from "./StudentDashboardBoost";
+import FestivalExperience from "./FestivalExperience";
 import TurnstileCaptcha from "./TurnstileCaptcha";
 import { translations } from "./translations";
 import {
@@ -2662,7 +2663,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </section>
             </>
           ) : (
-            <section className="section-area">
+            <section className="section-area student-dashboard-festival-surface">
+              <FestivalExperience language={language} />
               <div className="section-heading">
                 <div>
                   <span className="eyebrow">
