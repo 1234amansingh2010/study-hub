@@ -129,7 +129,27 @@ export default function StudentAISupport({ profile, language = "hi" }) {
     ? ["आपका सवाल पढ़ रहा हूँ…", "सही तरीका खोज रहा हूँ…", "जवाब तैयार कर रहा हूँ…", "एक बार जाँच रहा हूँ…"]
     : ["Reading your question…", "Finding the right approach…", "Preparing an explanation…", "Checking the answer…"];
 
-  return <section className={"student-ai-support" + (expanded ? " sh-ai-expanded" : "")} style={{ margin: "18px 0", padding: 16, borderRadius: 18, background: "linear-gradient(135deg,#17152b,#25334b)", border: "1px solid #c49a42", color: "#fff" }}>
+  if (!expanded) {
+    return <button
+      type="button"
+      className="sh-ai-mini-launcher"
+      onClick={() => setExpanded(true)}
+      aria-label={hi ? "AI साथी खोलें" : "Open AI study assistant"}
+      title={hi ? "AI साथी से पूछें" : "Ask AI Study Assistant"}
+    >
+      <span className="sh-ai-mini-icon">✦</span>
+      <span>{hi ? "AI साथी" : "AI Tutor"}</span>
+      <style>{`
+        .sh-ai-mini-launcher{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:10040;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border:1px solid #f4d47d;border-radius:999px;background:linear-gradient(135deg,#251b43,#12365a 58%,#174e63);color:#fff7dc;font-size:12px;font-weight:900;letter-spacing:.15px;box-shadow:0 7px 24px #02061788,0 0 16px #d9b64f35;cursor:pointer;-webkit-tap-highlight-color:transparent}
+        .sh-ai-mini-launcher:active{transform:scale(.96)}
+        .sh-ai-mini-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#f8df93,#d69b31);color:#271b31;font-size:14px;box-shadow:0 0 12px #f5c85b66}
+        @media(min-width:900px){.sh-ai-mini-launcher{right:24px;bottom:24px}}
+        @media(prefers-reduced-motion:reduce){.sh-ai-mini-launcher{transition:none}}
+      `}</style>
+    </button>;
+  }
+
+  return <section className="student-ai-support sh-ai-expanded" style={{ margin: 0, padding: 16, borderRadius: 0, background: "linear-gradient(135deg,#17152b,#25334b)", border: "1px solid #c49a42", color: "#fff" }}>
     <style>{`
       .student-ai-support .sh-ai-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
       .student-ai-support .sh-ai-expand{margin-left:auto;border:1px solid #d9bd75;border-radius:10px;padding:8px 11px;background:#ffffff12;color:#fff;font-weight:800}
