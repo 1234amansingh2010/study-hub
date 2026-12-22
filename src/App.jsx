@@ -2630,10 +2630,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               <div className="student-welcome student-welcome-premium">
                 <span className="student-welcome-kicker">✦ STUDY HUB • STUDENT EXCELLENCE PORTAL ✦</span>
                 <div className="student-welcome-heading-row">
-                <h2>
-                  WELCOME, FUTURE ACHIEVER, <strong>{profile.full_name || t("student")}</strong> ✨
-                </h2>
-                  <StudentNotificationCenter profile={profile} language={language} />
+                  <h2>
+                    WELCOME, FUTURE ACHIEVER, <strong>{profile.full_name || t("student")}</strong> ✨
+                  </h2>
+                  <div className="student-welcome-notification">
+                    <StudentNotificationCenter profile={profile} language={language} />
+                  </div>
                 </div>
                 <p>
                   {language === "hi"
@@ -3098,7 +3100,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
                 </div>
               )}
-              <div id="study-hub-ai"><StudentAISupport profile={profile} language={language} /></div>
+              <div id="study-hub-ai" className="student-ai-launcher-root"><StudentAISupport profile={profile} language={language} /></div>
               <footer className="student-support-footer">
                 <div className="student-footer-brand">
                   <span>✦ STUDY HUB ✦</span>
