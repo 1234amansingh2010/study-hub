@@ -4,6 +4,7 @@ import { PushNotifications } from "@capacitor/push-notifications";
 import { supabase } from "./lib/supabase";
 import NotificationManagement from "./NotificationManagement";
 import StudentNotificationCenter from "./StudentNotificationCenter";
+import StudentNotificationsPage from "./StudentNotificationsPage";
 import WebPushPrompt from "./WebPushPrompt";
 import PremiumNotesCreator from "./PremiumNotesCreator";
 import StudentAISupport from "./StudentAISupport";
@@ -3138,6 +3139,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         </main>
       </div>
     );
+  }
+
+  if (window.location.pathname === "/notifications" && profile?.role === "student") {
+    return <StudentNotificationsPage profile={profile} language={language} />;
   }
 
   return (
