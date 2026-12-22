@@ -1837,3 +1837,87 @@ footer small{font-size:9px}
 .student-premium-pricing del{font-size:12px;color:#d4c9b4}
 .student-premium-discount{padding:4px 7px;border-radius:7px;background:#166534;color:#dcfce7;font-size:10px;letter-spacing:.3px}
 @media(max-width:520px){.student-access-tabs{grid-template-columns:1fr}.student-premium-pricing{gap:7px}.student-premium-offer strong{font-size:17px}}
+
+
+/* Automatic festival experience — activates only inside the signed-in student dashboard */
+.sh-festival-banner{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  min-height:116px;margin:0 0 18px;padding:20px 58px;text-align:center;
+  border:1px solid var(--sh-festival-border,#e8c779);border-radius:20px;
+  background:var(--sh-festival-bg,linear-gradient(120deg,#17152d,#443016 55%,#17152d));
+  color:var(--sh-festival-text,#fff7dc);
+  box-shadow:0 12px 34px var(--sh-festival-shadow,#d9a44135),inset 0 1px 0 #ffffff24;
+}
+.sh-festival-banner:before,.sh-festival-banner:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(1px)}
+.sh-festival-banner:before{width:180px;height:180px;left:-72px;top:-105px;background:radial-gradient(circle,#ffffff35,transparent 68%)}
+.sh-festival-banner:after{width:190px;height:190px;right:-75px;bottom:-125px;background:radial-gradient(circle,var(--sh-festival-glow,#facc1550),transparent 68%)}
+.sh-festival-banner-copy{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:100%}
+.sh-festival-eyebrow{font-size:9px;font-weight:950;letter-spacing:.19em;color:var(--sh-festival-accent,#ffe29a)}
+.sh-festival-banner-copy strong{font-size:clamp(19px,4vw,29px);line-height:1.2;font-weight:950;text-shadow:0 2px 15px #0005}
+.sh-festival-banner-copy small{font-size:12px;font-weight:750;letter-spacing:.04em;color:var(--sh-festival-muted,#fff1c2)}
+.sh-festival-orbit{position:absolute;display:grid;place-items:center;pointer-events:none}
+.sh-festival-orbit-one{left:18px;top:50%;transform:translateY(-50%);font-size:34px;animation:sh-festival-float 3.5s ease-in-out infinite}
+.sh-festival-orbit-two{right:22px;top:18px;color:var(--sh-festival-accent,#ffe29a);font-size:22px;animation:sh-festival-twinkle 2.2s ease-in-out infinite}
+.sh-festival-stamp{position:absolute;right:58px;bottom:12px;color:var(--sh-festival-accent,#ffe29a);font-size:13px;opacity:.7}
+@keyframes sh-festival-float{0%,100%{margin-top:0}50%{margin-top:-7px}}
+@keyframes sh-festival-twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+body[data-studyhub-festival] .student-dashboard-festival-surface{position:relative}
+body[data-studyhub-festival] .student-dashboard-festival-surface .student-welcome-premium{
+  border-color:var(--sh-festival-border,#e8c779)!important;
+  background:var(--sh-festival-welcome,linear-gradient(125deg,#17152b,#35264a 55%,#382b16))!important;
+  box-shadow:0 12px 34px var(--sh-festival-shadow,#d9a44125),inset 0 1px 0 #ffffff16!important;
+}
+body[data-studyhub-festival] .student-dashboard-festival-surface .section-heading{
+  border-color:var(--sh-festival-border,#e8c779);
+}
+body[data-studyhub-festival="new-year"]{
+  --sh-festival-bg:linear-gradient(115deg,#100f20,#503817 48%,#141426);
+  --sh-festival-welcome:linear-gradient(125deg,#17152b,#503817 55%,#17152b);
+  --sh-festival-border:#f4d27a;--sh-festival-text:#fff8e6;--sh-festival-accent:#ffe08a;--sh-festival-muted:#ffedc2;--sh-festival-glow:#facc1570;--sh-festival-shadow:#e9b94940;
+}
+body[data-studyhub-festival="republic-day"],body[data-studyhub-festival="independence-day"]{
+  --sh-festival-bg:linear-gradient(115deg,#123b2b 0%,#f7f4e9 49%,#174d35 100%);
+  --sh-festival-welcome:linear-gradient(115deg,#153b2c,#f3eee0 50%,#174c35);
+  --sh-festival-border:#e9b85e;--sh-festival-text:#14251d;--sh-festival-accent:#b85b18;--sh-festival-muted:#264b3a;--sh-festival-glow:#f28c2870;--sh-festival-shadow:#16834b35;
+}
+body[data-studyhub-festival="youth-day"]{
+  --sh-festival-bg:linear-gradient(115deg,#27144b,#9a4d22 52%,#17264a);
+  --sh-festival-welcome:linear-gradient(115deg,#251748,#733d35 55%,#17345a);
+  --sh-festival-border:#f4bd68;--sh-festival-text:#fff8ec;--sh-festival-accent:#ffd68a;--sh-festival-muted:#fbe3c4;--sh-festival-glow:#f59e0b70;--sh-festival-shadow:#a855f740;
+}
+body[data-studyhub-festival="womens-day"]{
+  --sh-festival-bg:linear-gradient(115deg,#32124f,#8b3d80 55%,#3d1a65);
+  --sh-festival-welcome:linear-gradient(115deg,#2b1645,#6c3472 55%,#35164e);
+  --sh-festival-border:#e9a8f4;--sh-festival-text:#fff5ff;--sh-festival-accent:#ffd0fa;--sh-festival-muted:#f6d8f5;--sh-festival-glow:#e879f970;--sh-festival-shadow:#c026d340;
+}
+body[data-studyhub-festival="teachers-day"]{
+  --sh-festival-bg:linear-gradient(115deg,#102b4b,#245c75 55%,#16284c);
+  --sh-festival-welcome:linear-gradient(115deg,#142644,#24556a 55%,#28204a);
+  --sh-festival-border:#8dd9ed;--sh-festival-text:#f1fbff;--sh-festival-accent:#b9f0ff;--sh-festival-muted:#d8f4ff;--sh-festival-glow:#38bdf870;--sh-festival-shadow:#0284c740;
+}
+body[data-studyhub-festival="gandhi-jayanti"],body[data-studyhub-festival="constitution-day"]{
+  --sh-festival-bg:linear-gradient(115deg,#152d35,#9a7133 55%,#192c38);
+  --sh-festival-welcome:linear-gradient(115deg,#162d35,#5c4b2b 55%,#172b38);
+  --sh-festival-border:#e5c47a;--sh-festival-text:#fff9e9;--sh-festival-accent:#ffe3a0;--sh-festival-muted:#f4e8ca;--sh-festival-glow:#eabf5870;--sh-festival-shadow:#c18b3540;
+}
+body[data-studyhub-festival="childrens-day"]{
+  --sh-festival-bg:linear-gradient(115deg,#174b66,#a13d70 52%,#5a347e);
+  --sh-festival-welcome:linear-gradient(115deg,#16465e,#74386e 55%,#49306f);
+  --sh-festival-border:#ffc5df;--sh-festival-text:#fff8ff;--sh-festival-accent:#ffe1a3;--sh-festival-muted:#ffe4f2;--sh-festival-glow:#f472b670;--sh-festival-shadow:#db277740;
+}
+body[data-studyhub-festival="christmas"]{
+  --sh-festival-bg:linear-gradient(115deg,#0d382b,#8c202c 54%,#123d31);
+  --sh-festival-welcome:linear-gradient(115deg,#10392d,#6c202b 55%,#123d31);
+  --sh-festival-border:#e8d7a0;--sh-festival-text:#fffaf0;--sh-festival-accent:#f5df9c;--sh-festival-muted:#f6e9d0;--sh-festival-glow:#ef444470;--sh-festival-shadow:#15803d40;
+}
+@media(max-width:520px){
+  .sh-festival-banner{min-height:104px;margin-bottom:14px;padding:17px 48px;border-radius:16px}
+  .sh-festival-orbit-one{left:10px;font-size:27px}
+  .sh-festival-orbit-two{right:12px;top:12px}
+  .sh-festival-stamp{right:40px;bottom:8px}
+  .sh-festival-eyebrow{font-size:8px;letter-spacing:.13em}
+  .sh-festival-banner-copy small{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sh-festival-orbit-one,.sh-festival-orbit-two{animation:none}
+}
