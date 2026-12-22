@@ -158,7 +158,7 @@ export default function FestivalExperience({ language = "hi" }) {
         ? enabledRows.find(row => Number(row.month) === month && Number(row.day) === day && getThemeKey(row.name_en))
         : null;
       const fallback = FESTIVAL_THEMES.find(item => item.month === month && item.day === day);
-      const themeKey = scheduled ? getThemeKey(scheduled.name_en) : (enabledRows ? "" : fallback?.key);
+      const themeKey = scheduled ? getThemeKey(scheduled.name_en) : fallback?.key;
       const theme = FESTIVAL_THEMES.find(item => item.key === themeKey) || null;
       if (active) setFestival(theme);
     };
