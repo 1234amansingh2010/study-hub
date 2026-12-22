@@ -1824,3 +1824,13 @@ footer small{font-size:9px}
 }
 .studyhub-global-back:active { transform: scale(.96); }
 .studyhub-global-back span { font-size: 13px; }
+
+/* Student library: show all materials by default and make premium pricing clear */
+.student-access-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.student-premium-pricing{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border:1px solid #d4af3780;border-radius:11px;background:linear-gradient(110deg,#24182d,#34270f);width:fit-content;max-width:100%}
+.student-premium-offer{display:flex;flex-direction:column;gap:1px}
+.student-premium-offer small{font-size:9px;color:#f5dca0;letter-spacing:.3px}
+.student-premium-offer strong{font-size:19px;line-height:1.15;color:#ffe08a}
+.student-premium-pricing del{font-size:12px;color:#d4c9b4}
+.student-premium-discount{padding:4px 7px;border-radius:7px;background:#166534;color:#dcfce7;font-size:10px;letter-spacing:.3px}
+@media(max-width:520px){.student-access-tabs{grid-template-columns:1fr}.student-premium-pricing{gap:7px}.student-premium-offer strong{font-size:17px}}
