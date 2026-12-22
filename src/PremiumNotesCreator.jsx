@@ -21,7 +21,7 @@ const starter = [
 ].map((x,i)=>({id:i+1,heading:x[0],body:x[1]}));
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
 const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cleanBrandText = v => String(v ?? "").replace(/OFFICIAL\\s*[•·|]?\\s*AMAN(?:\\s*[•·|]\\s*STUDY\\s*HUB)?/gi,"").replace(/\\s{2,}/g," ").trim();
+const cleanBrandText = v => String(v ?? "").replace(/OFFICIAL\s*[•·|]?\s*AMAN(?:\s*[•·|]\s*STUDY\s*HUB)?/gi,"").replace(/\s{2,}/g," ").trim();
 
 export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,initialLiveMaterial,getChapterEntries,getChapterLabel,getSubjectsForBoard}) {
  const [category,setCategory]=useState("School"),[board,setBoard]=useState(BOARDS[0]),[course,setCourse]=useState("JEE Main");
@@ -165,7 +165,7 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
    if(result?.error)throw new Error(result.error);
    if(!Array.isArray(result.sections)||!result.sections.length)throw new Error("AI ने खाली material लौटाया। दोबारा प्रयास करें।");
    setTitle(result.title||title||chapter);
-   setSections(result.sections.map((section,index)=>({...section,id:Date.now()+index})));
+   setSections(result.sections.map((section,index)=>({...section,heading:cleanBrandText(section.heading),body:cleanBrandText(section.body),id:Date.now()+index})));
    setTab("preview");
    const notes=Array.isArray(result.qualityNotes)&&result.qualityNotes.length?" कृपया जाँचें: "+result.qualityNotes.join(" | "):"";
    setNotice("AI Study Material तैयार है। Preview जाँचें, फिर PDF Download या Direct Upload करें।"+notes);
