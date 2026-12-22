@@ -69,9 +69,11 @@ if (festivalError) {
   for (const festival of festivals || []) {
     const dedupeKey = `festival:${festival.id}:${year}`;
 
-    const { data: created, error: insertError } = await supabase
+    // Upsert with ignoreDuplicates avoids generating a PostgreSQL 23505
+    // error every minute when this year's festival notification already exists.
+    const { data: created, error: upsertError } = await supabase
       .from("notifications")
-      .insert({
+      .upsert({
         title_hi: festival.title_hi,
         title_en: festival.title_en,
         body_hi: festival.body_hi,
@@ -81,22 +83,21 @@ if (festivalError) {
         status: "draft",
         is_automatic: true,
         dedupe_key: dedupeKey,
-      })
+      }, { onConflict: "dedupe_key", ignoreDuplicates: true })
       .select("id")
       .maybeSingle();
 
+    if (upsertError) {
+      console.error("Festival notification upsert failed:", upsertError.message);
+      festivalResults.push({
+        festival: festival.name_en,
+        status: "creation_failed",
+      });
+      continue;
+    }
+
     let notificationId = created?.id;
-
-    if (insertError) {
-      if (insertError.code !== "23505") {
-        console.error("Festival notification creation failed:", insertError.message);
-        festivalResults.push({
-          festival: festival.name_en,
-          status: "creation_failed",
-        });
-        continue;
-      }
-
+    if (!notificationId) {
       const { data: existing, error: existingError } = await supabase
         .from("notifications")
         .select("id, status")
