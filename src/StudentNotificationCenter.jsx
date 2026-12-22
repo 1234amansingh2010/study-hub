@@ -74,18 +74,27 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
     };
   }, [load]);
 
-  // Keep the page behind the notification dialog from scrolling on touch devices.
+  // Android/browser Back should close the notification panel first.
   useEffect(() => {
     if (!expanded) return;
+    window.history.pushState({ studyHubNotificationPanel: true }, "");
+    const closeOnBack = () => setExpanded(false);
+    window.addEventListener("popstate", closeOnBack);
     const previousOverflow = document.body.style.overflow;
     const previousTouchAction = document.body.style.touchAction;
     document.body.style.overflow = "hidden";
     document.body.style.touchAction = "none";
     return () => {
+      window.removeEventListener("popstate", closeOnBack);
       document.body.style.overflow = previousOverflow;
       document.body.style.touchAction = previousTouchAction;
     };
   }, [expanded]);
+
+  const closeNotificationPanel = () => {
+    setExpanded(false);
+    if (window.history.state?.studyHubNotificationPanel) window.history.back();
+  };
 
   async function markRead(id) {
     if (reads.has(id)) return;
@@ -165,7 +174,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       <div className="sh-notice-tools">
         <button type="button" onClick={markAllRead} disabled={!unread} aria-label={hi ? "सभी सूचनाएँ पढ़ें" : "Mark all read"}>{hi ? "✓ सभी पढ़ें" : "✓ Read all"}</button>
         <button type="button" onClick={() => load()} disabled={busy} aria-label={hi ? "रिफ्रेश" : "Refresh"}>{busy ? "…" : "↻"}</button>
-        <button type="button" className="sh-notice-close" onClick={() => setExpanded(false)} aria-label={hi ? "बंद करें" : "Close notifications"} title={hi ? "बंद करें" : "Close"}>×</button>
+        <button type="button" className="sh-notice-close" onClick={closeNotificationPanel} aria-label={hi ? "बंद करें" : "Close notifications"} title={hi ? "बंद करें" : "Close"}>×</button>
       </div>
     </div>
     {error && <p role="alert" style={{ color: "#fecaca", fontSize: 13 }}>{error}</p>}
