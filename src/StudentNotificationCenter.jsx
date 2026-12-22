@@ -74,6 +74,19 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
     };
   }, [load]);
 
+  // Keep the page behind the notification dialog from scrolling on touch devices.
+  useEffect(() => {
+    if (!expanded) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousTouchAction = document.body.style.touchAction;
+    document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.touchAction = previousTouchAction;
+    };
+  }, [expanded]);
+
   async function markRead(id) {
     if (reads.has(id)) return;
     const { error: writeError } = await supabase.from("notification_reads").upsert(
@@ -110,14 +123,14 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       .sh-notice-backdrop{position:fixed;inset:0;z-index:9998;background:#020617aa;backdrop-filter:blur(2px);border:0!important;padding:0!important;margin:0!important}
       .sh-notice-trigger{position:relative;width:40px;height:40px;border:1px solid #d6a63c!important;border-radius:50%!important;background:linear-gradient(135deg,#172554,#0f172a)!important;color:#fff!important;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 12px #02061755;cursor:pointer}
       .sh-notice-trigger-badge{position:absolute;right:-3px;top:-4px;width:17px;height:17px;border-radius:50%;background:#dc2626;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:1000;border:1px solid #fff;animation:shRedFlash .75s ease-in-out infinite alternate}
-      .sh-notice-center{position:fixed!important;left:12px!important;right:12px!important;top:8vh!important;bottom:8vh!important;z-index:9999!important;width:auto!important;max-width:760px!important;margin:0 auto!important;padding:14px!important;border:1px solid #d6a63c!important;border-radius:20px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 18px 60px #020617cc;overflow-y:auto!important;overscroll-behavior:contain}
+      .sh-notice-center{position:fixed!important;left:12px!important;right:12px!important;top:max(12px,env(safe-area-inset-top))!important;bottom:max(12px,env(safe-area-inset-bottom))!important;z-index:9999!important;width:auto!important;max-width:760px!important;margin:0 auto!important;padding:12px!important;border:1px solid #d6a63c!important;border-radius:18px!important;background:linear-gradient(145deg,#101a32 0%,#111827 55%,#172554 100%)!important;color:#f8fafc!important;box-shadow:0 18px 60px #020617cc;display:flex!important;flex-direction:column!important;overflow:hidden!important;overscroll-behavior:contain;min-height:0!important}
       .sh-notice-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;margin-bottom:0}
       .sh-notice-title{display:flex;align-items:center;gap:10px;min-width:0}
        .sh-notice-bell{width:29px;height:29px;flex:0 0 29px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);font-size:17px;box-shadow:0 5px 18px #f59e0b55}
       .sh-notice-tools{display:flex;gap:5px;flex-wrap:nowrap}
-      .sh-notice-tools button{border:1px solid #64748b!important;background:#ffffff12!important;color:#fff!important;border-radius:8px!important;padding:4px 6px!important;font-size:10px!important;font-weight:750;white-space:nowrap}.sh-notice-collapse{width:25px!important;height:25px!important;min-width:25px!important;padding:0!important;border-radius:7px!important;font-size:13px!important;line-height:1!important}.sh-notice-readall{align-self:center;border:1px solid #d6a63c!important;background:#fbbf2420!important;color:#fde68a!important;border-radius:8px!important;padding:5px 9px!important;font-size:10px!important;font-weight:850!important}
+      .sh-notice-tools button{border:1px solid #64748b!important;background:#ffffff12!important;color:#fff!important;border-radius:8px!important;padding:4px 6px!important;font-size:10px!important;font-weight:750;white-space:nowrap}.sh-notice-close{width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;border:1px solid #fbbf24!important;border-radius:9px!important;background:#7f1d1d!important;color:#fff!important;font-size:19px!important;line-height:1!important;font-weight:900!important;display:grid!important;place-items:center!important;flex:0 0 30px!important}.sh-notice-readall{align-self:center;border:1px solid #d6a63c!important;background:#fbbf2420!important;color:#fde68a!important;border-radius:8px!important;padding:5px 9px!important;font-size:10px!important;font-weight:850!important}
       .sh-notice-count{display:inline-flex;align-items:center;gap:5px;border:1px solid #f59e0b88;background:#f59e0b20;color:#fde68a;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:800}
-      .sh-notice-list{display:grid;gap:9px;margin-top:12px;max-height:calc(84vh - 190px);overflow-y:auto;padding:1px 4px 4px 1px}
+      .sh-notice-list{display:grid;gap:9px;margin-top:12px;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:1px 4px 4px 1px}
       .sh-notice-item{position:relative;overflow:hidden;border-radius:13px;padding:10px!important;color:#fff!important;box-shadow:0 7px 18px #02061755}
       .sh-notice-item:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--notice-accent)}
       .sh-notice-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -130,7 +143,7 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
       .sh-notice-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#dc2626;color:white;font-size:16px;font-weight:1000;box-shadow:0 0 0 0 #f87171;animation:shRedFlash .75s ease-in-out infinite alternate}
       .sh-notice-read{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#15803d;color:#fff;font-weight:900}
       @keyframes shRedFlash{from{transform:scale(.86);box-shadow:0 0 0 0 #f8717170,0 0 5px #f87171}to{transform:scale(1.12);box-shadow:0 0 0 7px #f8717100,0 0 18px #f87171}}
-      @media(max-width:480px){.sh-notice-center{left:8px!important;right:8px!important;top:6vh!important;bottom:6vh!important;width:auto!important;max-width:none!important}.sh-notice-title{gap:6px}.sh-notice-title h3{font-size:14px!important}.sh-notice-tools button{padding:6px!important;font-size:9px!important}.sh-notice-count{font-size:10px;padding:3px 6px}}
+      @media(max-width:480px){.sh-notice-center{left:8px!important;right:8px!important;top:6vh!important;bottom:6vh!important;width:auto!important;max-width:none!important}.sh-notice-title{gap:6px}.sh-notice-title h3{font-size:14px!important}.sh-notice-tools button{padding:5px!important;font-size:9px!important}.sh-notice-close{width:28px!important;height:28px!important;min-width:28px!important;font-size:17px!important}.sh-notice-count{font-size:10px;padding:3px 6px}}
       @media(prefers-reduced-motion:reduce){.sh-notice-check{animation:none}}
     `}</style>
     <button type="button" className="sh-notice-trigger" onClick={() => setExpanded(value => !value)} aria-label={hi ? "सूचनाएँ खोलें" : "Open notifications"} aria-expanded={expanded}>
@@ -150,9 +163,9 @@ export default function StudentNotificationCenter({ profile, language = "hi" }) 
         </div>
       </div>
       <div className="sh-notice-tools">
-        <button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? (hi ? "कम दिखाएँ ▲" : "Show less ▲") : (hi ? "सूचनाएँ देखें ▼" : "View notifications ▼")}</button>
-        <button type="button" onClick={markAllRead} disabled={!unread}>{hi ? "✓ सभी पढ़ें" : "✓ Mark all read"}</button>
-        <button type="button" onClick={() => load()} disabled={busy} aria-label="Refresh">{busy ? "…" : "↻"}</button>
+        <button type="button" onClick={markAllRead} disabled={!unread} aria-label={hi ? "सभी सूचनाएँ पढ़ें" : "Mark all read"}>{hi ? "✓ सभी पढ़ें" : "✓ Read all"}</button>
+        <button type="button" onClick={() => load()} disabled={busy} aria-label={hi ? "रिफ्रेश" : "Refresh"}>{busy ? "…" : "↻"}</button>
+        <button type="button" className="sh-notice-close" onClick={() => setExpanded(false)} aria-label={hi ? "बंद करें" : "Close notifications"} title={hi ? "बंद करें" : "Close"}>×</button>
       </div>
     </div>
     {error && <p role="alert" style={{ color: "#fecaca", fontSize: 13 }}>{error}</p>}
