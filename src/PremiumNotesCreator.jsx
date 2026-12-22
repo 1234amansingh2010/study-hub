@@ -88,8 +88,8 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
    canvas=document.createElement("canvas");canvas.width=pageW;canvas.height=pageH;
    ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,pageW,pageH);
    ctx.strokeStyle=theme.accent;ctx.lineWidth=7;ctx.strokeRect(22,22,pageW-44,pageH-44);
-   ctx.save();ctx.translate(pageW/2,pageH/2);ctx.rotate(-Math.PI/6);ctx.globalAlpha=0.075;ctx.fillStyle=theme.ink;ctx.font="bold 58px Arial";ctx.textAlign="center";ctx.fillText("OFFICIAL • AMAN",0,0);ctx.restore();
-   ctx.fillStyle=theme.ink;ctx.font="bold 13px Arial";ctx.fillText("OFFICIAL STUDY HUB • AMAN",margin,pageH-38);
+   ctx.save();ctx.translate(pageW/2,pageH/2);ctx.rotate(-Math.PI/6);ctx.globalAlpha=0.105;ctx.textAlign="center";ctx.font="italic bold 58px Georgia, serif";ctx.fillStyle="#b58a2b";ctx.shadowColor="rgba(181,138,43,.22)";ctx.shadowBlur=5;ctx.fillText("OFFICIAL  •  AMAN",0,0);ctx.restore();
+   ctx.fillStyle="#a77b20";ctx.font="italic bold 15px Georgia, serif";ctx.fillText("OFFICIAL  •  AMAN",margin,pageH-38);
    y=margin;
   };
   const ensure=h=>{if(y+h>pageH-margin)beginPage();};
@@ -198,6 +198,6 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
  {tab==="preview"&&<section className="studio-panel"><div className="studio-row"><h3 style={{color:"#f0d28e"}}>Live Preview</h3><button className="studio-btn primary" disabled={pdfBusy} onClick={download}>{pdfBusy?"PDF बन रही है…":"⇩ Download PDF"}</button></div><div className="studio-preview"><div className="studio-cover"><div><b style={{letterSpacing:4,color:theme.ink}}>STUDY HUB</b><p style={{color:theme.accent}}>{materialType||"PREMIUM STUDY MATERIAL"}</p><h2>{title||chapter||"Your Study Material"}</h2><p>{subject} • {chapter}</p></div><div className="studio-grid">{[[category==="School"?"BOARD":"COURSE",category==="School"?board:effective],["CLASS",className],["MEDIUM",medium],["SUBJECT",subject]].map(([k,v])=><div key={k} style={{background:theme.soft,color:theme.ink,padding:10,borderLeft:"4px solid "+theme.accent}}><small>{k}</small><br/><b>{v||"—"}</b></div>)}</div></div>{sections.map((s,i)=><div className="studio-topic" key={s.id}><small style={{color:theme.accent}}>TOPIC {i+1}</small><h3>{s.heading}</h3><p>{s.body}</p></div>)}</div></section>}
  
  <div className="studio-actions" style={{marginTop:15}}><button className="studio-btn" onClick={()=>setTab("preview")}>Preview देखें</button><button className="studio-btn" onClick={saveDraft}>Save Draft</button><button className="studio-btn" disabled={pdfBusy} onClick={download}>{pdfBusy?"PDF बन रही है…":"⇩ Download Premium PDF"}</button><button className="studio-btn" disabled={pdfBusy} onClick={()=>{try{setPdfBusy(true);const file=createPdfFile();if(!onOpenUpload)throw new Error("पुराना Upload Process उपलब्ध नहीं है।");onOpenUpload(selection,file);}catch(error){setNotice(error?.message||"PDF तैयार नहीं हो सकी।");}finally{setPdfBusy(false);}}}>⇧ Upload PDF to Study Hub</button></div>
- {notice&&<p style={{color:"#f2d58c"}}>{notice}</p>}<p className="studio-note">Refresh नया blank draft शुरू करता है; Saved Designs अलग सुरक्षित रहते हैं। Download से PDF सीधे सेव होगी। AI से बने सभी Notes में रंगीन headings, स्पष्ट sections, page branding और OFFICIAL • AMAN watermark रहेगा।</p>
+ {notice&&<p style={{color:"#f2d58c"}}>{notice}</p>}<p className="studio-note">Refresh नया blank draft शुरू करता है; Saved Designs अलग सुरक्षित रहते हैं। Download से PDF सीधे सेव होगी। AI से बने सभी Notes में रंगीन headings, स्पष्ट sections और हर पेज पर stylish golden OFFICIAL • AMAN watermark रहेगा।</p>
  </main>;
 }
