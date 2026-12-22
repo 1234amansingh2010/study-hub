@@ -109,9 +109,9 @@ export default function PremiumNotesCreator({onBack,onOpenUpload,onPublishLive,i
   writeWrapped((category==="School"?board:effective)+"  •  "+className+"  •  "+medium,"bold 16px Arial","#6b7280");y+=12;
   writeWrapped("Subject: "+subject+"  |  Chapter: "+chapter,"16px Arial","#374151");y+=20;
   sections.forEach((section,index)=>{
-   ensure(80);ctx.fillStyle=theme.accent;ctx.fillRect(margin,y-18,contentW,3);y+=16;
-   writeWrapped((index+1)+". "+section.heading,"bold 21px Arial",theme.ink);y+=7;
-   writeWrapped(section.body,"17px Arial","#20283a",8);y+=24;
+   ensure(96);ctx.fillStyle=theme.soft;ctx.fillRect(margin,y-24,contentW,42);ctx.fillStyle=theme.accent;ctx.fillRect(margin,y-24,7,42);ctx.fillStyle=theme.ink;ctx.font="bold 21px Arial";ctx.fillText(String(index+1).padStart(2,"0"),margin+17,y+4);y+=4;
+   writeWrapped(section.heading,"bold 21px Arial",theme.ink,54);y+=7;
+   writeWrapped(section.body,"17px Arial","#20283a",10);y+=24;
   });
   if(y>0)pages.push(canvas.toDataURL("image/jpeg",0.94));
   const encoder=new TextEncoder(),chunks=[],offsets=[0];let total=0;
