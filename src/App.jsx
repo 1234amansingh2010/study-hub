@@ -26,6 +26,12 @@ import { UPLOAD_COURSES as exams, CLASSES as classes, MEDIUMS as mediums, getSub
 const sections = ["UP Board", "Bihar Board", "CBSE", "JEE", "NEET", "NDA", "CUET", "UPSC"];
 const boardClasses = classes.filter(value => value !== "12th Pass Out");
 
+const COURSE_ACCENTS = {
+  "UP Board": "#fbbf24", "Bihar Board": "#34d399", "CBSE": "#22d3ee",
+  "Class 10 Special": "#a78bfa", "Class 12 Special": "#f472b6",
+  "JEE": "#fb923c", "JEE Main": "#818cf8", "JEE Advanced": "#c084fc",
+  "NEET": "#4ade80", "NDA": "#60a5fa", "CUET": "#fb7185", "UPSC": "#fbbf24"
+};
 const sectionVisuals = {
   "UP Board": ["📘", "gold", "UTTAR PRADESH BOARD"],
   "Bihar Board": ["📗", "emerald", "BIHAR SCHOOL EXAMINATION BOARD"],
@@ -2820,6 +2826,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         ? "student-card student-course-card selected"
                         : "student-card student-course-card"
                     }
+                    style={{ "--material-accent": COURSE_ACCENTS[item] || "#d6a63c" }}
                     onClick={() => {
                       setStudentSection(item);
                       setStudentSubject("");
@@ -2839,6 +2846,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       }
                     }}
                   >
+                    <span className="student-course-glow" aria-hidden="true" />
                     <span className="student-course-emoji" aria-hidden="true">
                       {sectionVisuals[item]?.[0] || "📚"}
                     </span>
@@ -2860,6 +2868,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         key={level}
                         type="button"
                         className="student-card student-course-card"
+                        style={{ "--material-accent": COURSE_ACCENTS[level] || "#c084fc" }}
                         onClick={() => {
                           setStudentSection(level);
                           setStudentSubject("");
@@ -2868,6 +2877,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           setStudentStep("subject");
                         }}
                       >
+                        <span className="student-course-glow" aria-hidden="true" />
                         <span className="student-course-emoji" aria-hidden="true">
                           {sectionVisuals[level]?.[0]}
                         </span>
