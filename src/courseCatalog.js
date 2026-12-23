@@ -140,11 +140,28 @@ const COURSE_DEFAULT_TYPES = {
   UPSC: ["NCERT Notes", "Standard Book Notes", "Current Affairs", "Prelims MCQ", "Mains Answer Writing", "Previous Year Questions", "Mock Test"],
 };
 
+// Shared resource formats are available for every supported course and subject.
+// Subject/course-specific formats remain first, followed by the complete common library.
+export const UNIVERSAL_MATERIAL_TYPES = [
+  "Complete Chapter Notes", "Detailed Notes", "Short Notes", "Mind Map",
+  "Quick Revision", "One-Page Revision", "Summary", "Concept Notes",
+  "Definitions & Key Terms", "Important Questions", "Very Important Questions",
+  "Formula Sheet", "Laws & Theorems", "Derivations", "Solved Examples",
+  "Numerical Practice", "Practice Worksheet", "DPP", "MCQ Practice",
+  "Chapter-wise PYQ", "Topic-wise PYQ", "Previous Year Questions",
+  "Assertion-Reason Questions", "Case-Based Questions", "Diagram & Labelled Diagrams",
+  "Flowcharts", "Tables & Comparisons", "Tricks & Shortcuts", "Memory Tricks",
+  "Mind Map & Concept Map", "Flashcards", "Revision Notes", "Question Bank",
+  "Practice Set", "Sample Paper", "Model Paper", "Mock Test",
+  "Answer Writing Practice", "Important Facts", "Chapter Test",
+  "Practical Notes", "Project Work"
+];
+
 export function getMaterialTypesFor(course, subject) {
   const courseKey = COURSE_TYPES[course] ? course : "School";
   const subjectKey = String(subject || "").trim();
-  const types = COURSE_TYPES[courseKey]?.[subjectKey];
-  return types?.length ? types : (COURSE_DEFAULT_TYPES[courseKey] || COURSE_DEFAULT_TYPES.School);
+  const specific = COURSE_TYPES[courseKey]?.[subjectKey] || COURSE_DEFAULT_TYPES[courseKey] || COURSE_DEFAULT_TYPES.School;
+  return [...new Set([...specific, ...UNIVERSAL_MATERIAL_TYPES])];
 }
 
 export function getSubjectsForCourse(course, className) {
