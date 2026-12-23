@@ -3220,7 +3220,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                                   className={`material-type-card tone-${visual.tone}${studentMaterialType === type ? " selected" : ""}`}
                                   onClick={() => {
                                     setStudentMaterialType(type);
-                                    setStudentAccessType("Free");
+                                    // A material-type selection must show both Free and Premium items.
+                                    setStudentAccessType("All");
                                     setStudentStep("pdfs");
                                   }}
                                 >
