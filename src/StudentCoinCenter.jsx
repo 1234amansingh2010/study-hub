@@ -72,7 +72,8 @@ export default function StudentCoinCenter({ profile, language = "hi", onClose, o
       <nav className="sh-coin-tabs">
         <button className={tab === "home" ? "active" : ""} onClick={() => setTab("home")}><Coins size={16}/>{hi ? "वॉलेट" : "Wallet"}</button>
         <button className={tab === "refer" ? "active" : ""} onClick={() => setTab("refer")}><Gift size={16}/>{hi ? "रेफर करें" : "Refer"}</button>
-        <button className={tab === "history" ? "active" : ""} onClick={() => setTab("history")}><History size={16}/>{hi ? "इतिहास" : "History"}</button>
+        <button className={tab === "history" ? "active" : ""} onClick={() => setTab("history")}><History size={16}/>{hi ? "Coin History" : "Coin History"}</button>
+        <button className={tab === "purchases" ? "active" : ""} onClick={() => setTab("purchases")}><Crown size={16}/>{hi ? "खरीदारी" : "Purchases"}</button>
       </nav>
       {error && <p className="sh-coin-error">{error}</p>}
       {tab === "home" && <div className="sh-coin-content">
@@ -100,7 +101,9 @@ export default function StudentCoinCenter({ profile, language = "hi", onClose, o
         <h3>{hi ? "आपकी Coin Activity" : "Your coin activity"}</h3>
         {transactions.length === 0 && <p className="sh-coin-empty">{hi ? "अभी कोई Coin Activity नहीं है।" : "No coin activity yet."}</p>}
         {transactions.map(x => <article className="sh-coin-history-row" key={x.id}><div><b>{x.description}</b><small>{new Date(x.created_at).toLocaleString()}</small></div><strong className={x.amount >= 0 ? "positive" : "negative"}>{x.amount > 0 ? "+" : ""}{x.amount} 🪙</strong></article>)}
-        <h3 className="sh-coin-subhead">{hi ? "खरीदी गई सामग्री" : "Purchased materials"}</h3>
+      </div>}
+      {tab === "purchases" && <div className="sh-coin-content">
+        <h3>{hi ? "आपकी अनलॉक की गई सामग्री" : "Your unlocked materials"}</h3>
         {purchases.length === 0 && <p className="sh-coin-empty">{hi ? "अभी कोई सामग्री अनलॉक नहीं की।" : "No materials unlocked yet."}</p>}
         {purchases.map(x => <article className="sh-coin-history-row" key={x.id}><div><b>{x.materials?.title || "Premium Study Material"}</b><small>{x.materials?.subject || ""} {x.materials?.chapter || ""} · {new Date(x.created_at).toLocaleDateString()}</small></div><strong>{x.coin_amount} 🪙</strong></article>)}
       </div>}
