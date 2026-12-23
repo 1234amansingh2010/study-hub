@@ -27,7 +27,7 @@ export default function StudentNotificationCenter({ profile, language = "hi", on
     try {
       const [{ data: notifications, error: nError }, { data: readRows, error: rError }] = await Promise.all([
         supabase.from("notifications")
-          .select("id,title_hi,title_en,body_hi,body_en,category,action_url,sent_at,created_at,target_type,target_board,target_class,target_course")
+          .select("id,title_hi,title_en,body_hi,body_en,category,action_url,dedupe_key,sent_at,created_at,target_type,target_board,target_class,target_course")
           .eq("status", "sent").order("sent_at", { ascending: false }).limit(1000),
         supabase.from("notification_reads").select("notification_id").eq("student_id", profile.id),
       ]);
@@ -120,7 +120,8 @@ export default function StudentNotificationCenter({ profile, language = "hi", on
   async function openNotification(item) {
     await markRead(item.id);
     await supabase.from("notification_events").insert({ notification_id: item.id, student_id: profile.id, event_type: "clicked" });
-    if (item.action_url) window.open(item.action_url, "_blank", "noopener,noreferrer");
+    const target = item.action_url || (String(item.category).toLowerCase() === "material" && String(item.dedupe_key || "").startsWith("material:") ? `/?study_material_id=${encodeURIComponent(String(item.dedupe_key).slice(9))}` : "");
+    if (target) window.location.assign(target);
   }
 
   if (profile?.role !== "student") return null;
@@ -194,7 +195,7 @@ export default function StudentNotificationCenter({ profile, language = "hi", on
           {body && <p className="sh-notice-body">{body}</p>}
           <div className="sh-notice-meta">{item.sent_at ? new Date(item.sent_at).toLocaleString(hi ? "hi-IN" : "en-IN") : ""}</div>
           <div className="sh-notice-actions">
-            {item.action_url && <button type="button" className="sh-notice-action" onClick={() => openNotification(item)}>{hi ? "अभी खोलें →" : "Open now →"}</button>}
+            {(item.action_url || (String(item.category).toLowerCase() === "material" && String(item.dedupe_key || "").startsWith("material:"))) && <button type="button" className="sh-notice-action" onClick={() => openNotification(item)}>{hi ? "स्टडी मटेरियल खोलें →" : "Open study material →"}</button>}
             {isUnread && <button type="button" className="sh-notice-action" onClick={() => markRead(item.id)}>{hi ? "पढ़ लिया" : "Mark read"}</button>}
           </div>
         </article>;
