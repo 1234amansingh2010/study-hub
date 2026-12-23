@@ -10,6 +10,7 @@ import PremiumNotesCreator from "./PremiumNotesCreator";
 import ClaudeMaterialStudio from "./ClaudeMaterialStudio";
 import StudentAISupport from "./StudentAISupport";
 import FestivalExperience from "./FestivalExperience";
+import StudentCoinCenter from "./StudentCoinCenter";
 import TurnstileCaptcha from "./TurnstileCaptcha";
 import { translations } from "./translations";
 import {
@@ -107,6 +108,9 @@ export default function App() {
 
   const [showSplash, setShowSplash] = useState(true);
   const [showStudentNotificationsPage, setShowStudentNotificationsPage] = useState(false);
+  const [showCoinCenter, setShowCoinCenter] = useState(false);
+  const [purchasedMaterialIds, setPurchasedMaterialIds] = useState([]);
+  const [coinPurchaseLoadingId, setCoinPurchaseLoadingId] = useState("");
   const [language, setLanguage] = useState(
     () => localStorage.getItem("studyhub-language") || "hi"
   );
@@ -449,6 +453,44 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   }, []);
 
   useEffect(() => {
+    if (profile?.id && portal === "student") {
+      if (!sessionStorage.getItem("studyhub-coin-intro-opened")) {
+        setShowCoinCenter(true);
+        sessionStorage.setItem("studyhub-coin-intro-opened", "yes");
+      }
+      supabase.from("student_material_purchases").select("material_id").eq("user_id", profile.id)
+        .then(({ data, error }) => { if (!error) setPurchasedMaterialIds((data || []).map(row => row.material_id)); });
+    } else {
+      setPurchasedMaterialIds([]);
+      setShowCoinCenter(false);
+    }
+  }, [profile?.id, portal]);
+
+  async function purchaseMaterialWithCoins(item) {
+    if (!profile?.id || !item?.id || coinPurchaseLoadingId) return;
+    setCoinPurchaseLoadingId(item.id);
+    setMessage("");
+    try {
+      const { data, error } = await supabase.rpc("purchase_premium_material_with_coins", { p_material_id: item.id });
+      if (error) throw error;
+      if (data?.insufficient_coins) {
+        setMessage(`इस सामग्री के लिए ${data.required} Coins चाहिए। आपके पास ${data.balance} Coins हैं। Referral से Coins कमाएँ।`);
+        setShowCoinCenter(true);
+        return;
+      }
+      if (!data?.success) throw new Error("Purchase complete नहीं हुआ।");
+      setPurchasedMaterialIds(ids => ids.includes(item.id) ? ids : [...ids, item.id]);
+      window.dispatchEvent(new Event("studyhub-coins-updated"));
+      setMessage("🎉 Premium Material सफलतापूर्वक Unlock हो गया!");
+      await openMaterial(item);
+    } catch (err) {
+      setMessage(err?.message || "Premium Material unlock नहीं हुआ।");
+    } finally {
+      setCoinPurchaseLoadingId("");
+    }
+  }
+
+  useEffect(() => {
     if (profile && mode !== "reset") {
       refreshMaterials();
 
@@ -655,6 +697,8 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
           if (password !== confirmPassword) throw new Error("passwords_no_match");
           if (!turnstileToken) throw new Error("turnstile_required");
           const signupCaptchaToken = turnstileToken;
+          const incomingReferralCode = new URLSearchParams(window.location.search).get("ref") || localStorage.getItem("studyhub-referral-code") || "";
+          if (incomingReferralCode) localStorage.setItem("studyhub-referral-code", incomingReferralCode);
           setTurnstileToken("");
           setTurnstileResetKey(value => value + 1);
           const { data, error } = await supabase.auth.signUp({
@@ -2800,6 +2844,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
 
               <WebPushPrompt profile={profile} language={language} />
+              <div className="sh-coin-launch-card">
+                <div><b>🪙 Premium Coin Wallet</b><small>Referral से Coins कमाएँ और Premium Material unlock करें।</small></div>
+                <button type="button" onClick={() => setShowCoinCenter(true)}>Open Wallet →</button>
+              </div>
+              {showCoinCenter && <StudentCoinCenter profile={profile} language={language} onClose={() => setShowCoinCenter(false)} />}
+
               {studentStep !== "section" && (
                 <nav aria-label="Study navigation" style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:6,margin:"10px 0 16px",padding:"9px 10px",borderRadius:14,background:"rgba(214,166,60,.10)",border:"1px solid rgba(214,166,60,.35)"}}>
                   <button type="button" onClick={() => { if (studentSection === "JEE Main" || studentSection === "JEE Advanced") setStudentSection("JEE"); setStudentSubject(""); setStudentChapter(""); setStudentMaterialType(""); setStudentStep("section"); }} style={{border:0,borderRadius:20,padding:"7px 10px",background:"#1e293b",color:"#fbbf24",fontWeight:800}}>{studentMedium === "Hindi" ? "कोर्स" : "Course"}: {studentSection}</button>
@@ -3214,14 +3264,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       </div>
 
                       <button
-                        className={item.is_premium && profile?.role !== "owner" ? "locked-btn" : "icon-btn"}
-                        onClick={() => item.is_live_html ? (item.live_view_enabled ? setLiveMaterial(item) : setMessage("यह Live Material अभी Owner ने बंद किया है।")) : openMaterial(item)}
+                        className={item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) ? "locked-btn" : "icon-btn"}
+                        disabled={item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) && coinPurchaseLoadingId === item.id}
+                        onClick={() => item.is_live_html ? (item.live_view_enabled ? setLiveMaterial(item) : setMessage("यह Live Material अभी Owner ने बंद किया है।")) : item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) ? purchaseMaterialWithCoins(item) : openMaterial(item)}
                       >
                         {item.is_live_html ? "✨ LIVE NOTES खोलें" : item.is_premium && profile?.role === "owner"
                           ? "VIEW ORIGINAL"
-                          : item.is_premium
-                            ? <><Lock size={16} /> UNLOCK PREMIUM</>
-                            : isImage ? "Image देखें" : t("viewPDF")}
+                          : item.is_premium && purchasedMaterialIds.includes(item.id)
+                            ? "✅ OPEN UNLOCKED"
+                            : item.is_premium
+                              ? coinPurchaseLoadingId === item.id ? "Unlocking…" : <>🪙 UNLOCK WITH COINS</>
+                              : isImage ? "Image देखें" : t("viewPDF")}
                       </button>
                     </article>
                   );
