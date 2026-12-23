@@ -3311,8 +3311,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             <div className="welcome">
               {language === "hi" ? "✦ आपकी सीखने की मंजिल" : "✦ YOUR LEARNING DESTINATION"}
             </div>
-            <h1>
-              {t("welcomeTo")}
+            <h1 className="sh-rainbow-welcome" aria-label={t("welcomeTo")}>
+              {language === "hi" ? (
+                <>
+                  <span className="sh-welcome-line sh-welcome-gradient">STUDY HUB</span>
+                  <span className="sh-welcome-line sh-welcome-gold">में आपका स्वागत है</span>
+                </>
+              ) : (
+                <>
+                  <span className="sh-welcome-line sh-welcome-gold">Welcome to</span>
+                  <span className="sh-welcome-line sh-welcome-gradient">STUDY HUB</span>
+                </>
+              )}
             </h1>
             <p>{t("yourStudySuccess")}</p>
           </div>
