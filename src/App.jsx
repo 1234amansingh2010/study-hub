@@ -2875,6 +2875,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </>
           ) : (
             <section className="section-area student-dashboard-festival-surface">
+              {studentStep === "section" && (
+              <>
               <FestivalExperience language={language} />
               <div className="section-heading">
                 <div>
@@ -2909,6 +2911,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <span>📩</span><b>REQUEST A MATERIAL</b><small>अपनी ज़रूरत का Study Material मँगाएँ</small><strong>OPEN →</strong>
               </button>
               <WebPushPrompt profile={profile} language={language} />
+              </>
+              )}
               {showCoinCenter && <StudentCoinCenter profile={profile} language={language} onClose={() => setShowCoinCenter(false)} />}
 
               {studentStep !== "section" && (
