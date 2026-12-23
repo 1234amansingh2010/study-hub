@@ -51,3 +51,6 @@
 .student-coin-entry strong{font-size:11px;white-space:nowrap}
 @keyframes shCoinRainbow{0%{background-position:0% 50%}100%{background-position:250% 50%}}
 @media(max-width:520px){.sh-coin-share-actions{grid-template-columns:1fr 1fr}.sh-coin-share-actions .sh-coin-primary{grid-column:1/-1}.student-coin-entry{padding:12px;gap:9px}.student-coin-entry-icon{font-size:24px}.student-coin-entry strong{font-size:10px}}
+
+
+.student-coin-cost{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin-top:7px;padding:6px 10px;border:1px solid #e8c5ff99;border-radius:999px;background:linear-gradient(100deg,#4b245b,#17434a);color:#ffe6a1;font-size:11px;font-weight:900;box-shadow:0 0 12px #d36aff22}
