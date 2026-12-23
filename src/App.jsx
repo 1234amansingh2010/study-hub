@@ -3275,7 +3275,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
                       <button
                         className={item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) ? "locked-btn" : "icon-btn"}
-                        disabled={item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) && coinPurchaseLoadingId === item.id}
+                        disabled={item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) && (coinPurchaseLoadingId === item.id || (item.discount_price == null && item.original_price == null))}
                         onClick={() => item.is_live_html ? (item.live_view_enabled ? setLiveMaterial(item) : setMessage("यह Live Material अभी Owner ने बंद किया है।")) : item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) ? purchaseMaterialWithCoins(item) : openMaterial(item)}
                       >
                         {item.is_live_html ? "✨ LIVE NOTES खोलें" : item.is_premium && profile?.role === "owner"
@@ -3283,7 +3283,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           : item.is_premium && purchasedMaterialIds.includes(item.id)
                             ? "✅ OPEN UNLOCKED"
                             : item.is_premium
-                              ? coinPurchaseLoadingId === item.id ? "Unlocking…" : <>🪙 UNLOCK · {Math.ceil(Number(item.discount_price ?? item.original_price ?? 0))} COINS</>
+                              ? coinPurchaseLoadingId === item.id ? "Unlocking…" : item.discount_price == null && item.original_price == null ? "PRICE NOT SET" : <>🪙 UNLOCK · {Math.ceil(Number(item.discount_price ?? item.original_price))} COINS</>
                               : isImage ? "Image देखें" : t("viewPDF")}
                       </button>
                     </article>
