@@ -2081,3 +2081,26 @@ body[data-studyhub-festival="christmas"]{
 .sh-coin-launch-card div{display:flex;flex-direction:column;gap:5px}.sh-coin-launch-card b{font-size:16px;color:#ffe6a5}.sh-coin-launch-card small{font-size:12px;color:#e6d9ed}
 .sh-coin-launch-card button{flex:none;border:1px solid #fff0a8;border-radius:12px;padding:10px 13px;background:linear-gradient(100deg,#f2d16b,#d48c3d,#a35a9e);color:#25142a;font-weight:950}
 @media(max-width:520px){.sh-coin-launch-card{align-items:flex-start;flex-direction:column}.sh-coin-launch-card button{width:100%}}
+
+
+/* ===== AUTO-GENERATED STUDY MATERIAL TITLE ===== */
+.upload-auto-title{
+  min-height:58px!important;
+  border:1px solid #f2ce72!important;
+  border-radius:15px!important;
+  color:#fff2c2!important;
+  font-weight:950!important;
+  letter-spacing:.025em;
+  background:linear-gradient(105deg,#21162f 0%,#153b3a 52%,#392817 100%)!important;
+  box-shadow:0 0 0 1px #f6d77822,0 0 20px #d9a83d24,inset 0 1px 0 #fff3!important;
+  text-shadow:0 0 12px #f6d77855;
+}
+.upload-auto-title:focus{
+  border-color:#ffe59a!important;
+  box-shadow:0 0 0 3px #e9c45b30,0 0 24px #e9c45b42!important;
+}
+.upload-auto-title-hint{
+  display:block;margin:-4px 0 13px;padding:9px 11px;border-radius:10px;
+  color:#f8dfa0!important;background:linear-gradient(90deg,#8d5a1728,#6c3d7d2b,#14716a25);
+  border:1px solid #d9b65b55;font-size:12px;line-height:1.55;
+}
