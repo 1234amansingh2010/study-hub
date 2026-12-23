@@ -469,6 +469,16 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
   async function purchaseMaterialWithCoins(item) {
     if (!profile?.id || !item?.id || coinPurchaseLoadingId) return;
+    const listedPrice = item.discount_price ?? item.original_price;
+    const coinCost = Math.ceil(Number(listedPrice));
+    if (listedPrice == null || !Number.isFinite(coinCost) || coinCost < 0) {
+      setMessage("इस Premium Material की कीमत Owner ने अभी तय नहीं की है।");
+      return;
+    }
+    const confirmed = window.confirm(
+      `क्या आप “${item.title || "Premium Study Material"}” अनलॉक करना चाहते हैं?\\n\\nकीमत: ${coinCost} Premium Coins\\n1 Coin = ₹1 Study Hub platform credit\\n\\nConfirm करने पर Coins आपके Wallet से कटेंगे।`
+    );
+    if (!confirmed) return;
     setCoinPurchaseLoadingId(item.id);
     setMessage("");
     try {
@@ -3258,6 +3268,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                             )}
                           </div>
                         )}
+                        {item.is_premium && (item.discount_price != null || item.original_price != null) && (
+                          <small className="student-coin-cost">🪙 Unlock cost: {Math.ceil(Number(item.discount_price ?? item.original_price))} Premium Coins</small>
+                        )}
                       </div>
 
                       <button
@@ -3270,7 +3283,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           : item.is_premium && purchasedMaterialIds.includes(item.id)
                             ? "✅ OPEN UNLOCKED"
                             : item.is_premium
-                              ? coinPurchaseLoadingId === item.id ? "Unlocking…" : <>🪙 UNLOCK WITH COINS</>
+                              ? coinPurchaseLoadingId === item.id ? "Unlocking…" : <>🪙 UNLOCK · {Math.ceil(Number(item.discount_price ?? item.original_price ?? 0))} COINS</>
                               : isImage ? "Image देखें" : t("viewPDF")}
                       </button>
                     </article>
