@@ -2844,10 +2844,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
 
               <WebPushPrompt profile={profile} language={language} />
-              <div className="sh-coin-launch-card">
-                <div><b>🪙 Premium Coin Wallet</b><small>Referral से Coins कमाएँ और Premium Material unlock करें।</small></div>
-                <button type="button" onClick={() => setShowCoinCenter(true)}>Open Wallet →</button>
-              </div>
               {showCoinCenter && <StudentCoinCenter profile={profile} language={language} onClose={() => setShowCoinCenter(false)} />}
 
               {studentStep !== "section" && (
