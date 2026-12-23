@@ -1,0 +1,28 @@
+.student-my-purchases-wrap{margin:10px 0 12px}
+.student-my-purchases-bar{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:13px;border:1px solid transparent;background:linear-gradient(110deg,#171a35,#12383d 45%,#352044) padding-box,linear-gradient(100deg,#ff73c8,#ffd46b,#58e8d5,#a48aff,#ff73c8) border-box;color:#fff;box-shadow:0 0 13px #8e6bff25,0 5px 18px #0003;text-align:left}
+.student-my-purchases-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#ff72c4,#ffd76b,#5ce8d6);color:#1c1731}
+.student-my-purchases-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.student-my-purchases-copy b{font-size:11px;font-weight:1000;letter-spacing:.55px;background:linear-gradient(90deg,#ffe49a,#ff8bd4,#7ff5e4);background-clip:text;-webkit-background-clip:text;color:transparent}
+.student-my-purchases-copy small{font-size:10px;color:#d9d5ec;line-height:1.25}
+.student-my-purchases-count{min-width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#ff74c8,#ffcf61,#65e9d7);color:#21152c;font-size:11px;font-weight:1000}
+.student-my-purchases-arrow{font-size:9px;white-space:nowrap;color:#ffe4a0;font-weight:950}
+.student-my-purchases-backdrop{position:fixed;inset:0;z-index:99970;display:grid;place-items:center;padding:14px;background:#050714d9;backdrop-filter:blur(8px)}
+.student-my-purchases-panel{width:min(100%,560px);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e8c56f;border-radius:22px;background:linear-gradient(145deg,#11182c,#1b1530 55%,#12363a);box-shadow:0 22px 70px #000b,0 0 25px #d5a8ff33;color:#fff}
+.student-my-purchases-panel>header{display:flex;justify-content:space-between;gap:12px;padding:17px;border-bottom:1px solid #ffffff20;background:radial-gradient(circle at 80% 0,#a65ba944,transparent 45%)}
+.student-my-purchases-panel>header span{display:flex;align-items:center;gap:6px;color:#ffe3a0;font-size:10px;font-weight:950;letter-spacing:1px}
+.student-my-purchases-panel>header h2{margin:6px 0 3px;font-size:20px;color:#ffe7a8}
+.student-my-purchases-panel>header p{margin:0;color:#d6d1e2;font-size:11px}
+.student-my-purchases-panel>header button{align-self:flex-start;width:34px;height:34px;border:1px solid #ffffff33;border-radius:10px;background:#ffffff12;color:#fff}
+.student-my-purchases-list{overflow:auto;padding:8px 15px}
+.student-my-purchases-list article{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff18}
+.student-my-purchases-item-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#42214e,#17454a);border:1px solid #d8b66d88}
+.student-my-purchases-item-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.student-my-purchases-item-copy>b{font-size:12px;color:#fff;overflow-wrap:anywhere}
+.student-my-purchases-item-copy>small{font-size:10px;color:#c9c3d8}
+.student-my-purchases-tags{display:flex;flex-wrap:wrap;gap:5px}
+.student-my-purchases-tags span{display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border-radius:20px;font-size:9px;font-weight:850}
+.student-my-purchases-tags .coin{background:#5a421c;color:#ffe69a}.student-my-purchases-tags .access{background:#174d4a;color:#8ff8e4}.student-my-purchases-tags .downloaded{background:#332354;color:#dfcaff}
+.student-my-purchases-open{padding:7px 10px;border:1px solid #ffe49a;border-radius:9px;background:linear-gradient(100deg,#f4d36e,#d88a3b);color:#21152b;font-size:10px;font-weight:950}
+.student-my-purchases-empty{padding:22px 10px;text-align:center;color:#ded7e9;font-size:13px}
+.student-my-purchases-panel>footer{padding:11px 15px;border-top:1px solid #ffffff20;color:#d6d0e4;font-size:10px}
+@media(max-width:420px){.student-my-purchases-bar{gap:7px;padding:8px}.student-my-purchases-arrow{font-size:8px}.student-my-purchases-copy b{font-size:10px}.student-my-purchases-copy small{font-size:9px}.student-my-purchases-panel{max-height:92vh}}
