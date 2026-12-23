@@ -1921,3 +1921,73 @@ body[data-studyhub-festival="christmas"]{
 @media(prefers-reduced-motion:reduce){
   .sh-festival-orbit-one,.sh-festival-orbit-two{animation:none}
 }
+
+
+/* ===== EXCLUSIVE PREMIUM MATERIAL EXPERIENCE ===== */
+.student-material-card.premium-featured-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1.5px solid #f7d56b!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(255,215,91,.23),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(192,75,255,.18),transparent 44%),
+    linear-gradient(128deg,#211331 0%,#332044 36%,#172b48 72%,#21152f 100%)!important;
+  box-shadow:0 0 0 1px #f8d36a26,0 8px 24px #08061588,0 0 20px #eabf4a30,inset 0 1px 0 #fff5c533!important;
+}
+.student-material-card.premium-featured-card:before{
+  content:"";position:absolute;z-index:-1;inset:-2px;pointer-events:none;opacity:.7;
+  background:linear-gradient(112deg,transparent 8%,#fff2 22%,transparent 36%,#f9d66b18 52%,transparent 68%);
+  transform:translateX(-65%);animation:sh-premium-shimmer 5.5s ease-in-out infinite;
+}
+.student-material-card.premium-featured-card:after{
+  content:"";position:absolute;pointer-events:none;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,#ff4fd8,#8b5cf6,#22d3ee,#34d399,#facc15,#fb923c,#ff4fd8);
+  background-size:220% 100%;animation:sh-premium-rainbow 5s linear infinite;
+}
+.premium-exclusive-ribbon{
+  display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;
+  margin:0 0 8px;padding:5px 9px;border:1px solid #ffe18b;border-radius:999px;
+  background:linear-gradient(100deg,#6d3b0d,#9b5b12 48%,#54245e);
+  color:#fff4bd!important;font-size:9px;font-weight:950;letter-spacing:.09em;
+  text-shadow:0 1px 8px #ffc84d88;box-shadow:0 0 13px #f5c45155,inset 0 1px 0 #fff8;
+}
+.premium-featured-card .material-info>b{
+  color:#fff5cf!important;text-shadow:0 0 12px #f5d36b55;
+}
+.premium-featured-card .material-info>small{color:#d8d5f4!important}
+.premium-featured-card .student-premium-pricing{
+  border-color:#f6d36c!important;
+  background:linear-gradient(110deg,#4b2360,#603a13 52%,#183e50)!important;
+  box-shadow:0 0 15px #f4c95a24,inset 0 1px 0 #fff3;
+}
+.premium-featured-card .student-premium-offer strong{
+  color:#ffe58c!important;text-shadow:0 0 12px #f4c95a88;
+}
+.premium-featured-card .locked-btn{
+  border:1px solid #ffe18b!important;
+  background:linear-gradient(110deg,#8a4b13,#6d3280 55%,#174e68)!important;
+  color:#fff8d9!important;box-shadow:0 0 15px #eac45c55!important;
+}
+@keyframes sh-premium-shimmer{0%,100%{transform:translateX(-70%);opacity:.25}50%{transform:translateX(70%);opacity:.8}}
+@keyframes sh-premium-rainbow{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+.owner-title-editor{
+  display:flex;flex-direction:column;gap:7px;width:min(100%,360px);margin:5px 0 8px;
+  padding:11px;border:1px solid #d9b64f99;border-radius:12px;
+  background:linear-gradient(135deg,#21182d,#17263b);box-shadow:0 0 14px #d9b64f1f;
+}
+.owner-title-editor label{font-size:11px;font-weight:900;color:#ffe29a}
+.owner-title-editor input{
+  width:100%;min-width:0;min-height:39px;padding:9px 11px;border:1px solid #8e7ac4;
+  border-radius:9px;background:#10182a;color:#fff;font:inherit;font-size:13px;
+}
+.owner-title-actions{display:flex;flex-wrap:wrap;gap:7px}
+.owner-title-actions button{min-height:34px;padding:7px 11px;font-size:11px}
+.owner-title-edit-btn{border-color:#d9b64f!important;color:#ffe29a!important;background:linear-gradient(110deg,#34234b,#3b2b14)!important}
+@media(max-width:520px){
+  .student-material-card.premium-featured-card{padding:12px!important}
+  .premium-exclusive-ribbon{font-size:8px;letter-spacing:.06em}
+  .owner-title-editor{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .student-material-card.premium-featured-card:before,.student-material-card.premium-featured-card:after{animation:none}
+}
+/* ===== END EXCLUSIVE PREMIUM MATERIAL EXPERIENCE ===== */
