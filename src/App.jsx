@@ -12,6 +12,7 @@ import StudentAISupport from "./StudentAISupport";
 import FestivalExperience from "./FestivalExperience";
 import StudentCoinCenter from "./StudentCoinCenter";
 import StudentMyPurchases from "./StudentMyPurchases";
+import OwnerPremiumUnlockReports from "./OwnerPremiumUnlockReports";
 import TurnstileCaptcha from "./TurnstileCaptcha";
 import { translations } from "./translations";
 import {
@@ -180,6 +181,7 @@ const [studentBoardFilter, setStudentBoardFilter] = useState("All");
 const [showRegisteredStudents, setShowRegisteredStudents] = useState(false);
 const [showStudentManagementPage, setShowStudentManagementPage] = useState(false);
 const [showNotificationManagementPage, setShowNotificationManagementPage] = useState(false);
+const [showPremiumUnlockReports, setShowPremiumUnlockReports] = useState(false);
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
 const [liveMaterial, setLiveMaterial] = useState(null);
@@ -1793,6 +1795,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 setShowUploadForm(true);
               }}
             />
+          ) : profile.role === "owner" && showPremiumUnlockReports ? (
+            <OwnerPremiumUnlockReports onBack={() => setShowPremiumUnlockReports(false)} />
           ) : profile.role === "owner" && showNotificationManagementPage ? (
             <NotificationManagement profile={profile} language={language} dark={dark} onBack={() => setShowNotificationManagementPage(false)} />
           ) : profile.role === "owner" && showStudentManagementPage ? (
@@ -2455,6 +2459,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     Open Student Management →
   </button>
 </div>
+
+<button type="button" className="notification-launch-card" onClick={() => { setShowStudentManagementPage(false); setShowPremiumUnlockReports(true); }}>
+  <span className="notification-launch-icon">👑</span>
+  <span className="notification-launch-copy"><b>Premium Unlock Reports</b><small>किस Student ने कौन-सा Premium Material unlock किया, देखें</small></span>
+  <span className="notification-launch-arrow">Open →</span>
+</button>
 
 <button type="button" className="notification-launch-card" onClick={() => { setShowStudentManagementPage(false); setShowNotificationManagementPage(true); }}>
   <span className="notification-launch-icon">🔔</span>
