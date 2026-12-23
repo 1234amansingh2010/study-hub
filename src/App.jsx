@@ -2892,18 +2892,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </>
               )}
 
-              {studentStep === "jee-level" && (
-                <>
-                  <h3>{studentMedium === "Hindi" ? "JEE परीक्षा चुनें" : "Choose JEE Exam"}</h3>
-                  <div className="student-grid">
-                    {["JEE Main", "JEE Advanced"].map(level => (
-                      <button type="button" key={level} className="student-card student-course-card" onClick={() => { setStudentSection(level); setStudentClass("Class 11"); setStudentSubject(""); setStudentChapter(""); setStudentMaterialType(""); setStudentStep("subject"); }}>
-                        <span className="student-course-emoji">{level === "JEE Main" ? "⚡" : "🏆"}</span><b>{level}</b><small>{studentMedium === "Hindi" ? "कक्षा 11 या 12 चुनें" : "Then choose Class 11 or 12"}</small>
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
 
               {studentStep === "class" &&
                (studentSection === "UP Board" ||
