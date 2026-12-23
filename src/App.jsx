@@ -454,9 +454,10 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
   useEffect(() => {
     if (profile?.id && portal === "student") {
-      if (!sessionStorage.getItem("studyhub-coin-intro-opened")) {
+      const coinIntroKey = `studyhub-coin-intro-opened-${profile.id}`;
+      if (!localStorage.getItem(coinIntroKey)) {
         setShowCoinCenter(true);
-        sessionStorage.setItem("studyhub-coin-intro-opened", "yes");
+        localStorage.setItem(coinIntroKey, "yes");
       }
       supabase.from("student_material_purchases").select("material_id").eq("user_id", profile.id)
         .then(({ data, error }) => { if (!error) setPurchasedMaterialIds((data || []).map(row => row.material_id)); });
