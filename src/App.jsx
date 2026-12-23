@@ -2717,11 +2717,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       >
                         <Trash2 size={17} />
                       </button>
-                      {item.download_enabled && (
-                        <button type="button" className="icon-btn" onClick={() => downloadMaterial(item)} title="Download material">
-                          ⬇ Download
-                        </button>
-                      )}
                     </article>
                   ))}
 
