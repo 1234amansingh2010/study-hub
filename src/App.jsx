@@ -231,13 +231,14 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
   const [query, setQuery] = useState("");
   const [adminMaterialQuery, setAdminMaterialQuery] = useState("");
+  const [adminMaterialTypeFilter, setAdminMaterialTypeFilter] = useState("All");
   const [showAllOwnerMaterials, setShowAllOwnerMaterials] = useState(false);
   const [studentSection, setStudentSection] = useState("UP Board");
   const [studentClass, setStudentClass] = useState("Class 10");
 
   useEffect(() => {
     if (showNotificationManagementPage || showStudentManagementPage) {
-      resetUploadForm(); setAdminMaterialQuery(""); setStudentManagementSearch(""); setStudentSearch("");
+      resetUploadForm(); setAdminMaterialQuery(""); setAdminMaterialTypeFilter("All"); setStudentManagementSearch(""); setStudentSearch("");
     }
   }, [showNotificationManagementPage, showStudentManagementPage]);
 
@@ -1044,7 +1045,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   function resetUploadForm() {
     setTitle(""); setCategory("School"); setJeeLevel("JEE Main"); setSelectedClass("Class 10");
     setSelectedBoard("UP Board"); setSubject(""); setSelectedChapter(""); setCustomChapterName(""); setSelectedMedium("Hindi");
-    setMaterialType(getMaterialTypesFor("School", "")[0]); setPdf(null); setPremium(false); setDownloadEnabled(true);
+    setMaterialType(getMaterialTypesFor("School", "")[0]); setAdminMaterialTypeFilter("All"); setPdf(null); setPremium(false); setDownloadEnabled(true);
     setOriginalPriceInput(""); setDiscountPriceInput(""); setMessage("");
     const fileInput = document.querySelector(".upload-form input[type='file']");
     if (fileInput) fileInput.value = "";
@@ -1453,7 +1454,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     if (studentChapter === "__none__" && String(m.chapter || "").trim()) return false;
     if (studentChapter && studentChapter !== "__none__" && !selectedChapterValues.has(String(m.chapter || "").trim())) return false;
     if (studentMaterialType && (m.material_type || "Notes") !== studentMaterialType) return false;
-    const searchText = [m.title || "", m.subject || "", m.chapter || "", m.description || ""].join(" ").toLowerCase();
+    const searchText = [m.title || "", m.subject || "", m.chapter || "", m.material_type || "", m.description || ""].join(" ").toLowerCase();
     return searchText.includes(query.toLowerCase());
   });
 
@@ -1469,7 +1470,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       m.is_premium ? "premium subscription paid" : "free"
     ].filter(Boolean).join(" ").toLowerCase();
 
-    return searchText.includes(adminMaterialQuery.trim().toLowerCase());
+    return searchText.includes(adminMaterialQuery.trim().toLowerCase()) &&
+      (adminMaterialTypeFilter === "All" || (m.material_type || "Notes") === adminMaterialTypeFilter);
   });
 
   const adminSearchSuggestions = adminMaterialQuery.trim()
@@ -2457,7 +2459,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <input
                     value={adminMaterialQuery}
                     onChange={e => setAdminMaterialQuery(e.target.value)}
-                    placeholder="Search all materials: Title, Subject, Board, Exam..."
+                    placeholder="Search all materials: Title, Subject, Board, Exam, Type..."
                   />
                   {adminMaterialQuery && (
                     <button type="button" onClick={() => setAdminMaterialQuery("")}>
@@ -2465,6 +2467,11 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     </button>
                   )}
                 </div>
+                <label className="sr-only" htmlFor="owner-material-type-filter">Filter by study material type</label>
+                <select id="owner-material-type-filter" className="auth-input" value={adminMaterialTypeFilter} onChange={e => setAdminMaterialTypeFilter(e.target.value)}>
+                  <option value="All">All Study Material Types</option>
+                  {[...new Set(materials.map(item => item.material_type || "Notes").filter(Boolean))].sort((a, b) => a.localeCompare(b)).map(type => <option key={type} value={type}>{type}</option>)}
+                </select>
 
                 {adminSearchSuggestions.length > 0 && (
                   <div className="admin-search-suggestions">
@@ -2998,7 +3005,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       const allTypes = getMaterialTypesFor(studentMaterialCourseKey === "JEE Main" || studentMaterialCourseKey === "JEE Advanced" ? studentMaterialCourseKey : studentMaterialCourseKey, studentSubject);
                       const searchText = studentMaterialTypeSearch.trim().toLowerCase();
                       const matchingTypes = allTypes.filter(type => type.toLowerCase().includes(searchText));
-                      const displayedTypes = showAllMaterialTypes || searchText ? matchingTypes : matchingTypes.slice(0, 6);
+                      const displayedTypes = matchingTypes;
                       return (
                         <>
                           <div className="material-type-foldable-list">
@@ -3023,7 +3030,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                             })}
                             {displayedTypes.length === 0 && <p className="empty material-type-empty">कोई मिलता-जुलता Study Material Type नहीं मिला। दूसरा शब्द खोजें।</p>}
                           </div>
-                          {!searchText && matchingTypes.length > 6 && (
+                          {false && !searchText && matchingTypes.length > 6 && (
                             <button type="button" className="material-type-toggle" onClick={() => setShowAllMaterialTypes(value => !value)}>
                               {showAllMaterialTypes ? "Show Less ▲" : `Show All ${matchingTypes.length - 6} More ▼`}
                             </button>
