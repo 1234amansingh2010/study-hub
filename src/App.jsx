@@ -11,6 +11,7 @@ import ClaudeMaterialStudio from "./ClaudeMaterialStudio";
 import StudentAISupport from "./StudentAISupport";
 import FestivalExperience from "./FestivalExperience";
 import StudentCoinCenter from "./StudentCoinCenter";
+import StudentMyPurchases from "./StudentMyPurchases";
 import TurnstileCaptcha from "./TurnstileCaptcha";
 import { translations } from "./translations";
 import {
@@ -1492,6 +1493,20 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       setMessage("इस Material का Download Owner ने बंद किया है।");
       return;
     }
+    if (item.is_live_html) {
+      setMessage("Live Notes को Download नहीं किया जा सकता।");
+      return;
+    }
+    if (item.is_premium && profile?.role !== "owner") {
+      const hasPurchase = purchasedMaterialIds.includes(item.id);
+      const hasOwnerAccess = premiumGrants.some(grant =>
+        grant.grant_all_premium === true || String(grant.material_id) === String(item.id)
+      );
+      if (!hasPurchase && !hasOwnerAccess) {
+        setMessage("इस Premium Material को Download करने के लिए पहले Unlock करें या Owner Access लें।");
+        return;
+      }
+    }
     const { data, error } = await supabase.storage
       .from("study-materials")
       .createSignedUrl(item.file_url, 60, { download: item.title || true });
@@ -1507,6 +1522,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     document.body.appendChild(link);
     link.click();
     link.remove();
+
+    if (profile?.id && portal === "student") {
+      const { error: activityError } = await supabase
+        .from("student_material_downloads")
+        .insert({ user_id: profile.id, material_id: item.id });
+      if (activityError && activityError.code !== "23505") {
+        console.warn("Could not record material download:", activityError.message);
+      } else {
+        window.dispatchEvent(new Event("studyhub-material-activity-updated"));
+      }
+    }
   }
 
   async function openMaterial(item) {
@@ -3300,17 +3326,28 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                             </button>
                           </div>
                         ) : (
-                          <button
-                            type="button"
-                            className={item.is_premium && profile?.role !== "owner" && isUnlocked ? "icon-btn" : "icon-btn"}
-                            onClick={() => item.is_live_html ? (item.live_view_enabled ? setLiveMaterial(item) : setMessage("यह Live Material अभी Owner ने बंद किया है।")) : item.is_premium && profile?.role === "owner" ? openMaterial(item) : openMaterial(item)}
-                          >
-                            {item.is_live_html ? "✨ LIVE NOTES खोलें" : item.is_premium && profile?.role === "owner"
-                              ? "VIEW ORIGINAL"
-                              : item.is_premium && isUnlocked
-                                ? "✅ OPEN UNLOCKED"
-                                : isImage ? "Image देखें" : t("viewPDF")}
-                          </button>
+                          <>
+                            <button
+                              type="button"
+                              className="icon-btn"
+                              onClick={() => item.is_live_html ? (item.live_view_enabled ? setLiveMaterial(item) : setMessage("यह Live Material अभी Owner ने बंद किया है।")) : openMaterial(item)}
+                            >
+                              {item.is_live_html ? "✨ LIVE NOTES खोलें" : item.is_premium && profile?.role === "owner"
+                                ? "VIEW ORIGINAL"
+                                : item.is_premium && isUnlocked
+                                  ? "✅ OPEN UNLOCKED"
+                                  : isImage ? "Image देखें" : t("viewPDF")}
+                            </button>
+                            {!item.is_live_html && item.download_enabled === true && (
+                              <button
+                                type="button"
+                                className="icon-btn student-material-download-btn"
+                                onClick={() => downloadMaterial(item)}
+                              >
+                                ⬇ DOWNLOAD
+                              </button>
+                            )}
+                          </>
                         );
                       })()}
                     </article>
@@ -3326,6 +3363,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </div>
               )}
               <div id="study-hub-ai" className="student-ai-launcher-root"><StudentAISupport profile={profile} language={language} /></div>
+              <StudentMyPurchases
+                profile={profile}
+                language={language}
+                materials={materials}
+                onOpenMaterial={openMaterial}
+              />
               <div className="student-coin-entry-wrap">
                 <button type="button" className="student-coin-entry" onClick={() => setShowCoinCenter(true)}>
                   <span className="student-coin-entry-icon">🪙</span>
