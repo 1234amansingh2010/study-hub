@@ -476,7 +476,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
       return;
     }
     const confirmed = window.confirm(
-      `क्या आप “${item.title || "Premium Study Material"}” अनलॉक करना चाहते हैं?\\n\\nकीमत: ${coinCost} Premium Coins\\n1 Coin = ₹1 Study Hub platform credit\\n\\nConfirm करने पर Coins आपके Wallet से कटेंगे।`
+      `क्या आप “${item.title || "Premium Study Material"}” अनलॉक करना चाहते हैं?\n\nकीमत: ${coinCost} Premium Coins\n1 Coin = ₹1 Study Hub platform credit\n\nConfirm करने पर Coins आपके Wallet से कटेंगे।`
     );
     if (!confirmed) return;
     setCoinPurchaseLoadingId(item.id);
