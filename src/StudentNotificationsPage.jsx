@@ -23,7 +23,7 @@ export default function StudentNotificationsPage({ profile, language = "hi" }) {
     setBusy(true); setError("");
     try {
       const [{data: notices, error: ne}, {data: readRows, error: re}] = await Promise.all([
-        supabase.from("notifications").select("id,title_hi,title_en,body_hi,body_en,category,action_url,sent_at,created_at,target_type,target_board,target_class,target_course").eq("status","sent").order("sent_at",{ascending:false}).limit(1000),
+        supabase.from("notifications").select("id,title_hi,title_en,body_hi,body_en,category,action_url,dedupe_key,sent_at,created_at,target_type,target_board,target_class,target_course").eq("status","sent").order("sent_at",{ascending:false}).limit(1000),
         supabase.from("notification_reads").select("notification_id").eq("student_id",profile.id)
       ]);
       if (ne) throw ne; if (re) throw re;
@@ -61,7 +61,8 @@ export default function StudentNotificationsPage({ profile, language = "hi" }) {
   async function openNotice(n) {
     await markRead(n.id);
     await supabase.from("notification_events").insert({notification_id:n.id,student_id:profile.id,event_type:"clicked"});
-    if (n.action_url) window.location.assign(n.action_url);
+    const target = n.action_url || (String(n.category).toLowerCase() === "material" && String(n.dedupe_key || "").startsWith("material:") ? `/?study_material_id=${encodeURIComponent(String(n.dedupe_key).slice(9))}` : "");
+    if (target) window.location.assign(target);
   }
   return <main className="sh-notifications-page">
     <style>{`
@@ -87,7 +88,7 @@ export default function StudentNotificationsPage({ profile, language = "hi" }) {
       <div className="shnp-tools"><input className="shnp-search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={hi ? "सूचनाएँ खोजें..." : "Search notifications..."}/><button className="shnp-action" onClick={markAllRead} disabled={!unread}>✓ {hi ? "सभी पढ़ें" : "Read all"}</button></div>
       <div className="shnp-filters">{[["all",hi?"सभी":"All"],["unread",hi?"नई":"Unread"],["read",hi?"पढ़ी गई":"Read"]].map(([v,l])=><button key={v} className={"shnp-filter"+(filter===v?" active":"")} onClick={()=>setFilter(v)}>{l}</button>)}</div>
       {error && <p role="alert" style={{color:"#fecaca"}}>{error}</p>}
-      <div className="shnp-list" style={{marginTop:14}}>{visible.map(n=>{const [ico,label,a,b]=themeFor(n.category);const title=(hi?n.title_hi:n.title_en)||n.title_en||n.title_hi||(hi?"नई सूचना":"New notification");const body=(hi?n.body_hi:n.body_en)||n.body_en||n.body_hi||"";const isUnread=!reads.has(n.id);return <article key={n.id} className={"shnp-card"+(isUnread?" unread":"")} style={{borderLeftColor:b}}><div className="shnp-cardhead"><span className="shnp-kind">{ico} {label}</span>{isUnread&&<span className="shnp-dot">● {hi?"नई":"UNREAD"}</span>}</div><h2>{title}</h2>{body&&<p>{body}</p>}<div className="shnp-meta">{n.sent_at?new Date(n.sent_at).toLocaleString(hi?"hi-IN":"en-IN"):""}</div><div className="shnp-cardactions">{isUnread&&<button onClick={()=>markRead(n.id)}>✓ {hi?"पढ़ लिया":"Mark read"}</button>}{n.action_url&&<button onClick={()=>openNotice(n)}>{hi?"अभी खोलें →":"Open update →"}</button>}</div></article>})}{!visible.length&&!busy&&<div className="shnp-empty">{hi?"इस फ़िल्टर में कोई सूचना नहीं मिली।":"No notifications found."}</div>}</div>
+      <div className="shnp-list" style={{marginTop:14}}>{visible.map(n=>{const [ico,label,a,b]=themeFor(n.category);const title=(hi?n.title_hi:n.title_en)||n.title_en||n.title_hi||(hi?"नई सूचना":"New notification");const body=(hi?n.body_hi:n.body_en)||n.body_en||n.body_hi||"";const isUnread=!reads.has(n.id);return <article key={n.id} className={"shnp-card"+(isUnread?" unread":"")} style={{borderLeftColor:b}}><div className="shnp-cardhead"><span className="shnp-kind">{ico} {label}</span>{isUnread&&<span className="shnp-dot">● {hi?"नई":"UNREAD"}</span>}</div><h2>{title}</h2>{body&&<p>{body}</p>}<div className="shnp-meta">{n.sent_at?new Date(n.sent_at).toLocaleString(hi?"hi-IN":"en-IN"):""}</div><div className="shnp-cardactions">{isUnread&&<button onClick={()=>markRead(n.id)}>✓ {hi?"पढ़ लिया":"Mark read"}</button>}{(n.action_url || (String(n.category).toLowerCase() === "material" && String(n.dedupe_key || "").startsWith("material:")))&&<button onClick={()=>openNotice(n)}>{hi?"स्टडी मटेरियल खोलें →":"Open study material →"}</button>}</div></article>})}{!visible.length&&!busy&&<div className="shnp-empty">{hi?"इस फ़िल्टर में कोई सूचना नहीं मिली।":"No notifications found."}</div>}</div>
     </div>
   </main>;
 }
