@@ -3289,6 +3289,13 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </div>
               )}
               <div id="study-hub-ai" className="student-ai-launcher-root"><StudentAISupport profile={profile} language={language} /></div>
+              <div className="student-coin-entry-wrap">
+                <button type="button" className="student-coin-entry" onClick={() => setShowCoinCenter(true)}>
+                  <span className="student-coin-entry-icon">🪙</span>
+                  <span><b>PREMIUM COIN & REFER & EARN</b><small>{language === "hi" ? "5 Free Welcome Coins • दोस्तों को Invite करें • Premium Material Unlock करें" : "5 Free Welcome Coins • Invite Friends • Unlock Premium Material"}</small></span>
+                  <strong>OPEN →</strong>
+                </button>
+              </div>
               <footer className="student-support-footer">
                 <div className="student-footer-brand">
                   <span>✦ STUDY HUB ✦</span>
