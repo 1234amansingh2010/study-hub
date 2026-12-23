@@ -1800,7 +1800,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 setShowUploadForm(true);
               }}
             />
-          ) : profile.role === "student" && showStudentMaterialRequest ? (
+          ) : portal === "student" && showStudentMaterialRequest ? (
             <StudentMaterialRequest profile={profile} language={language} onBack={() => setShowStudentMaterialRequest(false)} />
           ) : staff && showOwnerMaterialRequests ? (
             <OwnerMaterialRequests onBack={() => setShowOwnerMaterialRequests(false)} />
