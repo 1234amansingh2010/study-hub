@@ -1666,13 +1666,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
 
   const handleAppBack = () => {
+    // Close the deepest currently open page first; keep form values intact.
     if (showStudentNotificationsPage) { setShowStudentNotificationsPage(false); window.history.replaceState({}, document.title, "/"); return; }
     if (liveMaterial) { setLiveMaterial(null); return; }
+    if (showStudentMaterialRequest) { setShowStudentMaterialRequest(false); return; }
+    if (showOwnerMaterialRequests) { setShowOwnerMaterialRequests(false); return; }
+    if (showPremiumUnlockReports) { setShowPremiumUnlockReports(false); return; }
+    if (showCoinCenter) { setShowCoinCenter(false); return; }
     if (showClaudeStudio) { setShowClaudeStudio(false); setEditingLiveMaterial(null); return; }
     if (showNotesCreator) { setShowNotesCreator(false); setEditingLiveMaterial(null); return; }
     if (showNotificationManagementPage) { setShowNotificationManagementPage(false); return; }
     if (showStudentManagementPage) { setShowStudentManagementPage(false); return; }
-    if (showUploadForm) { setShowUploadForm(false); resetUploadForm(); return; }
+    if (showUploadForm) { setShowUploadForm(false); return; }
     if (showCreateAdminForm) { setShowCreateAdminForm(false); return; }
     if (showPremiumAccessPanel) { setShowPremiumAccessPanel(false); return; }
     if (showRegisteredStudents) { setShowRegisteredStudents(false); return; }
@@ -1681,7 +1686,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       const previous = { pdfs: 'materials', materials: 'chapters', chapters: 'subject', subject: 'section', 'jee-level': 'section', class: 'section' };
       setStudentStep(previous[studentStep] || 'section'); return;
     }
-    if (mode === 'register' || mode === 'forgot') { setMode('login'); setMessage(''); setTurnstileToken(''); }
+    if (mode === 'register' || mode === 'forgot' || mode === 'reset') { setMode('login'); setMessage(''); setTurnstileToken(''); return; }
   };
 
   useEffect(() => {
@@ -1689,7 +1694,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     window.history.pushState({ studyHubBackGuard: true }, '', window.location.href);
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [showStudentNotificationsPage, liveMaterial, showNotesCreator, showClaudeStudio, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
+  }, [showStudentNotificationsPage, liveMaterial, showStudentMaterialRequest, showOwnerMaterialRequests, showPremiumUnlockReports, showCoinCenter, showNotesCreator, showClaudeStudio, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
 
 
 
@@ -1710,7 +1715,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   }
 
   if ((showStudentNotificationsPage || window.location.pathname === "/notifications") && profile?.role === "student") {
-    return <StudentNotificationsPage profile={profile} language={language} onBack={() => { setShowStudentNotificationsPage(false); window.history.replaceState({}, document.title, "/"); }} />;
+    return (
+      <>
+        <button type="button" className="studyhub-global-back" onClick={handleAppBack} aria-label="Go back" title="Back">‹ <span>Back</span></button>
+        <StudentNotificationsPage profile={profile} language={language} onBack={handleAppBack} />
+      </>
+    );
   }
 
   if (profile) {
