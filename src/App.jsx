@@ -9,7 +9,6 @@ import WebPushPrompt from "./WebPushPrompt";
 import PremiumNotesCreator from "./PremiumNotesCreator";
 import ClaudeMaterialStudio from "./ClaudeMaterialStudio";
 import StudentAISupport from "./StudentAISupport";
-import StudentDashboardBoost from "./StudentDashboardBoost";
 import FestivalExperience from "./FestivalExperience";
 import TurnstileCaptcha from "./TurnstileCaptcha";
 import { translations } from "./translations";
@@ -2768,18 +2767,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <span className="student-welcome-motto">LEARN • GROW • SUCCEED</span>
               </div>
 
-              <StudentDashboardBoost
-                profile={profile}
-                language={language}
-                onBrowse={() => {
-                  setStudentSection("UP Board");
-                  setStudentStep("section");
-                  setStudentSubject("");
-                  setStudentChapter("");
-                  setStudentMaterialType("");
-                  setQuery("");
-                }}
-              />
               <WebPushPrompt profile={profile} language={language} />
               {studentStep !== "section" && (
                 <nav aria-label="Study navigation" style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:6,margin:"10px 0 16px",padding:"9px 10px",borderRadius:14,background:"rgba(214,166,60,.10)",border:"1px solid rgba(214,166,60,.35)"}}>
