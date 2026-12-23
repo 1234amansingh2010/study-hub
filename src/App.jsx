@@ -177,6 +177,9 @@ const [liveViewSavingId, setLiveViewSavingId] = useState(null);
 const [editingLiveMaterial, setEditingLiveMaterial] = useState(null);
 
 const [editingMaterialId, setEditingMaterialId] = useState(null);
+const [titleEditId, setTitleEditId] = useState(null);
+const [titleEditValue, setTitleEditValue] = useState("");
+const [titleSaving, setTitleSaving] = useState(false);
 const [originalPriceInput, setOriginalPriceInput] = useState("");
 const [discountPriceInput, setDiscountPriceInput] = useState("");
 const [priceIsPremium, setPriceIsPremium] = useState(true);
@@ -1247,6 +1250,39 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     }
   }
 
+
+  async function saveMaterialTitle(item) {
+    if (profile?.role !== "owner") {
+      setMessage("केवल Owner Study Material का नाम बदल सकता है।");
+      return;
+    }
+    const nextTitle = titleEditValue.trim();
+    if (!nextTitle) {
+      setMessage("Material का नाम खाली नहीं हो सकता।");
+      return;
+    }
+    if (nextTitle.length > 180) {
+      setMessage("Material का नाम 180 अक्षरों से कम रखें।");
+      return;
+    }
+    setTitleSaving(true);
+    try {
+      const { error } = await supabase
+        .from("materials")
+        .update({ title: nextTitle })
+        .eq("id", item.id);
+      if (error) throw error;
+      setMaterials(current => current.map(row => row.id === item.id ? { ...row, title: nextTitle } : row));
+      setTitleEditId(null);
+      setTitleEditValue("");
+      setMessage("✅ Study Material का नाम सफलतापूर्वक Update हो गया।");
+      await refreshMaterials();
+    } catch (err) {
+      setMessage("नाम Update नहीं हो सका: " + (err?.message || "कृपया दोबारा कोशिश करें।"));
+    } finally {
+      setTitleSaving(false);
+    }
+  }
 
   async function saveMaterialPrice(item) {
     if (profile?.role !== "owner") {
@@ -2506,7 +2542,27 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     <article className="material-item" key={item.id}>
                       <FileText size={24} />
                       <div className="material-info">
-                        <b>{item.title}</b>
+                        {profile?.role === "owner" && titleEditId === item.id ? (
+                          <div className="owner-title-editor">
+                            <label htmlFor={`material-title-${item.id}`}>Study Material का नया नाम</label>
+                            <input
+                              id={`material-title-${item.id}`}
+                              value={titleEditValue}
+                              maxLength={180}
+                              onChange={event => setTitleEditValue(event.target.value)}
+                              onKeyDown={event => { if (event.key === "Enter") saveMaterialTitle(item); }}
+                              placeholder="नया नाम लिखें"
+                            />
+                            <div className="owner-title-actions">
+                              <button type="button" className="primary-btn" disabled={titleSaving} onClick={() => saveMaterialTitle(item)}>
+                                {titleSaving ? "Saving..." : "Save Name"}
+                              </button>
+                              <button type="button" className="icon-btn" disabled={titleSaving} onClick={() => { setTitleEditId(null); setTitleEditValue(""); }}>Cancel</button>
+                            </div>
+                          </div>
+                        ) : (
+                          <b>{item.title}</b>
+                        )}
                         <small>
                           {item.board || item.exam || ""}
                           {" • "}
@@ -2533,6 +2589,16 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           </small>
                         )}
                       </div>
+                      {profile?.role === "owner" && titleEditId !== item.id && (
+                        <button
+                          type="button"
+                          className="icon-btn owner-title-edit-btn"
+                          onClick={() => { setTitleEditId(item.id); setTitleEditValue(item.title || ""); }}
+                          title="Edit Study Material Name"
+                        >
+                          ✏️ Edit Name
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="icon-btn"
@@ -3101,7 +3167,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   const visual = getMaterialVisual(item.material_type || item.type || item.title || "Notes");
 
                   return (
-                    <article className={`material-item student-material-card tone-${visual.tone}${isPremiumImage ? " premium-image-card" : ""}`} key={item.id}>
+                    <article className={`material-item student-material-card tone-${visual.tone}${isPremiumImage ? " premium-image-card" : ""}${item.is_premium ? " premium-featured-card" : ""}`} key={item.id}>
                       {isPremiumImage ? (
                         <div className="premium-image-preview">
                           {previewUrls[item.id]
@@ -3113,6 +3179,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       ) : <div className="student-material-icon" aria-hidden="true">{visual.emoji}</div>}
 
                       <div className="material-info">
+                        {item.is_premium && <span className="premium-exclusive-ribbon">👑 EXCLUSIVE PREMIUM MATERIAL</span>}
                         <b>{item.title}</b>
                         <small>{item.board || item.exam || ""} {" • "} {item.class_name || ""} {item.subject ? ` • ${item.subject}` : ""} {item.chapter ? ` • ${item.chapter}` : ""}</small>
                         <span className={item.is_premium ? "premium-label" : "free-label"}>
