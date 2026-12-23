@@ -248,6 +248,26 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     .map(item => String(item.chapter || "").trim())
     .filter(Boolean))].sort((a, b) => a.localeCompare(b, "hi"));
 
+  const generatedChapterName = selectedChapter === "__other__"
+    ? customChapterName.trim()
+    : (uploadChapterEntries.find(ch => (ch.en || ch.hi) === selectedChapter)
+        ? getChapterLabel(uploadChapterEntries.find(ch => (ch.en || ch.hi) === selectedChapter), selectedMedium)
+        : selectedChapter);
+  const generatedMaterialTitle = [
+    premium ? "👑 𝐏𝐑𝐄𝐌𝐈𝐔𝐌" : "✦ 𝐅𝐑𝐄𝐄",
+    category === "School" ? selectedBoard : effectiveUploadCourse,
+    selectedClass,
+    subject ? getSubjectLabel(subject, selectedMedium) : "",
+    generatedChapterName ? generatedChapterName : "",
+    materialType
+  ].filter(Boolean).join("  •  ");
+
+  useEffect(() => {
+    if (!showUploadForm || !subject || !selectedChapter || !materialType) return;
+    const chapterReady = selectedChapter !== "__other__" || Boolean(customChapterName.trim());
+    if (!chapterReady) return;
+    setTitle(generatedMaterialTitle.slice(0, 180));
+  }, [showUploadForm, premium, category, effectiveUploadCourse, selectedBoard, selectedClass, subject, selectedMedium, selectedChapter, customChapterName, materialType]);
 
   const [query, setQuery] = useState("");
   const [adminMaterialQuery, setAdminMaterialQuery] = useState("");
@@ -2094,12 +2114,14 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <div className="upload-form-tools"><span>Upload Details</span><button type="button" onClick={resetUploadForm}>↻ Reset Form</button></div>
                   <label>{t("materialTitle")} *</label>
                   <input
-                    className="auth-input"
+                    className="auth-input upload-auto-title"
                     required
+                    maxLength={180}
                     value={title}
                     onChange={e => setTitle(e.target.value)}
-                    placeholder="जैसे: Physics Chapter 1 Notes"
+                    placeholder="आपके चयन के अनुसार नाम अपने-आप बनेगा"
                   />
+                  <small className="upload-auto-title-hint">✨ Board/Course • Class • Subject • Chapter • Material Type • FREE/PREMIUM से Stylish नाम अपने-आप तैयार होगा। चाहें तो Upload से पहले इसे edit भी कर सकते हैं।</small>
 
                   <label>{t("category")} *</label>
                   <select
