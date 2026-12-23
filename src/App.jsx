@@ -462,6 +462,37 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     }
   }, [profile, portal]);
 
+  // Open the exact material card when a student taps its upload notification.
+  useEffect(() => {
+    if (!profile || portal !== "student" || !materials.length) return;
+    const params = new URLSearchParams(window.location.search);
+    const materialId = params.get("study_material_id");
+    if (!materialId) return;
+    const item = materials.find(row => String(row.id) === String(materialId));
+    if (!item) return;
+
+    const schoolBoard = ["UP Board", "Bihar Board", "CBSE"].includes(item.board) ? item.board : null;
+    const section = schoolBoard || item.exam || "UP Board";
+    setStudentSection(section);
+    if (item.class_name) setStudentClass(item.class_name);
+    if (item.medium) setStudentMedium(item.medium);
+    setStudentSubject(item.subject || "");
+    setStudentChapter(item.chapter || "");
+    setStudentMaterialType(item.material_type || "");
+    setStudentAccessType("All");
+    setStudentMaterialTypeSearch("");
+    setQuery("");
+    setStudentStep("pdfs");
+
+    params.delete("study_material_id");
+    const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+    window.history.replaceState(window.history.state, "", cleanUrl);
+    window.setTimeout(() => {
+      document.getElementById("student-material-" + CSS.escape(String(item.id)))
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 350);
+  }, [profile, portal, materials]);
+
   // Android Push Registration + Notification Interaction
   useEffect(() => {
     if (!profile || portal !== "student" || !(profile.role === "student" || profile.role === "owner" || profile.student_access === true)) return;
@@ -1205,6 +1236,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           target_board: category === "School" ? selectedBoard : null,
           target_class: category === "School" ? selectedClass : null,
           target_course: notificationCourse,
+          action_url: `/?study_material_id=${encodeURIComponent(materialData.id)}`,
           is_automatic: true,
           dedupe_key: `material:${materialData.id}`
         };
@@ -3147,7 +3179,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   const visual = getMaterialVisual(item.material_type || item.type || item.title || "Notes");
 
                   return (
-                    <article className={`material-item student-material-card tone-${visual.tone}${isPremiumImage ? " premium-image-card" : ""}${item.is_premium ? " premium-featured-card" : ""}`} key={item.id}>
+                    <article id={`student-material-${item.id}`} className={`material-item student-material-card tone-${visual.tone}${isPremiumImage ? " premium-image-card" : ""}${item.is_premium ? " premium-featured-card" : ""}`} key={item.id}>
                       {isPremiumImage ? (
                         <div className="premium-image-preview">
                           {previewUrls[item.id]
