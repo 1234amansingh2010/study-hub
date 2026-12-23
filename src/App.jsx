@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import "./index.css";
 
-import { UPLOAD_COURSES as exams, CLASSES as classes, MEDIUMS as mediums, getSubjectsForCourse, getMaterialTypesFor, profileCourseForExam } from "./courseCatalog";
+import { UPLOAD_COURSES as exams, CLASSES as classes, MEDIUMS as mediums, getSubjectsForCourse, getMaterialTypesFor, profileCourseForExam, UNIVERSAL_MATERIAL_TYPES } from "./courseCatalog";
 
 
 const sections = ["UP Board", "Bihar Board", "CBSE", "JEE", "NEET", "NDA", "CUET", "UPSC"];
@@ -2470,7 +2470,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <label className="sr-only" htmlFor="owner-material-type-filter">Filter by study material type</label>
                 <select id="owner-material-type-filter" className="auth-input" value={adminMaterialTypeFilter} onChange={e => setAdminMaterialTypeFilter(e.target.value)}>
                   <option value="All">All Study Material Types</option>
-                  {[...new Set(materials.map(item => item.material_type || "Notes").filter(Boolean))].sort((a, b) => a.localeCompare(b)).map(type => <option key={type} value={type}>{type}</option>)}
+                  {[...new Set([...UNIVERSAL_MATERIAL_TYPES, ...materials.map(item => item.material_type || "Notes").filter(Boolean)])].sort((a, b) => a.localeCompare(b)).map(type => <option key={type} value={type}>{type}</option>)}
                 </select>
 
                 {adminSearchSuggestions.length > 0 && (
