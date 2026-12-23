@@ -13,6 +13,9 @@ import FestivalExperience from "./FestivalExperience";
 import StudentCoinCenter from "./StudentCoinCenter";
 import StudentMyPurchases from "./StudentMyPurchases";
 import OwnerPremiumUnlockReports from "./OwnerPremiumUnlockReports";
+import StudentMaterialRequest from "./StudentMaterialRequest";
+import OwnerMaterialRequests from "./OwnerMaterialRequests";
+import "./materialRequests.css";
 import TurnstileCaptcha from "./TurnstileCaptcha";
 import { translations } from "./translations";
 import {
@@ -182,6 +185,8 @@ const [showRegisteredStudents, setShowRegisteredStudents] = useState(false);
 const [showStudentManagementPage, setShowStudentManagementPage] = useState(false);
 const [showNotificationManagementPage, setShowNotificationManagementPage] = useState(false);
 const [showPremiumUnlockReports, setShowPremiumUnlockReports] = useState(false);
+const [showStudentMaterialRequest, setShowStudentMaterialRequest] = useState(false);
+const [showOwnerMaterialRequests, setShowOwnerMaterialRequests] = useState(false);
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
 const [liveMaterial, setLiveMaterial] = useState(null);
@@ -1795,6 +1800,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 setShowUploadForm(true);
               }}
             />
+          ) : profile.role === "student" && showStudentMaterialRequest ? (
+            <StudentMaterialRequest profile={profile} language={language} onBack={() => setShowStudentMaterialRequest(false)} />
+          ) : staff && showOwnerMaterialRequests ? (
+            <OwnerMaterialRequests onBack={() => setShowOwnerMaterialRequests(false)} />
           ) : profile.role === "owner" && showPremiumUnlockReports ? (
             <OwnerPremiumUnlockReports onBack={() => setShowPremiumUnlockReports(false)} />
           ) : profile.role === "owner" && showNotificationManagementPage ? (
@@ -2466,6 +2475,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   <span className="notification-launch-arrow">Open →</span>
 </button>
 
+<button type="button" className="notification-launch-card" onClick={() => { setShowStudentManagementPage(false); setShowOwnerMaterialRequests(true); }}>
+  <span className="notification-launch-icon">📩</span>
+  <span className="notification-launch-copy"><b>Student Material Requests</b><small>Students की material मांगें देखें और status update करें</small></span>
+  <span className="notification-launch-arrow">Open →</span>
+</button>
+
 <button type="button" className="notification-launch-card" onClick={() => { setShowStudentManagementPage(false); setShowNotificationManagementPage(true); }}>
   <span className="notification-launch-icon">🔔</span>
   <span className="notification-launch-copy"><b>Notification Management</b><small>Send, schedule and manage student notifications</small></span>
@@ -2890,6 +2905,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <span className="student-welcome-motto">LEARN • GROW • SUCCEED</span>
               </div>
 
+              <button type="button" className="sh-request-entry" onClick={() => setShowStudentMaterialRequest(true)}>
+                <span>📩</span><b>REQUEST A MATERIAL</b><small>अपनी ज़रूरत का Study Material मँगाएँ</small><strong>OPEN →</strong>
+              </button>
               <WebPushPrompt profile={profile} language={language} />
               {showCoinCenter && <StudentCoinCenter profile={profile} language={language} onClose={() => setShowCoinCenter(false)} />}
 
@@ -3372,6 +3390,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </div>
                 </div>
               )}
+              {studentStep === "section" && (
+              <>
               <div id="study-hub-ai" className="student-ai-launcher-root"><StudentAISupport profile={profile} language={language} /></div>
               <StudentMyPurchases
                 profile={profile}
@@ -3403,6 +3423,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <small>© {new Date().getFullYear()} STUDY HUB. All rights reserved.</small>
                 </div>
               </footer>
+              </>
+              )}
             </section>
           )}
 
