@@ -67,7 +67,7 @@ export default function StudentCoinCenter({ profile, language = "hi", onClose, o
           {onClose && <button type="button" className="sh-coin-close" onClick={onClose}>✕ {hi ? "बंद करें" : "Close"}</button>}
         </div>
         <div className="sh-coin-title-row"><div><h2>{hi ? "प्रीमियम कॉइन वॉलेट" : "Premium Coin Wallet"}</h2><p>{hi ? "पहली बार स्वागत पर 5 Free Coins पाएँ, दोस्तों को आमंत्रित करके और Coins कमाएँ।" : "Get 5 free welcome coins on your first visit, then earn more by inviting friends."}</p></div><div className="sh-coin-emblem"><Coins size={34}/></div></div>
-        <div className="sh-coin-balance"><span>{hi ? "आपका बैलेंस" : "YOUR BALANCE"}</span><strong>🪙 {loading ? "…" : Number(wallet.balance || 0).toLocaleString("en-IN")}</strong><small>1 Coin = ₹1 platform credit</small></div>
+        <div className="sh-coin-balance"><span>{hi ? "आपका बैलेंस" : "YOUR BALANCE"}</span><strong>🪙 {loading ? "…" : Number(wallet.balance || 0).toLocaleString("en-IN")}</strong><small>1 Coin = ₹1 non-cash Study Hub credit · No withdrawal or transfer</small></div>
       </header>
       <nav className="sh-coin-tabs">
         <button className={tab === "home" ? "active" : ""} onClick={() => setTab("home")}><Coins size={16}/>{hi ? "वॉलेट" : "Wallet"}</button>
@@ -82,7 +82,7 @@ export default function StudentCoinCenter({ profile, language = "hi", onClose, o
           <article><Crown/><b>{purchases.length}</b><span>{hi ? "अनलॉक सामग्री" : "Materials unlocked"}</span></article>
         </div>
         <div className="sh-coin-rule"><h3>🎁 {hi ? "कॉइन कैसे मिलेंगे?" : "How to earn coins"}</h3><p>{hi ? "अपना Referral Link दोस्त को भेजें। दोस्त आपके लिंक से नया Student Account बनाए और पहली बार सफलतापूर्वक Login करे, तभी आपको 3 Premium Coins मिलेंगे।" : "Share your referral link. When a friend registers through it and successfully logs in for the first time, you earn 3 Premium Coins."}</p></div>
-        <div className="sh-coin-rule"><h3>👑 {hi ? "Premium सामग्री कैसे अनलॉक करें?" : "How to unlock premium material"}</h3><p>{hi ? "हर 1 Coin = ₹1 platform credit. किसी सामग्री की दिखाई गई Discount Price के बराबर Coins होने पर उसे अनलॉक कर सकते हैं। कीमत पूरी संख्या में Coins में बदली जाएगी।" : "Each coin is ₹1 in platform credit. You can unlock a material when your balance covers its displayed discount price; fractional prices are rounded up to whole coins."}</p></div>
+        <div className="sh-coin-rule"><h3>👑 {hi ? "Premium सामग्री कैसे अनलॉक करें?" : "How to unlock premium material"}</h3><p>{hi ? "हर 1 Coin = ₹1 का non-cash Study Hub credit है। Coins निकाल या दूसरे account में भेज नहीं सकते। सामग्री की Discount Price के बराबर Coins होने पर उसे अनलॉक कर सकते हैं। कीमत पूरी संख्या में Coins में बदली जाएगी।" : "Each coin is ₹1 in non-cash Study Hub credit. Coins cannot be withdrawn or transferred. Unlock a material when your balance covers its displayed discount price; fractional prices are rounded up to whole coins."}</p></div>
         <button className="sh-coin-primary" onClick={() => setTab("refer")}>🚀 {hi ? "दोस्तों को Invite करें" : "Invite friends"}</button>
       </div>}
       {tab === "refer" && <div className="sh-coin-content">
