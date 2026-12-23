@@ -140,28 +140,63 @@ const COURSE_DEFAULT_TYPES = {
   UPSC: ["NCERT Notes", "Standard Book Notes", "Current Affairs", "Prelims MCQ", "Mains Answer Writing", "Previous Year Questions", "Mock Test"],
 };
 
-// Shared resource formats are available for every supported course and subject.
-// Subject/course-specific formats remain first, followed by the complete common library.
+// Compact, shared material-type catalog. Keep this list consistent across upload,
+// owner filters and the student panel; only show formats useful for the selected subject.
 export const UNIVERSAL_MATERIAL_TYPES = [
-  "Complete Chapter Notes", "Detailed Notes", "Short Notes", "Mind Map",
-  "Quick Revision", "One-Page Revision", "Summary", "Concept Notes",
-  "Definitions & Key Terms", "Important Questions", "Very Important Questions",
-  "Formula Sheet", "Laws & Theorems", "Derivations", "Solved Examples",
-  "Numerical Practice", "Practice Worksheet", "DPP", "MCQ Practice",
-  "Chapter-wise PYQ", "Topic-wise PYQ", "Previous Year Questions",
-  "Assertion-Reason Questions", "Case-Based Questions", "Diagram & Labelled Diagrams",
-  "Flowcharts", "Tables & Comparisons", "Tricks & Shortcuts", "Memory Tricks",
-  "Mind Map & Concept Map", "Flashcards", "Revision Notes", "Question Bank",
-  "Practice Set", "Sample Paper", "Model Paper", "Mock Test",
-  "Answer Writing Practice", "Important Facts", "Chapter Test",
-  "Practical Notes", "Project Work"
+  "Complete Chapter Notes",
+  "Mind Map",
+  "Definition Sheet",
+  "Formula Sheet",
+  "Practice Sheet",
+  "Question Paper",
+  "Flowchart",
+  "Quick Revision",
+  "Important Questions",
+  "PYQ",
+  "Solved Examples",
+  "Mock Test",
 ];
 
+const QUANTITATIVE_SUBJECTS = new Set([
+  "Mathematics", "Physics", "Chemistry", "Accountancy", "Economics",
+  "General Test", "CSAT", "Reasoning", "Quantitative Aptitude"
+]);
+const FLOWCHART_SUBJECTS = new Set([
+  "Biology", "Science", "Chemistry", "Geography", "History",
+  "Political Science", "Polity", "Environment", "Computer Science",
+  "Business Studies", "Economics"
+]);
+const DEFINITION_SUBJECTS = new Set([
+  "Hindi", "English", "Sanskrit", "Biology", "Science", "Chemistry",
+  "Physics", "History", "Geography", "Political Science", "Polity",
+  "Business Studies", "Economics", "Accountancy", "Computer Science",
+  "Sociology", "Psychology", "Legal Studies", "General Knowledge",
+  "General Science", "Environment", "Ethics"
+]);
+
 export function getMaterialTypesFor(course, subject) {
-  const courseKey = COURSE_TYPES[course] ? course : "School";
   const subjectKey = String(subject || "").trim();
-  const specific = COURSE_TYPES[courseKey]?.[subjectKey] || COURSE_DEFAULT_TYPES[courseKey] || COURSE_DEFAULT_TYPES.School;
-  return [...new Set([...specific, ...UNIVERSAL_MATERIAL_TYPES])];
+  const quantitative = QUANTITATIVE_SUBJECTS.has(subjectKey);
+  const theoryDefinitions = DEFINITION_SUBJECTS.has(subjectKey);
+  const flowchart = FLOWCHART_SUBJECTS.has(subjectKey);
+  const isUpsc = course === "UPSC";
+  const types = [
+    "Complete Chapter Notes",
+    "Mind Map",
+    ...(theoryDefinitions ? ["Definition Sheet"] : []),
+    ...(quantitative ? ["Formula Sheet"] : []),
+    "Practice Sheet",
+    "Question Paper",
+    ...(flowchart ? ["Flowchart"] : []),
+    "Quick Revision",
+    "Important Questions",
+    "PYQ",
+    ...(quantitative ? ["Solved Examples"] : []),
+    "Mock Test",
+  ];
+  // UPSC also uses answer-writing as a core practice format; keep it concise.
+  if (isUpsc) types.splice(types.indexOf("Practice Sheet") + 1, 0, "Answer Writing Practice");
+  return [...new Set(types)];
 }
 
 export function getSubjectsForCourse(course, className) {
