@@ -45,7 +45,7 @@ export default function StudentCoinCenter({ profile, language = "hi", onClose, o
   }, [load]);
 
   const referralUrl = wallet.referral_code ? `${window.location.origin}/?ref=${encodeURIComponent(wallet.referral_code)}` : "";
-  async function copyReferral() {
+  async function shareReferral() {\n    if (!referralUrl) return;\n    const shareText = (hi ? "Study Hub पर जुड़ो और पढ़ाई करो: " : "Join Study Hub and start learning: ") + referralUrl;\n    if (navigator.share) { try { await navigator.share({ title: "Study Hub Referral", text: shareText, url: referralUrl }); return; } catch (e) { if (e?.name === "AbortError") return; } }\n    window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");\n  }\n\n  async function copyReferral() {
     if (!referralUrl) return;
     try { await navigator.clipboard.writeText(referralUrl); setCopied(true); setTimeout(() => setCopied(false), 1800); }
     catch { setError(hi ? "लिंक कॉपी नहीं हुआ।" : "Could not copy the link."); }
@@ -81,7 +81,12 @@ export default function StudentCoinCenter({ profile, language = "hi", onClose, o
         <h3>🎉 {hi ? "आपका खास Referral Link" : "Your personal referral link"}</h3>
         <p>{hi ? "इसे दोस्तों के साथ शेयर करें। एक योग्य नए Student के पहली बार Login करने पर आपको 3 Coins मिलेंगे।" : "Share this with friends. Earn 3 coins when an eligible new student logs in for the first time."}</p>
         <div className="sh-coin-link"><span>{referralUrl || (loading ? "Loading…" : "—")}</span><button onClick={copyReferral} disabled={!referralUrl}><Copy size={16}/>{copied ? (hi ? "कॉपी हो गया" : "Copied") : (hi ? "कॉपी" : "Copy")}</button></div>
-        <button className="sh-coin-primary" disabled={!referralUrl} onClick={() => window.open("https://wa.me/?text=" + encodeURIComponent((hi ? "Study Hub पर पढ़ाई करें और Premium सामग्री देखें: " : "Study with Study Hub: ") + referralUrl), "_blank", "noopener,noreferrer")}>WhatsApp पर Share करें</button>
+        <div className="sh-coin-share-actions">
+          <button className="sh-coin-primary" disabled={!referralUrl} onClick={shareReferral}>🚀 {hi ? "दोस्त को Invite करें — Share करें" : "Invite a friend — Share"}</button>
+          <button type="button" disabled={!referralUrl} onClick={() => window.open("https://wa.me/?text=" + encodeURIComponent((hi ? "Study Hub पर पढ़ाई करें और Premium सामग्री अनलॉक करें: " : "Join Study Hub: ") + referralUrl), "_blank", "noopener,noreferrer")}>WhatsApp</button>
+          <button type="button" disabled={!referralUrl} onClick={() => window.open("https://t.me/share/url?url=" + encodeURIComponent(referralUrl) + "&text=" + encodeURIComponent(hi ? "Study Hub पर जुड़ो!" : "Join Study Hub!"), "_blank", "noopener,noreferrer")}>Telegram</button>
+          <button type="button" disabled={!referralUrl} onClick={() => window.location.href = "sms:?body=" + encodeURIComponent((hi ? "Study Hub पर जुड़ो: " : "Join Study Hub: ") + referralUrl)}>SMS</button>
+        </div>
         <div className="sh-coin-rule"><b>{hi ? "ध्यान दें" : "Please note"}</b><p>{hi ? "एक नए अकाउंट पर केवल एक बार reward मिलेगा। खुद के लिंक से खुद को refer करना मान्य नहीं है।" : "Only one reward is issued per new account. Self-referrals are not eligible."}</p></div>
       </div>}
       {tab === "history" && <div className="sh-coin-content">
