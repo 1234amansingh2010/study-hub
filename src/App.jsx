@@ -3273,19 +3273,46 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         )}
                       </div>
 
-                      <button
-                        className={item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) ? "locked-btn" : "icon-btn"}
-                        disabled={item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) && (coinPurchaseLoadingId === item.id || (item.discount_price == null && item.original_price == null))}
-                        onClick={() => item.is_live_html ? (item.live_view_enabled ? setLiveMaterial(item) : setMessage("यह Live Material अभी Owner ने बंद किया है।")) : item.is_premium && profile?.role !== "owner" && !purchasedMaterialIds.includes(item.id) ? purchaseMaterialWithCoins(item) : openMaterial(item)}
-                      >
-                        {item.is_live_html ? "✨ LIVE NOTES खोलें" : item.is_premium && profile?.role === "owner"
-                          ? "VIEW ORIGINAL"
-                          : item.is_premium && purchasedMaterialIds.includes(item.id)
-                            ? "✅ OPEN UNLOCKED"
-                            : item.is_premium
-                              ? coinPurchaseLoadingId === item.id ? "Unlocking…" : item.discount_price == null && item.original_price == null ? "PRICE NOT SET" : <>🪙 UNLOCK · {Math.ceil(Number(item.discount_price ?? item.original_price))} COINS</>
-                              : isImage ? "Image देखें" : t("viewPDF")}
-                      </button>
+                      {(() => {
+                        const hasOwnerAccess = premiumGrants.some(grant =>
+                          grant.grant_all_premium === true || String(grant.material_id) === String(item.id)
+                        );
+                        const isUnlocked = purchasedMaterialIds.includes(item.id) || hasOwnerAccess;
+                        return item.is_premium && profile?.role !== "owner" && !isUnlocked ? (
+                          <div className="student-premium-unlock-actions">
+                            <button
+                              type="button"
+                              className="locked-btn student-unlock-coins-btn"
+                              disabled={coinPurchaseLoadingId === item.id || (item.discount_price == null && item.original_price == null)}
+                              onClick={() => purchaseMaterialWithCoins(item)}
+                            >
+                              {coinPurchaseLoadingId === item.id ? "Unlocking…" : item.discount_price == null && item.original_price == null ? "PRICE NOT SET" : <>🪙 UNLOCK WITH COINS · {Math.ceil(Number(item.discount_price ?? item.original_price))}</>}
+                            </button>
+                            <button
+                              type="button"
+                              className="student-unlock-access-btn"
+                              onClick={() => {
+                                if (hasOwnerAccess) openMaterial(item);
+                                else setMessage("इस सामग्री के लिए अभी Owner Access नहीं मिला है। Owner से Premium Access मिलने पर यह विकल्प काम करेगा। Payment Method का विकल्प भविष्य में जोड़ा जा सकेगा।");
+                              }}
+                            >
+                              🔓 UNLOCK WITH ACCESS
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            className={item.is_premium && profile?.role !== "owner" && isUnlocked ? "icon-btn" : "icon-btn"}
+                            onClick={() => item.is_live_html ? (item.live_view_enabled ? setLiveMaterial(item) : setMessage("यह Live Material अभी Owner ने बंद किया है।")) : item.is_premium && profile?.role === "owner" ? openMaterial(item) : openMaterial(item)}
+                          >
+                            {item.is_live_html ? "✨ LIVE NOTES खोलें" : item.is_premium && profile?.role === "owner"
+                              ? "VIEW ORIGINAL"
+                              : item.is_premium && isUnlocked
+                                ? "✅ OPEN UNLOCKED"
+                                : isImage ? "Image देखें" : t("viewPDF")}
+                          </button>
+                        );
+                      })()}
                     </article>
                   );
                 })}
