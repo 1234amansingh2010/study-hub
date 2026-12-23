@@ -45,7 +45,14 @@ export default function StudentCoinCenter({ profile, language = "hi", onClose, o
   }, [load]);
 
   const referralUrl = wallet.referral_code ? `${window.location.origin}/?ref=${encodeURIComponent(wallet.referral_code)}` : "";
-  async function shareReferral() {\n    if (!referralUrl) return;\n    const shareText = (hi ? "Study Hub पर जुड़ो और पढ़ाई करो: " : "Join Study Hub and start learning: ") + referralUrl;\n    if (navigator.share) { try { await navigator.share({ title: "Study Hub Referral", text: shareText, url: referralUrl }); return; } catch (e) { if (e?.name === "AbortError") return; } }\n    window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");\n  }\n\n  async function copyReferral() {
+  async function shareReferral() {
+    if (!referralUrl) return;
+    const shareText = (hi ? "Study Hub पर जुड़ो और पढ़ाई करो: " : "Join Study Hub and start learning: ") + referralUrl;
+    if (navigator.share) { try { await navigator.share({ title: "Study Hub Referral", text: shareText, url: referralUrl }); return; } catch (e) { if (e?.name === "AbortError") return; } }
+    window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+  }
+
+  async function copyReferral() {
     if (!referralUrl) return;
     try { await navigator.clipboard.writeText(referralUrl); setCopied(true); setTimeout(() => setCopied(false), 1800); }
     catch { setError(hi ? "लिंक कॉपी नहीं हुआ।" : "Could not copy the link."); }
