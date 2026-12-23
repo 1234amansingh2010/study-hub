@@ -1568,6 +1568,22 @@ footer small{font-size:9px}
 }
 
 
+/* Per-course identity: vivid name-matched colours and premium glow. */
+.student-course-card {
+  isolation: isolate;
+  border-color: color-mix(in srgb, var(--material-accent) 78%, #ffffff 8%);
+  background: radial-gradient(ellipse at 50% -12%, color-mix(in srgb, var(--material-accent) 48%, transparent), transparent 64%), radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--material-accent) 20%, transparent), transparent 48%), linear-gradient(145deg, color-mix(in srgb, var(--material-accent) 22%, #101827), #151a2b 74%);
+  box-shadow: 0 12px 28px #0004, 0 0 18px color-mix(in srgb, var(--material-accent) 17%, transparent), inset 0 1px 0 #ffffff2b;
+}
+.student-course-card::after { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--material-accent) 24%, transparent); border-radius: 14px; pointer-events: none; z-index: -1; }
+.student-course-glow { position: absolute; width: 118px; height: 118px; top: -54px; right: -38px; border-radius: 50%; background: var(--material-accent); opacity: .13; filter: blur(24px); pointer-events: none; }
+.student-course-card .student-course-emoji { background: linear-gradient(145deg, color-mix(in srgb, var(--material-accent) 35%, #20263a), color-mix(in srgb, var(--material-accent) 13%, #111827)); border-color: color-mix(in srgb, var(--material-accent) 82%, white 8%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--material-accent) 10%, transparent), 0 8px 22px color-mix(in srgb, var(--material-accent) 28%, transparent); }
+.student-course-card .student-course-cta { color: #fff; background: linear-gradient(100deg, color-mix(in srgb, var(--material-accent) 48%, #172033), color-mix(in srgb, var(--material-accent) 26%, #172033)); border-color: color-mix(in srgb, var(--material-accent) 70%, white 10%); box-shadow: 0 3px 12px color-mix(in srgb, var(--material-accent) 18%, transparent); }
+.student-course-card.selected { border-color: var(--material-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--material-accent) 22%, transparent), 0 0 24px color-mix(in srgb, var(--material-accent) 25%, transparent), 0 12px 28px #0004; }
+.light .student-course-card { background: radial-gradient(ellipse at 50% -12%, color-mix(in srgb, var(--material-accent) 28%, white), transparent 64%), linear-gradient(145deg, color-mix(in srgb, var(--material-accent) 13%, white), #fff 78%); box-shadow: 0 10px 24px color-mix(in srgb, var(--material-accent) 12%, #0000), inset 0 1px 0 #ffffff; }
+.light .student-course-card::after { border-color: color-mix(in srgb, var(--material-accent) 22%, transparent); }
+.light .student-course-card .student-course-cta { color: #172033; }
+
 /* Student material-type browser: wider, compact, searchable and foldable.
    Existing tone-* classes remain responsible for all course/material colours. */
 .material-type-browser{width:100%;display:flex;flex-direction:column;gap:10px;margin:12px 0 20px}
