@@ -26,3 +26,28 @@
 .sh-coin-modal{width:min(100%,440px);max-height:90vh;overflow:auto;padding:24px;border:1px solid #ffe39b;border-radius:24px;text-align:center;background:radial-gradient(circle at 50% 0,#9b5aa955,transparent 40%),linear-gradient(145deg,#17162a,#183a3a);box-shadow:0 20px 70px #000b,0 0 35px #f3c85c44}
 .sh-coin-modal>span{font-size:10px;letter-spacing:1.3px;color:#ffe4a0;font-weight:950}.sh-coin-modal h2{color:#ffe7a5;margin:15px 0}.sh-coin-modal p{color:#eee3f1;line-height:1.6}.sh-coin-modal-reward{margin:18px auto;padding:16px;border-radius:16px;background:linear-gradient(100deg,#f7d56d,#d48b40,#a65ca0);color:#24152a;font-weight:1000;font-size:22px}.sh-coin-modal-reward small{display:block;font-size:11px}.sh-coin-dismiss{margin-top:10px}
 @media(max-width:520px){.sh-coin-hero{padding:17px}.sh-coin-content{padding:14px}.sh-coin-info-grid{gap:7px}.sh-coin-info-grid article{padding:11px}.sh-coin-tabs button{padding:9px 10px;font-size:12px}}
+
+
+/* Rainbow premium coin centre */
+.sh-coin-page{position:fixed;inset:0;z-index:99980;margin:0;border-radius:0;overflow-y:auto;background:linear-gradient(135deg,#100c24,#182b3e 38%,#321638 72%,#102c2b)}
+.sh-coin-hero{background:radial-gradient(circle at 8% 12%,#ff4fd844,transparent 28%),radial-gradient(circle at 92% 18%,#35eaff44,transparent 28%),radial-gradient(circle at 52% 100%,#ffd34d33,transparent 40%),linear-gradient(120deg,#25113d,#102b43 48%,#35152e)}
+.sh-coin-title-row h2,.sh-coin-content h3{background:linear-gradient(90deg,#ff70c8,#ffe27a,#65f5dc,#9d91ff,#ff70c8);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 16px #e87dff33;animation:shCoinRainbow 6s linear infinite}
+.sh-coin-emblem{background:linear-gradient(135deg,#ff65bf,#ffc94e,#56e7d4,#9776ff);color:#17132b;border:2px solid #fff2c2;box-shadow:0 0 12px #ff64c8,0 0 25px #4debdc,0 0 38px #a477ff}
+.sh-coin-balance{background:linear-gradient(110deg,#ff70c8,#ffd45e 28%,#69ead6 58%,#9b83ff 82%,#ff70c8);background-size:250% 100%;animation:shCoinRainbow 7s linear infinite;border:2px solid #fff4c6;box-shadow:0 0 20px #ff65c866,0 0 34px #4eead844}
+.sh-coin-balance strong{font-size:clamp(34px,8vw,46px);text-shadow:0 2px 0 #ffffff66,0 0 16px #fff}
+.sh-coin-tabs button.active,.sh-coin-primary{background:linear-gradient(100deg,#ff6ac4,#ffd45e,#5eead4,#a58aff,#ff6ac4);background-size:250% auto;animation:shCoinRainbow 8s linear infinite;color:#17132b;border:1px solid #fff4c2;box-shadow:0 0 16px #ff65c866,0 0 24px #61e8d544}
+.sh-coin-info-grid article{background:linear-gradient(135deg,#44204b,#12434a,#30234d);border:1px solid #f7d77d88;box-shadow:inset 0 0 18px #ffffff0a,0 0 14px #6eead522}
+.sh-coin-rule{background:linear-gradient(115deg,#2b1b42,#123b42,#302044);border-color:#d6a9ff77}
+.sh-coin-share-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sh-coin-share-actions .sh-coin-primary{grid-column:1/-1;margin-top:0}
+.sh-coin-share-actions>button:not(.sh-coin-primary){padding:11px 8px;border:1px solid #ffe49a;border-radius:12px;background:linear-gradient(110deg,#34234b,#17444a);color:#fff;font-weight:850}
+.sh-coin-share-actions>button:disabled{opacity:.5}
+.student-coin-entry-wrap{margin:18px 0 14px}
+.student-coin-entry{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border-radius:18px;border:1px solid #ffe5a0;background:linear-gradient(105deg,#ff66bf,#ffcf58 28%,#5de7d5 58%,#9a82ff 82%,#ff66bf);background-size:250% 100%;animation:shCoinRainbow 9s linear infinite;box-shadow:0 0 18px #ff69c866,0 0 30px #4fe7d544;color:#1b1530}
+.student-coin-entry-icon{font-size:28px;filter:drop-shadow(0 0 7px #fff)}
+.student-coin-entry span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.student-coin-entry b{font-size:clamp(12px,3vw,16px);font-weight:1000;letter-spacing:.3px}
+.student-coin-entry small{font-size:11px;font-weight:750;line-height:1.35}
+.student-coin-entry strong{font-size:11px;white-space:nowrap}
+@keyframes shCoinRainbow{0%{background-position:0% 50%}100%{background-position:250% 50%}}
+@media(max-width:520px){.sh-coin-share-actions{grid-template-columns:1fr 1fr}.sh-coin-share-actions .sh-coin-primary{grid-column:1/-1}.student-coin-entry{padding:12px;gap:9px}.student-coin-entry-icon{font-size:24px}.student-coin-entry strong{font-size:10px}}
