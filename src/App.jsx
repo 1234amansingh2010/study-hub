@@ -17,6 +17,7 @@ import StudentMaterialRequest from "./StudentMaterialRequest";
 import OwnerMaterialRequests from "./OwnerMaterialRequests";
 import "./materialRequests.css";
 import TurnstileCaptcha from "./TurnstileCaptcha";
+import StaffStudentRegistration from "./StaffStudentRegistration";
 import { translations } from "./translations";
 import {
   GraduationCap, ShieldCheck, Crown, Lock,
@@ -1863,6 +1864,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 </button>
               </div>
 
+              <StaffStudentRegistration profile={profile} onCreated={loadPremiumAccessData} />
+
               <div className="student-stats-grid">
                 <div className="student-stat-card">
                   <span>Total Students</span>
@@ -2064,6 +2067,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   </span>
                 </div>
               </section>
+
+              {profile.role === "admin" && (
+                <StaffStudentRegistration profile={profile} />
+              )}
 
               <section className="section-area pnc-launcher">
                 <div className="section-heading">
