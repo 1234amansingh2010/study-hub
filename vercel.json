@@ -1,9 +1,16 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
       "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "study-hub-beta-two\\.vercel\\.app"
+        }
+      ],
       "destination": "https://study-hub-cs4.pages.dev/:path*",
-      "permanent": true
+      "permanent": false
     }
   ]
 }
