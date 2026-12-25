@@ -1,8 +1,8 @@
 {
   "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "https://study-hub-cs4.pages.dev/$1",
+      "source": "/:path*",
+      "destination": "https://study-hub-cs4.pages.dev/:path*",
       "permanent": true
     }
   ]
