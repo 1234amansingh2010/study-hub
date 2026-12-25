@@ -745,7 +745,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
             email: email.trim(),
             password,
             options: {
-              emailRedirectTo: `${window.location.origin}/?auth_portal=student`,
+              emailRedirectTo: "https://study-hub-cs4.pages.dev/?auth_portal=student",
               captchaToken: signupCaptchaToken,
               data: {
                 full_name: name.trim(), board, mobile: mobile.trim(),
