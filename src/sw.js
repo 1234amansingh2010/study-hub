@@ -1,5 +1,14 @@
 import { precacheAndRoute } from "workbox-precaching";
 
+// Activate a newly installed version immediately and take control of open tabs.
+self.addEventListener("install", (event) => {
+  event.waitUntil(self.skipWaiting());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
 precacheAndRoute(self.__WB_MANIFEST);
 
 self.addEventListener("push", (event) => {
