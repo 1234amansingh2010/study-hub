@@ -10,6 +10,23 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="STUDY HUB" />
     <title>STUDY HUB</title>
+    <script>
+      (function () {
+        var host = window.location.hostname.toLowerCase();
+        var vercelAliases = [
+          'study-hub-beta-two.vercel.app',
+          'study-hub-1234amansingh2010.vercel.app',
+          'study-hub-git-main-1234amansingh2010.vercel.app'
+        ];
+        if (vercelAliases.indexOf(host) !== -1) {
+          var destination = 'https://study-hub-cs4.pages.dev' +
+            window.location.pathname +
+            window.location.search +
+            window.location.hash;
+          window.location.replace(destination);
+        }
+      })();
+    </script>
     <style>
       #studyhub-startup-fallback{display:none;position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#090e1d;color:#f7f8ff;padding:28px 18px;font-family:Arial,sans-serif}
       #studyhub-startup-fallback .panel{max-width:620px;margin:8vh auto;padding:24px;border:1px solid #d4af37;border-radius:18px;background:#141b2e}
