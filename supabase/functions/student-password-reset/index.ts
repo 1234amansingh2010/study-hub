@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
       if (profile?.role === "student") {
         const publicClient = createClient(url, publicKey, { auth: { persistSession: false } });
         const { error } = await publicClient.auth.resetPasswordForEmail(normalized, {
-          redirectTo: "https://study-hub-1234amansingh2010.vercel.app/?auth_portal=student&reset_password=true",
+          redirectTo: "https://study-hub-cs4.pages.dev/?auth_portal=student&reset_password=true",
           captchaToken,
         });
         if (error) {
