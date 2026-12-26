@@ -1411,8 +1411,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       return;
     }
 
-    const original = originalPriceInput.trim() === "" ? null : Number(originalPriceInput);
-    const discount = discountPriceInput.trim() === "" ? null : Number(discountPriceInput);
+    const originalText = String(originalPriceInput ?? "").trim();
+    const discountText = String(discountPriceInput ?? "").trim();
+    const original = originalText === "" ? null : Number(originalText);
+    const discount = discountText === "" ? null : Number(discountText);
 
     if (priceIsPremium) {
       if (original === null || !Number.isFinite(original) || original <= 0) {
