@@ -109,10 +109,11 @@ Deno.serve(async (req) => {
 
     let pushSent = 0;
     let pushFailed = 0;
-    const vapidPublicKey = Deno.env.get("VAPID_PUBLIC_KEY");
-    const vapidPrivateKey = Deno.env.get("VAPID_PRIVATE_KEY");
+    const vapidPublicKey = (Deno.env.get("VAPID_PUBLIC_KEY") || "").trim().replace(/\\s+/g, "").replace(/=+$/g, "");
+    const vapidPrivateKey = (Deno.env.get("VAPID_PRIVATE_KEY") || "").trim().replace(/\\s+/g, "").replace(/=+$/g, "");
     const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:admin@studyhub.app";
-    if (vapidPublicKey && vapidPrivateKey) {
+    const vapidConfigured = /^[A-Za-z0-9_-]{87}$/.test(vapidPublicKey) && /^[A-Za-z0-9_-]{43}$/.test(vapidPrivateKey);
+    if (vapidConfigured) {
       try {
         webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
         const studentIds = matchingStudents.map((student: any) => student.id);
@@ -151,17 +152,20 @@ Deno.serve(async (req) => {
           }
         }
       } catch (pushSetupError) {
-        console.error("Web Push setup failed:", pushSetupError);
+        // Device push is optional: never turn a successful in-site publish into a failed notification.
+        console.warn("Web Push delivery was skipped; in-site notification remains published:", pushSetupError instanceof Error ? pushSetupError.message : "Push setup error");
         pushFailed += 1;
       }
+    } else {
+      console.warn("Web Push keys are missing or malformed; notification was published to the website centre only.");
     }
 
     return json({
       success: true,
-      channel: vapidPublicKey && vapidPrivateKey ? "website+web_push" : "website",
+      channel: vapidConfigured ? "website+web_push" : "website",
       published: true,
       recipients: matchingStudents.length,
-      push_configured: Boolean(vapidPublicKey && vapidPrivateKey),
+      push_configured: vapidConfigured,
       push_sent: pushSent,
       push_failed: pushFailed,
       sent_at: sentAt,
