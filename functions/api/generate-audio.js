@@ -62,7 +62,7 @@ async function verifyStaff(request, env) {
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.GEMINI_API_KEY) return json({ error: "Gemini TTS key नहीं मिली। Cloudflare Pages में GEMINI_API_KEY Secret configure करें।" }, 503);
-    const { user } = await verifyStaff(request, env);
+    await verifyStaff(request, env);
     const body = await request.json().catch(() => ({}));
     const text = String(body?.text || "").trim();
     const voiceChoice = body?.voice === "male" ? "Puck" : "Kore";
