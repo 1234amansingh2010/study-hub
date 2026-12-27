@@ -96,10 +96,17 @@ export async function onRequestPost({ request, env }) {
     if (!response.ok) {
       const detail = result?.error?.message || "Gemini TTS request असफल रही।";
       const status = response.status === 429 ? 429 : response.status === 401 || response.status === 403 ? 503 : 502;
+      let retryAfterSeconds = Number(response.headers.get("Retry-After"));
+      if (!Number.isFinite(retryAfterSeconds) || retryAfterSeconds <= 0) {
+        const retryDetail = result?.error?.details?.find(item => item?.retryDelay)?.retryDelay;
+        const parsedDelay = retryDetail ? Number.parseFloat(String(retryDetail)) : NaN;
+        retryAfterSeconds = Number.isFinite(parsedDelay) && parsedDelay > 0 ? parsedDelay : null;
+      }
       return json({
         error: response.status === 429
-          ? "Gemini TTS की usage limit पूरी है। थोड़ी देर बाद प्रयास करें।"
-          : "Gemini TTS error: " + detail
+          ? "Gemini TTS की usage limit पूरी है। सुरक्षित Parts बने रहेंगे; quota reset होने पर Resume करें।"
+          : "Gemini TTS error: " + detail,
+        ...(response.status === 429 && retryAfterSeconds ? { retryAfterSeconds } : {})
       }, status);
     }
 
