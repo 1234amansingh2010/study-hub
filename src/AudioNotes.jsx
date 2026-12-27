@@ -38,10 +38,10 @@ async function extractPdfText(file) {
   for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
     const page = await pdf.getPage(pageNo);
     const textContent = await page.getTextContent();
-    const line = textContent.items.map(item => item.str || "").join(" ").replace(/\\s+/g, " ").trim();
-    if (line) pages.push("पृष्ठ " + pageNo + "\\n" + line);
+    const line = textContent.items.map(item => item.str || "").join(" ").replace(/\s+/g, " ").trim();
+    if (line) pages.push("पृष्ठ " + pageNo + "\n" + line);
   }
-  const text = pages.join("\\n\\n").trim();
+  const text = pages.join("\n\n").trim();
   if (!text) throw new Error("इस PDF में selectable text नहीं मिला। यह scanned/image PDF हो सकती है; OCR अभी उपलब्ध नहीं है। Notes को manually paste करें।");
   return text;
 }
@@ -81,7 +81,7 @@ async function wavToMp3(file) {
     }
     const end = encoder.flush();
     if (end.length) chunks.push(new Uint8Array(end));
-    return new File(chunks, file.name.replace(/\\.wav$/i, "") + ".mp3", { type: "audio/mpeg" });
+    return new File(chunks, file.name.replace(/\.wav$/i, "") + ".mp3", { type: "audio/mpeg" });
   } finally {
     await context.close().catch(() => {});
   }
@@ -137,7 +137,7 @@ export default function AudioNotes({ profile, onBack }) {
     setExtracting(true);
     try {
       const extracted = await extractPdfText(file);
-      setNotes(previous => previous.trim() ? previous.trim() + "\\n\\n" + extracted : extracted);
+      setNotes(previous => previous.trim() ? previous.trim() + "\n\n" + extracted : extracted);
       setNotice("PDF से text निकल गया। Notes box में जाँच/सुधार कर लें।");
     } catch (e) {
       setError(e.message || "PDF से text नहीं निकल पाया।");
@@ -155,7 +155,7 @@ export default function AudioNotes({ profile, onBack }) {
   }
 
   async function convertToMp3() {
-    if (!audio || !/\\.wav$/i.test(audio.name)) return;
+    if (!audio || !/\.wav$/i.test(audio.name)) return;
     setConverting(true); setError(""); setNotice("");
     try {
       const converted = await wavToMp3(audio);
@@ -258,7 +258,7 @@ export default function AudioNotes({ profile, onBack }) {
         <label className="an-wide">Notes Paste / PDF से निकला Text<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="7" placeholder="यहाँ Hindi notes paste करें या PDF चुनें..."/></label>
         <label className="an-wide">Generated Audio File (WAV / MP3)<input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/>{audio && <small>Selected: {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</small>}</label>
       </div>
-      {audio && /\\.wav$/i.test(audio.name) && <div className="an-actions"><button type="button" disabled={converting || busy} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert WAV to MP3"}</button></div>}
+      {audio && /\.wav$/i.test(audio.name) && <div className="an-actions"><button type="button" disabled={converting || busy} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert WAV to MP3"}</button></div>}
       <div className="an-actions"><button type="button" disabled={busy || extracting || converting} onClick={publish}>{busy ? "Publishing..." : "Publish Audio Note"}</button></div>
       <p className="an-hint">PDF text extraction selectable-text PDF पर काम करता है; scanned PDF के लिए OCR अभी शामिल नहीं है। MP3 conversion browser में होती है और बड़े audio पर अधिक memory लग सकती है।</p>
     </section>}
