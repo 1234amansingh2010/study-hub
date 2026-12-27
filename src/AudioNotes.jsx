@@ -104,7 +104,7 @@ export default function AudioNotes({ profile, onBack }) {
 
   const visible = items.filter(item => {
     if (staff) return filter === "all" || item.access_tier === filter;
-    return item.access_tier === "free" || item.can_access === true;
+    return true;
   });
 
   return <main className="audio-notes-page">
