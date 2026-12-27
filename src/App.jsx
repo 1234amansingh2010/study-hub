@@ -1813,7 +1813,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         </header>
 
         <main className={profile.role === "owner" ? "owner-main" : ""}>
-          {staff && showAudioNotes ? (
+          {showAudioNotes ? (
             <AudioNotes profile={profile} onBack={() => setShowAudioNotes(false)} />
           ) : staff && showClaudeStudio ? (
             <ClaudeMaterialStudio
@@ -3004,6 +3004,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <span className="student-welcome-motto">LEARN • GROW • SUCCEED</span>
               </div>
 
+              <button type="button" className="sh-request-entry" onClick={() => setShowAudioNotes(true)}>
+                <span>🎧</span><b>STUDENT AUDIO LIBRARY</b><small>अपनी Study Audio Notes सुनें</small><strong>OPEN →</strong>
+              </button>
               <button type="button" className="sh-request-entry" onClick={() => setShowStudentMaterialRequest(true)}>
                 <span>📩</span><b>REQUEST A MATERIAL</b><small>अपनी ज़रूरत का Study Material मँगाएँ</small><strong>OPEN →</strong>
               </button>
