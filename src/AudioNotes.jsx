@@ -233,6 +233,23 @@ async function saveCachedAudioChunk(cacheKey, index, audioBase64) {
   } catch { return false; }
   finally { db?.close(); }
 }
+async function clearCachedAudioChunks(cacheKey, count) {
+  let db;
+  for (let index = 0; index < count; index++) audioChunkMemoryCache.delete(cacheKey + ":" + index);
+  try {
+    db = await openAudioChunkCache();
+    if (!db) return;
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("chunks", "readwrite");
+      const store = tx.objectStore("chunks");
+      for (let index = 0; index < count; index++) store.delete(cacheKey + ":" + index);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Audio cache cleanup रुक गया।"));
+    });
+  } catch { /* Cache cleanup is best-effort; generated audio is already assembled. */ }
+  finally { db?.close(); }
+}
 async function makeAudioCacheKey(text, voice, language) {
   const value = "gemini-tts-v1|" + voice + "|" + language + "|" + text;
   if (window.crypto?.subtle) {
@@ -380,6 +397,31 @@ export default function AudioNotes({ profile, onBack }) {
 
   useEffect(() => { load(); loadMaterials(); }, []);
 
+  // Detect resumable chunks after a refresh or when the creator reopens the page.
+  useEffect(() => {
+    let active = true;
+    if (generating) return () => { active = false; };
+    const text = notes.trim();
+    if (!text) {
+      setResumeAvailable(false);
+      return () => { active = false; };
+    }
+    (async () => {
+      try {
+        const chunks = splitText(text);
+        const cacheKey = await makeAudioCacheKey(text, voice, language);
+        let cachedCount = 0;
+        for (let index = 0; index < chunks.length; index++) {
+          if (await getCachedAudioChunk(cacheKey, index)) cachedCount++;
+        }
+        if (active) setResumeAvailable(cachedCount > 0);
+      } catch {
+        if (active) setResumeAvailable(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [notes, voice, language, generating]);
+
   async function handlePdf(file) {
     setPdf(file || null);
     if (!file) return;
@@ -450,6 +492,7 @@ export default function AudioNotes({ profile, onBack }) {
       setProgressLabel("सभी भाग एक Audio में जोड़े जा रहे हैं...");
       const wavBlob=await combineWavChunks(generated);
       if(wavBlob.size>MAX_AUDIO) throw new Error("Generated audio 100 MB से बड़ी है। Notes को छोटे भागों में बनाएँ।");
+      await clearCachedAudioChunks(cacheKey, chunks.length);
       const safeTitle=(title||"STUDY HUB Audio").replace(/[^a-z0-9\u0900-\u097F -]/gi,"").trim().slice(0,70)||"STUDY HUB Audio";
       const outputFile=new File([wavBlob],safeTitle+".wav",{type:"audio/wav"});
       setAudio(outputFile); setOriginalAudio(outputFile); setResumeAvailable(false);
