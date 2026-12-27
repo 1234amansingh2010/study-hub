@@ -50,6 +50,12 @@
         window.__studyHubShowStartupFallback = showStartupFallback;
         window.addEventListener('error', function (event) {
           var target = event.target;
+          if (target && target.tagName === 'SCRIPT' && target.src &&
+              target.src.indexOf('https://challenges.cloudflare.com/turnstile/') === 0) {
+            // Turnstile is a third-party auth widget. Its network failure should
+            // show inside the CAPTCHA component, not replace the entire website.
+            return;
+          }
           if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
             showStartupFallback('Website file load nahi ho payi: ' + (target.src || target.href || 'unknown asset'));
           } else if (event.message) {
