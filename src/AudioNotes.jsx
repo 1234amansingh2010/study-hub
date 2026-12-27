@@ -35,22 +35,6 @@ export default function AudioNotes({ profile, onBack }) {
   }
   useEffect(() => { load(); }, []);
 
-  function preview() {
-    if (!notes.trim()) { setError("पहले Notes Paste करें।"); return; }
-    if (!("speechSynthesis" in window)) { setError("इस Browser में Speech Preview उपलब्ध नहीं है।"); return; }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(notes.slice(0, 12000));
-    utterance.lang = "hi-IN";
-    const voices = window.speechSynthesis.getVoices();
-    const hindi = voices.filter(v => /^hi(-|_)/i.test(v.lang));
-    const chosen = hindi.find(v => voice === "female" ? /female|woman|charvi/i.test(v.name) : /male|man|satvik/i.test(v.name)) || hindi[voice === "female" ? hindi.length - 1 : 0];
-    if (chosen) utterance.voice = chosen;
-    utterance.rate = 0.92;
-    window.speechSynthesis.speak(utterance);
-    setNotice("Device Hindi voice से preview शुरू हुआ। यह preview MP3/WAV file नहीं बनाता।");
-  }
-  function stopPreview() { window.speechSynthesis?.cancel(); }
-
   async function publish() {
     setError(""); setNotice("");
     if (!staff) return;
