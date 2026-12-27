@@ -389,7 +389,34 @@ export default function AudioNotes({ profile, onBack }) {
     }
   }
 
-  async function applyAudioSettings() {\n    if (!originalAudio) return;\n    setProcessing(true); setError(""); setNotice("");\n    try {\n      const edited = await processAudioFile(originalAudio, { speed, pitch, volume });\n      if (edited.size > MAX_AUDIO) throw new Error("बनी हुई Audio 100 MB से बड़ी है।");\n      setAudio(edited);\n      setNotice("Audio पर Speed, Pitch और Volume के बदलाव लागू हो गए। अब Preview सुनें या Publish करें।");\n    } catch (e) { setError(e.message || "Audio बदलाव लागू नहीं हो पाए।"); }\n    finally { setProcessing(false); }\n  }\n\n  function resetAudioSettings() {\n    setSpeed(1); setPitch(0); setVolume(100);\n    if (originalAudio) setAudio(originalAudio);\n    setNotice("मूल Audio वापस लगा दी गई है।");\n  }\n\n  function downloadEditedAudio() {\n    if (!audio) return;\n    const url = URL.createObjectURL(audio);\n    const link = document.createElement("a");\n    link.href = url; link.download = audio.name;\n    document.body.appendChild(link); link.click(); link.remove();\n    window.setTimeout(() => URL.revokeObjectURL(url), 1000);\n  }\n\n  async function convertToMp3() {
+  async function applyAudioSettings() {
+    if (!originalAudio) return;
+    setProcessing(true); setError(""); setNotice("");
+    try {
+      const edited = await processAudioFile(originalAudio, { speed, pitch, volume });
+      if (edited.size > MAX_AUDIO) throw new Error("बनी हुई Audio 100 MB से बड़ी है।");
+      setAudio(edited);
+      setNotice("Audio पर Speed, Pitch और Volume के बदलाव लागू हो गए। अब Preview सुनें या Publish करें।");
+    } catch (e) { setError(e.message || "Audio बदलाव लागू नहीं हो पाए।"); }
+    finally { setProcessing(false); }
+  }
+
+  function resetAudioSettings() {
+    setSpeed(1); setPitch(0); setVolume(100);
+    if (originalAudio) setAudio(originalAudio);
+    setNotice("मूल Audio वापस लगा दी गई है।");
+  }
+
+  function downloadEditedAudio() {
+    if (!audio) return;
+    const url = URL.createObjectURL(audio);
+    const link = document.createElement("a");
+    link.href = url; link.download = audio.name;
+    document.body.appendChild(link); link.click(); link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function convertToMp3() {
     if (!audio || !/\.wav$/i.test(audio.name)) return;
     setConverting(true); setError(""); setNotice("");
     try {
