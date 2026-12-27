@@ -423,6 +423,7 @@ export default function AudioNotes({ profile, onBack }) {
 
   async function handleAudio(file) {
     setAudio(file || null);
+    setOriginalAudio(file || null);
     setError(""); setNotice("");
     if (!file) return;
     const ext = file.name.split(".").pop().toLowerCase();
@@ -479,6 +480,7 @@ export default function AudioNotes({ profile, onBack }) {
       if (wavBlob.size > MAX_AUDIO) throw new Error("Generated audio 100 MB से बड़ी है। Notes को छोटे भागों में बनाएँ।");
       const safeTitle = (title || "STUDY HUB Audio").replace(/[^a-z0-9\u0900-\u097F -]/gi, "").trim().slice(0, 70) || "STUDY HUB Audio";
       const file = new File([wavBlob], safeTitle + ".wav", { type: "audio/wav" });
+      setOriginalAudio(file);
       setAudio(file);
       setNotice("आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
       setProgressLabel("Audio तैयार • सभी " + chunks.length + " Parts सुरक्षित और जुड़े हुए हैं");
