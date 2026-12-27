@@ -267,7 +267,12 @@ export default function AudioNotes({ profile, onBack }) {
   const [voice, setVoice] = useState("female");
   const [notes, setNotes] = useState("");
   const [pdf, setPdf] = useState(null);
-  const [audio, setAudio] = useState(null);\n  const [originalAudio, setOriginalAudio] = useState(null);\n  const [speed, setSpeed] = useState(1);\n  const [pitch, setPitch] = useState(0);\n  const [volume, setVolume] = useState(100);\n  const [processing, setProcessing] = useState(false);
+  const [audio, setAudio] = useState(null);
+  const [originalAudio, setOriginalAudio] = useState(null);
+  const [speed, setSpeed] = useState(1);
+  const [pitch, setPitch] = useState(0);
+  const [volume, setVolume] = useState(100);
+  const [processing, setProcessing] = useState(false);
   const [filter, setFilter] = useState("all");
   const audioPreviewUrl = React.useRef(null);
   const [previewUrl, setPreviewUrl] = useState("");
