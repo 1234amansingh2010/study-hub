@@ -184,6 +184,66 @@ function combineWavChunks(base64Chunks) {
   return new Blob([wav], { type: "audio/wav" });
 }
 
+const AUDIO_CHUNK_CACHE_DB = "study-hub-audio-chunks-v1";
+const audioChunkMemoryCache = new Map();
+
+function openAudioChunkCache() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return resolve(null);
+    const request = indexedDB.open(AUDIO_CHUNK_CACHE_DB, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains("chunks")) request.result.createObjectStore("chunks", { keyPath: "id" });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Audio cache खुल नहीं पाया।"));
+  });
+}
+async function getCachedAudioChunk(cacheKey, index) {
+  const id = cacheKey + ":" + index;
+  if (audioChunkMemoryCache.has(id)) return audioChunkMemoryCache.get(id);
+  let db;
+  try {
+    db = await openAudioChunkCache();
+    if (!db) return null;
+    const value = await new Promise((resolve, reject) => {
+      const request = db.transaction("chunks", "readonly").objectStore("chunks").get(id);
+      request.onsuccess = () => resolve(request.result?.audioBase64 || null);
+      request.onerror = () => reject(request.error);
+    });
+    if (value) audioChunkMemoryCache.set(id, value);
+    return value;
+  } catch { return null; }
+  finally { db?.close(); }
+}
+async function saveCachedAudioChunk(cacheKey, index, audioBase64) {
+  const id = cacheKey + ":" + index;
+  audioChunkMemoryCache.set(id, audioBase64);
+  let db;
+  try {
+    db = await openAudioChunkCache();
+    if (!db) return false;
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("chunks", "readwrite");
+      tx.objectStore("chunks").put({ id, cacheKey, index, audioBase64, savedAt: Date.now() });
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Audio cache save रुक गया।"));
+    });
+    return true;
+  } catch { return false; }
+  finally { db?.close(); }
+}
+async function makeAudioCacheKey(text, voice, language) {
+  const value = "gemini-tts-v1|" + voice + "|" + language + "|" + text;
+  if (window.crypto?.subtle) {
+    const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+    return "gemini:" + Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  let hash = 2166136261;
+  for (let i=0;i<value.length;i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
+  return "gemini:" + (hash >>> 0).toString(16);
+}
+
 
 async function processAudioFile(file, { speed = 1, pitch = 0, volume = 100 } = {}) {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -267,7 +327,13 @@ export default function AudioNotes({ profile, onBack }) {
   const [voice, setVoice] = useState("female");
   const [notes, setNotes] = useState("");
   const [pdf, setPdf] = useState(null);
-  const [audio, setAudio] = useState(null);\n  const [originalAudio, setOriginalAudio] = useState(null);\n  const [speed, setSpeed] = useState(1);\n  const [pitch, setPitch] = useState(0);\n  const [volume, setVolume] = useState(100);\n  const [processing, setProcessing] = useState(false);
+  const [audio, setAudio] = useState(null);
+  const [originalAudio, setOriginalAudio] = useState(null);
+  const [speed, setSpeed] = useState(1);
+  const [pitch, setPitch] = useState(0);
+  const [volume, setVolume] = useState(100);
+  const [processing, setProcessing] = useState(false);
+  const [resumeAvailable, setResumeAvailable] = useState(false);
   const [filter, setFilter] = useState("all");
   const audioPreviewUrl = React.useRef(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -348,43 +414,82 @@ export default function AudioNotes({ profile, onBack }) {
     if (text.length > MAX_TEXT) { setError("Notes अभी अधिकतम 30,000 characters तक generate हो सकते हैं। बड़े chapter को छोटे भागों में बनाएँ।"); return; }
     const chunks = splitText(text);
     if (!chunks.length) { setError("Generate करने के लिए पढ़ने योग्य text नहीं मिला।"); return; }
-    setGenerating(true); setProgress(0); setProgressLabel("Voice Engine तैयार हो रहा है...");
+    setGenerating(true); setProgress(0); setProgressLabel("पहले से बने Audio भाग जाँचे जा रहे हैं...");
     try {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError) throw sessionError;
       const token = sessionData?.session?.access_token;
       if (!token) throw new Error("Login session समाप्त हो गया है। दोबारा Login करें।");
-      const generated = [];
-      for (let index = 0; index < chunks.length; index++) {
-        setProgressLabel("Audio भाग " + (index + 1) + " / " + chunks.length + " बन रहा है...");
-        const response = await fetch("/api/generate-audio", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-          body: JSON.stringify({ text: chunks[index], voice, language })
+      const cacheKey = await makeAudioCacheKey(text, voice, language);
+      const generated = new Array(chunks.length);
+      let completed = 0, reused = 0;
+      for (let index=0; index<chunks.length; index++) {
+        const cached = await getCachedAudioChunk(cacheKey,index);
+        if (cached) {
+          generated[index]=cached; completed++; reused++; setResumeAvailable(true);
+          setProgress(Math.round(completed/chunks.length*100));
+          setProgressLabel("पहले से बना भाग "+(index+1)+" / "+chunks.length+" फिर से इस्तेमाल हो रहा है...");
+          continue;
+        }
+        setProgressLabel("Audio भाग "+(index+1)+" / "+chunks.length+" बन रहा है...");
+        const response=await fetch("/api/generate-audio",{
+          method:"POST",
+          headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+          body:JSON.stringify({text:chunks[index],voice,language})
         });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(jsonError(result, "Voice generation असफल रहा (HTTP " + response.status + ")"));
-        if (!result.audioBase64) throw new Error("Voice Engine ने खाली audio दिया।");
-        generated.push(result.audioBase64);
-        setProgress(Math.round(((index + 1) / chunks.length) * 100));
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok) {
+          const reason=jsonError(result,"Voice generation असफल रहा (HTTP "+response.status+")");
+          throw new Error("भाग "+(index+1)+" / "+chunks.length+" पूरा नहीं हुआ: "+reason+" अब Generate दोबारा दबाएँ—पहले बने भाग दोबारा नहीं बनेंगे।");
+        }
+        if(!result.audioBase64) throw new Error("भाग "+(index+1)+" के लिए Voice Engine ने खाली audio दिया।");
+        generated[index]=result.audioBase64;
+        await saveCachedAudioChunk(cacheKey,index,result.audioBase64);
+        completed++; setResumeAvailable(true); setProgress(Math.round(completed/chunks.length*100));
       }
       setProgressLabel("सभी भाग एक Audio में जोड़े जा रहे हैं...");
-      const wavBlob = combineWavChunks(generated);
-      if (wavBlob.size > MAX_AUDIO) throw new Error("Generated audio 100 MB से बड़ी है। Notes को छोटे भागों में बनाएँ।");
-      const safeTitle = (title || "STUDY HUB Audio").replace(/[^a-z0-9\u0900-\u097F -]/gi, "").trim().slice(0, 70) || "STUDY HUB Audio";
-      const file = new File([wavBlob], safeTitle + ".wav", { type: "audio/wav" });
-      setAudio(file);
-      setNotice("आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
-      setProgressLabel("Audio तैयार • Preview और Upload उपलब्ध");
-    } catch (e) {
-      setError(e.message || "Voice generation पूरी नहीं हो सकी।");
-      setProgressLabel("");
-    } finally {
-      setGenerating(false);
-    }
+      const wavBlob=await combineWavChunks(generated);
+      if(wavBlob.size>MAX_AUDIO) throw new Error("Generated audio 100 MB से बड़ी है। Notes को छोटे भागों में बनाएँ।");
+      const safeTitle=(title||"STUDY HUB Audio").replace(/[^a-z0-9\u0900-\u097F -]/gi,"").trim().slice(0,70)||"STUDY HUB Audio";
+      const outputFile=new File([wavBlob],safeTitle+".wav",{type:"audio/wav"});
+      setAudio(outputFile); setOriginalAudio(outputFile); setResumeAvailable(false);
+      setNotice(reused ? "आवाज़ पूरी हो गई। "+reused+" पहले से बने भाग दोबारा इस्तेमाल किए गए; केवल बाकी भाग बनाए गए।" : "आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
+      setProgress(100); setProgressLabel("Audio तैयार • Preview और Upload उपलब्ध");
+    } catch(e) {
+      setError(e.message||"Voice generation पूरी नहीं हो सकी।");
+      setProgressLabel("प्रक्रिया रुकी • दोबारा Generate दबाएँ, बने हुए भाग सुरक्षित हैं");
+      setNotice("अब तक बने Audio हिस्से इस browser में सुरक्षित रखे गए हैं। उसी Notes, Voice और Language के साथ दोबारा Generate करने पर वहीं से आगे बढ़ेगा।");
+    } finally { setGenerating(false); }
   }
 
-  async function applyAudioSettings() {\n    if (!originalAudio) return;\n    setProcessing(true); setError(""); setNotice("");\n    try {\n      const edited = await processAudioFile(originalAudio, { speed, pitch, volume });\n      if (edited.size > MAX_AUDIO) throw new Error("बनी हुई Audio 100 MB से बड़ी है।");\n      setAudio(edited);\n      setNotice("Audio पर Speed, Pitch और Volume के बदलाव लागू हो गए। अब Preview सुनें या Publish करें।");\n    } catch (e) { setError(e.message || "Audio बदलाव लागू नहीं हो पाए।"); }\n    finally { setProcessing(false); }\n  }\n\n  function resetAudioSettings() {\n    setSpeed(1); setPitch(0); setVolume(100);\n    if (originalAudio) setAudio(originalAudio);\n    setNotice("मूल Audio वापस लगा दी गई है।");\n  }\n\n  function downloadEditedAudio() {\n    if (!audio) return;\n    const url = URL.createObjectURL(audio);\n    const link = document.createElement("a");\n    link.href = url; link.download = audio.name;\n    document.body.appendChild(link); link.click(); link.remove();\n    window.setTimeout(() => URL.revokeObjectURL(url), 1000);\n  }\n\n  async function convertToMp3() {
+  async function applyAudioSettings() {
+    if (!originalAudio) return;
+    setProcessing(true); setError(""); setNotice("");
+    try {
+      const edited = await processAudioFile(originalAudio, { speed, pitch, volume });
+      if (edited.size > MAX_AUDIO) throw new Error("बनी हुई Audio 100 MB से बड़ी है।");
+      setAudio(edited);
+      setNotice("Audio पर Speed, Pitch और Volume के बदलाव लागू हो गए। अब Preview सुनें या Publish करें।");
+    } catch (e) { setError(e.message || "Audio बदलाव लागू नहीं हो पाए।"); }
+    finally { setProcessing(false); }
+  }
+
+  function resetAudioSettings() {
+    setSpeed(1); setPitch(0); setVolume(100);
+    if (originalAudio) setAudio(originalAudio);
+    setNotice("मूल Audio वापस लगा दी गई है।");
+  }
+
+  function downloadEditedAudio() {
+    if (!audio) return;
+    const url = URL.createObjectURL(audio);
+    const link = document.createElement("a");
+    link.href = url; link.download = audio.name;
+    document.body.appendChild(link); link.click(); link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function convertToMp3() {
     if (!audio || !/\.wav$/i.test(audio.name)) return;
     setConverting(true); setError(""); setNotice("");
     try {
@@ -486,7 +591,7 @@ export default function AudioNotes({ profile, onBack }) {
         <label className="an-wide">Notes Paste / PDF से निकला Text<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="8" placeholder="यहाँ पूरा Hindi/English notes paste करें..."/><small>{notes.length.toLocaleString("en-IN")} / {MAX_TEXT.toLocaleString("en-IN")} characters</small></label>
       </div>
       <div className="an-actions">
-        <button type="button" disabled={generating || extracting || busy || processing || !notes.trim()} onClick={generateAudio}>{generating ? "Voice बन रही है..." : "🎙️ Generate Voice"}</button>
+        <button type="button" disabled={generating || extracting || busy || processing || !notes.trim()} onClick={generateAudio}>{generating ? "Voice बन रही है..." : resumeAvailable ? "↻ Resume / Continue Voice" : "🎙️ Generate Voice"}</button>
         {audio && /\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating || processing} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
         <label className="an-file-fallback">Already have MP3/WAV? <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/></label>
       </div>
