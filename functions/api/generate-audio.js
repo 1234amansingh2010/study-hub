@@ -83,8 +83,8 @@ export async function onRequestPost({ request, env }) {
             annotations: [{
               type: "speech_metadata",
               style: language === "Hindi"
-                ? "Speak clearly in natural Hindi as an experienced, patient Indian teacher. Keep the pace steady and pronunciation easy to understand. Read the supplied text faithfully."
-                : "Speak clearly in natural Indian English as an experienced, patient teacher. Keep the pace steady and pronunciation easy to understand. Read the supplied text faithfully."
+                ? "Speak in warm, expressive, natural Indian Hindi like an excellent classroom teacher. Use clear standard pronunciation, natural sentence melody, gentle emphasis on important terms, and short pauses at punctuation and between ideas. Keep a lively but unhurried pace; do not sound robotic, monotone, exaggerated, or overly dramatic. Read every supplied word faithfully without summarizing, skipping, or adding content."
+                : "Speak in warm, expressive, natural Indian English like an excellent classroom teacher. Use clear Indian-English pronunciation, natural sentence melody, gentle emphasis on important terms, and short pauses at punctuation and between ideas. Keep a lively but unhurried pace; do not sound robotic, monotone, exaggerated, or overly dramatic. Read every supplied word faithfully without summarizing, skipping, or adding content."
             }]
           }]
         }],
