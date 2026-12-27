@@ -118,7 +118,13 @@ export default function AudioNotes({ profile, onBack }) {
     {notice && <p className="an-alert">{notice}</p>}
     {staff && <section className="an-panel">
       <h2>नया Audio Note Publish करें</h2>
-      <p className="an-hint">PDF को source के रूप में सुरक्षित रखा जाएगा। Audio बनाने के लिए नीचे Notes Preview सुनें और तैयार MP3/WAV file upload करें।</p>
+      <p className="an-hint">Mithi Tiny को इसी पेज में खोलकर Hindi text से Satvik (Male) या Charvi (Female) WAV बनाएँ। फिर WAV डाउनलोड करके नीचे upload करें और Publish करें।</p>
+      <div className="an-model-wrap">
+        <div className="an-model-heading"><b>🎙️ Mithi Tiny • Hindi AI Voice Studio</b><span>On-device • Satvik / Charvi • WAV</span></div>
+        <iframe className="an-model-frame" src="https://oomni-mithi-tiny-demo.static.hf.space/index.html" title="Mithi Tiny Hindi Text to Speech" loading="lazy" allow="autoplay; clipboard-read; clipboard-write" />
+        <p className="an-hint">नीचे Notes paste करें और Copy Notes दबाएँ। Mithi Studio में paste करके Male/Female voice चुनें, Speak करें और Download WAV दबाएँ। डाउनलोड हुई WAV फाइल को नीचे upload करें।</p>
+        <div className="an-actions"><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(notes); setNotice("Notes copy हो गए। अब Mithi Studio में paste करें।"); } catch { setError("Copy नहीं हुआ। Notes manually copy करें।"); } }} disabled={!notes.trim()}>Copy Notes for Mithi Studio</button><a href="https://oomni-mithi-tiny-demo.static.hf.space/index.html" target="_blank" rel="noreferrer">Open Mithi in new tab ↗</a></div>
+      </div>
       <div className="an-grid">
         <label>Audio Title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="जैसे: भौतिकी अध्याय 1"/></label>
         <label>Board<select value={board} onChange={e=>setBoard(e.target.value)}><option>UP Board</option><option>Bihar Board</option><option>CBSE</option><option>JEE</option><option>NEET</option><option>NDA</option><option>CUET</option><option>UPSC</option></select></label>
@@ -128,11 +134,11 @@ export default function AudioNotes({ profile, onBack }) {
         <label>Access<select value={access} onChange={e=>setAccess(e.target.value)}><option value="free">Free</option><option value="premium">Premium</option></select></label>
         <label>Preview Voice<select value={voice} onChange={e=>setVoice(e.target.value)}><option value="female">Female</option><option value="male">Male</option></select></label>
         <label>Source PDF (optional)<input type="file" accept="application/pdf" onChange={e=>setPdf(e.target.files?.[0] || null)}/></label>
-        <label className="an-wide">Notes Paste (Preview)<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="5" placeholder="यहाँ Hindi notes paste करें..."/></label>
-        <label className="an-wide">Ready Audio File (MP3/WAV)<input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
+        <label className="an-wide">Notes Paste (copy into Mithi Studio)<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="5" placeholder="यहाँ Hindi notes paste करें..."/></label>
+        <label className="an-wide">Generated Audio File (WAV / MP3)<input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>setAudio(e.target.files?.[0] || null)}/></label>
       </div>
-      <div className="an-actions"><button type="button" onClick={preview}>▶ Voice Preview</button><button type="button" onClick={stopPreview}>■ Stop</button><button type="button" disabled={busy} onClick={publish}>{busy ? "Publishing..." : "Publish Audio Note"}</button></div>
-      <p className="an-hint">महत्वपूर्ण: Browser preview आपके device की Hindi voice उपयोग करता है। यह Mithi Tiny की असली Satvik/Charvi आवाज़ या downloadable MP3/WAV generation नहीं है। इसीलिए publish के लिए तैयार audio file जरूरी है।</p>
+      <div className="an-actions"><button type="button" disabled={busy} onClick={publish}>{busy ? "Publishing..." : "Publish Audio Note"}</button></div>
+      <p className="an-hint">इस workflow में Mithi Tiny से WAV मिलता है। MP3 export के लिए अलग encoder integration और testing बाकी है।</p>
     </section>}
     <section className="an-panel">
       <div className="an-library-head"><h2>{staff ? "Published Audio Notes" : "Available Audio Notes"}</h2>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div>
