@@ -31,3 +31,12 @@
  .an-actions button{max-width:100%;white-space:normal}
  .an-library-head,.an-item{width:100%;min-width:0}
 }
+
+.an-progress-wrap{margin:14px 0;padding:12px;border:1px solid rgba(221,174,76,.25);border-radius:12px;background:#0b1423}
+.an-progress-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:#f4d18a;font-size:12px}
+.an-progress-track{height:9px;overflow:hidden;border-radius:99px;background:#26354c}
+.an-progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#e8b64f,#f7e4a4);transition:width .25s ease}
+.an-preview{display:grid;gap:10px;margin-top:14px;padding:13px;border:1px solid rgba(221,174,76,.3);border-radius:12px;background:#101b2d;color:#f6d58b}
+.an-preview audio{width:100%;max-width:100%}
+.an-file-fallback{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;color:#b8c5d7;font-size:12px}
+.an-file-fallback input{max-width:220px;color:#f8fafc}

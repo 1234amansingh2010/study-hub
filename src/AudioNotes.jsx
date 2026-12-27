@@ -1,13 +1,38 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { supabase } from "./lib/supabase";
+import { UPLOAD_COURSES, CLASSES, BOARDS, MEDIUMS, getSubjectsForCourse, getMaterialTypesFor } from "./courseCatalog";
 import "./AudioNotes.css";
 
 const BUCKET = "audio-notes";
 const MAX_AUDIO = 100 * 1024 * 1024;
 const MAX_PDF = 50 * 1024 * 1024;
+const MAX_TEXT = 30000;
+const TTS_CHUNK_SIZE = 4200;
 const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
 const LAME_URL = "https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js";
+
+function jsonError(data, fallback) {
+  return data?.error || data?.message || fallback;
+}
+
+async function extractPdfText(file) {
+  const pdfjs = await import(/* @vite-ignore */ PDFJS_URL);
+  pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+  const data = new Uint8Array(await file.arrayBuffer());
+  const pdf = await pdfjs.getDocument({ data }).promise;
+  if (pdf.numPages > 250) throw new Error("PDF में 250 से अधिक pages हैं। कृपया छोटे भागों में PDF upload करें।");
+  const pages = [];
+  for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
+    const page = await pdf.getPage(pageNo);
+    const textContent = await page.getTextContent();
+    const line = textContent.items.map(item => item.str || "").join(" ").replace(/\s+/g, " ").trim();
+    if (line) pages.push("पृष्ठ " + pageNo + "\n" + line);
+  }
+  const text = pages.join("\n\n").trim();
+  if (!text) throw new Error("इस PDF में selectable text नहीं मिला। यह scanned/image PDF हो सकती है; Notes manually paste करें।");
+  return text;
+}
 
 function loadExternalScript(src, globalName) {
   return new Promise((resolve, reject) => {
@@ -26,24 +51,6 @@ function loadExternalScript(src, globalName) {
     script.onerror = () => reject(new Error("Audio conversion library डाउनलोड नहीं हो सकी। Internet connection जाँचें।"));
     document.head.appendChild(script);
   });
-}
-
-async function extractPdfText(file) {
-  const pdfjs = await import(/* @vite-ignore */ PDFJS_URL);
-  pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
-  const data = new Uint8Array(await file.arrayBuffer());
-  const pdf = await pdfjs.getDocument({ data }).promise;
-  if (pdf.numPages > 250) throw new Error("PDF में 250 से अधिक pages हैं। कृपया छोटे भागों में PDF upload करें।");
-  const pages = [];
-  for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
-    const page = await pdf.getPage(pageNo);
-    const textContent = await page.getTextContent();
-    const line = textContent.items.map(item => item.str || "").join(" ").replace(/\s+/g, " ").trim();
-    if (line) pages.push("पृष्ठ " + pageNo + "\n" + line);
-  }
-  const text = pages.join("\n\n").trim();
-  if (!text) throw new Error("इस PDF में selectable text नहीं मिला। यह scanned/image PDF हो सकती है; OCR अभी उपलब्ध नहीं है। Notes को manually paste करें।");
-  return text;
 }
 
 async function wavToMp3(file) {
@@ -74,9 +81,7 @@ async function wavToMp3(file) {
     const encoder = new lamejs.Mp3Encoder(channels, targetRate, 128);
     const chunks = [];
     for (let i = 0; i < length; i += 1152) {
-      const l = left.subarray(i, i + 1152);
-      const r = right ? right.subarray(i, i + 1152) : undefined;
-      const encoded = encoder.encodeBuffer(l, r);
+      const encoded = encoder.encodeBuffer(left.subarray(i, i + 1152), right ? right.subarray(i, i + 1152) : undefined);
       if (encoded.length) chunks.push(new Uint8Array(encoded));
     }
     const end = encoder.flush();
@@ -87,6 +92,103 @@ async function wavToMp3(file) {
   }
 }
 
+function splitText(text, maxLength = TTS_CHUNK_SIZE) {
+  const normalized = String(text || "").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim();
+  if (!normalized) return [];
+  const sentences = normalized.match(/[^.!?।\n]+[.!?।]*/g) || [normalized];
+  const chunks = [];
+  let current = "";
+  const push = () => { if (current.trim()) chunks.push(current.trim()); current = ""; };
+  for (const sentenceRaw of sentences) {
+    let sentence = sentenceRaw.trim();
+    if (!sentence) continue;
+    while (sentence.length > maxLength) {
+      const cut = sentence.lastIndexOf(" ", maxLength);
+      const point = cut > maxLength * 0.55 ? cut : maxLength;
+      const piece = sentence.slice(0, point).trim();
+      if (piece) {
+        if (current) push();
+        chunks.push(piece);
+      }
+      sentence = sentence.slice(point).trim();
+    }
+    if (!sentence) continue;
+    if ((current + " " + sentence).trim().length > maxLength) push();
+    current = (current + " " + sentence).trim();
+  }
+  push();
+  return chunks;
+}
+
+function base64ToBytes(value) {
+  const binary = atob(value);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function readWavData(bytes) {
+  if (bytes.length < 44 || String.fromCharCode(...bytes.slice(0, 4)) !== "RIFF" || String.fromCharCode(...bytes.slice(8, 12)) !== "WAVE") {
+    throw new Error("TTS से valid WAV audio नहीं मिला। दोबारा Generate करें।");
+  }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let offset = 12;
+  let format = null;
+  let channels = 0;
+  let sampleRate = 0;
+  let bits = 0;
+  let pcm = null;
+  while (offset + 8 <= bytes.length) {
+    const id = String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
+    const size = view.getUint32(offset + 4, true);
+    const start = offset + 8;
+    if (start + size > bytes.length) break;
+    if (id === "fmt ") {
+      format = view.getUint16(start, true);
+      channels = view.getUint16(start + 2, true);
+      sampleRate = view.getUint32(start + 4, true);
+      bits = view.getUint16(start + 14, true);
+    } else if (id === "data") {
+      pcm = bytes.slice(start, start + size);
+      break;
+    }
+    offset = start + size + (size % 2);
+  }
+  if (format !== 1 || channels !== 1 || sampleRate !== 24000 || bits !== 16 || !pcm) {
+    throw new Error("Generated WAV का audio format अपेक्षित format से अलग है।");
+  }
+  return pcm;
+}
+
+function combineWavChunks(base64Chunks) {
+  const pcmChunks = base64Chunks.map(value => readWavData(base64ToBytes(value)));
+  const total = pcmChunks.reduce((sum, chunk) => sum + chunk.length, 0);
+  const wav = new Uint8Array(44 + total);
+  const view = new DataView(wav.buffer);
+  const write = (offset, value) => { for (let i = 0; i < value.length; i++) wav[offset + i] = value.charCodeAt(i); };
+  write(0, "RIFF");
+  view.setUint32(4, 36 + total, true);
+  write(8, "WAVE");
+  write(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, 24000, true);
+  view.setUint32(28, 48000, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  write(36, "data");
+  view.setUint32(40, total, true);
+  let offset = 44;
+  for (const chunk of pcmChunks) { wav.set(chunk, offset); offset += chunk.length; }
+  return new Blob([wav], { type: "audio/wav" });
+}
+
+function makeTitle({ course, board, className, subject, chapter, audioType }) {
+  return [course === "School" ? board : course, className, subject, chapter, audioType]
+    .filter(Boolean).join(" • ");
+}
+
 export default function AudioNotes({ profile, onBack }) {
   const staff = profile?.role === "owner" || profile?.role === "admin";
   const [items, setItems] = useState([]);
@@ -94,14 +196,23 @@ export default function AudioNotes({ profile, onBack }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [extracting, setExtracting] = useState(false);
+  const [generating, setGenerating] = useState(false);
   const [converting, setConverting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [progressLabel, setProgressLabel] = useState("");
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [title, setTitle] = useState("");
+  const [titleTouched, setTitleTouched] = useState(false);
+  const [course, setCourse] = useState("School");
   const [board, setBoard] = useState("UP Board");
   const [className, setClassName] = useState("Class 12");
-  const [subject, setSubject] = useState("");
+  const [medium, setMedium] = useState("Hindi");
+  const [subject, setSubject] = useState("Physics");
   const [chapter, setChapter] = useState("");
+  const [audioType, setAudioType] = useState("Complete Chapter Notes");
+  const [language, setLanguage] = useState("Hindi");
   const [relatedMaterialId, setRelatedMaterialId] = useState("");
   const [access, setAccess] = useState("free");
   const [voice, setVoice] = useState("female");
@@ -109,9 +220,36 @@ export default function AudioNotes({ profile, onBack }) {
   const [pdf, setPdf] = useState(null);
   const [audio, setAudio] = useState(null);
   const [filter, setFilter] = useState("all");
+  const audioPreviewUrl = React.useRef(null);
+  const [previewUrl, setPreviewUrl] = useState("");
+
+  const subjects = useMemo(() => getSubjectsForCourse(course, className), [course, className]);
+  const materialTypes = useMemo(() => getMaterialTypesFor(course, subject), [course, subject]);
+
+  useEffect(() => {
+    if (!subjects.includes(subject)) setSubject(subjects[0] || "");
+  }, [subjects, subject]);
+
+  useEffect(() => {
+    if (!materialTypes.includes(audioType)) setAudioType(materialTypes[0] || "Complete Chapter Notes");
+  }, [materialTypes, audioType]);
+
+  useEffect(() => {
+    if (!titleTouched) setTitle(makeTitle({ course, board, className, subject, chapter, audioType }));
+  }, [course, board, className, subject, chapter, audioType, titleTouched]);
+
+  useEffect(() => {
+    if (audioPreviewUrl.current) URL.revokeObjectURL(audioPreviewUrl.current);
+    audioPreviewUrl.current = audio ? URL.createObjectURL(audio) : null;
+    setPreviewUrl(audioPreviewUrl.current || "");
+    return () => {
+      if (audioPreviewUrl.current) URL.revokeObjectURL(audioPreviewUrl.current);
+      audioPreviewUrl.current = null;
+    };
+  }, [audio]);
 
   async function load() {
-    setLoading(true); setError("");
+    setLoading(true);
     const { data, error: e } = await supabase.from("audio_notes").select("*").eq("status", "published").order("created_at", { ascending: false });
     if (e) setError(e.message);
     else setItems(data || []);
@@ -154,6 +292,49 @@ export default function AudioNotes({ profile, onBack }) {
     }
   }
 
+  async function generateAudio() {
+    setError(""); setNotice("");
+    const text = notes.trim();
+    if (!text) { setError("पहले Notes paste करें या selectable-text PDF upload करें।"); return; }
+    if (text.length > MAX_TEXT) { setError("Notes अभी अधिकतम 30,000 characters तक generate हो सकते हैं। बड़े chapter को छोटे भागों में बनाएँ।"); return; }
+    const chunks = splitText(text);
+    if (!chunks.length) { setError("Generate करने के लिए पढ़ने योग्य text नहीं मिला।"); return; }
+    setGenerating(true); setProgress(0); setProgressLabel("Voice Engine तैयार हो रहा है...");
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const token = sessionData?.session?.access_token;
+      if (!token) throw new Error("Login session समाप्त हो गया है। दोबारा Login करें।");
+      const generated = [];
+      for (let index = 0; index < chunks.length; index++) {
+        setProgressLabel("Audio भाग " + (index + 1) + " / " + chunks.length + " बन रहा है...");
+        const response = await fetch("/api/generate-audio", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify({ text: chunks[index], voice, language })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(jsonError(result, "Voice generation असफल रहा (HTTP " + response.status + ")"));
+        if (!result.audioBase64) throw new Error("Voice Engine ने खाली audio दिया।");
+        generated.push(result.audioBase64);
+        setProgress(Math.round(((index + 1) / chunks.length) * 100));
+      }
+      setProgressLabel("सभी भाग एक Audio में जोड़े जा रहे हैं...");
+      const wavBlob = combineWavChunks(generated);
+      if (wavBlob.size > MAX_AUDIO) throw new Error("Generated audio 100 MB से बड़ी है। Notes को छोटे भागों में बनाएँ।");
+      const safeTitle = (title || "STUDY HUB Audio").replace(/[^a-z0-9\u0900-\u097F -]/gi, "").trim().slice(0, 70) || "STUDY HUB Audio";
+      const file = new File([wavBlob], safeTitle + ".wav", { type: "audio/wav" });
+      setAudio(file);
+      setNotice("आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
+      setProgressLabel("Audio तैयार • Preview और Upload उपलब्ध");
+    } catch (e) {
+      setError(e.message || "Voice generation पूरी नहीं हो सकी।");
+      setProgressLabel("");
+    } finally {
+      setGenerating(false);
+    }
+  }
+
   async function convertToMp3() {
     if (!audio || !/\.wav$/i.test(audio.name)) return;
     setConverting(true); setError(""); setNotice("");
@@ -170,12 +351,12 @@ export default function AudioNotes({ profile, onBack }) {
     setError(""); setNotice("");
     if (!staff) return;
     if (!title.trim() || !subject.trim() || !chapter.trim()) { setError("Title, Subject और Chapter भरें।"); return; }
-    if (!audio) { setError("पहले तैयार MP3 या WAV audio file चुनें।"); return; }
+    if (!audio) { setError("पहले Voice Generate करें या MP3/WAV file चुनें।"); return; }
     if (access === "premium" && !relatedMaterialId) { setError("Premium Audio को किसी Premium Study Material से जोड़ें, ताकि सही students को access मिले।"); return; }
     const ext = audio.name.split(".").pop().toLowerCase();
     if (!["mp3", "wav"].includes(ext) || audio.size > MAX_AUDIO) { setError("केवल MP3/WAV audio (अधिकतम 100 MB) चुनें।"); return; }
     if (pdf && (pdf.type !== "application/pdf" || pdf.size > MAX_PDF)) { setError("PDF अधिकतम 50 MB की होनी चाहिए।"); return; }
-    setBusy(true);
+    setBusy(true); setUploadProgress(0);
     let audioPath = null;
     let sourcePath = null;
     try {
@@ -183,26 +364,29 @@ export default function AudioNotes({ profile, onBack }) {
       audioPath = "audio/" + id + "." + ext;
       const { error: upErr } = await supabase.storage.from(BUCKET).upload(audioPath, audio, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
       if (upErr) throw upErr;
+      setUploadProgress(85);
       if (pdf) {
         sourcePath = "sources/" + id + ".pdf";
         const { error: pdfErr } = await supabase.storage.from(BUCKET).upload(sourcePath, pdf, { contentType: "application/pdf", upsert: false });
         if (pdfErr) throw pdfErr;
       }
       const { error: dbErr } = await supabase.from("audio_notes").insert({
-        id, title: title.trim(), board, class_name: className, subject: subject.trim(),
-        chapter: chapter.trim(), related_material_id: relatedMaterialId || null, access_tier: access, voice, audio_format: ext,
-        storage_path: audioPath, source_pdf_path: sourcePath,
+        id, title: title.trim(), board, course, class_name: className, medium, subject: subject.trim(),
+        chapter: chapter.trim(), audio_type: audioType, language, related_material_id: relatedMaterialId || null,
+        access_tier: access, voice, audio_format: ext, storage_path: audioPath, source_pdf_path: sourcePath,
         notes_text: notes.trim() || null, status: "published", created_by: profile.id
       });
       if (dbErr) throw dbErr;
-      setTitle(""); setSubject(""); setChapter(""); setRelatedMaterialId(""); setNotes(""); setPdf(null); setAudio(null); setAccess("free");
-      setNotice("Audio Note publish हो गया।");
+      setUploadProgress(100);
+      setTitle(""); setTitleTouched(false); setSubject(subjects[0] || ""); setChapter(""); setRelatedMaterialId("");
+      setNotes(""); setPdf(null); setAudio(null); setAccess("free"); setProgress(0); setProgressLabel("");
+      setNotice("Audio Note STUDY HUB पर publish हो गया।");
       await load();
     } catch (e) {
       const paths = [audioPath, sourcePath].filter(Boolean);
       if (paths.length) await supabase.storage.from(BUCKET).remove(paths);
       setError(e.message || "Publish असफल रहा।");
-    } finally { setBusy(false); }
+    } finally { setBusy(false); setUploadProgress(0); }
   }
 
   async function play(item) {
@@ -229,27 +413,19 @@ export default function AudioNotes({ profile, onBack }) {
     {error && <p className="an-alert error" role="alert">{error}</p>}
     {notice && <p className="an-alert" role="status">{notice}</p>}
     {staff && <section className="an-panel">
-      <h2>नया Audio Note Publish करें</h2>
-      <p className="an-hint">PDF से text निकालें या Notes paste करें। फिर Mithi Tiny से आवाज़ बनाएँ, WAV download करें और चाहें तो यहीं MP3 में बदलें।</p>
-      <div className="an-model-wrap">
-        <div className="an-model-heading"><b>🎙️ Mithi Tiny • Hindi AI Voice Studio</b><span>Satvik (Male) / Charvi (Female) • WAV</span></div>
-        <div className="an-model-open-card">
-          <div className="an-model-open-icon">🎙️</div>
-          <div><b>Mithi Tiny Voice Studio</b><p>मोबाइल पर पूरा Studio साफ़ और बड़ी स्क्रीन में खोलें। वहाँ Hindi text paste करके Male/Female voice चुनें और WAV download करें।</p></div>
-          <a className="an-model-open-button" href="https://oomni-mithi-tiny-demo.static.hf.space/index.html" target="_blank" rel="noreferrer">Open Full Mithi Studio ↗</a>
-        </div>
-        <p className="an-hint">Notes paste करें, Mithi Studio में voice चुनें, Speak करें और WAV download करें। नीचे Open Full Mithi Studio दबाकर पूरा Voice Studio नए tab में खोलें।</p>
-        <div className="an-actions">
-          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(notes); setNotice("Notes copy हो गए। अब Mithi Studio में paste करें।"); } catch { setError("Copy नहीं हुआ। Notes manually copy करें।"); } }} disabled={!notes.trim()}>Copy Notes for Mithi Studio</button>
-          
-        </div>
-      </div>
+      <h2>🎙️ Audio Studio • Voice Generate & Publish</h2>
+      <p className="an-hint">PDF upload करें या Notes paste करें। STUDY HUB के अंदर ही Hindi/English voice generate करें, Preview सुनें और एक क्लिक में publish करें।</p>
       <div className="an-grid">
-        <label>Audio Title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="जैसे: भौतिकी अध्याय 1"/></label>
-        <label>Board<select value={board} onChange={e=>setBoard(e.target.value)}><option>UP Board</option><option>Bihar Board</option><option>CBSE</option><option>JEE</option><option>NEET</option><option>NDA</option><option>CUET</option><option>UPSC</option></select></label>
-        <label>Class<input value={className} onChange={e=>setClassName(e.target.value)}/></label>
-        <label>Subject<input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="Physics"/></label>
-        <label>Chapter<input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय का नाम"/></label>
+        <label>Course<select value={course} onChange={e=>setCourse(e.target.value)}>{UPLOAD_COURSES.map(item=><option key={item}>{item}</option>)}</select></label>
+        <label>Board<select value={board} onChange={e=>setBoard(e.target.value)}>{BOARDS.map(item=><option key={item}>{item}</option>)}</select></label>
+        <label>Class<select value={className} onChange={e=>setClassName(e.target.value)}>{CLASSES.map(item=><option key={item}>{item}</option>)}</select></label>
+        <label>Medium<select value={medium} onChange={e=>setMedium(e.target.value)}>{MEDIUMS.map(item=><option key={item}>{item}</option>)}</select></label>
+        <label>Subject<select value={subject} onChange={e=>setSubject(e.target.value)}>{subjects.map(item=><option key={item}>{item}</option>)}</select></label>
+        <label>Chapter<input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय का नाम / Chapter name"/></label>
+        <label>Audio Type<select value={audioType} onChange={e=>setAudioType(e.target.value)}>{materialTypes.map(item=><option key={item}>{item}</option>)}</select></label>
+        <label>Audio Title<input value={title} onChange={e=>{setTitle(e.target.value);setTitleTouched(true);}} placeholder="Selections से अपने आप बनेगा"/></label>
+        <label>Voice<select value={voice} onChange={e=>setVoice(e.target.value)}><option value="female">Female • Charvi-style</option><option value="male">Male • Satvik-style</option></select></label>
+        <label>Voice Language<select value={language} onChange={e=>setLanguage(e.target.value)}><option>Hindi</option><option>English</option></select></label>
         <label>Access<select value={access} onChange={e=>setAccess(e.target.value)}><option value="free">Free</option><option value="premium">Premium</option></select></label>
         {access === "premium" && <label className="an-wide">जिस Premium Study Material की खरीद पर Audio खुलेगा
           <select value={relatedMaterialId} onChange={e=>setRelatedMaterialId(e.target.value)}>
@@ -257,14 +433,19 @@ export default function AudioNotes({ profile, onBack }) {
             {materials.map(material=><option key={material.id} value={material.id}>{material.title} • {material.board || ""} • {material.class_name || ""} • {material.subject || ""}</option>)}
           </select>
         </label>}
-        <label>Audio Voice Label<select value={voice} onChange={e=>setVoice(e.target.value)}><option value="female">Female (Charvi)</option><option value="male">Male (Satvik)</option></select></label>
-        <label>Source PDF (optional)<input type="file" accept="application/pdf,.pdf" onChange={e=>handlePdf(e.target.files?.[0] || null)}/>{extracting && <small>PDF text निकाला जा रहा है...</small>}</label>
-        <label className="an-wide">Notes Paste / PDF से निकला Text<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="7" placeholder="यहाँ Hindi notes paste करें या PDF चुनें..."/></label>
-        <label className="an-wide">Generated Audio File (WAV / MP3)<input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/>{audio && <small>Selected: {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</small>}</label>
+        <label className="an-wide">Source PDF (optional)<input type="file" accept="application/pdf,.pdf" onChange={e=>handlePdf(e.target.files?.[0] || null)}/>{extracting && <small>PDF से text निकाला जा रहा है...</small>}</label>
+        <label className="an-wide">Notes Paste / PDF से निकला Text<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="8" placeholder="यहाँ पूरा Hindi/English notes paste करें..."/><small>{notes.length.toLocaleString("en-IN")} / {MAX_TEXT.toLocaleString("en-IN")} characters</small></label>
       </div>
-      {audio && /\.wav$/i.test(audio.name) && <div className="an-actions"><button type="button" disabled={converting || busy} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert WAV to MP3"}</button></div>}
-      <div className="an-actions"><button type="button" disabled={busy || extracting || converting} onClick={publish}>{busy ? "Publishing..." : "Publish Audio Note"}</button></div>
-      <p className="an-hint">PDF text extraction selectable-text PDF पर काम करता है; scanned PDF के लिए OCR अभी शामिल नहीं है। MP3 conversion browser में होती है और बड़े audio पर अधिक memory लग सकती है।</p>
+      <div className="an-actions">
+        <button type="button" disabled={generating || extracting || busy || !notes.trim()} onClick={generateAudio}>{generating ? "Voice बन रही है..." : "🎙️ Generate Voice"}</button>
+        {audio && /\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
+        <label className="an-file-fallback">Already have MP3/WAV? <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/></label>
+      </div>
+      {(generating || progress > 0) && <div className="an-progress-wrap"><div className="an-progress-label"><span>{progressLabel}</span><b>{progress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: progress + "%"}}/></div></div>}
+      {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/></div>}
+      <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
+      {busy && <div className="an-progress-wrap"><div className="an-progress-label"><span>Audio Library में upload</span><b>{uploadProgress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: uploadProgress + "%"}}/></div></div>}
+      <p className="an-hint">लंबे Notes अपने आप छोटे हिस्सों में generate होकर एक WAV में जुड़ते हैं। MP3 conversion browser में होती है। Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क लग सकता है। Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
     <section className="an-panel">
       <div className="an-library-head"><h2>{staff ? "Published Audio Notes" : "Available Audio Notes"}</h2>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div>
