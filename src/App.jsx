@@ -2,6 +2,42 @@ import React, { useState, useEffect } from "react";
 import { Capacitor } from "@capacitor/core";
 import { PushNotifications } from "@capacitor/push-notifications";
 import { supabase } from "./lib/supabase";
+
+async function uploadStorageFileWithProgress({ bucket, path, file, onProgress }) {
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError) throw sessionError;
+  const accessToken = sessionData && sessionData.session && sessionData.session.access_token;
+  if (!accessToken) throw new Error("आपका Login session समाप्त हो गया है। दोबारा Login करें।");
+  const baseUrl = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\\/+$/, "");
+  const apiKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+  if (!baseUrl || !apiKey) throw new Error("Supabase configuration उपलब्ध नहीं है।");
+  const encodedPath = path.split("/").map(part => encodeURIComponent(part)).join("/");
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", baseUrl + "/storage/v1/object/" + encodeURIComponent(bucket) + "/" + encodedPath);
+    xhr.setRequestHeader("apikey", apiKey);
+    xhr.setRequestHeader("Authorization", "Bearer " + accessToken);
+    xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+    xhr.setRequestHeader("x-upsert", "false");
+    xhr.setRequestHeader("cache-control", "max-age=3600");
+    xhr.upload.onprogress = event => {
+      if (event.lengthComputable) onProgress && onProgress(Math.min(100, Math.round(event.loaded / event.total * 100)));
+    };
+    xhr.onerror = () => reject(new Error("Upload के दौरान Network Error आया। Internet जाँचकर दोबारा कोशिश करें।"));
+    xhr.onabort = () => reject(new Error("Upload रद्द कर दिया गया।"));
+    xhr.onload = () => {
+      let body = {};
+      try { body = JSON.parse(xhr.responseText || "{}"); } catch {}
+      if (xhr.status >= 200 && xhr.status < 300) {
+        onProgress && onProgress(100);
+        resolve(body);
+      } else {
+        reject(new Error(body.message || body.error || "Storage Upload असफल रहा (HTTP " + xhr.status + ")"));
+      }
+    };
+    xhr.send(file);
+  });
+}
 import NotificationManagement from "./NotificationManagement";
 import StudentNotificationCenter from "./StudentNotificationCenter";
 import StudentNotificationsPage from "./StudentNotificationsPage";
@@ -227,6 +263,8 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
   const [premium, setPremium] = useState(false);
   const [pdf, setPdf] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadStage, setUploadStage] = useState("");
 
   const effectiveUploadCourse = category === "JEE" ? jeeLevel : category;
   const uploadSubjects = category === "School" ? getSubjectsForBoard(selectedBoard, selectedClass) : getSubjectsForCourse(effectiveUploadCourse, selectedClass);
@@ -1224,11 +1262,13 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     const uploadedPaths = [];
 
     try {
-      const { error: uploadError } = await supabase.storage
-        .from("study-materials")
-        .upload(path, pdf, { contentType: pdf.type, upsert: false });
-
-      if (uploadError) throw uploadError;
+      setUploadStage("मुख्य फाइल सुरक्षित रूप से Upload हो रही है...");
+      await uploadStorageFileWithProgress({
+        bucket: "study-materials",
+        path,
+        file: pdf,
+        onProgress: value => setUploadProgress(Math.round(value * 0.88))
+      });
       uploadedPaths.push(path);
 
       if (isImage && premium) {
@@ -1260,17 +1300,18 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         });
 
         previewPath = `${profile.id}/${timestamp}-preview.webp`;
-        const { error: previewError } = await supabase.storage
-          .from("study-materials")
-          .upload(previewPath, previewBlob, {
-            contentType: "image/webp",
-            upsert: false
-          });
-
-        if (previewError) throw previewError;
+        setUploadStage("Premium Preview तैयार और Upload हो रहा है...");
+        await uploadStorageFileWithProgress({
+          bucket: "study-materials",
+          path: previewPath,
+          file: previewBlob,
+          onProgress: value => setUploadProgress(88 + Math.round(value * 0.08))
+        });
         uploadedPaths.push(previewPath);
       }
 
+      setUploadProgress(isImage && premium ? 97 : 94);
+      setUploadStage("Material की जानकारी Save हो रही है...");
       const { data: materialData, error: dbError } = await supabase.from("materials").insert({
         title,
         description: subject,
@@ -1292,62 +1333,47 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
       if (dbError) throw dbError;
 
-      let notificationWarning = "";
-      try {
-        const { data: ownerSettings, error: settingsError } = await supabase
-          .from("owner_notification_settings")
-          .select("material_alerts, course_alerts")
-          .eq("owner_id", profile.id)
-          .maybeSingle();
 
-        if (settingsError) throw settingsError;
-
-        const alertsEnabled = category === "School"
-          ? (ownerSettings?.material_alerts ?? true)
-          : (ownerSettings?.course_alerts ?? true);
-
-        if (alertsEnabled) {
-        const targetType = category === "School" ? "board_class" : "course";
-        const notificationCourse = category === "School" ? null : profileCourseForExam(effectiveUploadCourse);
-        const notificationPayload = {
-          action: "create",
-          title_hi: "नया स्टडी मटेरियल उपलब्ध है",
-          title_en: "New Study Material Available",
-          body_hi: `${title} - ${subject}${chapterToSave ? `, ${chapterToSave}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} अब उपलब्ध है।`,
-          body_en: `${title} - ${subject}${chapterToSave ? `, ${chapterToSave}` : ""} (${materialType})${category === "School" ? `, ${selectedBoard}, ${selectedClass}` : `, ${effectiveUploadCourse}`} is now available.`,
-          category: "material",
-          target_type: targetType,
-          target_board: category === "School" ? selectedBoard : null,
-          target_class: category === "School" ? selectedClass : null,
-          target_course: notificationCourse,
-          action_url: `/?study_material_id=${encodeURIComponent(materialData.id)}`,
-          is_automatic: true,
-          dedupe_key: `material:${materialData.id}`
-        };
-
-        const { data: created, error: createError } =
-          await supabase.functions.invoke("manage-notifications", {
-            body: notificationPayload
-          });
-
-        if (createError) throw createError;
-        if (created?.error || !created?.notification?.id) {
-          throw new Error(created?.error || "Notification create failed");
-        }
-
-        const { data: sent, error: sendError } =
-          await supabase.functions.invoke("manage-notifications", {
+      void (async () => {
+        try {
+          const { data: ownerSettings, error: settingsError } = await supabase
+            .from("owner_notification_settings")
+            .select("material_alerts, course_alerts")
+            .eq("owner_id", profile.id)
+            .maybeSingle();
+          if (settingsError) throw settingsError;
+          const alertsEnabled = category === "School"
+            ? (ownerSettings && ownerSettings.material_alerts != null ? ownerSettings.material_alerts : true)
+            : (ownerSettings && ownerSettings.course_alerts != null ? ownerSettings.course_alerts : true);
+          if (!alertsEnabled) return;
+          const targetType = category === "School" ? "board_class" : "course";
+          const notificationCourse = category === "School" ? null : profileCourseForExam(effectiveUploadCourse);
+          const notificationPayload = {
+            action: "create",
+            title_hi: "नया स्टडी मटेरियल उपलब्ध है",
+            title_en: "New Study Material Available",
+            body_hi: title + " - " + subject + (chapterToSave ? ", " + chapterToSave : "") + " (" + materialType + ")" + (category === "School" ? ", " + selectedBoard + ", " + selectedClass : ", " + effectiveUploadCourse) + " अब उपलब्ध है।",
+            body_en: title + " - " + subject + (chapterToSave ? ", " + chapterToSave : "") + " (" + materialType + ")" + (category === "School" ? ", " + selectedBoard + ", " + selectedClass : ", " + effectiveUploadCourse) + " is now available.",
+            category: "material",
+            target_type: targetType,
+            target_board: category === "School" ? selectedBoard : null,
+            target_class: category === "School" ? selectedClass : null,
+            target_course: notificationCourse,
+            action_url: "/?study_material_id=" + encodeURIComponent(materialData.id),
+            is_automatic: true,
+            dedupe_key: "material:" + materialData.id
+          };
+          const { data: created, error: createError } = await supabase.functions.invoke("manage-notifications", { body: notificationPayload });
+          if (createError) throw createError;
+          if (created && (created.error || !created.notification || !created.notification.id)) throw new Error((created && created.error) || "Notification create failed");
+          const { data: sent, error: sendError } = await supabase.functions.invoke("manage-notifications", {
             body: { action: "send", notification_id: created.notification.id }
           });
-
-        if (sendError || sent?.error) {
-          throw sendError || new Error(sent.error);
+          if (sendError || (sent && sent.error)) throw sendError || new Error(sent.error);
+        } catch (notificationError) {
+          console.error("Automatic material notification failed:", notificationError);
         }
-        }
-      } catch (notificationError) {
-        notificationWarning = " Material upload हो गया, लेकिन notification नहीं भेजी गई।";
-        console.error("Automatic notification failed:", notificationError);
-      }
+      })();
 
       setTitle("");
       setSubject("");
@@ -1359,8 +1385,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       setOriginalPriceInput("");
       setDiscountPriceInput("");
       e.target.reset();
-      setMessage((isPDF ? "PDF सफलतापूर्वक Upload हो गई!" : "Image सफलतापूर्वक Upload हो गई!") + notificationWarning);
-      await refreshMaterials();
+      setUploadProgress(100);
+      setUploadStage("Upload सफल! Materials List अपडेट हो रही है...");
+      setMessage(isPDF ? "PDF सफलतापूर्वक Upload हो गई!" : "Image सफलतापूर्वक Upload हो गई!");
+      void refreshMaterials().catch(error => console.error("Materials refresh failed:", error));
     } catch (err) {
       if (uploadedPaths.length) {
         await supabase.storage.from("study-materials").remove(uploadedPaths);
@@ -1368,6 +1396,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       setMessage(err.message || "Upload असफल रहा।");
     } finally {
       setUploading(false);
+      setUploadStage("");
+      window.setTimeout(() => setUploadProgress(0), 900);
     }
   }
 
@@ -2303,6 +2333,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                     </div>
                   )}
 
+                  {uploading && (
+                    <div role="status" aria-live="polite" style={{margin:"12px 0",padding:"12px",borderRadius:12,background:"rgba(214,166,60,.10)",border:"1px solid rgba(214,166,60,.35)"}}>
+                      <div style={{display:"flex",justifyContent:"space-between",gap:12,marginBottom:8,fontWeight:700}}>
+                        <span>{uploadStage || "Upload हो रहा है..."}</span><span>{uploadProgress}%</span>
+                      </div>
+                      <div style={{height:10,overflow:"hidden",borderRadius:20,background:"rgba(148,163,184,.22)"}}>
+                        <div style={{height:"100%",width:uploadProgress + "%",borderRadius:20,background:"linear-gradient(90deg,#22c55e,#06b6d4,#fbbf24)",transition:"width .18s ease"}} />
+                      </div>
+                      <small style={{display:"block",marginTop:7,opacity:.8}}>कृपया Upload पूरा होने तक पेज बंद न करें।</small>
+                    </div>
+                  )}
                   <button
                     className="primary-btn"
                     disabled={uploading}
