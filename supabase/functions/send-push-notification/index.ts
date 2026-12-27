@@ -109,8 +109,8 @@ Deno.serve(async (req) => {
 
     let pushSent = 0;
     let pushFailed = 0;
-    const vapidPublicKey = (Deno.env.get("VAPID_PUBLIC_KEY") || "").trim().replace(/\\s+/g, "").replace(/=+$/g, "");
-    const vapidPrivateKey = (Deno.env.get("VAPID_PRIVATE_KEY") || "").trim().replace(/\\s+/g, "").replace(/=+$/g, "");
+    const vapidPublicKey = (Deno.env.get("VAPID_PUBLIC_KEY") || "").trim().replace(/\s+/g, "").replace(/=+$/g, "");
+    const vapidPrivateKey = (Deno.env.get("VAPID_PRIVATE_KEY") || "").trim().replace(/\s+/g, "").replace(/=+$/g, "");
     const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:admin@studyhub.app";
     const vapidConfigured = /^[A-Za-z0-9_-]{87}$/.test(vapidPublicKey) && /^[A-Za-z0-9_-]{43}$/.test(vapidPrivateKey);
     if (vapidConfigured) {
