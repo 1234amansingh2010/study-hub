@@ -16,6 +16,45 @@ function jsonError(data, fallback) {
   return data?.error || data?.message || fallback;
 }
 
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function requestAudioWithRetry(url, options) {
+  let attempt = 0;
+  while (true) {
+    let response;
+    try {
+      response = await fetch(url, options);
+    } catch (error) {
+      if (attempt >= 2) throw new Error("Internet connection में समस्या है। सुरक्षित Parts नहीं हटे हैं; connection ठीक करके Resume करें।");
+      await wait(1000 * (2 ** attempt));
+      attempt++;
+      continue;
+    }
+    const result = await response.json().catch(() => ({}));
+    if (response.ok) return result;
+    if (response.status === 429) {
+      const retryAfter = Number(result?.retryAfterSeconds || response.headers.get("Retry-After"));
+      if (attempt < 2 && Number.isFinite(retryAfter) && retryAfter > 0 && retryAfter <= 15) {
+        await wait(retryAfter * 1000);
+        attempt++;
+        continue;
+      }
+      const error = new Error(result?.error || "Gemini की usage limit पूरी है। Quota reset होने पर Resume करें।");
+      error.status = 429;
+      error.retryAfterSeconds = Number.isFinite(retryAfter) ? retryAfter : null;
+      throw error;
+    }
+    if (response.status >= 500 && attempt < 2) {
+      await wait(1000 * (2 ** attempt));
+      attempt++;
+      continue;
+    }
+    throw new Error(jsonError(result, "Voice generation असफल रही (HTTP " + response.status + ")"));
+  }
+}
+
 async function extractPdfText(file) {
   const pdfjs = await import(/* @vite-ignore */ PDFJS_URL);
   pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
@@ -339,6 +378,8 @@ export default function AudioNotes({ profile, onBack }) {
   const [processing, setProcessing] = useState(false);
   const [filter, setFilter] = useState("all");
   const audioPreviewUrl = React.useRef(null);
+  const generateLock = React.useRef(false);
+  const [apiPartsRequested, setApiPartsRequested] = useState(0);
   const [previewUrl, setPreviewUrl] = useState("");
 
   const subjects = useMemo(() => getSubjectsForCourse(course, className), [course, className]);
@@ -433,13 +474,15 @@ export default function AudioNotes({ profile, onBack }) {
   }
 
   async function generateAudio() {
+    if (generateLock.current) return;
     setError(""); setNotice("");
     const text = notes.trim();
     if (!text) { setError("पहले Notes paste करें या selectable-text PDF upload करें।"); return; }
     if (text.length > MAX_TEXT) { setError("Notes अभी अधिकतम 30,000 characters तक generate हो सकते हैं। बड़े chapter को छोटे भागों में बनाएँ।"); return; }
     const chunks = splitText(text);
     if (!chunks.length) { setError("Generate करने के लिए पढ़ने योग्य text नहीं मिला।"); return; }
-    setGenerating(true); setProgress(0); setProgressLabel("पुराने सुरक्षित Parts जाँचे जा रहे हैं...");
+    generateLock.current = true;
+    setGenerating(true); setProgress(0); setApiPartsRequested(0); setProgressLabel("पुराने सुरक्षित Parts जाँचे जा रहे हैं...");
     try {
       const jobId = await makeResumeId(text, voice, language);
       await saveResumeJob({ id: jobId, text, voice, language, totalChunks: chunks.length, updatedAt: Date.now(), status: "generating" });
@@ -459,13 +502,12 @@ export default function AudioNotes({ profile, onBack }) {
           continue;
         }
         setProgressLabel("नया Audio भाग " + (index + 1) + " / " + chunks.length + " बन रहा है...");
-        const response = await fetch("/api/generate-audio", {
+        setApiPartsRequested(count => count + 1);
+        const result = await requestAudioWithRetry("/api/generate-audio", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
           body: JSON.stringify({ text: chunks[index], voice, language })
         });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(jsonError(result, "Voice generation असफल रहा (HTTP " + response.status + ")"));
         if (!result.audioBase64) throw new Error("Voice Engine ने खाली audio दिया।");
         await saveResumeChunk(jobId, index, chunks[index], result.audioBase64);
         generated.push(result.audioBase64);
@@ -488,6 +530,7 @@ export default function AudioNotes({ profile, onBack }) {
       setError(e.message || "Voice generation पूरी नहीं हो सकी।");
       setProgressLabel("");
     } finally {
+      generateLock.current = false;
       setGenerating(false);
     }
   }
@@ -627,7 +670,7 @@ export default function AudioNotes({ profile, onBack }) {
         {audio && /\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating || processing} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
         <label className="an-file-fallback">Already have MP3/WAV? <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/></label>
       </div>
-      {(generating || progress > 0) && <div className="an-progress-wrap"><div className="an-progress-label"><span>{progressLabel}</span><b>{progress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: progress + "%"}}/></div></div>}
+      {(generating || progress > 0) && <div className="an-progress-wrap"><div className="an-progress-label"><span>{progressLabel}</span><b>{progress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: progress + "%"}}/></div><small className="an-hint">इस run में नए Gemini Parts के अनुरोध: {apiPartsRequested} • पुराने सुरक्षित Parts दोबारा नहीं भेजे जाते। Queue एक-एक Part भेजती है।</small></div>}
       {audio && <section className="an-audio-controls">
         <div className="an-audio-controls-head"><b>🎚️ Audio Editing Studio</b><span>Generate के बाद आवाज़ बदलें</span></div>
         <label className="an-control">Speed <strong>{Number(speed).toFixed(2)}×</strong>
