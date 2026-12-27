@@ -43,6 +43,7 @@ import StudentNotificationCenter from "./StudentNotificationCenter";
 import StudentNotificationsPage from "./StudentNotificationsPage";
 import WebPushPrompt from "./WebPushPrompt";
 import PremiumNotesCreator from "./PremiumNotesCreator";
+import AudioNotes from "./AudioNotes";
 import ClaudeMaterialStudio from "./ClaudeMaterialStudio";
 import StudentAISupport from "./StudentAISupport";
 import FestivalExperience from "./FestivalExperience";
@@ -198,6 +199,7 @@ const [adminLoading, setAdminLoading] = useState(false);
 const [showAdmins, setShowAdmins] = useState(false);
 const [showUploadForm, setShowUploadForm] = useState(false);
 const [showNotesCreator, setShowNotesCreator] = useState(false);
+const [showAudioNotes, setShowAudioNotes] = useState(false);
 const [showClaudeStudio, setShowClaudeStudio] = useState(false);
 const [showCreateAdminForm, setShowCreateAdminForm] = useState(false);
 const [showPremiumAccessPanel, setShowPremiumAccessPanel] = useState(false);
@@ -1726,6 +1728,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     if (showOwnerMaterialRequests) { setShowOwnerMaterialRequests(false); return; }
     if (showPremiumUnlockReports) { setShowPremiumUnlockReports(false); return; }
     if (showCoinCenter) { setShowCoinCenter(false); return; }
+    if (showAudioNotes) { setShowAudioNotes(false); return; }
     if (showClaudeStudio) { setShowClaudeStudio(false); setEditingLiveMaterial(null); return; }
     if (showNotesCreator) { setShowNotesCreator(false); setEditingLiveMaterial(null); return; }
     if (showNotificationManagementPage) { setShowNotificationManagementPage(false); return; }
@@ -1747,7 +1750,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     window.history.pushState({ studyHubBackGuard: true }, '', window.location.href);
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [showStudentNotificationsPage, liveMaterial, showStudentMaterialRequest, showOwnerMaterialRequests, showPremiumUnlockReports, showCoinCenter, showNotesCreator, showClaudeStudio, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
+  }, [showStudentNotificationsPage, liveMaterial, showStudentMaterialRequest, showOwnerMaterialRequests, showPremiumUnlockReports, showCoinCenter, showNotesCreator, showAudioNotes, showClaudeStudio, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
 
 
 
@@ -1811,7 +1814,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         </header>
 
         <main className={profile.role === "owner" ? "owner-main" : ""}>
-          {staff && showClaudeStudio ? (
+          {showAudioNotes ? (
+            <AudioNotes profile={profile} onBack={() => setShowAudioNotes(false)} />
+          ) : staff && showClaudeStudio ? (
             <ClaudeMaterialStudio
               onBack={() => { setShowClaudeStudio(false); setEditingLiveMaterial(null); }}
               initialLiveMaterial={editingLiveMaterial}
@@ -2103,6 +2108,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               {profile.role === "admin" && (
                 <StaffStudentRegistration profile={profile} />
               )}
+
+              <section className="section-area pnc-launcher">
+                <div className="section-heading">
+                  <div>
+                    <span className="eyebrow">✦ OWNER & ADMIN • AUDIO STUDIO</span>
+                    <h2>Audio Notes Creator</h2>
+                    <p className="upload-section-subtitle">Audio files publish करें और Student Audio Library manage करें।</p>
+                  </div>
+                  <button type="button" className="primary-btn" onClick={() => setShowAudioNotes(true)}>🎧 Open Audio Studio</button>
+                </div>
+              </section>
 
               <section className="section-area pnc-launcher">
                 <div className="section-heading">
@@ -2989,6 +3005,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <span className="student-welcome-motto">LEARN • GROW • SUCCEED</span>
               </div>
 
+              <button type="button" className="sh-request-entry" onClick={() => setShowAudioNotes(true)}>
+                <span>🎧</span><b>STUDENT AUDIO LIBRARY</b><small>अपनी Study Audio Notes सुनें</small><strong>OPEN →</strong>
+              </button>
               <button type="button" className="sh-request-entry" onClick={() => setShowStudentMaterialRequest(true)}>
                 <span>📩</span><b>REQUEST A MATERIAL</b><small>अपनी ज़रूरत का Study Material मँगाएँ</small><strong>OPEN →</strong>
               </button>
