@@ -2104,3 +2104,90 @@ body[data-studyhub-festival="christmas"]{
   color:#f8dfa0!important;background:linear-gradient(90deg,#8d5a1728,#6c3d7d2b,#14716a25);
   border:1px solid #d9b65b55;font-size:12px;line-height:1.55;
 }
+
+
+/* Owner dashboard: clean page surfaces, keep only the Audio Notes feature card */
+.owner-main .section-area{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.owner-main .section-area.audio-notes-launcher{
+  border:1px solid rgba(231,189,76,.58)!important;
+  border-radius:20px;
+  padding:clamp(16px,2.5vw,26px);
+  margin:18px 0 24px;
+  background:linear-gradient(135deg,rgba(28,31,49,.94),rgba(12,17,31,.94))!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.22)!important;
+}
+.owner-main .section-area.audio-notes-launcher .section-heading{margin:0;gap:18px}
+.owner-main .section-area.audio-notes-launcher .section-heading>div{min-width:0}
+.owner-main .section-area.audio-notes-launcher h2{line-height:1.2}
+.owner-main .section-area.audio-notes-launcher .primary-btn{flex-shrink:0}
+
+/* Header stays in normal document flow so it never covers scrolling content */
+.navbar{
+  position:relative!important;
+  top:auto!important;
+  z-index:2!important;
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+.light .navbar{background:transparent!important;border-bottom:0!important}
+.navbar>div:last-child{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+}
+.navbar .icon-btn{
+  min-height:42px;
+  justify-content:center;
+  white-space:nowrap;
+}
+.brand{flex-shrink:0}
+@media(max-width:600px){
+  .navbar{
+    height:auto!important;
+    min-height:76px;
+    padding:12px 14px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    flex-wrap:wrap!important;
+  }
+  .navbar>div:last-child{
+    flex:1 1 100%;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    flex-wrap:nowrap!important;
+    gap:7px!important;
+  }
+  .navbar .icon-btn{
+    flex:0 1 auto;
+    min-width:0;
+    min-height:40px;
+    padding:8px 10px!important;
+    font-size:12px!important;
+  }
+  .brand-icon{flex:0 0 43px}
+  .brand h2{font-size:17px!important}
+  .owner-main .section-area.audio-notes-launcher .section-heading{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .owner-main .section-area.audio-notes-launcher .primary-btn{
+    width:100%;
+    justify-content:center;
+    margin-top:8px;
+  }
+}

@@ -2080,7 +2080,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 <StaffStudentRegistration profile={profile} />
               )}
 
-              <section className="section-area pnc-launcher">
+              <section className="section-area pnc-launcher audio-notes-launcher">
                 <div className="section-heading">
                   <div>
                     <span className="eyebrow">✦ OWNER & ADMIN • AUDIO STUDIO</span>
