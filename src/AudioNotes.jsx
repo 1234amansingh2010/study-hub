@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { supabase } from "./lib/supabase";
 import { UPLOAD_COURSES, CLASSES, BOARDS, MEDIUMS, getSubjectsForCourse, getMaterialTypesFor } from "./courseCatalog";
+import { MITHI_ASSETS_AVAILABLE } from "./mithiAssetsAvailable";
+import { synthesizeMithiTiny } from "./lib/mithiTinyTts";
 import "./AudioNotes.css";
 
 const BUCKET = "audio-notes";
@@ -199,6 +201,27 @@ function readWavData(bytes) {
   return pcm;
 }
 
+
+function floatSamplesToWavBase64(samples) {
+  if (!(samples instanceof Float32Array) || !samples.length) throw new Error("Mithi Tiny से audio नहीं मिला।");
+  const dataBytes = samples.length * 2;
+  const wav = new Uint8Array(44 + dataBytes);
+  const view = new DataView(wav.buffer);
+  const write = (offset, value) => { for (let i = 0; i < value.length; i++) wav[offset + i] = value.charCodeAt(i); };
+  write(0, "RIFF"); view.setUint32(4, 36 + dataBytes, true); write(8, "WAVE");
+  write(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, 24000, true);
+  view.setUint32(28, 48000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  write(36, "data"); view.setUint32(40, dataBytes, true);
+  for (let i = 0; i < samples.length; i++) {
+    const sample = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(44 + i * 2, sample < 0 ? sample * 32768 : sample * 32767, true);
+  }
+  let binary = "";
+  for (let i = 0; i < wav.length; i += 0x8000) binary += String.fromCharCode(...wav.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
+
 function combineWavChunks(base64Chunks) {
   const pcmChunks = base64Chunks.map(value => readWavData(base64ToBytes(value)));
   const total = pcmChunks.reduce((sum, chunk) => sum + chunk.length, 0);
@@ -306,9 +329,11 @@ async function resumeDbRequest(storeName, mode, action) {
   });
 }
 
-async function makeResumeId(text, voice, language) {
+async function makeResumeId(text, voice, language, provider = "gemini") {
   if (!globalThis.crypto?.subtle) throw new Error("इस browser में सुरक्षित Resume पहचान उपलब्ध नहीं है।");
-  const source = new TextEncoder().encode(JSON.stringify({ text, voice, language }));
+  // Keep the original Gemini hash unchanged so existing Gemini Resume jobs remain usable.
+  const jobIdentity = provider === "gemini" ? { text, voice, language } : { text, voice, language, provider };
+  const source = new TextEncoder().encode(JSON.stringify(jobIdentity));
   const digest = await crypto.subtle.digest("SHA-256", source);
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
 }
@@ -365,6 +390,7 @@ export default function AudioNotes({ profile, onBack }) {
   const [chapter, setChapter] = useState("");
   const [audioType, setAudioType] = useState("Complete Chapter Notes");
   const [language, setLanguage] = useState("Hindi");
+  const [ttsProvider, setTtsProvider] = useState("gemini");
   const [relatedMaterialId, setRelatedMaterialId] = useState("");
   const [access, setAccess] = useState("free");
   const [voice, setVoice] = useState("female");
@@ -438,6 +464,7 @@ export default function AudioNotes({ profile, onBack }) {
       setNotes(job.text || "");
       setVoice(job.voice || "female");
       setLanguage(job.language || "Hindi");
+      setTtsProvider(job.provider === "mithi" && MITHI_ASSETS_AVAILABLE ? "mithi" : "gemini");
       setProgress(chunks.length ? Math.round(completed / chunks.length * 100) : 0);
       setProgressLabel(completed ? "पहले से सुरक्षित " + completed + " / " + chunks.length + " Parts • आगे जारी रखें" : "");
       if (completed) setNotice("पिछली अधूरी Voice सुरक्षित मिली। Generate दबाने पर बने हुए Parts दोबारा नहीं बनेंगे; वहीं से आगे शुरू होगा।");
@@ -484,12 +511,15 @@ export default function AudioNotes({ profile, onBack }) {
     generateLock.current = true;
     setGenerating(true); setProgress(0); setApiPartsRequested(0); setProgressLabel("पुराने सुरक्षित Parts जाँचे जा रहे हैं...");
     try {
-      const jobId = await makeResumeId(text, voice, language);
-      await saveResumeJob({ id: jobId, text, voice, language, totalChunks: chunks.length, updatedAt: Date.now(), status: "generating" });
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError) throw sessionError;
-      const token = sessionData?.session?.access_token;
-      if (!token) throw new Error("Login session समाप्त हो गया है। दोबारा Login करें।");
+      const jobId = await makeResumeId(text, voice, language, ttsProvider);
+      await saveResumeJob({ id: jobId, text, voice, language, provider: ttsProvider, totalChunks: chunks.length, updatedAt: Date.now(), status: "generating" });
+      let token = null;
+      if (ttsProvider === "gemini") {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        token = sessionData?.session?.access_token;
+        if (!token) throw new Error("Login session समाप्त हो गया है। दोबारा Login करें।");
+      }
       const generated = [];
       let completed = 0;
       for (let index = 0; index < chunks.length; index++) {
@@ -501,21 +531,34 @@ export default function AudioNotes({ profile, onBack }) {
           setProgressLabel("पहले से सुरक्षित Parts इस्तेमाल हो रहे हैं • " + completed + " / " + chunks.length);
           continue;
         }
-        setProgressLabel("नया Audio भाग " + (index + 1) + " / " + chunks.length + " बन रहा है...");
-        setApiPartsRequested(count => count + 1);
-        const result = await requestAudioWithRetry("/api/generate-audio", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-          body: JSON.stringify({ text: chunks[index], voice, language })
-        });
-        if (!result.audioBase64) throw new Error("Voice Engine ने खाली audio दिया।");
-        await saveResumeChunk(jobId, index, chunks[index], result.audioBase64);
-        generated.push(result.audioBase64);
+        setProgressLabel((ttsProvider === "mithi" ? "Mithi Tiny local भाग " : "नया Gemini Audio भाग ") + (index + 1) + " / " + chunks.length + " बन रहा है...");
+        let audioBase64 = "";
+        if (ttsProvider === "mithi") {
+          const samples = await synthesizeMithiTiny(chunks[index], {
+            language: language === "Hindi" ? "hi" : "en",
+            voice: voice === "female" ? "charvi" : "satvik",
+            onProgress: detail => {
+              if (detail?.stage) setProgressLabel("Mithi Tiny • " + detail.stage + " • भाग " + (index + 1) + " / " + chunks.length);
+            }
+          });
+          audioBase64 = floatSamplesToWavBase64(samples);
+        } else {
+          setApiPartsRequested(count => count + 1);
+          const result = await requestAudioWithRetry("/api/generate-audio", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+            body: JSON.stringify({ text: chunks[index], voice, language })
+          });
+          audioBase64 = result.audioBase64 || "";
+        }
+        if (!audioBase64) throw new Error("Voice Engine ने खाली audio दिया।");
+        await saveResumeChunk(jobId, index, chunks[index], audioBase64);
+        generated.push(audioBase64);
         completed++;
-        await saveResumeJob({ id: jobId, text, voice, language, totalChunks: chunks.length, completedChunks: completed, updatedAt: Date.now(), status: "generating" });
+        await saveResumeJob({ id: jobId, text, voice, language, provider: ttsProvider, totalChunks: chunks.length, completedChunks: completed, updatedAt: Date.now(), status: "generating" });
         setProgress(Math.round((completed / chunks.length) * 100));
       }
-      await saveResumeJob({ id: jobId, text, voice, language, totalChunks: chunks.length, completedChunks: chunks.length, updatedAt: Date.now(), status: "complete" });
+      await saveResumeJob({ id: jobId, text, voice, language, provider: ttsProvider, totalChunks: chunks.length, completedChunks: chunks.length, updatedAt: Date.now(), status: "complete" });
       setProgress(100);
       setProgressLabel("सभी सुरक्षित Parts एक Audio में जोड़े जा रहे हैं...");
       const wavBlob = combineWavChunks(generated);
@@ -524,7 +567,7 @@ export default function AudioNotes({ profile, onBack }) {
       const file = new File([wavBlob], safeTitle + ".wav", { type: "audio/wav" });
       setOriginalAudio(file);
       setAudio(file);
-      setNotice("आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
+      setNotice(ttsProvider === "mithi" ? "Mithi Tiny ने आपके browser में आवाज़ बनाई है। Audio आपके device पर तैयार है; Preview सुनें या Publish करें।" : "आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
       setProgressLabel("Audio तैयार • सभी " + chunks.length + " Parts सुरक्षित और जुड़े हुए हैं");
     } catch (e) {
       setError(e.message || "Voice generation पूरी नहीं हो सकी।");
@@ -607,7 +650,7 @@ export default function AudioNotes({ profile, onBack }) {
       setUploadProgress(100);
       setTitle(""); setTitleTouched(false); setSubject(subjects[0] || ""); setChapter(""); setRelatedMaterialId("");
       setNotes(""); setPdf(null); setAudio(null); setOriginalAudio(null); setSpeed(1); setPitch(0); setVolume(100); setAccess("free"); setProgress(0); setProgressLabel("");
-      const resumeId = await makeResumeId(notes.trim(), voice, language).catch(() => null);
+      const resumeId = await makeResumeId(notes.trim(), voice, language, ttsProvider).catch(() => null);
       if (resumeId) await deleteResumeJob(resumeId).catch(() => {});
       setNotice("Audio Note STUDY HUB पर publish हो गया।");
       await load();
@@ -653,7 +696,8 @@ export default function AudioNotes({ profile, onBack }) {
         <label>Chapter<input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय का नाम / Chapter name"/></label>
         <label>Audio Type<select value={audioType} onChange={e=>setAudioType(e.target.value)}>{materialTypes.map(item=><option key={item}>{item}</option>)}</select></label>
         <label>Audio Title<input value={title} onChange={e=>{setTitle(e.target.value);setTitleTouched(true);}} placeholder="Selections से अपने आप बनेगा"/></label>
-        <label>Voice<select value={voice} onChange={e=>setVoice(e.target.value)}><option value="female">Female Voice</option><option value="male">Male Voice</option></select></label>
+        <label>Voice Engine<select value={ttsProvider} onChange={e=>setTtsProvider(e.target.value)}><option value="gemini">Gemini TTS • Cloud</option>{MITHI_ASSETS_AVAILABLE && <option value="mithi">Mithi Tiny • On-device</option>}</select></label>
+        <label>Voice<select value={voice} onChange={e=>setVoice(e.target.value)}><option value="female">{ttsProvider === "mithi" ? "Female • Charvi" : "Female Voice"}</option><option value="male">{ttsProvider === "mithi" ? "Male • Satvik" : "Male Voice"}</option></select></label>
         <label>Voice Language<select value={language} onChange={e=>setLanguage(e.target.value)}><option>Hindi</option><option>English</option></select></label>
         <label>Access<select value={access} onChange={e=>setAccess(e.target.value)}><option value="free">Free</option><option value="premium">Premium</option></select></label>
         {access === "premium" && <label className="an-wide">जिस Premium Study Material की खरीद पर Audio खुलेगा
@@ -670,7 +714,7 @@ export default function AudioNotes({ profile, onBack }) {
         {audio && /\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating || processing} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
         <label className="an-file-fallback">Already have MP3/WAV? <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/></label>
       </div>
-      {(generating || progress > 0) && <div className="an-progress-wrap"><div className="an-progress-label"><span>{progressLabel}</span><b>{progress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: progress + "%"}}/></div><small className="an-hint">इस run में नए Gemini Parts के अनुरोध: {apiPartsRequested} • पुराने सुरक्षित Parts दोबारा नहीं भेजे जाते। Queue एक-एक Part भेजती है।</small></div>}
+      {(generating || progress > 0) && <div className="an-progress-wrap"><div className="an-progress-label"><span>{progressLabel}</span><b>{progress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: progress + "%"}}/></div><small className="an-hint">{ttsProvider === "gemini" ? "इस run में नए Gemini Parts के अनुरोध: " + apiPartsRequested + " • पुराने सुरक्षित Parts दोबारा नहीं भेजे जाते।" : "Mithi Tiny आपके device पर एक-एक Part बनाता है; कोई Gemini API request नहीं जाती।"}</small></div>}
       {audio && <section className="an-audio-controls">
         <div className="an-audio-controls-head"><b>🎚️ Audio Editing Studio</b><span>Generate के बाद आवाज़ बदलें</span></div>
         <label className="an-control">Speed <strong>{Number(speed).toFixed(2)}×</strong>
@@ -694,7 +738,7 @@ export default function AudioNotes({ profile, onBack }) {
       {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/><div className="an-actions"><button type="button" onClick={downloadEditedAudio}>↓ Download Edited Audio</button></div></div>}
       <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || processing || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
       {busy && <div className="an-progress-wrap"><div className="an-progress-label"><span>Audio Library में upload</span><b>{uploadProgress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: uploadProgress + "%"}}/></div></div>}
-      <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क लग सकता है। Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
+      <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। {ttsProvider === "mithi" ? "Mithi Tiny में पहली बार लगभग 45 MB browser engine files डाउनलोड हो सकती हैं; उसके बाद browser cache मदद करेगा। Text और generation आपके device पर रहते हैं; Gemini API quota नहीं लगती। कमजोर फोन पर धीमा चल सकता है और voice quality Gemini से अलग हो सकती है।" : "Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क/सीमा हो सकती है।"} Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
     <section className="an-panel">
       <div className="an-library-head"><h2>{staff ? "Published Audio Notes" : "Available Audio Notes"}</h2>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div>
