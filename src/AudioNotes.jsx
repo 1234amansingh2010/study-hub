@@ -238,6 +238,70 @@ function makeTitle({ course, board, className, subject, chapter, audioType }) {
     .filter(Boolean).join(" • ");
 }
 
+const RESUME_DB = "study-hub-audio-resume";
+const RESUME_DB_VERSION = 1;
+
+function openResumeDb() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("इस browser में सुरक्षित Resume storage उपलब्ध नहीं है।"));
+    const request = indexedDB.open(RESUME_DB, RESUME_DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("jobs")) db.createObjectStore("jobs", { keyPath: "id" });
+      if (!db.objectStoreNames.contains("chunks")) db.createObjectStore("chunks", { keyPath: "key" });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Resume storage नहीं खुल सका।"));
+  });
+}
+
+async function resumeDbRequest(storeName, mode, action) {
+  const db = await openResumeDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, mode);
+    const request = action(tx.objectStore(storeName));
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Resume data पढ़/लिख नहीं सका।"));
+    tx.oncomplete = () => db.close();
+    tx.onerror = () => { db.close(); reject(tx.error || new Error("Resume storage transaction असफल रही।")); };
+  });
+}
+
+async function makeResumeId(text, voice, language) {
+  if (!globalThis.crypto?.subtle) throw new Error("इस browser में सुरक्षित Resume पहचान उपलब्ध नहीं है।");
+  const source = new TextEncoder().encode(JSON.stringify({ text, voice, language }));
+  const digest = await crypto.subtle.digest("SHA-256", source);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function saveResumeJob(job) {
+  return resumeDbRequest("jobs", "readwrite", store => store.put(job));
+}
+function readResumeJob(id) {
+  return resumeDbRequest("jobs", "readonly", store => store.get(id));
+}
+function saveResumeChunk(id, index, text, audioBase64) {
+  return resumeDbRequest("chunks", "readwrite", store => store.put({ key: id + ":" + index, jobId: id, index, text, audioBase64 }));
+}
+function readResumeChunk(id, index) {
+  return resumeDbRequest("chunks", "readonly", store => store.get(id + ":" + index));
+}
+async function readLatestResumeJob() {
+  const jobs = await resumeDbRequest("jobs", "readonly", store => store.getAll());
+  return (jobs || []).sort((a, b) => b.updatedAt - a.updatedAt)[0] || null;
+}
+async function deleteResumeJob(id) {
+  const chunks = await resumeDbRequest("chunks", "readonly", store => store.getAll());
+  const db = await openResumeDb();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(["jobs", "chunks"], "readwrite");
+    tx.objectStore("jobs").delete(id);
+    for (const chunk of chunks || []) if (chunk.jobId === id) tx.objectStore("chunks").delete(chunk.key);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error("पुराना Resume data साफ़ नहीं हो सका।"));
+  }).finally(() => db.close());
+}
+
 export default function AudioNotes({ profile, onBack }) {
   const staff = profile?.role === "owner" || profile?.role === "admin";
   const [items, setItems] = useState([]);
@@ -319,6 +383,27 @@ export default function AudioNotes({ profile, onBack }) {
 
   useEffect(() => { load(); loadMaterials(); }, []);
 
+  useEffect(() => {
+    let active = true;
+    readLatestResumeJob().then(async job => {
+      if (!active || !job || notes.trim()) return;
+      const chunks = splitText(job.text || "");
+      let completed = 0;
+      for (let index = 0; index < chunks.length; index++) {
+        const saved = await readResumeChunk(job.id, index);
+        if (saved?.text === chunks[index] && saved.audioBase64) completed++;
+      }
+      if (!active) return;
+      setNotes(job.text || "");
+      setVoice(job.voice || "female");
+      setLanguage(job.language || "Hindi");
+      setProgress(chunks.length ? Math.round(completed / chunks.length * 100) : 0);
+      setProgressLabel(completed ? "पहले से सुरक्षित " + completed + " / " + chunks.length + " Parts • आगे जारी रखें" : "");
+      if (completed) setNotice("पिछली अधूरी Voice सुरक्षित मिली। Generate दबाने पर बने हुए Parts दोबारा नहीं बनेंगे; वहीं से आगे शुरू होगा।");
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+
   async function handlePdf(file) {
     setPdf(file || null);
     if (!file) return;
@@ -353,15 +438,26 @@ export default function AudioNotes({ profile, onBack }) {
     if (text.length > MAX_TEXT) { setError("Notes अभी अधिकतम 30,000 characters तक generate हो सकते हैं। बड़े chapter को छोटे भागों में बनाएँ।"); return; }
     const chunks = splitText(text);
     if (!chunks.length) { setError("Generate करने के लिए पढ़ने योग्य text नहीं मिला।"); return; }
-    setGenerating(true); setProgress(0); setProgressLabel("Voice Engine तैयार हो रहा है...");
+    setGenerating(true); setProgress(0); setProgressLabel("पुराने सुरक्षित Parts जाँचे जा रहे हैं...");
     try {
+      const jobId = await makeResumeId(text, voice, language);
+      await saveResumeJob({ id: jobId, text, voice, language, totalChunks: chunks.length, updatedAt: Date.now(), status: "generating" });
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError) throw sessionError;
       const token = sessionData?.session?.access_token;
       if (!token) throw new Error("Login session समाप्त हो गया है। दोबारा Login करें।");
       const generated = [];
+      let completed = 0;
       for (let index = 0; index < chunks.length; index++) {
-        setProgressLabel("Audio भाग " + (index + 1) + " / " + chunks.length + " बन रहा है...");
+        const saved = await readResumeChunk(jobId, index);
+        if (saved?.text === chunks[index] && saved.audioBase64) {
+          generated.push(saved.audioBase64);
+          completed++;
+          setProgress(Math.round((completed / chunks.length) * 100));
+          setProgressLabel("पहले से सुरक्षित Parts इस्तेमाल हो रहे हैं • " + completed + " / " + chunks.length);
+          continue;
+        }
+        setProgressLabel("नया Audio भाग " + (index + 1) + " / " + chunks.length + " बन रहा है...");
         const response = await fetch("/api/generate-audio", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
@@ -370,17 +466,22 @@ export default function AudioNotes({ profile, onBack }) {
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(jsonError(result, "Voice generation असफल रहा (HTTP " + response.status + ")"));
         if (!result.audioBase64) throw new Error("Voice Engine ने खाली audio दिया।");
+        await saveResumeChunk(jobId, index, chunks[index], result.audioBase64);
         generated.push(result.audioBase64);
-        setProgress(Math.round(((index + 1) / chunks.length) * 100));
+        completed++;
+        await saveResumeJob({ id: jobId, text, voice, language, totalChunks: chunks.length, completedChunks: completed, updatedAt: Date.now(), status: "generating" });
+        setProgress(Math.round((completed / chunks.length) * 100));
       }
-      setProgressLabel("सभी भाग एक Audio में जोड़े जा रहे हैं...");
+      await saveResumeJob({ id: jobId, text, voice, language, totalChunks: chunks.length, completedChunks: chunks.length, updatedAt: Date.now(), status: "complete" });
+      setProgress(100);
+      setProgressLabel("सभी सुरक्षित Parts एक Audio में जोड़े जा रहे हैं...");
       const wavBlob = combineWavChunks(generated);
       if (wavBlob.size > MAX_AUDIO) throw new Error("Generated audio 100 MB से बड़ी है। Notes को छोटे भागों में बनाएँ।");
       const safeTitle = (title || "STUDY HUB Audio").replace(/[^a-z0-9\u0900-\u097F -]/gi, "").trim().slice(0, 70) || "STUDY HUB Audio";
       const file = new File([wavBlob], safeTitle + ".wav", { type: "audio/wav" });
       setAudio(file);
       setNotice("आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
-      setProgressLabel("Audio तैयार • Preview और Upload उपलब्ध");
+      setProgressLabel("Audio तैयार • सभी " + chunks.length + " Parts सुरक्षित और जुड़े हुए हैं");
     } catch (e) {
       setError(e.message || "Voice generation पूरी नहीं हो सकी।");
       setProgressLabel("");
@@ -461,6 +562,8 @@ export default function AudioNotes({ profile, onBack }) {
       setUploadProgress(100);
       setTitle(""); setTitleTouched(false); setSubject(subjects[0] || ""); setChapter(""); setRelatedMaterialId("");
       setNotes(""); setPdf(null); setAudio(null); setOriginalAudio(null); setSpeed(1); setPitch(0); setVolume(100); setAccess("free"); setProgress(0); setProgressLabel("");
+      const resumeId = await makeResumeId(notes.trim(), voice, language).catch(() => null);
+      if (resumeId) await deleteResumeJob(resumeId).catch(() => {});
       setNotice("Audio Note STUDY HUB पर publish हो गया।");
       await load();
     } catch (e) {
@@ -518,7 +621,7 @@ export default function AudioNotes({ profile, onBack }) {
         <label className="an-wide">Notes Paste / PDF से निकला Text<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="8" placeholder="यहाँ पूरा Hindi/English notes paste करें..."/><small>{notes.length.toLocaleString("en-IN")} / {MAX_TEXT.toLocaleString("en-IN")} characters</small></label>
       </div>
       <div className="an-actions">
-        <button type="button" disabled={generating || extracting || busy || processing || !notes.trim()} onClick={generateAudio}>{generating ? "Voice बन रही है..." : "🎙️ Generate Voice"}</button>
+        <button type="button" disabled={generating || extracting || busy || processing || !notes.trim()} onClick={generateAudio}>{generating ? "Voice बन रही है..." : progress > 0 && progress < 100 ? "↻ Resume / आगे Generate करें" : "🎙️ Generate Voice"}</button>
         {audio && /\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating || processing} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
         <label className="an-file-fallback">Already have MP3/WAV? <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/></label>
       </div>
@@ -546,7 +649,7 @@ export default function AudioNotes({ profile, onBack }) {
       {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/><div className="an-actions"><button type="button" onClick={downloadEditedAudio}>↓ Download Edited Audio</button></div></div>}
       <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || processing || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
       {busy && <div className="an-progress-wrap"><div className="an-progress-label"><span>Audio Library में upload</span><b>{uploadProgress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: uploadProgress + "%"}}/></div></div>}
-      <p className="an-hint">लंबे Notes अपने आप छोटे हिस्सों में generate होकर एक WAV में जुड़ते हैं। MP3 conversion browser में होती है। Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क लग सकता है। Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
+      <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क लग सकता है। Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
     <section className="an-panel">
       <div className="an-library-head"><h2>{staff ? "Published Audio Notes" : "Available Audio Notes"}</h2>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div>
