@@ -1,6 +1,8 @@
 name: Audio Notes build check
 
 on:
+  push:
+    branches: [feature/audio-notes-creator]
   pull_request:
     branches: [main]
     paths:
