@@ -43,6 +43,7 @@ import StudentNotificationCenter from "./StudentNotificationCenter";
 import StudentNotificationsPage from "./StudentNotificationsPage";
 import WebPushPrompt from "./WebPushPrompt";
 import PremiumNotesCreator from "./PremiumNotesCreator";
+import AudioNotes from "./AudioNotes";
 import ClaudeMaterialStudio from "./ClaudeMaterialStudio";
 import StudentAISupport from "./StudentAISupport";
 import FestivalExperience from "./FestivalExperience";
@@ -198,6 +199,7 @@ const [adminLoading, setAdminLoading] = useState(false);
 const [showAdmins, setShowAdmins] = useState(false);
 const [showUploadForm, setShowUploadForm] = useState(false);
 const [showNotesCreator, setShowNotesCreator] = useState(false);
+const [showAudioNotes, setShowAudioNotes] = useState(false);
 const [showClaudeStudio, setShowClaudeStudio] = useState(false);
 const [showCreateAdminForm, setShowCreateAdminForm] = useState(false);
 const [showPremiumAccessPanel, setShowPremiumAccessPanel] = useState(false);
@@ -1747,7 +1749,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     window.history.pushState({ studyHubBackGuard: true }, '', window.location.href);
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [showStudentNotificationsPage, liveMaterial, showStudentMaterialRequest, showOwnerMaterialRequests, showPremiumUnlockReports, showCoinCenter, showNotesCreator, showClaudeStudio, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
+  }, [showStudentNotificationsPage, liveMaterial, showStudentMaterialRequest, showOwnerMaterialRequests, showPremiumUnlockReports, showCoinCenter, showNotesCreator, showAudioNotes, showClaudeStudio, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
 
 
 
@@ -1811,7 +1813,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
         </header>
 
         <main className={profile.role === "owner" ? "owner-main" : ""}>
-          {staff && showClaudeStudio ? (
+          {staff && showAudioNotes ? (
+            <AudioNotes profile={profile} onBack={() => setShowAudioNotes(false)} />
+          ) : staff && showClaudeStudio ? (
             <ClaudeMaterialStudio
               onBack={() => { setShowClaudeStudio(false); setEditingLiveMaterial(null); }}
               initialLiveMaterial={editingLiveMaterial}
@@ -2103,6 +2107,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               {profile.role === "admin" && (
                 <StaffStudentRegistration profile={profile} />
               )}
+
+              <section className="section-area pnc-launcher">
+                <div className="section-heading">
+                  <div>
+                    <span className="eyebrow">✦ OWNER & ADMIN • AUDIO STUDIO</span>
+                    <h2>Audio Notes Creator</h2>
+                    <p className="upload-section-subtitle">Audio files publish करें और Student Audio Library manage करें।</p>
+                  </div>
+                  <button type="button" className="primary-btn" onClick={() => setShowAudioNotes(true)}>🎧 Open Audio Studio</button>
+                </div>
+              </section>
 
               <section className="section-area pnc-launcher">
                 <div className="section-heading">
