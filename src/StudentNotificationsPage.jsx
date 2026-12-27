@@ -74,11 +74,11 @@ export default function StudentNotificationsPage({ profile, language = "hi" }) {
       .shnp-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.shnp-stat{padding:9px 13px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff0d;font-weight:800}
       .shnp-tools{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.shnp-search{flex:1;min-width:180px;padding:13px 15px;border:1px solid #d6a63c88;border-radius:12px;background:#ffffff10;color:#fff;font-size:14px}
       .shnp-filters{display:flex;gap:7px;flex-wrap:wrap}.shnp-filter.active{background:#d6a63c;color:#171717;border-color:#f5d477}
-      .shnp-list{display:grid;gap:12px}.shnp-card{padding:16px;border:1px solid #ffffff25;border-left:4px solid #d6a63c;border-radius:15px;background:linear-gradient(125deg,#18243b,#1b1b31);box-shadow:0 8px 22px #0003}
+      .shnp-list{display:grid;gap:6px}.shnp-card{padding:7px 9px;border:1px solid #ffffff25;border-left:3px solid #d6a63c;border-radius:9px;background:linear-gradient(125deg,#18243b,#1b1b31);box-shadow:0 8px 22px #0003}
       .shnp-card.unread{border-color:#d6a63c99;background:linear-gradient(125deg,#1d3049,#28203b)}.shnp-cardhead{display:flex;justify-content:space-between;gap:10px;align-items:center}
-      .shnp-kind{font-size:11px;font-weight:900;letter-spacing:.3px;color:#f8dfa0}.shnp-dot{font-size:10px;color:#fbbf24;font-weight:900}
-      .shnp-card h2{font-size:18px;line-height:1.4;margin:12px 0 7px;color:#fff}.shnp-card p{font-size:14px;line-height:1.65;color:#e2e8f0;white-space:pre-wrap;margin:0 0 12px}
-      .shnp-meta{font-size:11px;color:#aebbd0}.shnp-cardactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.shnp-cardactions button{border:1px solid #d6a63c88;border-radius:9px;padding:8px 12px;background:#d6a63c18;color:#ffe5a5;font-weight:800}
+      .shnp-kind{font-size:9px;font-weight:850;letter-spacing:.3px;color:#f8dfa0}.shnp-dot{font-size:10px;color:#fbbf24;font-weight:900}
+      .shnp-card h2{font-size:14px;line-height:1.25;margin:4px 0 2px;color:#fff}.shnp-card p{font-size:12px;line-height:1.35;color:#e2e8f0;white-space:pre-wrap;margin:0 0 4px}
+      .shnp-meta{font-size:11px;color:#aebbd0}.shnp-cardactions{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.shnp-cardactions button{border:1px solid #d6a63c88;border-radius:7px;padding:4px 7px;font-size:10px;background:#d6a63c18;color:#ffe5a5;font-weight:800}
       .shnp-empty{text-align:center;padding:35px 15px;border:1px dashed #64748b;border-radius:16px;color:#cbd5e1}
       @media(max-width:480px){.shnp-hero{padding:17px}.shnp-card{padding:13px}.shnp-back,.shnp-action,.shnp-filter{padding:9px 10px;font-size:12px}}
     `}</style>
