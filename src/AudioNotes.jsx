@@ -424,7 +424,7 @@ export default function AudioNotes({ profile, onBack }) {
         <label>Chapter<input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय का नाम / Chapter name"/></label>
         <label>Audio Type<select value={audioType} onChange={e=>setAudioType(e.target.value)}>{materialTypes.map(item=><option key={item}>{item}</option>)}</select></label>
         <label>Audio Title<input value={title} onChange={e=>{setTitle(e.target.value);setTitleTouched(true);}} placeholder="Selections से अपने आप बनेगा"/></label>
-        <label>Voice<select value={voice} onChange={e=>setVoice(e.target.value)}><option value="female">Female • Charvi-style</option><option value="male">Male • Satvik-style</option></select></label>
+        <label>Voice<select value={voice} onChange={e=>setVoice(e.target.value)}><option value="female">Female Voice</option><option value="male">Male Voice</option></select></label>
         <label>Voice Language<select value={language} onChange={e=>setLanguage(e.target.value)}><option>Hindi</option><option>English</option></select></label>
         <label>Access<select value={access} onChange={e=>setAccess(e.target.value)}><option value="free">Free</option><option value="premium">Premium</option></select></label>
         {access === "premium" && <label className="an-wide">जिस Premium Study Material की खरीद पर Audio खुलेगा
