@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
 
     const body = await req.json();
     if (body?.action === "public-key") {
-      const publicKey = (Deno.env.get("VAPID_PUBLIC_KEY") || "").trim().replace(/\\s+/g, "").replace(/=+$/g, "");
+      const publicKey = (Deno.env.get("VAPID_PUBLIC_KEY") || "").trim().replace(/\s+/g, "").replace(/=+$/g, "");
       const validPublicKey = /^[A-Za-z0-9_-]{87}$/.test(publicKey);
       if (!validPublicKey) {
         // Keep the website notification centre working even when device-push keys need repair.
