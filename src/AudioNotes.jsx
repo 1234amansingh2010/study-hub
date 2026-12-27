@@ -233,11 +233,15 @@ export default function AudioNotes({ profile, onBack }) {
       <p className="an-hint">PDF से text निकालें या Notes paste करें। फिर Mithi Tiny से आवाज़ बनाएँ, WAV download करें और चाहें तो यहीं MP3 में बदलें।</p>
       <div className="an-model-wrap">
         <div className="an-model-heading"><b>🎙️ Mithi Tiny • Hindi AI Voice Studio</b><span>Satvik (Male) / Charvi (Female) • WAV</span></div>
-        <iframe className="an-model-frame" src="https://oomni-mithi-tiny-demo.static.hf.space/index.html" title="Mithi Tiny Hindi Text to Speech" loading="lazy" allow="autoplay; clipboard-read; clipboard-write" />
-        <p className="an-hint">Notes paste करें, Mithi Studio में voice चुनें, Speak करें और WAV download करें। अगर iframe खाली दिखे, नीचे Open Mithi दबाकर नए tab में खोलें।</p>
+        <div className="an-model-open-card">
+          <div className="an-model-open-icon">🎙️</div>
+          <div><b>Mithi Tiny Voice Studio</b><p>मोबाइल पर पूरा Studio साफ़ और बड़ी स्क्रीन में खोलें। वहाँ Hindi text paste करके Male/Female voice चुनें और WAV download करें।</p></div>
+          <a className="an-model-open-button" href="https://oomni-mithi-tiny-demo.static.hf.space/index.html" target="_blank" rel="noreferrer">Open Full Mithi Studio ↗</a>
+        </div>
+        <p className="an-hint">Notes paste करें, Mithi Studio में voice चुनें, Speak करें और WAV download करें। नीचे Open Full Mithi Studio दबाकर पूरा Voice Studio नए tab में खोलें।</p>
         <div className="an-actions">
           <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(notes); setNotice("Notes copy हो गए। अब Mithi Studio में paste करें।"); } catch { setError("Copy नहीं हुआ। Notes manually copy करें।"); } }} disabled={!notes.trim()}>Copy Notes for Mithi Studio</button>
-          <a href="https://oomni-mithi-tiny-demo.static.hf.space/index.html" target="_blank" rel="noreferrer">Open Mithi in new tab ↗</a>
+          
         </div>
       </div>
       <div className="an-grid">
