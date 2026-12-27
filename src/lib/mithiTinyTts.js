@@ -1,6 +1,5 @@
 const MODEL_BASE = new URL(`${import.meta.env.BASE_URL}mithi/`, window.location.origin).href;
 const WORKER_URL = new URL(`${import.meta.env.BASE_URL}mithi/worker.mjs`, window.location.origin);
-const SAMPLE_RATE = 24000;
 
 let worker = null;
 let readyPromise = null;
