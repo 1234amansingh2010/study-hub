@@ -26,10 +26,10 @@ async function extractPdfText(file) {
   for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
     const page = await pdf.getPage(pageNo);
     const textContent = await page.getTextContent();
-    const line = textContent.items.map(item => item.str || "").join(" ").replace(/\\s+/g, " ").trim();
-    if (line) pages.push("पृष्ठ " + pageNo + "\\n" + line);
+    const line = textContent.items.map(item => item.str || "").join(" ").replace(/\s+/g, " ").trim();
+    if (line) pages.push("पृष्ठ " + pageNo + "\n" + line);
   }
-  const text = pages.join("\\n\\n").trim();
+  const text = pages.join("\n\n").trim();
   if (!text) throw new Error("इस PDF में selectable text नहीं मिला। यह scanned/image PDF हो सकती है; Notes manually paste करें।");
   return text;
 }
@@ -86,16 +86,16 @@ async function wavToMp3(file) {
     }
     const end = encoder.flush();
     if (end.length) chunks.push(new Uint8Array(end));
-    return new File(chunks, file.name.replace(/\\.wav$/i, "") + ".mp3", { type: "audio/mpeg" });
+    return new File(chunks, file.name.replace(/\.wav$/i, "") + ".mp3", { type: "audio/mpeg" });
   } finally {
     await context.close().catch(() => {});
   }
 }
 
 function splitText(text, maxLength = TTS_CHUNK_SIZE) {
-  const normalized = String(text || "").replace(/\\r/g, "").replace(/[ \\t]+/g, " ").trim();
+  const normalized = String(text || "").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim();
   if (!normalized) return [];
-  const sentences = normalized.match(/[^.!?।\\n]+[.!?।]*/g) || [normalized];
+  const sentences = normalized.match(/[^.!?।\n]+[.!?।]*/g) || [normalized];
   const chunks = [];
   let current = "";
   const push = () => { if (current.trim()) chunks.push(current.trim()); current = ""; };
@@ -275,7 +275,7 @@ export default function AudioNotes({ profile, onBack }) {
     setExtracting(true);
     try {
       const extracted = await extractPdfText(file);
-      setNotes(previous => previous.trim() ? previous.trim() + "\\n\\n" + extracted : extracted);
+      setNotes(previous => previous.trim() ? previous.trim() + "\n\n" + extracted : extracted);
       setNotice("PDF से text निकल गया। Notes box में जाँच/सुधार कर लें।");
     } catch (e) {
       setError(e.message || "PDF से text नहीं निकल पाया।");
@@ -322,7 +322,7 @@ export default function AudioNotes({ profile, onBack }) {
       setProgressLabel("सभी भाग एक Audio में जोड़े जा रहे हैं...");
       const wavBlob = combineWavChunks(generated);
       if (wavBlob.size > MAX_AUDIO) throw new Error("Generated audio 100 MB से बड़ी है। Notes को छोटे भागों में बनाएँ।");
-      const safeTitle = (title || "STUDY HUB Audio").replace(/[^a-z0-9\\u0900-\\u097F -]/gi, "").trim().slice(0, 70) || "STUDY HUB Audio";
+      const safeTitle = (title || "STUDY HUB Audio").replace(/[^a-z0-9\u0900-\u097F -]/gi, "").trim().slice(0, 70) || "STUDY HUB Audio";
       const file = new File([wavBlob], safeTitle + ".wav", { type: "audio/wav" });
       setAudio(file);
       setNotice("आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
@@ -336,7 +336,7 @@ export default function AudioNotes({ profile, onBack }) {
   }
 
   async function convertToMp3() {
-    if (!audio || !/\\.wav$/i.test(audio.name)) return;
+    if (!audio || !/\.wav$/i.test(audio.name)) return;
     setConverting(true); setError(""); setNotice("");
     try {
       const converted = await wavToMp3(audio);
@@ -438,7 +438,7 @@ export default function AudioNotes({ profile, onBack }) {
       </div>
       <div className="an-actions">
         <button type="button" disabled={generating || extracting || busy || !notes.trim()} onClick={generateAudio}>{generating ? "Voice बन रही है..." : "🎙️ Generate Voice"}</button>
-        {audio && /\\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
+        {audio && /\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
         <label className="an-file-fallback">Already have MP3/WAV? <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/></label>
       </div>
       {(generating || progress > 0) && <div className="an-progress-wrap"><div className="an-progress-label"><span>{progressLabel}</span><b>{progress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: progress + "%"}}/></div></div>}
