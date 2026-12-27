@@ -26,14 +26,19 @@ Deno.serve(async (req) => {
     if (authError || !authData.user) return json({ error: "Invalid session" }, 401);
 
     const { data: profile } = await supabase.from("profiles")
-      .select("role").eq("id", authData.user.id).single();
-    if (profile?.role !== "student") return json({ error: "Student access only" }, 403);
+      .select("role,student_access").eq("id", authData.user.id).single();
+    const canUseStudentPortal = profile?.role === "student" || profile?.role === "owner" || profile?.student_access === true;
+    if (!canUseStudentPortal) return json({ error: "Student portal access only" }, 403);
 
     const body = await req.json();
     if (body?.action === "public-key") {
-      const publicKey = Deno.env.get("VAPID_PUBLIC_KEY");
-      if (!publicKey) return json({ error: "Web Push keys are not configured yet" }, 503);
-      return json({ success: true, publicKey });
+      const publicKey = (Deno.env.get("VAPID_PUBLIC_KEY") || "").trim().replace(/\\s+/g, "").replace(/=+$/g, "");
+      const validPublicKey = /^[A-Za-z0-9_-]{87}$/.test(publicKey);
+      if (!validPublicKey) {
+        // Keep the website notification centre working even when device-push keys need repair.
+        return json({ success: false, configured: false, message: "मोबाइल Push सेवा का Server Key सही तरह configure नहीं है। Website के अंदर की सूचनाएँ चालू हैं।" });
+      }
+      return json({ success: true, configured: true, publicKey });
     }
 
     if (body?.action === "subscribe") {
