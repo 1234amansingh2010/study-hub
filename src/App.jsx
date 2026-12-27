@@ -8,7 +8,7 @@ async function uploadStorageFileWithProgress({ bucket, path, file, onProgress })
   if (sessionError) throw sessionError;
   const accessToken = sessionData && sessionData.session && sessionData.session.access_token;
   if (!accessToken) throw new Error("आपका Login session समाप्त हो गया है। दोबारा Login करें।");
-  const baseUrl = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\\/+$/, "");
+  const baseUrl = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
   const apiKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
   if (!baseUrl || !apiKey) throw new Error("Supabase configuration उपलब्ध नहीं है।");
   const encodedPath = path.split("/").map(part => encodeURIComponent(part)).join("/");
