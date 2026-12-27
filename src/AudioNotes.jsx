@@ -184,6 +184,55 @@ function combineWavChunks(base64Chunks) {
   return new Blob([wav], { type: "audio/wav" });
 }
 
+
+async function processAudioFile(file, { speed = 1, pitch = 0, volume = 100 } = {}) {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const OfflineContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!AudioContextClass || !OfflineContextClass) throw new Error("इस browser में Audio processing supported नहीं है।");
+  const decoder = new AudioContextClass();
+  let decoded;
+  try { decoded = await decoder.decodeAudioData(await file.arrayBuffer()); }
+  finally { await decoder.close().catch(() => {}); }
+  const duration = decoded.duration / speed;
+  if (!Number.isFinite(duration) || duration <= 0 || duration > 900) throw new Error("Processed audio 15 मिनट से अधिक होगा। कृपया छोटा Audio बनाएँ।");
+  const length = Math.ceil(duration * decoded.sampleRate);
+  const offline = new OfflineContextClass(decoded.numberOfChannels, length, decoded.sampleRate);
+  const source = offline.createBufferSource();
+  const gain = offline.createGain();
+  source.buffer = decoded;
+  source.playbackRate.value = speed;
+  // Compensate for playback-rate pitch shift, then apply the requested independent pitch.
+  source.detune.value = pitch - (1200 * Math.log2(speed));
+  gain.gain.value = volume / 100;
+  source.connect(gain);
+  gain.connect(offline.destination);
+  source.start(0);
+  const rendered = await offline.startRendering();
+  const channels = rendered.numberOfChannels;
+  const frames = rendered.length;
+  const dataBytes = frames * channels * 2;
+  const wav = new ArrayBuffer(44 + dataBytes);
+  const view = new DataView(wav);
+  const write = (offset, value) => { for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i)); };
+  write(0, "RIFF"); view.setUint32(4, 36 + dataBytes, true); write(8, "WAVE");
+  write(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true); view.setUint32(24, rendered.sampleRate, true);
+  view.setUint32(28, rendered.sampleRate * channels * 2, true);
+  view.setUint16(32, channels * 2, true); view.setUint16(34, 16, true);
+  write(36, "data"); view.setUint32(40, dataBytes, true);
+  let offset = 44;
+  const channelData = Array.from({ length: channels }, (_, channel) => rendered.getChannelData(channel));
+  for (let frame = 0; frame < frames; frame++) {
+    for (let channel = 0; channel < channels; channel++) {
+      const sample = Math.max(-1, Math.min(1, channelData[channel][frame]));
+      view.setInt16(offset, sample < 0 ? sample * 32768 : sample * 32767, true);
+      offset += 2;
+    }
+  }
+  const baseName = file.name.replace(/\.(wav|mp3)$/i, "");
+  return new File([wav], baseName + "-edited.wav", { type: "audio/wav" });
+}
+
 function makeTitle({ course, board, className, subject, chapter, audioType }) {
   return [course === "School" ? board : course, className, subject, chapter, audioType]
     .filter(Boolean).join(" • ");
@@ -218,7 +267,7 @@ export default function AudioNotes({ profile, onBack }) {
   const [voice, setVoice] = useState("female");
   const [notes, setNotes] = useState("");
   const [pdf, setPdf] = useState(null);
-  const [audio, setAudio] = useState(null);
+  const [audio, setAudio] = useState(null);\n  const [originalAudio, setOriginalAudio] = useState(null);\n  const [speed, setSpeed] = useState(1);\n  const [pitch, setPitch] = useState(0);\n  const [volume, setVolume] = useState(100);\n  const [processing, setProcessing] = useState(false);
   const [filter, setFilter] = useState("all");
   const audioPreviewUrl = React.useRef(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -335,7 +384,7 @@ export default function AudioNotes({ profile, onBack }) {
     }
   }
 
-  async function convertToMp3() {
+  async function applyAudioSettings() {\n    if (!originalAudio) return;\n    setProcessing(true); setError(""); setNotice("");\n    try {\n      const edited = await processAudioFile(originalAudio, { speed, pitch, volume });\n      if (edited.size > MAX_AUDIO) throw new Error("बनी हुई Audio 100 MB से बड़ी है।");\n      setAudio(edited);\n      setNotice("Audio पर Speed, Pitch और Volume के बदलाव लागू हो गए। अब Preview सुनें या Publish करें।");\n    } catch (e) { setError(e.message || "Audio बदलाव लागू नहीं हो पाए।"); }\n    finally { setProcessing(false); }\n  }\n\n  function resetAudioSettings() {\n    setSpeed(1); setPitch(0); setVolume(100);\n    if (originalAudio) setAudio(originalAudio);\n    setNotice("मूल Audio वापस लगा दी गई है।");\n  }\n\n  async function convertToMp3() {
     if (!audio || !/\.wav$/i.test(audio.name)) return;
     setConverting(true); setError(""); setNotice("");
     try {
@@ -379,7 +428,7 @@ export default function AudioNotes({ profile, onBack }) {
       if (dbErr) throw dbErr;
       setUploadProgress(100);
       setTitle(""); setTitleTouched(false); setSubject(subjects[0] || ""); setChapter(""); setRelatedMaterialId("");
-      setNotes(""); setPdf(null); setAudio(null); setAccess("free"); setProgress(0); setProgressLabel("");
+      setNotes(""); setPdf(null); setAudio(null); setOriginalAudio(null); setSpeed(1); setPitch(0); setVolume(100); setAccess("free"); setProgress(0); setProgressLabel("");
       setNotice("Audio Note STUDY HUB पर publish हो गया।");
       await load();
     } catch (e) {
@@ -437,13 +486,33 @@ export default function AudioNotes({ profile, onBack }) {
         <label className="an-wide">Notes Paste / PDF से निकला Text<textarea value={notes} onChange={e=>setNotes(e.target.value)} rows="8" placeholder="यहाँ पूरा Hindi/English notes paste करें..."/><small>{notes.length.toLocaleString("en-IN")} / {MAX_TEXT.toLocaleString("en-IN")} characters</small></label>
       </div>
       <div className="an-actions">
-        <button type="button" disabled={generating || extracting || busy || !notes.trim()} onClick={generateAudio}>{generating ? "Voice बन रही है..." : "🎙️ Generate Voice"}</button>
-        {audio && /\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
+        <button type="button" disabled={generating || extracting || busy || processing || !notes.trim()} onClick={generateAudio}>{generating ? "Voice बन रही है..." : "🎙️ Generate Voice"}</button>
+        {audio && /\.wav$/i.test(audio.name) && <button type="button" disabled={converting || busy || generating || processing} onClick={convertToMp3}>{converting ? "MP3 बन रही है..." : "Convert to MP3"}</button>}
         <label className="an-file-fallback">Already have MP3/WAV? <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" onChange={e=>handleAudio(e.target.files?.[0] || null)}/></label>
       </div>
       {(generating || progress > 0) && <div className="an-progress-wrap"><div className="an-progress-label"><span>{progressLabel}</span><b>{progress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: progress + "%"}}/></div></div>}
+      {audio && <section className="an-audio-controls">
+        <div className="an-audio-controls-head"><b>🎚️ Audio Editing Studio</b><span>Generate के बाद आवाज़ बदलें</span></div>
+        <label className="an-control">Speed <strong>{Number(speed).toFixed(2)}×</strong>
+          <input type="range" min="0.75" max="1.5" step="0.05" value={speed} onChange={e=>setSpeed(Number(e.target.value))}/>
+          <small>धीमी 0.75× · सामान्य 1.00× · तेज़ 1.50×</small>
+        </label>
+        <label className="an-control">Pitch / आवाज़ की मोटाई <strong>{pitch > 0 ? "+" : ""}{pitch} semitone</strong>
+          <input type="range" min="-6" max="6" step="1" value={pitch} onChange={e=>setPitch(Number(e.target.value))}/>
+          <small>भारी −6 · सामान्य 0 · पतली +6</small>
+        </label>
+        <label className="an-control">Volume <strong>{volume}%</strong>
+          <input type="range" min="0" max="150" step="5" value={volume} onChange={e=>setVolume(Number(e.target.value))}/>
+          <small>कम 0% · सामान्य 100% · अधिक 150%</small>
+        </label>
+        <div className="an-actions">
+          <button type="button" disabled={processing || generating || busy} onClick={applyAudioSettings}>{processing ? "बदलाव लागू हो रहे हैं..." : "✓ Apply Changes"}</button>
+          <button type="button" disabled={processing || generating || busy} onClick={resetAudioSettings}>↺ Reset</button>
+        </div>
+        <p className="an-hint">Apply Changes के बाद बनी edited WAV ही Preview, MP3 conversion और Publish में इस्तेमाल होगी। Reset से मूल आवाज़ वापस मिलेगी।</p>
+      </section>}
       {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/></div>}
-      <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
+      <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || processing || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
       {busy && <div className="an-progress-wrap"><div className="an-progress-label"><span>Audio Library में upload</span><b>{uploadProgress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: uploadProgress + "%"}}/></div></div>}
       <p className="an-hint">लंबे Notes अपने आप छोटे हिस्सों में generate होकर एक WAV में जुड़ते हैं। MP3 conversion browser में होती है। Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क लग सकता है। Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
