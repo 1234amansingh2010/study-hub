@@ -464,7 +464,7 @@ export default function AudioNotes({ profile, onBack }) {
       setNotes(job.text || "");
       setVoice(job.voice || "female");
       setLanguage(job.language || "Hindi");
-      setTtsProvider(job.provider || "gemini");
+      setTtsProvider(job.provider === "mithi" && MITHI_ASSETS_AVAILABLE ? "mithi" : "gemini");
       setProgress(chunks.length ? Math.round(completed / chunks.length * 100) : 0);
       setProgressLabel(completed ? "पहले से सुरक्षित " + completed + " / " + chunks.length + " Parts • आगे जारी रखें" : "");
       if (completed) setNotice("पिछली अधूरी Voice सुरक्षित मिली। Generate दबाने पर बने हुए Parts दोबारा नहीं बनेंगे; वहीं से आगे शुरू होगा।");
