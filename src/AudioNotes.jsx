@@ -438,10 +438,9 @@ export default function AudioNotes({ profile, onBack }) {
     if (text.length > MAX_TEXT) { setError("Notes अभी अधिकतम 30,000 characters तक generate हो सकते हैं। बड़े chapter को छोटे भागों में बनाएँ।"); return; }
     const chunks = splitText(text);
     if (!chunks.length) { setError("Generate करने के लिए पढ़ने योग्य text नहीं मिला।"); return; }
-    setGenerating(true); setProgressLabel("पुराने सुरक्षित Parts जाँचे जा रहे हैं...");
+    setGenerating(true); setProgress(0); setProgressLabel("पुराने सुरक्षित Parts जाँचे जा रहे हैं...");
     try {
       const jobId = await makeResumeId(text, voice, language);
-      const existingJob = await readResumeJob(jobId);
       await saveResumeJob({ id: jobId, text, voice, language, totalChunks: chunks.length, updatedAt: Date.now(), status: "generating" });
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError) throw sessionError;
