@@ -40,3 +40,12 @@
 .an-preview audio{width:100%;max-width:100%}
 .an-file-fallback{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;color:#b8c5d7;font-size:12px}
 .an-file-fallback input{max-width:220px;color:#f8fafc}
+
+.an-audio-controls{display:grid;gap:14px;margin:15px 0;padding:15px;border:1px solid rgba(221,174,76,.35);border-radius:14px;background:linear-gradient(145deg,#101d31,#0a1220)}
+.an-audio-controls-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#f6d58b}
+.an-audio-controls-head span,.an-control small{font-size:12px;color:#b7c4d5}
+.an-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;color:#f4d18a;font-size:13px}
+.an-control strong{color:#fff;font-variant-numeric:tabular-nums}
+.an-control input[type=range]{grid-column:1/-1;width:100%;accent-color:#e9bb59}
+.an-control small{grid-column:1/-1}
+@media(max-width:600px){.an-audio-controls{padding:12px}.an-audio-controls-head{align-items:flex-start;flex-direction:column}}
