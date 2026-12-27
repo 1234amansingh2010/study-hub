@@ -1728,6 +1728,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     if (showOwnerMaterialRequests) { setShowOwnerMaterialRequests(false); return; }
     if (showPremiumUnlockReports) { setShowPremiumUnlockReports(false); return; }
     if (showCoinCenter) { setShowCoinCenter(false); return; }
+    if (showAudioNotes) { setShowAudioNotes(false); return; }
     if (showClaudeStudio) { setShowClaudeStudio(false); setEditingLiveMaterial(null); return; }
     if (showNotesCreator) { setShowNotesCreator(false); setEditingLiveMaterial(null); return; }
     if (showNotificationManagementPage) { setShowNotificationManagementPage(false); return; }
