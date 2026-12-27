@@ -114,7 +114,7 @@ export async function onRequestPost({ request, env }) {
       }
     }
     if (!audioBase64) return json({ error: "Gemini ने audio नहीं लौटाया। TTS model access या API key जाँचें।" }, 502);
-    return json({ audioBase64, mimeType: "audio/wav", generatedBy: "gemini-3.8-flash-tts", userId: user.id });
+    return json({ audioBase64, mimeType: "audio/wav" , generatedBy: "gemini-3.8-flash-tts" });
   } catch (error) {
     return json({ error: error?.message || "Voice generation असफल रही।" }, error?.status || 500);
   }
