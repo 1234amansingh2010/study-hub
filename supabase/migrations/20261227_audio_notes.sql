@@ -14,6 +14,7 @@ create table if not exists public.audio_notes (
   audio_format text not null check (audio_format in ('mp3','wav')),
   storage_path text not null unique,
   source_pdf_path text,
+  related_material_id uuid references public.materials(id) on delete set null,
   notes_text text,
   status text not null default 'draft' check (status in ('draft','published','archived')),
   created_by uuid not null references public.profiles(id),
@@ -81,7 +82,8 @@ for select to authenticated using (
       a.access_tier='free'
       or exists (select 1 from public.profiles p where p.id=auth.uid() and p.role='owner')
       or exists (select 1 from public.premium_access_grants g where g.user_id=auth.uid()
-        and (g.grant_all_premium=true or g.material_id is null))
+        and (g.grant_all_premium=true or g.material_id=a.related_material_id))
+      or exists (select 1 from public.student_material_purchases sp where sp.user_id=auth.uid() and sp.material_id=a.related_material_id)
     )
   )
 );
