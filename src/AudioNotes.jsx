@@ -53,7 +53,7 @@ async function wavToMp3(file) {
   const context = new AudioContextClass();
   try {
     const decoded = await context.decodeAudioData(await file.arrayBuffer());
-    if (decoded.duration > 2700) throw new Error("MP3 conversion के लिए Audio 45 मिनट से छोटा होना चाहिए।");
+    if (decoded.duration > 900) throw new Error("MP3 conversion के लिए Audio 15 मिनट से छोटा होना चाहिए।");
     const channels = decoded.numberOfChannels > 1 ? 2 : 1;
     const targetRate = 44100;
     const ratio = decoded.sampleRate / targetRate;
