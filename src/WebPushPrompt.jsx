@@ -15,6 +15,7 @@ export default function WebPushPrompt({ profile, language = "hi" }) {
   const [busy, setBusy] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [message, setMessage] = useState("");
+  const [pushUnavailable, setPushUnavailable] = useState(false);
   const hi = language === "hi";
 
   const subscribe = useCallback(async () => {
@@ -30,7 +31,13 @@ export default function WebPushPrompt({ profile, language = "hi" }) {
         { body: { action: "public-key" } }
       );
       if (keyError) throw keyError;
-      if (!keyData?.publicKey) throw new Error("Push service अभी configure नहीं है।");
+      if (keyData?.configured === false || !keyData?.publicKey) {
+        setPushUnavailable(true);
+        setIsSubscribed(false);
+        setMessage(keyData?.message || (hi ? "मोबाइल Push सेवा अभी उपलब्ध नहीं है। Website की सूचनाएँ चलती रहेंगी।" : "Mobile push is not configured yet. In-site notifications will continue working."));
+        return;
+      }
+      setPushUnavailable(false);
 
       const registration = await navigator.serviceWorker.ready;
       let subscription = await registration.pushManager.getSubscription();
@@ -76,7 +83,7 @@ export default function WebPushPrompt({ profile, language = "hi" }) {
     <strong>🔔 {hi ? "मोबाइल पर तुरंत सूचना पाएँ" : "Get instant mobile notifications"}</strong>
     <p>{hi ? "नई क्लास, नोट्स और जरूरी घोषणाओं की सूचना मोबाइल पर पाने के लिए अनुमति दें।" : "Allow notifications for new lessons, notes and important announcements."}</p>
     {message && <p role="status">{message}</p>}
-    {(permission !== "granted" || !isSubscribed) && <button className="primary-btn" type="button" onClick={async () => {
+    {!pushUnavailable && (permission !== "granted" || !isSubscribed) && <button className="primary-btn" type="button" onClick={async () => {
       if (typeof Notification === "undefined") return;
       setBusy(true);
       const result = await Notification.requestPermission();
