@@ -3486,6 +3486,17 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                 materials={materials}
                 onOpenMaterial={openMaterial}
               />
+              <a
+                href="https://wa.me/918004576643?text=Namaste%2C%20mujhe%20STUDY%20HUB%20support%20chahiye."
+                target="_blank"
+                rel="noreferrer"
+                aria-label={language === "hi" ? "WhatsApp पर Owner Support से संपर्क करें" : "Contact Owner Support on WhatsApp"}
+                style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,width:"100%",minHeight:30,boxSizing:"border-box",margin:"12px 0 5px",padding:"5px 9px",border:"1px solid #25d36688",borderRadius:8,background:"linear-gradient(90deg,#102d25,#123b32)",color:"#b9ffd3",fontSize:11,fontWeight:850,lineHeight:1.2,textDecoration:"none",boxShadow:"0 2px 9px #25d36618"}}
+              >
+                <span aria-hidden="true">🟢</span>
+                <span>{language === "hi" ? "DIRECT CONTACT WITH OWNER · WhatsApp Support" : "DIRECT CONTACT WITH OWNER · WhatsApp Support"}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
               <div className="student-coin-entry-wrap">
                 <button type="button" className="student-coin-entry" onClick={() => setShowCoinCenter(true)}>
                   <span className="student-coin-entry-icon">🪙</span>
