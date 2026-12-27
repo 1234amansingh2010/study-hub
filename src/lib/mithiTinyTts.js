@@ -79,7 +79,11 @@ function createWorker(onProgress) {
 
     nextWorker.onerror = event => fail(new Error(event.message || "Mithi Tiny Worker शुरू नहीं हो सका।"));
     nextWorker.onmessageerror = () => fail(new Error("Browser Mithi Tiny का response पढ़ नहीं सका।"));
-    nextWorker.postMessage({ type: "init", base: MODEL_BASE, threads: 1, frontend: true });
+    try {
+      nextWorker.postMessage({ type: "init", base: MODEL_BASE, threads: 1, frontend: true });
+    } catch (error) {
+      fail(error);
+    }
   });
   return readyPromise;
 }
