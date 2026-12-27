@@ -220,6 +220,8 @@ export default function AudioNotes({ profile, onBack }) {
   const [pdf, setPdf] = useState(null);
   const [audio, setAudio] = useState(null);
   const [filter, setFilter] = useState("all");
+  const audioPreviewUrl = React.useRef(null);
+  const [previewUrl, setPreviewUrl] = useState("");
 
   const subjects = useMemo(() => getSubjectsForCourse(course, className), [course, className]);
   const materialTypes = useMemo(() => getMaterialTypesFor(course, subject), [course, subject]);
@@ -235,15 +237,6 @@ export default function AudioNotes({ profile, onBack }) {
   useEffect(() => {
     if (!titleTouched) setTitle(makeTitle({ course, board, className, subject, chapter, audioType }));
   }, [course, board, className, subject, chapter, audioType, titleTouched]);
-
-  useEffect(() => {
-    return () => {
-      if (audioPreviewUrl.current) URL.revokeObjectURL(audioPreviewUrl.current);
-    };
-  }, []);
-
-  const audioPreviewUrl = React.useRef(null);
-  const [previewUrl, setPreviewUrl] = useState("");
 
   useEffect(() => {
     if (audioPreviewUrl.current) URL.revokeObjectURL(audioPreviewUrl.current);
