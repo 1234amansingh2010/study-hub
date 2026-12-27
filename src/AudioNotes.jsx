@@ -18,6 +18,7 @@ export default function AudioNotes({ profile, onBack }) {
   const [className, setClassName] = useState("Class 12");
   const [subject, setSubject] = useState("");
   const [chapter, setChapter] = useState("");
+  const [relatedMaterialId, setRelatedMaterialId] = useState("");
   const [access, setAccess] = useState("free");
   const [voice, setVoice] = useState("female");
   const [notes, setNotes] = useState("");
@@ -75,7 +76,7 @@ export default function AudioNotes({ profile, onBack }) {
       }
       const { error: dbErr } = await supabase.from("audio_notes").insert({
         id, title: title.trim(), board, class_name: className, subject: subject.trim(),
-        chapter: chapter.trim(), access_tier: access, voice, audio_format: ext,
+        chapter: chapter.trim(), related_material_id: relatedMaterialId.trim() || null, access_tier: access, voice, audio_format: ext,
         storage_path: audioPath, source_pdf_path: sourcePath,
         notes_text: notes.trim() || null, status: "published", created_by: profile.id
       });
@@ -83,7 +84,7 @@ export default function AudioNotes({ profile, onBack }) {
         await supabase.storage.from(BUCKET).remove([audioPath, ...(sourcePath ? [sourcePath] : [])]);
         throw dbErr;
       }
-      setTitle(""); setSubject(""); setChapter(""); setNotes(""); setPdf(null); setAudio(null);
+      setTitle(""); setSubject(""); setChapter(""); setRelatedMaterialId(""); setNotes(""); setPdf(null); setAudio(null);
       setNotice("Audio Note publish हो गया।");
       await load();
     } catch (e) { setError(e.message || "Publish असफल रहा।"); }
@@ -123,7 +124,7 @@ export default function AudioNotes({ profile, onBack }) {
         <label>Board<select value={board} onChange={e=>setBoard(e.target.value)}><option>UP Board</option><option>Bihar Board</option><option>CBSE</option><option>JEE</option><option>NEET</option><option>NDA</option><option>CUET</option><option>UPSC</option></select></label>
         <label>Class<input value={className} onChange={e=>setClassName(e.target.value)}/></label>
         <label>Subject<input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="Physics"/></label>
-        <label>Chapter<input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय का नाम"/></label>
+        <label>Chapter<input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय का नाम"/></label>\n        <label>Linked Study Material ID (optional)<input value={relatedMaterialId} onChange={e=>setRelatedMaterialId(e.target.value)} placeholder="Premium purchase access link"/></label>
         <label>Access<select value={access} onChange={e=>setAccess(e.target.value)}><option value="free">Free</option><option value="premium">Premium</option></select></label>
         <label>Preview Voice<select value={voice} onChange={e=>setVoice(e.target.value)}><option value="female">Female</option><option value="male">Male</option></select></label>
         <label>Source PDF (optional)<input type="file" accept="application/pdf" onChange={e=>setPdf(e.target.files?.[0] || null)}/></label>
