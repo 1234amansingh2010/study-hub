@@ -52,10 +52,10 @@ using (
       select 1 from public.profiles p where p.id=auth.uid() and p.role='owner'
     ) or exists (
       select 1 from public.premium_access_grants g
-      where g.user_id=auth.uid() and (g.grant_all_premium=true or g.material_id=a.related_material_id)
+      where g.user_id=auth.uid() and (g.grant_all_premium=true or g.material_id=audio_notes.related_material_id)
     ) or exists (
       select 1 from public.student_material_purchases sp
-      where sp.user_id=auth.uid() and sp.material_id=a.related_material_id
+      where sp.user_id=auth.uid() and sp.material_id=audio_notes.related_material_id
     )
   )
 );
