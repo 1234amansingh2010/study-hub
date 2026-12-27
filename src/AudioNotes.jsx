@@ -8,7 +8,7 @@ import "./AudioNotes.css";
 const BUCKET = "audio-notes";
 const MAX_AUDIO = 100 * 1024 * 1024;
 const MAX_PDF = 50 * 1024 * 1024;
-const MAX_TEXT = 30000;
+const MAX_TEXT = 35000;
 const TTS_CHUNK_SIZE = 4200;
 const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
@@ -505,7 +505,7 @@ export default function AudioNotes({ profile, onBack }) {
     setError(""); setNotice("");
     const text = notes.trim();
     if (!text) { setError("पहले Notes paste करें या selectable-text PDF upload करें।"); return; }
-    if (text.length > MAX_TEXT) { setError("Notes अभी अधिकतम 30,000 characters तक generate हो सकते हैं। बड़े chapter को छोटे भागों में बनाएँ।"); return; }
+    if (text.length > MAX_TEXT) { setError("Notes अभी अधिकतम 35,000 characters तक generate हो सकते हैं। बड़े chapter को छोटे भागों में बनाएँ।"); return; }
     const chunks = splitText(text);
     if (!chunks.length) { setError("Generate करने के लिए पढ़ने योग्य text नहीं मिला।"); return; }
     generateLock.current = true;
