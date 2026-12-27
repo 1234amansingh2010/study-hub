@@ -140,16 +140,16 @@ export default function StudentNotificationCenter({ profile, language = "hi", on
       .sh-notice-tools{display:flex;gap:5px;flex-wrap:nowrap}
       .sh-notice-tools button{border:1px solid #64748b!important;background:#ffffff12!important;color:#fff!important;border-radius:8px!important;padding:4px 6px!important;font-size:10px!important;font-weight:750;white-space:nowrap}.sh-notice-close{width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;border:1px solid #fbbf24!important;border-radius:9px!important;background:#7f1d1d!important;color:#fff!important;font-size:19px!important;line-height:1!important;font-weight:900!important;display:grid!important;place-items:center!important;flex:0 0 30px!important}.sh-notice-readall{align-self:center;border:1px solid #d6a63c!important;background:#fbbf2420!important;color:#fde68a!important;border-radius:8px!important;padding:5px 9px!important;font-size:10px!important;font-weight:850!important}
       .sh-notice-count{display:inline-flex;align-items:center;gap:5px;border:1px solid #f59e0b88;background:#f59e0b20;color:#fde68a;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:800}
-      .sh-notice-list{display:grid;gap:9px;margin-top:12px;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:1px 4px 4px 1px}
-      .sh-notice-item{position:relative;overflow:hidden;border-radius:13px;padding:10px!important;color:#fff!important;box-shadow:0 7px 18px #02061755}
-      .sh-notice-item:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--notice-accent)}
+      .sh-notice-list{display:grid;gap:5px;margin-top:7px;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:1px 4px 4px 1px}
+      .sh-notice-item{position:relative;overflow:hidden;border-radius:9px;padding:6px 8px!important;color:#fff!important;box-shadow:0 7px 18px #02061755}
+      .sh-notice-item:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--notice-accent)}
       .sh-notice-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-      .sh-notice-kind{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:850;letter-spacing:.3px;color:#fff;background:#ffffff20;border:1px solid #ffffff35;border-radius:30px;padding:4px 8px}
-      .sh-notice-heading{color:#fff!important;font-size:15px!important;line-height:1.35!important;font-weight:900!important;margin:9px 0 5px!important;overflow-wrap:anywhere}
-      .sh-notice-body{color:#f8fafc!important;font-size:14px!important;line-height:1.55!important;margin:0 0 9px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+      .sh-notice-kind{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;letter-spacing:.2px;color:#fff;background:#ffffff18;border:1px solid #ffffff28;border-radius:20px;padding:2px 6px}
+      .sh-notice-heading{color:#fff!important;font-size:13px!important;line-height:1.25!important;font-weight:850!important;margin:4px 0 2px!important;overflow-wrap:anywhere}
+      .sh-notice-body{color:#f8fafc!important;font-size:12px!important;line-height:1.35!important;margin:0 0 4px!important;white-space:pre-wrap;overflow-wrap:anywhere}
       .sh-notice-meta{color:#dbeafe!important;font-size:11px!important;opacity:.9}
-      .sh-notice-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-      .sh-notice-action{border:1px solid #ffffff70!important;background:#ffffff20!important;color:#fff!important;border-radius:10px!important;padding:7px 11px!important;font-weight:800}
+      .sh-notice-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px}
+      .sh-notice-action{border:1px solid #ffffff70!important;background:#ffffff20!important;color:#fff!important;border-radius:7px!important;padding:4px 7px!important;font-size:10px!important;font-weight:750}
       .sh-notice-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#dc2626;color:white;font-size:16px;font-weight:1000;box-shadow:0 0 0 0 #f87171;animation:shRedFlash .75s ease-in-out infinite alternate}
       .sh-notice-read{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#15803d;color:#fff;font-weight:900}
       @keyframes shRedFlash{from{transform:scale(.86);box-shadow:0 0 0 0 #f8717170,0 0 5px #f87171}to{transform:scale(1.12);box-shadow:0 0 0 7px #f8717100,0 0 18px #f87171}}
