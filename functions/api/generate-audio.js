@@ -14,7 +14,7 @@ async function verifyStaff(request, env) {
     error.status = 401;
     throw error;
   }
-  const base = env.SUPABASE_URL.replace(/\\/$/, "");
+  const base = env.SUPABASE_URL.replace(/\/$/, "");
   const verified = await fetch(base + "/auth/v1/user", {
     headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + token }
   });
@@ -114,7 +114,7 @@ export async function onRequestPost({ request, env }) {
       }
     }
     if (!audioBase64) return json({ error: "Gemini ने audio नहीं लौटाया। TTS model access या API key जाँचें।" }, 502);
-    return json({ audioBase64, mimeType: "audio/wav" , generatedBy: "gemini-3.8-flash-tts" });
+    return json({ audioBase64, mimeType: "audio/wav", generatedBy: "gemini-3.8-flash-tts" });
   } catch (error) {
     return json({ error: error?.message || "Voice generation असफल रही।" }, error?.status || 500);
   }
