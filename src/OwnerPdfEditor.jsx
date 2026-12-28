@@ -98,10 +98,13 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
     };
   }, [pdfDoc, pageCount, renderVersion]);
 
-  function getPoint(event, wrapper) {
+  function getPoint(event, wrapper, pageNo) {
     const canvas = wrapper.querySelector("canvas");
+    if (!canvas || !Number.isInteger(pageNo) || pageNo < 1 || pageNo > pdfDoc.getPageCount()) {
+      throw new Error("PDF पेज की पहचान नहीं हो सकी। पेज दोबारा खोलें।");
+    }
     const rect = canvas.getBoundingClientRect();
-    const pageNo = Number(wrapper.dataset.page);
+    if (!rect.width || !rect.height) throw new Error("PDF पेज अभी तैयार नहीं है।");
     const page = pdfDoc.getPage(pageNo - 1);
     const scaleX = page.getWidth() / rect.width;
     const scaleY = page.getHeight() / rect.height;
@@ -114,7 +117,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   function handlePointerDown(event, pageNo) {
     if (!pdfDoc || saving) return;
     const wrapper = event.currentTarget;
-    const point = getPoint(event, wrapper);
+    const point = getPoint(event, wrapper, pageNo);
     if (tool === "text") {
       setPendingText({ pageNo, x: point.x, y: point.y });
       setNotice("Text की जगह चुन ली गई है। ऊपर Text लिखकर ‘यहाँ Text लगाएँ’ दबाएँ।");
@@ -128,7 +131,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   function handlePointerMove(event) {
     if (!strokeRef.current) return;
     const wrapper = event.currentTarget;
-    const point = getPoint(event, wrapper);
+    const point = getPoint(event, wrapper, strokeRef.current.pageNo);
     strokeRef.current.points.push(point);
   }
 
