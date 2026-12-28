@@ -2858,15 +2858,36 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           ✏️ Edit Name
                         </button>
                       )}
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        onClick={() => item.is_live_html ? setLiveMaterial(item) : profile?.role === "owner" && String(item.file_url || "").toLowerCase().includes(".pdf") ? setPdfEditorItem(item) : openMaterial(item)}
-                        title={item.is_live_html ? "View Live Notes" : "View PDF"}
-                      >
-                        <FileText size={17} />
-                        {item.is_live_html ? "View Live Notes" : "View PDF"}
-                      </button>
+                      {profile?.role === "owner" && !item.is_live_html && String(item.file_url || "").toLowerCase().includes(".pdf") ? (
+                        <>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            onClick={() => setPdfEditorItem(item)}
+                            title="Open PDF in Study Hub Editor"
+                          >
+                            <FileText size={17} /> Edit PDF
+                          </button>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            onClick={() => openMaterial(item)}
+                            title="Open PDF normally"
+                          >
+                            <FileText size={17} /> Open PDF
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          onClick={() => item.is_live_html ? setLiveMaterial(item) : openMaterial(item)}
+                          title={item.is_live_html ? "View Live Notes" : "View PDF"}
+                        >
+                          <FileText size={17} />
+                          {item.is_live_html ? "View Live Notes" : "View PDF"}
+                        </button>
+                      )}
                       {!item.is_live_html && item.download_enabled && (
                         <button type="button" className="icon-btn" onClick={() => downloadMaterial(item)}>
                           ⬇ Download
