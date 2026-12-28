@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const PDF_LIB_URL = "https://esm.sh/pdf-lib@1.17.1";
+const PDF_JS_URL = "https://esm.sh/pdfjs-dist@4.10.38/build/pdf.mjs";
+const PDF_JS_WORKER_URL = "https://esm.sh/pdfjs-dist@4.10.38/build/pdf.worker.mjs";
 
 export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   const [pdfLib, setPdfLib] = useState(null);
@@ -21,6 +23,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   const [previewUrl, setPreviewUrl] = useState("");
   const [pageCount, setPageCount] = useState(0);
   const [pageSize, setPageSize] = useState(null);
+  const canvasRef = useRef(null);
 
   const currentPage = Math.max(1, Math.min(Number(pageNumber) || 1, pageCount || 1));
 
@@ -68,6 +71,40 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   useEffect(() => () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
   }, [previewUrl]);
+
+  useEffect(() => {
+    if (!previewUrl || !canvasRef.current) return;
+    let cancelled = false;
+    let renderTask;
+    (async () => {
+      try {
+        const pdfjs = await import(/* @vite-ignore */ PDF_JS_URL);
+        pdfjs.GlobalWorkerOptions.workerSrc = PDF_JS_WORKER_URL;
+        const response = await fetch(previewUrl);
+        const data = await response.arrayBuffer();
+        const loadingTask = pdfjs.getDocument({ data });
+        const pdf = await loadingTask.promise;
+        const page = await pdf.getPage(Math.max(1, Math.min(Number(pageNumber) || 1, pdf.numPages)));
+        if (cancelled || !canvasRef.current) return;
+        const base = page.getViewport({ scale: 1 });
+        const scale = Math.min(1.6, Math.max(0.65, 720 / base.width));
+        const viewport = page.getViewport({ scale });
+        const canvas = canvasRef.current;
+        const context = canvas.getContext("2d");
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.floor(viewport.width * ratio);
+        canvas.height = Math.floor(viewport.height * ratio);
+        canvas.style.width = "100%";
+        canvas.style.height = "auto";
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        renderTask = page.render({ canvasContext: context, viewport });
+        await renderTask.promise;
+      } catch (e) {
+        if (!cancelled) setError("PDF Preview render नहीं हो पाया: " + (e?.message || "कृपया दोबारा खोलें।"));
+      }
+    })();
+    return () => { cancelled = true; try { renderTask?.cancel(); } catch {} };
+  }, [previewUrl, pageNumber]);
 
   async function refreshPreview(doc = pdfDoc) {
     if (!doc) return;
@@ -179,7 +216,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
             <p className="owner-pdf-editor-hint">नोट: यह Editor PDF के ऊपर नया Text रखता है; पुराने embedded text को स्वतः नहीं खोजता। Hindi लिखने के लिए Devanagari TTF/OTF Font चुनें। Save करने से पहले Preview जाँचें।</p>
           </section>
           <section className="owner-pdf-editor-preview">
-            {previewUrl ? <iframe title="Edited PDF Preview" src={previewUrl} /> : <div>Preview उपलब्ध नहीं है।</div>}
+            {previewUrl ? <div className="owner-pdf-canvas-wrap"><canvas ref={canvasRef} aria-label={"PDF Page " + currentPage} /></div> : <div>PDF Preview तैयार हो रहा है…</div>}
           </section>
         </div>
       )}
