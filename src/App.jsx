@@ -2861,16 +2861,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <button
                         type="button"
                         className="icon-btn"
-                        onClick={() => item.is_live_html ? setLiveMaterial(item) : openMaterial(item)}
+                        onClick={() => item.is_live_html ? setLiveMaterial(item) : profile?.role === "owner" && String(item.file_url || "").toLowerCase().includes(".pdf") ? setPdfEditorItem(item) : openMaterial(item)}
                         title={item.is_live_html ? "View Live Notes" : "View PDF"}
                       >
                         <FileText size={17} />
                         {item.is_live_html ? "View Live Notes" : "View PDF"}
                       </button>
-                      {profile?.role === "owner" && !item.is_live_html && String(item.file_url || "").toLowerCase().includes(".pdf") && (
-                        <button type="button" className="icon-btn owner-pdf-edit-launch" onClick={() => setPdfEditorItem(item)}>✏️ Edit PDF</button>
-                      )}
-                      {!item.is_live_html && item.download_enabled && (
                         <button type="button" className="icon-btn" onClick={() => downloadMaterial(item)}>
                           ⬇ Download
                         </button>
