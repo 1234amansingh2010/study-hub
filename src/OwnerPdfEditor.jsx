@@ -11,7 +11,9 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [tool, setTool] = useState("erase");
+  const [tool, setTool] = useState("pan");
+  const [eraseColor, setEraseColor] = useState("#ffffff");
+  const [pageLocked, setPageLocked] = useState(true);
   const [brushSize, setBrushSize] = useState(16);
   const [textValue, setTextValue] = useState("");
   const [fontSize, setFontSize] = useState(14);
@@ -115,7 +117,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   }
 
   function handlePointerDown(event, pageNo) {
-    if (!pdfDoc || saving) return;
+    if (!pdfDoc || saving || tool === "pan") return;
     const wrapper = event.currentTarget;
     const point = getPoint(event, wrapper, pageNo);
     if (tool === "text") {
@@ -123,6 +125,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
       setNotice("Text की जगह चुन ली गई है। ऊपर Text लिखकर ‘यहाँ Text लगाएँ’ दबाएँ।");
       return;
     }
+    if (event.pointerType === "touch" && tool === "pan") return;
     event.preventDefault();
     wrapper.setPointerCapture?.(event.pointerId);
     strokeRef.current = { pageNo, points: [point] };
@@ -141,11 +144,13 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
     strokeRef.current = null;
     const page = pdfDoc.getPage(stroke.pageNo - 1);
     const { rgb } = pdfLib;
+    const hex = String(eraseColor || "#ffffff").replace("#", "");
+    const color = rgb(parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255);
     const radius = Math.max(2, Number(brushSize) || 16) * page.getWidth() /
       Math.max(1, canvasMap.current.get(stroke.pageNo)?.clientWidth || page.getWidth()) / 2;
     const points = stroke.points;
     if (points.length === 1) {
-      page.drawCircle({ x: points[0].x, y: points[0].y, size: radius, color: rgb(1, 1, 1), borderColor: rgb(1, 1, 1) });
+      page.drawCircle({ x: points[0].x, y: points[0].y, size: radius, color, borderColor: color });
     } else {
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1], b = points[i];
@@ -156,12 +161,12 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
           const t = n / steps;
           page.drawCircle({
             x: a.x + dx * t, y: a.y + dy * t, size: radius,
-            color: rgb(1, 1, 1), borderColor: rgb(1, 1, 1)
+            color, borderColor: color
           });
         }
       }
     }
-    setNotice("Erase का निशान लगाया गया है। बदलाव स्थायी करने के लिए Save दबाएँ।");
+    setNotice("चुने हुए रंग से Erase/Cover किया गया है। ध्यान दें: यह PDF पर रंग की परत लगाता है; मूल PDF के किसी खास रंग को अपने-आप पहचानकर अलग नहीं हटाता। Save दबाकर बदलाव स्थायी करें।");
     setError("");
     setRenderVersion(v => v + 1);
   }
@@ -249,8 +254,22 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
       {busy ? <div className="owner-pdf-editor-status">पूरी PDF खुल रही है…</div> : error && !pdfDoc ? <div className="owner-pdf-editor-error">{error}</div> : (
         <>
           <div className="owner-pdf-toolbar">
-            <button type="button" className={tool === "erase" ? "active" : ""} onClick={() => {setTool("erase");setPendingText(null);}}>🧽 Erase / मिटाएँ</button>
+            <button type="button" className={tool === "pan" ? "active" : ""} onClick={() => {setTool("pan");setPendingText(null);}}>🔒 Lock / Scroll</button>
+            <button type="button" className={tool === "erase" ? "active" : ""} onClick={() => {setTool("erase");setPendingText(null);}}>🔓 Unlock + 🧽 Erase</button>
             <button type="button" className={tool === "text" ? "active" : ""} onClick={() => setTool("text")}>✏️ Text जोड़ें</button>
+            <label>Erase/Cover रंग
+              <select value={eraseColor} onChange={e => setEraseColor(e.target.value)} disabled={tool === "pan"}>
+                <option value="#ffffff">White / सफेद</option>
+                <option value="#000000">Black / काला</option>
+                <option value="#ff0000">Red / लाल</option>
+                <option value="#0000ff">Blue / नीला</option>
+                <option value="#00aa00">Green / हरा</option>
+                <option value="#ffff00">Yellow / पीला</option>
+                <option value="#f4f4f4">Light Grey / हल्का ग्रे</option>
+              </select>
+            </label>
+            <label>Custom रंग <input type="color" value={eraseColor} onChange={e => setEraseColor(e.target.value)} disabled={tool === "pan"}/></label>
+            <button type="button" className={pageLocked ? "active" : ""} onClick={() => setPageLocked(v => !v)}>{pageLocked ? "📌 Page Structure Locked" : "📄 Page Structure Unlocked"}</button>
             <label>Brush <input type="range" min="5" max="42" value={brushSize} onChange={e => setBrushSize(Number(e.target.value))}/></label>
             <label>Text <input value={textValue} onChange={e => setTextValue(e.target.value)} placeholder="नया Text लिखें"/></label>
             <label>Size <input type="number" min="6" max="48" value={fontSize} onChange={e => setFontSize(Number(e.target.value))}/></label>
@@ -265,9 +284,11 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
               <section className="owner-pdf-page" key={pageNo} data-page={pageNo}>
                 <div className="owner-pdf-page-top">
                   <span>PDF पेज {pageNo} / {pageCount}</span>
-                  <button type="button" onClick={() => deletePage(pageNo)}>🗑️ पेज हटाएँ</button>
+                  <button type="button" disabled={pageLocked || tool === "pan"} title={pageLocked || tool === "pan" ? "पहले Page Structure और Editor Unlock करें" : "यह पेज हटाएँ"} onClick={() => deletePage(pageNo)}>🗑️ पेज हटाएँ</button>
                 </div>
                 <div className="owner-pdf-touch-surface" ref={el => { if (el) canvasMap.current.set(pageNo, el); else canvasMap.current.delete(pageNo); }}
+                  style={{ touchAction: tool === "pan" ? "pan-y pinch-zoom" : "none", userSelect: "none", WebkitUserSelect: "none", position: "relative" }}
+                  data-page-locked={pageLocked ? "true" : "false"}
                   onPointerDown={e => handlePointerDown(e, pageNo)}
                   onPointerMove={handlePointerMove}
                   onPointerUp={handlePointerUp}
