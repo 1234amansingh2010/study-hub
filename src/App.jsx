@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Capacitor } from "@capacitor/core";
 import { PushNotifications } from "@capacitor/push-notifications";
 import { supabase } from "./lib/supabase";
+import OwnerPdfEditor from "./OwnerPdfEditor";
 
 async function uploadStorageFileWithProgress({ bucket, path, file, onProgress }) {
   const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
@@ -227,6 +228,7 @@ const [showOwnerMaterialRequests, setShowOwnerMaterialRequests] = useState(false
   const [materials, setMaterials] = useState([]);
 const [previewUrls, setPreviewUrls] = useState({});
 const [liveMaterial, setLiveMaterial] = useState(null);
+const [pdfEditorItem, setPdfEditorItem] = useState(null);
 const [liveViewSavingId, setLiveViewSavingId] = useState(null);
 const [editingLiveMaterial, setEditingLiveMaterial] = useState(null);
 
@@ -1759,6 +1761,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   const handleAppBack = () => {
     // Close the deepest currently open page first; keep form values intact.
     if (showStudentNotificationsPage) { setShowStudentNotificationsPage(false); window.history.replaceState({}, document.title, "/"); return; }
+    if (pdfEditorItem) { setPdfEditorItem(null); return; }
     if (liveMaterial) { setLiveMaterial(null); return; }
     if (showStudentMaterialRequest) { setShowStudentMaterialRequest(false); return; }
     if (showOwnerMaterialRequests) { setShowOwnerMaterialRequests(false); return; }
@@ -1785,7 +1788,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
     window.history.pushState({ studyHubBackGuard: true }, '', window.location.href);
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [showStudentNotificationsPage, liveMaterial, showStudentMaterialRequest, showOwnerMaterialRequests, showPremiumUnlockReports, showCoinCenter, showNotesCreator, showAudioNotes, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
+  }, [showStudentNotificationsPage, pdfEditorItem, liveMaterial, showStudentMaterialRequest, showOwnerMaterialRequests, showPremiumUnlockReports, showCoinCenter, showNotesCreator, showAudioNotes, showNotificationManagementPage, showStudentManagementPage, showUploadForm, showCreateAdminForm, showPremiumAccessPanel, showRegisteredStudents, showAdmins, studentStep, mode]);
 
 
 
@@ -2864,6 +2867,9 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                         <FileText size={17} />
                         {item.is_live_html ? "View Live Notes" : "View PDF"}
                       </button>
+                      {profile?.role === "owner" && !item.is_live_html && String(item.file_url || "").toLowerCase().includes(".pdf") && (
+                        <button type="button" className="icon-btn owner-pdf-edit-launch" onClick={() => setPdfEditorItem(item)}>✏️ Edit PDF</button>
+                      )}
                       {!item.is_live_html && item.download_enabled && (
                         <button type="button" className="icon-btn" onClick={() => downloadMaterial(item)}>
                           ⬇ Download
@@ -3558,6 +3564,10 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               </>
               )}
             </section>
+          )}
+
+          {pdfEditorItem && profile?.role === "owner" && (
+            <OwnerPdfEditor item={pdfEditorItem} supabase={supabase} onClose={() => setPdfEditorItem(null)} onSaved={async () => { await refreshMaterials(); setMessage("PDF उसी Material पर अपडेट हो गई।"); }} />
           )}
 
           {liveMaterial && (
