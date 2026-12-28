@@ -161,7 +161,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
           const t = n / steps;
           page.drawCircle({
             x: a.x + dx * t, y: a.y + dy * t, size: radius,
-            color: rgb(1, 1, 1), borderColor: rgb(1, 1, 1)
+            color, borderColor: color
           });
         }
       }
@@ -284,7 +284,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
               <section className="owner-pdf-page" key={pageNo} data-page={pageNo}>
                 <div className="owner-pdf-page-top">
                   <span>PDF पेज {pageNo} / {pageCount}</span>
-                  <button type="button" onClick={() => deletePage(pageNo)}>🗑️ पेज हटाएँ</button>
+                  <button type="button" disabled={pageLocked} title={pageLocked ? "पहले Page Unlock करें" : "यह पेज हटाएँ"} onClick={() => deletePage(pageNo)}>🗑️ पेज हटाएँ</button>
                 </div>
                 <div className="owner-pdf-touch-surface" ref={el => { if (el) canvasMap.current.set(pageNo, el); else canvasMap.current.delete(pageNo); }}
                   style={{ touchAction: tool === "pan" ? "pan-y pinch-zoom" : "none", userSelect: "none", WebkitUserSelect: "none", position: "relative" }}
