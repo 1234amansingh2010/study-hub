@@ -25,6 +25,7 @@ export default function StudentAISupport({ profile, language = "hi" }) {
     try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch { return []; }
   });
   const [showSaved, setShowSaved] = useState(false);
+  const [aiDataConsent, setAiDataConsent] = useState(false);
   const [thinkingStep, setThinkingStep] = useState(0);
   const fileRef = useRef(null);
   const cameraRef = useRef(null);
@@ -91,6 +92,7 @@ export default function StudentAISupport({ profile, language = "hi" }) {
     event.preventDefault();
     const prompt = question.trim();
     if ((!prompt && !attachments.length) || busy) return;
+    if (!aiDataConsent) { setError(hi ? "AI को सवाल/फ़ाइल भेजने से पहले नीचे सहमति दें।" : "Please consent below before sending your question/files to AI."); return; }
     if (prompt.length > 2500) { setError("कृपया सवाल 2500 अक्षरों से छोटा रखें।"); return; }
     setError("");
     const outgoingFiles = attachments.map(({ name, mimeType, data }) => ({ name, mimeType, data }));
@@ -207,6 +209,10 @@ export default function StudentAISupport({ profile, language = "hi" }) {
         <button type="submit" className="sh-ai-send" disabled={busy||(!question.trim()&&!attachments.length)}>{busy?"…":"भेजें ➤"}</button>
       </div>
     </form>
+    <label style={{display:"flex",alignItems:"flex-start",gap:9,marginTop:10,fontSize:12,lineHeight:1.55,color:"#e2e8f0"}}>
+      <input type="checkbox" checked={aiDataConsent} onChange={e=>setAiDataConsent(e.target.checked)} style={{marginTop:3,flex:"0 0 auto"}} />
+      <span>{hi ? "मैं समझता/समझती हूँ कि भेजा गया सवाल और चुनी गई PDF/फोटो AI जवाब बनाने के लिए Google Gemini को भेजी जाएगी। मैं पासवर्ड, OTP, पता या निजी दस्तावेज़ साझा नहीं करूँगा/करूँगी।" : "I understand my question and selected PDF/photo will be sent to Google Gemini to generate an AI response. I will not share passwords, OTPs, addresses or private documents."} <a href="/privacy-policy.html" target="_blank" rel="noreferrer" style={{color:"#f5d98d",textDecoration:"underline"}}>{hi ? "Privacy Policy पढ़ें" : "Read Privacy Policy"}</a></span>
+    </label>
     <small style={{display:"block",marginTop:8,color:"#cbd5e1"}}>AI के उत्तरों को अपनी किताब और शिक्षक से जाँच लें। PDF/फोटो अधिकतम 8 MB प्रति फ़ाइल; अधिकतम 4 फ़ाइलें।</small>
   </section>;
 }
