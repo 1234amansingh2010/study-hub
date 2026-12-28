@@ -261,7 +261,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
   const [selectedBoard, setSelectedBoard] = useState("UP Board");
   const [premium, setPremium] = useState(false);
-  const [pdf, setPdf] = useState(null);
+  const [selectedFiles, setSelectedFiles] = useState([]);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadStage, setUploadStage] = useState("");
@@ -1206,7 +1206,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
   function resetUploadForm() {
     setTitle(""); setCategory("School"); setJeeLevel("JEE Main"); setSelectedClass("Class 10");
     setSelectedBoard("UP Board"); setSubject(""); setSelectedChapter(""); setCustomChapterName(""); setSelectedMedium("Hindi");
-    setMaterialType(getMaterialTypesFor("School", "")[0]); setAdminMaterialTypeFilter("All"); setPdf(null); setPremium(false); setDownloadEnabled(true);
+    setMaterialType(getMaterialTypesFor("School", "")[0]); setAdminMaterialTypeFilter("All"); setSelectedFiles([]); setPremium(false); setDownloadEnabled(true);
     setOriginalPriceInput(""); setDiscountPriceInput(""); setMessage("");
     const fileInput = document.querySelector(".upload-form input[type='file']");
     if (fileInput) fileInput.value = "";
@@ -1220,22 +1220,28 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       return;
     }
 
-    if (!pdf) {
-      setMessage("पहले PDF या Image चुनें।");
+    const filesToUpload = Array.from(selectedFiles || []);
+    if (!filesToUpload.length) {
+      setMessage("पहले एक या अधिक PDF या Image चुनें।");
       return;
     }
 
-    const isPDF = pdf.type === "application/pdf";
-    const isImage = ["image/jpeg", "image/png", "image/webp"].includes(pdf.type);
+    const validFiles = [];
+    const failedFiles = [];
+    filesToUpload.forEach(file => {
+      const isPDF = file.type === "application/pdf";
+      const isImage = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
+      if (!isPDF && !isImage) {
+        failedFiles.push(file.name + ": केवल PDF, JPG, PNG और WEBP स्वीकार हैं।");
+      } else if (file.size > (isPDF ? 50 * 1024 * 1024 : 15 * 1024 * 1024)) {
+        failedFiles.push(file.name + (isPDF ? ": PDF 50 MB से बड़ी है।" : ": Image 15 MB से बड़ी है।"));
+      } else {
+        validFiles.push(file);
+      }
+    });
 
-    if (!isPDF && !isImage) {
-      setMessage("केवल PDF, JPG, PNG और WEBP स्वीकार हैं।");
-      return;
-    }
-
-    const maxSize = isPDF ? 50 * 1024 * 1024 : 15 * 1024 * 1024;
-    if (pdf.size > maxSize) {
-      setMessage(isPDF ? "PDF का आकार 50 MB से कम होना चाहिए।" : "Image का आकार 15 MB से कम होना चाहिए।");
+    if (!validFiles.length) {
+      setMessage("कोई भी चुनी गई फाइल Upload की शर्तें पूरी नहीं करती। " + failedFiles.join(" "));
       return;
     }
 
@@ -1254,140 +1260,173 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
 
     setUploading(true);
     setMessage("");
+    setUploadProgress(0);
 
-    const safeName = pdf.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const timestamp = Date.now();
-    const path = `${profile.id}/${timestamp}-${safeName}`;
-    let previewPath = null;
     const uploadedPaths = [];
+    const materialRows = [];
+    const successfulFileNames = [];
 
     try {
-      setUploadStage("मुख्य फाइल सुरक्षित रूप से Upload हो रही है...");
-      await uploadStorageFileWithProgress({
-        bucket: "study-materials",
-        path,
-        file: pdf,
-        onProgress: value => setUploadProgress(Math.round(value * 0.88))
-      });
-      uploadedPaths.push(path);
+      for (let index = 0; index < validFiles.length; index += 1) {
+        const file = validFiles[index];
+        const isPDF = file.type === "application/pdf";
+        const isImage = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
+        const fileTimestamp = Date.now() + index;
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const path = `${profile.id}/${fileTimestamp}-${index}-${safeName}`;
+        const filePaths = [];
+        let previewPath = null;
 
-      if (isImage && premium) {
-        const bitmap = await createImageBitmap(pdf);
-        const scale = Math.min(1, 360 / Math.max(bitmap.width, bitmap.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        try {
+          setUploadStage(`फाइल ${index + 1}/${validFiles.length}: ${file.name} Upload हो रही है...`);
+          await uploadStorageFileWithProgress({
+            bucket: "study-materials",
+            path,
+            file,
+            onProgress: value => setUploadProgress(Math.min(90, Math.round(((index + value / 100) / validFiles.length) * 90)))
+          });
+          filePaths.push(path);
 
-        const context = canvas.getContext("2d");
-        if (!context) {
-          bitmap.close();
-          throw new Error("Preview तैयार नहीं हो पाया।");
+          if (isImage && premium) {
+            setUploadStage(`फाइल ${index + 1}/${validFiles.length}: Premium Preview तैयार हो रहा है...`);
+            const bitmap = await createImageBitmap(file);
+            const scale = Math.min(1, 360 / Math.max(bitmap.width, bitmap.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+            canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+            const context = canvas.getContext("2d");
+            if (!context) {
+              bitmap.close();
+              throw new Error("Preview तैयार नहीं हो पाया।");
+            }
+            context.fillStyle = "#211536";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.filter = "blur(26px)";
+            context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+            context.filter = "none";
+            bitmap.close();
+
+            const previewBlob = await new Promise((resolve, reject) => {
+              canvas.toBlob(
+                blob => blob ? resolve(blob) : reject(new Error("Preview बनाने में समस्या हुई।")),
+                "image/webp",
+                0.65
+              );
+            });
+            previewPath = `${profile.id}/${fileTimestamp}-${index}-preview.webp`;
+            await uploadStorageFileWithProgress({
+              bucket: "study-materials",
+              path: previewPath,
+              file: previewBlob
+            });
+            filePaths.push(previewPath);
+          }
+
+          const fileBaseName = file.name.replace(/\\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+          const materialTitle = (validFiles.length === 1 ? title : `${title} • ${fileBaseName}`).slice(0, 180);
+          materialRows.push({
+            title: materialTitle,
+            description: subject,
+            board: category === "School" ? selectedBoard : null,
+            class_name: category === "School" ? selectedClass : null,
+            medium: selectedMedium,
+            subject,
+            chapter: chapterToSave || null,
+            exam: category === "School" ? null : effectiveUploadCourse,
+            material_type: materialType,
+            file_url: path,
+            file_type: file.type,
+            preview_file_url: previewPath,
+            is_premium: premium,
+            download_enabled: downloadEnabled,
+            original_price: premium ? uploadOriginalPrice : null,
+            discount_price: premium ? uploadDiscountPrice : null
+          });
+          uploadedPaths.push(...filePaths);
+          successfulFileNames.push(file.name);
+        } catch (fileError) {
+          if (filePaths.length) {
+            await supabase.storage.from("study-materials").remove(filePaths).catch(() => {});
+          }
+          failedFiles.push(file.name + ": " + (fileError.message || "Upload असफल रहा।"));
         }
 
-        context.fillStyle = "#211536";
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        context.filter = "blur(26px)";
-        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        context.filter = "none";
-        bitmap.close();
-
-        const previewBlob = await new Promise((resolve, reject) => {
-          canvas.toBlob(
-            blob => blob ? resolve(blob) : reject(new Error("Preview बनाने में समस्या हुई।")),
-            "image/webp",
-            0.65
-          );
-        });
-
-        previewPath = `${profile.id}/${timestamp}-preview.webp`;
-        setUploadStage("Premium Preview तैयार और Upload हो रहा है...");
-        await uploadStorageFileWithProgress({
-          bucket: "study-materials",
-          path: previewPath,
-          file: previewBlob,
-          onProgress: value => setUploadProgress(88 + Math.round(value * 0.08))
-        });
-        uploadedPaths.push(previewPath);
+        setUploadProgress(Math.min(90, Math.round(((index + 1) / validFiles.length) * 90)));
       }
 
-      setUploadProgress(isImage && premium ? 97 : 94);
-      setUploadStage("Material की जानकारी Save हो रही है...");
-      const { data: materialData, error: dbError } = await supabase.from("materials").insert({
-        title,
-        description: subject,
-        board: category === "School" ? selectedBoard : null,
-        class_name: category === "School" ? selectedClass : null,
-        medium: selectedMedium,
-        subject,
-        chapter: chapterToSave || null,
-        exam: category === "School" ? null : effectiveUploadCourse,
-        material_type: materialType,
-        file_url: path,
-        file_type: pdf.type,
-        preview_file_url: previewPath,
-        is_premium: premium,
-        download_enabled: downloadEnabled,
-        original_price: premium ? uploadOriginalPrice : null,
-        discount_price: premium ? uploadDiscountPrice : null
-      }).select("id").single();
+      if (!materialRows.length) {
+        throw new Error("कोई फाइल सफलतापूर्वक Upload नहीं हुई। " + failedFiles.join(" "));
+      }
+
+      setUploadStage(`${materialRows.length} Material की जानकारी Save हो रही है...`);
+      const { data: insertedMaterials, error: dbError } = await supabase
+        .from("materials")
+        .insert(materialRows)
+        .select("id");
 
       if (dbError) throw dbError;
+      if (!insertedMaterials || insertedMaterials.length !== materialRows.length) {
+        throw new Error("कुछ Materials की जानकारी Save नहीं हो पाई। कृपया Materials List जाँचें।");
+      }
 
+      insertedMaterials.forEach((materialData, index) => {
+        const materialTitle = materialRows[index].title;
+        void (async () => {
+          try {
+            const { data: ownerSettings, error: settingsError } = await supabase
+              .from("owner_notification_settings")
+              .select("material_alerts, course_alerts")
+              .eq("owner_id", profile.id)
+              .maybeSingle();
+            if (settingsError) throw settingsError;
+            const alertsEnabled = category === "School"
+              ? (ownerSettings && ownerSettings.material_alerts != null ? ownerSettings.material_alerts : true)
+              : (ownerSettings && ownerSettings.course_alerts != null ? ownerSettings.course_alerts : true);
+            if (!alertsEnabled) return;
+            const targetType = category === "School" ? "board_class" : "course";
+            const notificationCourse = category === "School" ? null : profileCourseForExam(effectiveUploadCourse);
+            const notificationPayload = {
+              action: "create",
+              title_hi: "नया स्टडी मटेरियल उपलब्ध है",
+              title_en: "New Study Material Available",
+              body_hi: materialTitle + " - " + subject + (chapterToSave ? ", " + chapterToSave : "") + " (" + materialType + ")" + (category === "School" ? ", " + selectedBoard + ", " + selectedClass : ", " + effectiveUploadCourse) + " अब उपलब्ध है।",
+              body_en: materialTitle + " - " + subject + (chapterToSave ? ", " + chapterToSave : "") + " (" + materialType + ")" + (category === "School" ? ", " + selectedBoard + ", " + selectedClass : ", " + effectiveUploadCourse) + " is now available.",
+              category: "material",
+              target_type: targetType,
+              target_board: category === "School" ? selectedBoard : null,
+              target_class: category === "School" ? selectedClass : null,
+              target_course: notificationCourse,
+              action_url: "/?study_material_id=" + encodeURIComponent(materialData.id),
+              is_automatic: true,
+              dedupe_key: "material:" + materialData.id
+            };
+            const { data: created, error: createError } = await supabase.functions.invoke("manage-notifications", { body: notificationPayload });
+            if (createError) throw createError;
+            if (created && (created.error || !created.notification || !created.notification.id)) throw new Error((created && created.error) || "Notification create failed");
+            const { data: sent, error: sendError } = await supabase.functions.invoke("manage-notifications", {
+              body: { action: "send", notification_id: created.notification.id }
+            });
+            if (sendError || (sent && sent.error)) throw sendError || new Error(sent.error);
+          } catch (notificationError) {
+            console.error("Automatic material notification failed:", notificationError);
+          }
+        })();
+      });
 
-      void (async () => {
-        try {
-          const { data: ownerSettings, error: settingsError } = await supabase
-            .from("owner_notification_settings")
-            .select("material_alerts, course_alerts")
-            .eq("owner_id", profile.id)
-            .maybeSingle();
-          if (settingsError) throw settingsError;
-          const alertsEnabled = category === "School"
-            ? (ownerSettings && ownerSettings.material_alerts != null ? ownerSettings.material_alerts : true)
-            : (ownerSettings && ownerSettings.course_alerts != null ? ownerSettings.course_alerts : true);
-          if (!alertsEnabled) return;
-          const targetType = category === "School" ? "board_class" : "course";
-          const notificationCourse = category === "School" ? null : profileCourseForExam(effectiveUploadCourse);
-          const notificationPayload = {
-            action: "create",
-            title_hi: "नया स्टडी मटेरियल उपलब्ध है",
-            title_en: "New Study Material Available",
-            body_hi: title + " - " + subject + (chapterToSave ? ", " + chapterToSave : "") + " (" + materialType + ")" + (category === "School" ? ", " + selectedBoard + ", " + selectedClass : ", " + effectiveUploadCourse) + " अब उपलब्ध है।",
-            body_en: title + " - " + subject + (chapterToSave ? ", " + chapterToSave : "") + " (" + materialType + ")" + (category === "School" ? ", " + selectedBoard + ", " + selectedClass : ", " + effectiveUploadCourse) + " is now available.",
-            category: "material",
-            target_type: targetType,
-            target_board: category === "School" ? selectedBoard : null,
-            target_class: category === "School" ? selectedClass : null,
-            target_course: notificationCourse,
-            action_url: "/?study_material_id=" + encodeURIComponent(materialData.id),
-            is_automatic: true,
-            dedupe_key: "material:" + materialData.id
-          };
-          const { data: created, error: createError } = await supabase.functions.invoke("manage-notifications", { body: notificationPayload });
-          if (createError) throw createError;
-          if (created && (created.error || !created.notification || !created.notification.id)) throw new Error((created && created.error) || "Notification create failed");
-          const { data: sent, error: sendError } = await supabase.functions.invoke("manage-notifications", {
-            body: { action: "send", notification_id: created.notification.id }
-          });
-          if (sendError || (sent && sent.error)) throw sendError || new Error(sent.error);
-        } catch (notificationError) {
-          console.error("Automatic material notification failed:", notificationError);
-        }
-      })();
-
+      setSelectedFiles([]);
       setTitle("");
       setSubject("");
       setSelectedChapter("");
       setCustomChapterName("");
-      setPdf(null);
       setPremium(false);
       setDownloadEnabled(true);
       setOriginalPriceInput("");
       setDiscountPriceInput("");
-      e.target.reset();
+      const fileInput = document.querySelector(".upload-form input[type='file']");
+      if (fileInput) fileInput.value = "";
       setUploadProgress(100);
-      setUploadStage("Upload सफल! Materials List अपडेट हो रही है...");
-      setMessage(isPDF ? "PDF सफलतापूर्वक Upload हो गई!" : "Image सफलतापूर्वक Upload हो गई!");
+      setUploadStage("Batch Upload पूरा! Materials List अपडेट हो रही है...");
+      setMessage(`${materialRows.length} फाइलें सफलतापूर्वक Upload हुईं।${failedFiles.length ? " " + failedFiles.length + " फाइलें असफल रहीं: " + failedFiles.join(" ") : ""}`);
       void refreshMaterials().catch(error => console.error("Materials refresh failed:", error));
     } catch (err) {
       if (uploadedPaths.length) {
@@ -1400,7 +1439,6 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       window.setTimeout(() => setUploadProgress(0), 900);
     }
   }
-
 
   async function saveMaterialTitle(item) {
     if (profile?.role !== "owner") {
@@ -2254,18 +2292,29 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <label className="file-picker">
                     <UploadCloud size={24} />
                     <span>
-                      {pdf
-                        ? pdf.name
-                        : "PDF या Image चुनें / Choose PDF or Image"}
+                      {selectedFiles.length
+                        ? `${selectedFiles.length} फाइलें चुनी गईं / Files Selected`
+                        : "एक साथ कई PDF या Image चुनें / Select Multiple Files"}
                     </span>
                     <input
                       type="file"
+                      multiple
                       accept="application/pdf,image/jpeg,image/png,image/webp"
-                      onChange={e =>
-                        setPdf(e.target.files?.[0] || null)
-                      }
+                      onChange={e => setSelectedFiles(Array.from(e.target.files || []))}
                     />
                   </label>
+                  {selectedFiles.length > 0 && (
+                    <div style={{margin:"8px 0 14px",padding:"10px 12px",borderRadius:12,border:"1px solid rgba(212,175,55,.35)",background:"rgba(212,175,55,.07)"}}>
+                      <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"center",fontWeight:800,marginBottom:7}}>
+                        <span>📁 चुनी गई फाइलें: {selectedFiles.length}</span>
+                        <button type="button" className="form-reset-mini" onClick={() => {setSelectedFiles([]); const input=document.querySelector(".upload-form input[type='file']"); if(input) input.value="";}}>सभी हटाएँ</button>
+                      </div>
+                      <div style={{maxHeight:150,overflowY:"auto",fontSize:12,lineHeight:1.7}}>
+                        {selectedFiles.map((file,index) => <div key={file.name+"-"+file.size+"-"+index} style={{display:"flex",justifyContent:"space-between",gap:8}}><span style={{overflowWrap:"anywhere"}}>{index+1}. {file.name}</span><span style={{whiteSpace:"nowrap",opacity:.75}}>{(file.size/1024/1024).toFixed(1)} MB</span></div>)}
+                      </div>
+                      <small style={{display:"block",marginTop:7,opacity:.8}}>हर PDF की अधिकतम सीमा 50 MB और हर Image की 15 MB है। फाइलें एक-एक करके सुरक्षित रूप से Upload होंगी।</small>
+                    </div>
+                  )}
 
                   <label className="premium-check">
                     <input
