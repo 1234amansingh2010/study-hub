@@ -11,50 +11,38 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [pageNumber, setPageNumber] = useState("1");
-  const [oldWord, setOldWord] = useState("");
-  const [newWord, setNewWord] = useState("");
-  const [x, setX] = useState("50");
-  const [y, setY] = useState("650");
-  const [boxWidth, setBoxWidth] = useState("180");
-  const [boxHeight, setBoxHeight] = useState("28");
-  const [fontSize, setFontSize] = useState("12");
+  const [tool, setTool] = useState("erase");
+  const [brushSize, setBrushSize] = useState(16);
+  const [textValue, setTextValue] = useState("");
+  const [fontSize, setFontSize] = useState(14);
   const [fontFile, setFontFile] = useState(null);
-  const [previewUrl, setPreviewUrl] = useState("");
+  const [pendingText, setPendingText] = useState(null);
   const [pageCount, setPageCount] = useState(0);
-  const [pageSize, setPageSize] = useState(null);
-  const canvasRef = useRef(null);
-
-  const currentPage = Math.max(1, Math.min(Number(pageNumber) || 1, pageCount || 1));
+  const [renderVersion, setRenderVersion] = useState(0);
+  const [rendered, setRendered] = useState(false);
+  const pagesRef = useRef(null);
+  const strokeRef = useRef(null);
+  const canvasMap = useRef(new Map());
 
   useEffect(() => {
     let active = true;
-    let localUrl = "";
     (async () => {
       try {
         setBusy(true);
         const path = String(item.file_url || "");
-        if (!/\.pdf($|[?#])/i.test(path)) throw new Error("यह PDF फ़ाइल नहीं लगती। अभी Editor केवल PDF फ़ाइलों के लिए उपलब्ध है।");
+        if (!/\.pdf($|[?#])/i.test(path)) throw new Error("यह PDF फ़ाइल नहीं लगती।");
         const [{ data, error: signedError }, lib] = await Promise.all([
           supabase.storage.from("study-materials").createSignedUrl(path, 120),
           import(/* @vite-ignore */ PDF_LIB_URL)
         ]);
-        if (signedError || !data?.signedUrl) throw signedError || new Error("PDF खोलने का सुरक्षित लिंक नहीं मिला।");
-        const response = await fetch(data.signedUrl);
-        if (!response.ok) throw new Error("PDF डाउनलोड नहीं हो सकी। कृपया दोबारा कोशिश करें।");
-        const bytes = await response.arrayBuffer();
-        const doc = await lib.PDFDocument.load(bytes);
+        if (signedError || !data?.signedUrl) throw signedError || new Error("PDF का सुरक्षित लिंक नहीं मिला।");
+        const response = await fetch(data.signedUrl, { cache: "no-store" });
+        if (!response.ok) throw new Error("PDF डाउनलोड नहीं हो सकी।");
+        const doc = await lib.PDFDocument.load(await response.arrayBuffer());
         if (!active) return;
         setPdfLib(lib);
         setPdfDoc(doc);
         setPageCount(doc.getPageCount());
-        const first = doc.getPage(0);
-        const size = first.getSize();
-        setPageSize(size);
-        setY(String(Math.max(30, Math.round(size.height - 100))));
-        const saved = await doc.save();
-        localUrl = URL.createObjectURL(new Blob([saved], { type: "application/pdf" }));
-        setPreviewUrl(localUrl);
         setError("");
       } catch (e) {
         if (active) setError(e?.message || "PDF Editor खुल नहीं पाया।");
@@ -62,108 +50,166 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
         if (active) setBusy(false);
       }
     })();
-    return () => {
-      active = false;
-      if (localUrl) URL.revokeObjectURL(localUrl);
-    };
+    return () => { active = false; };
   }, [item.id, item.file_url, supabase]);
 
-  useEffect(() => () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-  }, [previewUrl]);
-
   useEffect(() => {
-    if (!previewUrl || !canvasRef.current) return;
+    if (!pdfDoc || !pagesRef.current) return;
     let cancelled = false;
-    let renderTask;
+    const tasks = [];
+    setRendered(false);
     (async () => {
       try {
         const pdfjs = await import(/* @vite-ignore */ PDF_JS_URL);
         pdfjs.GlobalWorkerOptions.workerSrc = PDF_JS_WORKER_URL;
-        const response = await fetch(previewUrl);
-        const data = await response.arrayBuffer();
-        const loadingTask = pdfjs.getDocument({ data });
-        const pdf = await loadingTask.promise;
-        const page = await pdf.getPage(Math.max(1, Math.min(Number(pageNumber) || 1, pdf.numPages)));
-        if (cancelled || !canvasRef.current) return;
-        const base = page.getViewport({ scale: 1 });
-        const scale = Math.min(1.6, Math.max(0.65, 720 / base.width));
-        const viewport = page.getViewport({ scale });
-        const canvas = canvasRef.current;
-        const context = canvas.getContext("2d");
-        const ratio = window.devicePixelRatio || 1;
-        canvas.width = Math.floor(viewport.width * ratio);
-        canvas.height = Math.floor(viewport.height * ratio);
-        canvas.style.width = "100%";
-        canvas.style.height = "auto";
-        context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        renderTask = page.render({ canvasContext: context, viewport });
-        await renderTask.promise;
+        const bytes = await pdfDoc.save();
+        const loading = pdfjs.getDocument({ data: bytes });
+        const pdf = await loading.promise;
+        const host = pagesRef.current;
+        if (!host) return;
+        const canvases = Array.from(host.querySelectorAll("canvas[data-pdf-page]"));
+        for (const canvas of canvases) {
+          if (cancelled) break;
+          const pageNo = Number(canvas.dataset.pdfPage);
+          const page = await pdf.getPage(pageNo);
+          const base = page.getViewport({ scale: 1 });
+          const available = Math.max(280, Math.min(host.clientWidth - 24, 900));
+          const scale = Math.min(1.65, available / base.width);
+          const viewport = page.getViewport({ scale });
+          const ratio = Math.min(window.devicePixelRatio || 1, 1.6);
+          canvas.width = Math.floor(viewport.width * ratio);
+          canvas.height = Math.floor(viewport.height * ratio);
+          canvas.style.width = viewport.width + "px";
+          canvas.style.height = viewport.height + "px";
+          const ctx = canvas.getContext("2d");
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          const task = page.render({ canvasContext: ctx, viewport });
+          tasks.push(task);
+          await task.promise;
+        }
+        if (!cancelled) setRendered(true);
       } catch (e) {
-        if (!cancelled) setError("PDF Preview render नहीं हो पाया: " + (e?.message || "कृपया दोबारा खोलें।"));
+        if (!cancelled) setError("PDF पेज दिखाने में समस्या: " + (e?.message || "फिर कोशिश करें।"));
       }
     })();
-    return () => { cancelled = true; try { renderTask?.cancel(); } catch {} };
-  }, [previewUrl, pageNumber]);
+    return () => {
+      cancelled = true;
+      tasks.forEach(task => { try { task.cancel(); } catch {} });
+    };
+  }, [pdfDoc, pageCount, renderVersion]);
 
-  async function refreshPreview(doc = pdfDoc) {
-    if (!doc) return;
-    const bytes = await doc.save();
-    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    setPreviewUrl(previous => {
-      if (previous) URL.revokeObjectURL(previous);
-      return url;
-    });
-    setPageCount(doc.getPageCount());
-    const safePage = Math.min(currentPage, doc.getPageCount());
-    setPageNumber(String(Math.max(1, safePage)));
-    if (doc.getPageCount()) setPageSize(doc.getPage(safePage - 1).getSize());
+  function getPoint(event, wrapper) {
+    const canvas = wrapper.querySelector("canvas");
+    const rect = canvas.getBoundingClientRect();
+    const pageNo = Number(wrapper.dataset.page);
+    const page = pdfDoc.getPage(pageNo - 1);
+    const scaleX = page.getWidth() / rect.width;
+    const scaleY = page.getHeight() / rect.height;
+    return {
+      x: Math.max(0, Math.min(page.getWidth(), (event.clientX - rect.left) * scaleX)),
+      y: Math.max(0, Math.min(page.getHeight(), page.getHeight() - (event.clientY - rect.top) * scaleY))
+    };
   }
 
-  async function replaceWord() {
-    if (!pdfDoc || !pdfLib) return;
-    const replacement = newWord.trim();
-    if (!replacement) { setError("नया सही शब्द लिखें।"); return; }
-    const pageIndex = currentPage - 1;
-    const page = pdfDoc.getPage(pageIndex);
-    const px = Number(x), py = Number(y), width = Number(boxWidth), height = Number(boxHeight), size = Number(fontSize);
-    if (![px, py, width, height, size].every(Number.isFinite) || width <= 0 || height <= 0 || size <= 0) {
-      setError("X, Y, Box Width, Box Height और Font Size की सही संख्या भरें।"); return;
+  function handlePointerDown(event, pageNo) {
+    if (!pdfDoc || saving) return;
+    const wrapper = event.currentTarget;
+    const point = getPoint(event, wrapper);
+    if (tool === "text") {
+      setPendingText({ pageNo, x: point.x, y: point.y });
+      setNotice("Text की जगह चुन ली गई है। ऊपर Text लिखकर ‘यहाँ Text लगाएँ’ दबाएँ।");
+      return;
     }
-    if (px < 0 || py < 0 || px + width > page.getWidth() || py + height > page.getHeight()) {
-      setError("दिए गए X/Y और Box का आकार PDF पेज की सीमा के अंदर रखें।"); return;
+    event.preventDefault();
+    wrapper.setPointerCapture?.(event.pointerId);
+    strokeRef.current = { pageNo, points: [point] };
+  }
+
+  function handlePointerMove(event) {
+    if (!strokeRef.current) return;
+    const wrapper = event.currentTarget;
+    const point = getPoint(event, wrapper);
+    strokeRef.current.points.push(point);
+  }
+
+  async function handlePointerUp() {
+    const stroke = strokeRef.current;
+    if (!stroke || !pdfDoc || !pdfLib) return;
+    strokeRef.current = null;
+    const page = pdfDoc.getPage(stroke.pageNo - 1);
+    const { rgb } = pdfLib;
+    const radius = Math.max(2, Number(brushSize) || 16) * page.getWidth() /
+      Math.max(1, canvasMap.current.get(stroke.pageNo)?.clientWidth || page.getWidth()) / 2;
+    const points = stroke.points;
+    if (points.length === 1) {
+      page.drawCircle({ x: points[0].x, y: points[0].y, size: radius, color: rgb(1, 1, 1), borderColor: rgb(1, 1, 1) });
+    } else {
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const length = Math.hypot(dx, dy);
+        const steps = Math.max(1, Math.ceil(length / Math.max(1, radius * 0.65)));
+        for (let n = 0; n <= steps; n++) {
+          const t = n / steps;
+          page.drawCircle({
+            x: a.x + dx * t, y: a.y + dy * t, size: radius,
+            color: rgb(1, 1, 1), borderColor: rgb(1, 1, 1)
+          });
+        }
+      }
     }
+    setNotice("Erase का निशान लगाया गया है। बदलाव स्थायी करने के लिए Save दबाएँ।");
+    setError("");
+    setRenderVersion(v => v + 1);
+  }
+
+  async function addText() {
+    if (!pdfDoc || !pdfLib || !pendingText) {
+      setError("पहले PDF पेज पर Text की जगह को टच करें।");
+      return;
+    }
+    const value = textValue.trim();
+    if (!value) { setError("पहले नया Text लिखें।"); return; }
     try {
+      const page = pdfDoc.getPage(pendingText.pageNo - 1);
       const { rgb, StandardFonts } = pdfLib;
-      const needsHindi = Array.from(replacement).some(ch => ch.charCodeAt(0) >= 0x0900 && ch.charCodeAt(0) <= 0x097F);
+      const needsHindi = /[\u0900-\u097F]/.test(value);
       let font;
       if (fontFile) {
-        const fontkitModule = await import(/* @vite-ignore */ "https://esm.sh/@pdf-lib/fontkit@1.1.1");
-        pdfDoc.registerFontkit(fontkitModule.default || fontkitModule);
+        const fm = await import(/* @vite-ignore */ "https://esm.sh/@pdf-lib/fontkit@1.1.1");
+        pdfDoc.registerFontkit(fm.default || fm);
         font = await pdfDoc.embedFont(await fontFile.arrayBuffer(), { subset: true });
       } else if (needsHindi) {
-        throw new Error("Hindi शब्द के लिए Devanagari TTF/OTF Font फ़ाइल चुनें, तभी अक्षर सही दिखेंगे।");
+        throw new Error("Hindi Text के लिए Devanagari TTF/OTF font चुनें।");
       } else {
         font = await pdfDoc.embedFont(StandardFonts.Helvetica);
       }
-      page.drawRectangle({ x: px, y: py, width, height, color: rgb(1, 1, 1), borderColor: rgb(1, 1, 1), borderWidth: 0 });
-      page.drawText(replacement, { x: px + 3, y: py + Math.max(2, (height - size) / 2), size, font, color: rgb(0, 0, 0), maxWidth: Math.max(1, width - 6) });
-      setNotice(oldWord.trim()
-        ? "सुधार Preview में लगाया गया है। पुराने शब्द की जगह सफेद बॉक्स और नया शब्द रखा गया है।"
-        : "नया Text Preview में जोड़ दिया गया है।");
+      page.drawText(value, {
+        x: pendingText.x, y: pendingText.y,
+        size: Math.max(6, Math.min(48, Number(fontSize) || 14)),
+        font, color: rgb(0.05, 0.08, 0.16),
+        maxWidth: Math.max(30, page.getWidth() - pendingText.x - 12)
+      });
+      setPendingText(null);
+      setTextValue("");
+      setNotice("Text PDF में जोड़ दिया गया है। बदलाव स्थायी करने के लिए Save दबाएँ।");
       setError("");
-      await refreshPreview();
+      setRenderVersion(v => v + 1);
     } catch (e) { setError(e?.message || "Text जोड़ने में समस्या हुई।"); }
   }
 
-  async function deletePage() {
-    if (!pdfDoc) return;
-    if (pdfDoc.getPageCount() <= 1) { setError("PDF में कम-से-कम एक पेज रहना जरूरी है।"); return; }
-    if (!window.confirm("क्या PDF का पेज " + currentPage + " हटाना चाहते हैं?")) return;
-    pdfDoc.removePage(currentPage - 1);
-    setNotice("पेज हटाया गया। Save Changes दबाने पर PDF अपडेट होगी।");
+  async function deletePage(pageNo) {
+    if (!pdfDoc || pdfDoc.getPageCount() <= 1) {
+      setError("PDF में कम-से-कम एक पेज रहना जरूरी है।");
+      return;
+    }
+    if (!window.confirm("क्या यह पूरा पेज हटाना चाहते हैं?")) return;
+    pdfDoc.removePage(pageNo - 1);
+    setPageCount(pdfDoc.getPageCount());
+    setPendingText(null);
+    setNotice("पेज हटाया गया। बदलाव स्थायी करने के लिए Save दबाएँ।");
     setError("");
-    await refreshPreview();
+    setRenderVersion(v => v + 1);
   }
 
   async function savePdf() {
@@ -171,14 +217,20 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
     try {
       setSaving(true); setError(""); setNotice("PDF सेव हो रही है…");
       const bytes = await pdfDoc.save();
-      const { error: uploadError } = await supabase.storage.from("study-materials").upload(
-        item.file_url,
-        new Blob([bytes], { type: "application/pdf" }),
-        { contentType: "application/pdf", upsert: true, cacheControl: "0" }
-      );
-      if (uploadError) throw uploadError;
+      const blob = new Blob([bytes], { type: "application/pdf" });
+      const storage = supabase.storage.from("study-materials");
+      // Update the existing object at the SAME path so every material reference sees the edited PDF.
+      const { error: updateError } = await storage.update(item.file_url, blob, {
+        contentType: "application/pdf", cacheControl: "0", upsert: true
+      });
+      if (updateError) throw updateError;
+      const { data: checkBlob, error: checkError } = await storage.download(item.file_url);
+      if (checkError) throw checkError;
+      if (!checkBlob || checkBlob.size !== blob.size) {
+        throw new Error("Storage पर नई PDF की पुष्टि नहीं हो सकी। कृपया फिर Save करें।");
+      }
       await onSaved?.(item);
-      setNotice("सफलता! उसी Material की PDF वेबसाइट पर अपडेट हो गई है।");
+      setNotice("✓ PDF अपडेट और Verify हो गई। यही फ़ाइल सभी जगह खुलेगी।");
     } catch (e) {
       setError("PDF सेव नहीं हुई: " + (e?.message || "Storage Permission जाँचें।"));
       setNotice("");
@@ -186,39 +238,44 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Owner PDF Editor" className="owner-pdf-editor">
+    <div role="dialog" aria-modal="true" aria-label="Study Hub PDF Editor" className="owner-pdf-editor owner-pdf-editor-touch">
       <header className="owner-pdf-editor-head">
         <div><b>✦ STUDY HUB PDF EDITOR</b><small>{item.title}</small></div>
         <button type="button" onClick={onClose}>✕ बंद करें</button>
       </header>
-      {busy ? <div className="owner-pdf-editor-status">PDF खुल रही है…</div> : error && !pdfDoc ? <div className="owner-pdf-editor-error">{error}</div> : (
-        <div className="owner-pdf-editor-layout">
-          <section className="owner-pdf-editor-tools">
-            <b>PDF में सुधार करें</b>
-            <p>गलत शब्द के ऊपर सफेद बॉक्स रखकर नया शब्द लिखें। X/Y और Box का आकार PDF points में है (X बाएँ से, Y नीचे से)।</p>
-            <label>Page Number<input type="number" min="1" max={pageCount} value={pageNumber} onChange={e => setPageNumber(e.target.value)} /></label>
-            <label>गलत शब्द (पहचान के लिए)<input value={oldWord} onChange={e => setOldWord(e.target.value)} placeholder="जैसे: प्रकाश" /></label>
-            <label>सही शब्द / नया Text<input value={newWord} onChange={e => setNewWord(e.target.value)} placeholder="सही शब्द लिखें" /></label>
-            <div className="owner-pdf-editor-grid">
-              <label>X<input type="number" value={x} onChange={e => setX(e.target.value)} /></label>
-              <label>Y<input type="number" value={y} onChange={e => setY(e.target.value)} /></label>
-              <label>Box Width<input type="number" value={boxWidth} onChange={e => setBoxWidth(e.target.value)} /></label>
-              <label>Box Height<input type="number" value={boxHeight} onChange={e => setBoxHeight(e.target.value)} /></label>
-            </div>
-            <label>Font Size<input type="number" min="6" max="48" value={fontSize} onChange={e => setFontSize(e.target.value)} /></label>
-            <label>Hindi Font (जरूरत पड़ने पर TTF/OTF चुनें)<input type="file" accept=".ttf,.otf,font/ttf,font/otf" onChange={e => setFontFile(e.target.files?.[0] || null)} /></label>
-            <button type="button" className="owner-pdf-editor-primary" onClick={replaceWord}>✏️ Preview में सुधार लगाएँ</button>
-            <button type="button" className="owner-pdf-editor-danger" onClick={deletePage}>🗑️ यह Page Delete करें</button>
-            <button type="button" className="owner-pdf-editor-save" disabled={saving} onClick={savePdf}>{saving ? "Saving…" : "💾 Save Changes – PDF Update करें"}</button>
-            <small>कुल पेज: {pageCount}{pageSize ? " • Page size: " + Math.round(pageSize.width) + " × " + Math.round(pageSize.height) + " pt" : ""}</small>
-            {error && <div className="owner-pdf-editor-error">{error}</div>}
-            {notice && <div className="owner-pdf-editor-notice">{notice}</div>}
-            <p className="owner-pdf-editor-hint">नोट: यह Editor PDF के ऊपर नया Text रखता है; पुराने embedded text को स्वतः नहीं खोजता। Hindi लिखने के लिए Devanagari TTF/OTF Font चुनें। Save करने से पहले Preview जाँचें।</p>
-          </section>
-          <section className="owner-pdf-editor-preview">
-            {previewUrl ? <div className="owner-pdf-canvas-wrap"><canvas ref={canvasRef} aria-label={"PDF Page " + currentPage} /></div> : <div>PDF Preview तैयार हो रहा है…</div>}
-          </section>
-        </div>
+      {busy ? <div className="owner-pdf-editor-status">पूरी PDF खुल रही है…</div> : error && !pdfDoc ? <div className="owner-pdf-editor-error">{error}</div> : (
+        <>
+          <div className="owner-pdf-toolbar">
+            <button type="button" className={tool === "erase" ? "active" : ""} onClick={() => {setTool("erase");setPendingText(null);}}>🧽 Erase / मिटाएँ</button>
+            <button type="button" className={tool === "text" ? "active" : ""} onClick={() => setTool("text")}>✏️ Text जोड़ें</button>
+            <label>Brush <input type="range" min="5" max="42" value={brushSize} onChange={e => setBrushSize(Number(e.target.value))}/></label>
+            <label>Text <input value={textValue} onChange={e => setTextValue(e.target.value)} placeholder="नया Text लिखें"/></label>
+            <label>Size <input type="number" min="6" max="48" value={fontSize} onChange={e => setFontSize(Number(e.target.value))}/></label>
+            <label className="owner-pdf-font-pick">Hindi Font <input type="file" accept=".ttf,.otf,font/ttf,font/otf" onChange={e => setFontFile(e.target.files?.[0] || null)}/></label>
+            {pendingText && <button type="button" onClick={addText}>यहाँ Text लगाएँ</button>}
+            <button type="button" className="owner-pdf-save-touch" disabled={saving} onClick={savePdf}>{saving ? "सेव हो रही है…" : "💾 Save PDF"}</button>
+          </div>
+          {error && <div className="owner-pdf-editor-error">{error}</div>}
+          {notice && <div className="owner-pdf-editor-notice">{notice}</div>}
+          <div className="owner-pdf-scroll" ref={pagesRef}>
+            {Array.from({ length: pageCount }, (_, index) => index + 1).map(pageNo => (
+              <section className="owner-pdf-page" key={pageNo} data-page={pageNo}>
+                <div className="owner-pdf-page-top">
+                  <span>PDF पेज {pageNo} / {pageCount}</span>
+                  <button type="button" onClick={() => deletePage(pageNo)}>🗑️ पेज हटाएँ</button>
+                </div>
+                <div className="owner-pdf-touch-surface" ref={el => { if (el) canvasMap.current.set(pageNo, el); else canvasMap.current.delete(pageNo); }}
+                  onPointerDown={e => handlePointerDown(e, pageNo)}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerUp}>
+                  <canvas data-pdf-page={pageNo}/>
+                </div>
+              </section>
+            ))}
+            {!rendered && <div className="owner-pdf-editor-status">PDF के सभी पेज तैयार हो रहे हैं…</div>}
+          </div>
+        </>
       )}
     </div>
   );
