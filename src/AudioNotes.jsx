@@ -407,6 +407,8 @@ export default function AudioNotes({ profile, onBack }) {
   const generateLock = React.useRef(false);
   const [apiPartsRequested, setApiPartsRequested] = useState(0);
   const [previewUrl, setPreviewUrl] = useState("");
+  const [draftSavedId, setDraftSavedId] = useState("");
+  const [draftSavedPath, setDraftSavedPath] = useState("");
 
   const subjects = useMemo(() => getSubjectsForCourse(course, className), [course, className]);
   const materialTypes = useMemo(() => getMaterialTypesFor(course, subject), [course, subject]);
@@ -435,10 +437,71 @@ export default function AudioNotes({ profile, onBack }) {
 
   async function load() {
     setLoading(true);
-    const { data, error: e } = await supabase.from("audio_notes").select("*").eq("status", "published").order("created_at", { ascending: false });
+    let query = supabase.from("audio_notes").select("*").order("created_at", { ascending: false });
+    if (!staff) query = query.eq("status", "published");
+    const { data, error: e } = await query;
     if (e) setError(e.message);
     else setItems(data || []);
     setLoading(false);
+  }
+
+  async function saveAudioDraft(file = audio) {
+    if (!staff) throw new Error("केवल Owner/Admin voice save कर सकते हैं।");
+    if (!file) throw new Error("पहले Voice Generate करें या MP3/WAV upload करें।");
+    if (draftSavedId) { setNotice("यह Voice पहले से Saved Voice Library में सुरक्षित है।"); return draftSavedId; }
+    const ext = file.name.split(".").pop().toLowerCase();
+    if (!["mp3", "wav"].includes(ext) || file.size > MAX_AUDIO) throw new Error("केवल MP3/WAV audio (अधिकतम 100 MB) चुनें।");
+    setBusy(true); setUploadProgress(0);
+    const id = crypto.randomUUID();
+    const path = "audio/drafts/" + id + "." + ext;
+    try {
+      const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
+      if (uploadError) throw uploadError;
+      setUploadProgress(70);
+      const { error: insertError } = await supabase.from("audio_notes").insert({
+        id, title: (title.trim() || file.name.replace(/\.(mp3|wav)$/i, "")).slice(0, 180),
+        board, course, class_name: className, medium, subject: subject.trim() || "General",
+        chapter: chapter.trim() || "General", audio_type: audioType, language,
+        related_material_id: relatedMaterialId || null, access_tier: access, voice,
+        audio_format: ext, storage_path: path, source_pdf_path: null,
+        notes_text: notes.trim() || null, status: "draft", created_by: profile.id
+      });
+      if (insertError) throw insertError;
+      setDraftSavedId(id); setDraftSavedPath(path); setUploadProgress(100);
+      await load();
+      setNotice("Voice Saved Voice Library में सुरक्षित हो गई। वेबसाइट बंद करने पर भी यह बनी रहेगी।");
+      return id;
+    } catch (error) {
+      await supabase.storage.from(BUCKET).remove([path]).catch(() => {});
+      throw error;
+    } finally { setBusy(false); setUploadProgress(0); }
+  }
+
+  async function deleteSavedVoice(item) {
+    if (!staff || !item?.id) return;
+    if (!window.confirm("इस Saved Voice को हमेशा के लिए Delete करें?")) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const { error: storageError } = await supabase.storage.from(BUCKET).remove([item.storage_path, item.source_pdf_path].filter(Boolean));
+      if (storageError) throw storageError;
+      const { error: rowError } = await supabase.from("audio_notes").delete().eq("id", item.id);
+      if (rowError) throw rowError;
+      if (draftSavedId === item.id) { setDraftSavedId(""); setDraftSavedPath(""); }
+      await load(); setNotice("Saved Voice delete हो गई।");
+    } catch (error) { setError(error.message || "Voice delete नहीं हो सकी।"); }
+    finally { setBusy(false); }
+  }
+
+  async function publishSavedVoice(item) {
+    if (!staff || !item?.id) return;
+    if (item.access_tier === "premium" && !item.related_material_id) { setError("इस Premium Voice को publish करने से पहले संबंधित Premium Study Material जोड़ें।"); return; }
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const { error: updateError } = await supabase.from("audio_notes").update({ status: "published", updated_at: new Date().toISOString() }).eq("id", item.id);
+      if (updateError) throw updateError;
+      await load(); setNotice("Voice अब Student Audio Library में Publish हो गई।");
+    } catch (error) { setError(error.message || "Voice publish नहीं हो सकी।"); }
+    finally { setBusy(false); }
   }
 
   async function loadMaterials() {
@@ -567,7 +630,9 @@ export default function AudioNotes({ profile, onBack }) {
       const file = new File([wavBlob], safeTitle + ".wav", { type: "audio/wav" });
       setOriginalAudio(file);
       setAudio(file);
-      setNotice(ttsProvider === "mithi" ? "Mithi Tiny ने आपके browser में आवाज़ बनाई है। Audio आपके device पर तैयार है; Preview सुनें या Publish करें।" : "आवाज़ तैयार है। नीचे Preview सुनें और Publish Audio दबाकर सीधे STUDY HUB पर Upload करें।");
+      setProgressLabel("Voice तैयार • Cloud Library में सुरक्षित की जा रही है...");
+      await saveAudioDraft(file);
+      setNotice(ttsProvider === "mithi" ? "Mithi Tiny Voice तैयार होकर Saved Voice Library में सुरक्षित हो गई।" : "Generated Voice Saved Voice Library में अपने-आप सुरक्षित हो गई।");
       setProgressLabel("Audio तैयार • सभी " + chunks.length + " Parts सुरक्षित और जुड़े हुए हैं");
     } catch (e) {
       setError(e.message || "Voice generation पूरी नहीं हो सकी।");
@@ -648,6 +713,11 @@ export default function AudioNotes({ profile, onBack }) {
       });
       if (dbErr) throw dbErr;
       setUploadProgress(100);
+      if (draftSavedId && draftSavedPath) {
+        await supabase.storage.from(BUCKET).remove([draftSavedPath]).catch(() => {});
+        await supabase.from("audio_notes").delete().eq("id", draftSavedId).catch(() => {});
+      }
+      setDraftSavedId(""); setDraftSavedPath("");
       setTitle(""); setTitleTouched(false); setSubject(subjects[0] || ""); setChapter(""); setRelatedMaterialId("");
       setNotes(""); setPdf(null); setAudio(null); setOriginalAudio(null); setSpeed(1); setPitch(0); setVolume(100); setAccess("free"); setProgress(0); setProgressLabel("");
       const resumeId = await makeResumeId(notes.trim(), voice, language, ttsProvider).catch(() => null);
@@ -735,14 +805,14 @@ export default function AudioNotes({ profile, onBack }) {
         </div>
         <p className="an-hint">Apply Changes के बाद बनी edited WAV ही Preview, MP3 conversion और Publish में इस्तेमाल होगी। Reset से मूल आवाज़ वापस मिलेगी।</p>
       </section>}
-      {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/><div className="an-actions"><button type="button" onClick={downloadEditedAudio}>↓ Download Edited Audio</button></div></div>}
+      {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/><div className="an-actions"><button type="button" onClick={downloadEditedAudio}>↓ Download Edited Audio</button><button type="button" disabled={busy || generating || processing} onClick={() => saveAudioDraft().catch(e => setError(e.message || "Voice save नहीं हो सकी।"))}>{busy ? "Saving..." : draftSavedId ? "✓ Saved to Voice Library" : "⬆ Save Voice to Library"}</button></div></div>}
       <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || processing || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
       {busy && <div className="an-progress-wrap"><div className="an-progress-label"><span>Audio Library में upload</span><b>{uploadProgress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: uploadProgress + "%"}}/></div></div>}
       <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। {ttsProvider === "mithi" ? "Mithi Tiny में पहली बार लगभग 45 MB browser engine files डाउनलोड हो सकती हैं; उसके बाद browser cache मदद करेगा। Text और generation आपके device पर रहते हैं; Gemini API quota नहीं लगती। कमजोर फोन पर धीमा चल सकता है और voice quality Gemini से अलग हो सकती है।" : "Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क/सीमा हो सकती है।"} Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
     <section className="an-panel">
       <div className="an-library-head"><h2>{staff ? "Published Audio Notes" : "Available Audio Notes"}</h2>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div>
-      {loading ? <p>Loading...</p> : visible.length === 0 ? <p>अभी कोई Audio Note उपलब्ध नहीं है।</p> : <div className="an-list">{visible.map(item=><article className="an-item" key={item.id}><div><b>{item.title}</b><small>{item.board} • {item.class_name} • {item.subject} • {item.chapter}</small><span>{item.access_tier.toUpperCase()} • {item.audio_format.toUpperCase()} • {item.voice}</span></div><div className="an-actions"><button type="button" onClick={()=>play(item)}>▶ Play</button><button type="button" onClick={()=>download(item)}>↓ Download</button></div></article>)}</div>}
+      {loading ? <p>Loading...</p> : visible.length === 0 ? <p>अभी कोई Audio Note उपलब्ध नहीं है।</p> : <div className="an-list">{visible.map(item=><article className="an-item" key={item.id}><div><b>{item.title}</b><small>{item.board} • {item.class_name} • {item.subject} • {item.chapter}</small><span>{item.status === "draft" ? "DRAFT • केवल Owner/Admin" : "PUBLISHED"} • {item.access_tier.toUpperCase()} • {item.audio_format.toUpperCase()} • {item.voice}</span></div><div className="an-actions"><button type="button" onClick={()=>play(item)}>▶ Play</button><button type="button" onClick={()=>download(item)}>↓ Download</button>{staff && item.status === "draft" && <button type="button" disabled={busy} onClick={()=>publishSavedVoice(item)}>⬆ Publish</button>}{staff && <button type="button" disabled={busy} onClick={()=>deleteSavedVoice(item)}>🗑 Delete</button>}</div></article>)}</div>}
       <audio id="audio-player" controls preload="none"/>
     </section>
   </main>;
