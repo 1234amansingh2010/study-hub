@@ -269,7 +269,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
               </select>
             </label>
             <label>Custom रंग <input type="color" value={eraseColor} onChange={e => setEraseColor(e.target.value)} disabled={tool === "pan"}/></label>
-            <button type="button" className={pageLocked ? "active" : ""} onClick={() => setPageLocked(v => !v)}>{pageLocked ? "📌 Page Locked" : "📄 Page Unlocked"}</button>
+            <button type="button" className={pageLocked ? "active" : ""} onClick={() => setPageLocked(v => !v)}>{pageLocked ? "📌 Page Structure Locked" : "📄 Page Structure Unlocked"}</button>
             <label>Brush <input type="range" min="5" max="42" value={brushSize} onChange={e => setBrushSize(Number(e.target.value))}/></label>
             <label>Text <input value={textValue} onChange={e => setTextValue(e.target.value)} placeholder="नया Text लिखें"/></label>
             <label>Size <input type="number" min="6" max="48" value={fontSize} onChange={e => setFontSize(Number(e.target.value))}/></label>
@@ -284,7 +284,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
               <section className="owner-pdf-page" key={pageNo} data-page={pageNo}>
                 <div className="owner-pdf-page-top">
                   <span>PDF पेज {pageNo} / {pageCount}</span>
-                  <button type="button" disabled={pageLocked} title={pageLocked ? "पहले Page Unlock करें" : "यह पेज हटाएँ"} onClick={() => deletePage(pageNo)}>🗑️ पेज हटाएँ</button>
+                  <button type="button" disabled={pageLocked || tool === "pan"} title={pageLocked || tool === "pan" ? "पहले Page Structure और Editor Unlock करें" : "यह पेज हटाएँ"} onClick={() => deletePage(pageNo)}>🗑️ पेज हटाएँ</button>
                 </div>
                 <div className="owner-pdf-touch-surface" ref={el => { if (el) canvasMap.current.set(pageNo, el); else canvasMap.current.delete(pageNo); }}
                   style={{ touchAction: tool === "pan" ? "pan-y pinch-zoom" : "none", userSelect: "none", WebkitUserSelect: "none", position: "relative" }}
