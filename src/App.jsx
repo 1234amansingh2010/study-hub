@@ -2866,6 +2866,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       >
                         <FileText size={17} />
                         {item.is_live_html ? "View Live Notes" : "View PDF"}
+                      {!item.is_live_html && item.download_enabled && (
                       </button>
                         <button type="button" className="icon-btn" onClick={() => downloadMaterial(item)}>
                           ⬇ Download
