@@ -22,9 +22,13 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   const [pageCount, setPageCount] = useState(0);
   const [renderVersion, setRenderVersion] = useState(0);
   const [rendered, setRendered] = useState(false);
+  const [rendering, setRendering] = useState(false);
+  const [canUndoErase, setCanUndoErase] = useState(false);
   const pagesRef = useRef(null);
   const strokeRef = useRef(null);
   const canvasMap = useRef(new Map());
+  const undoSnapshotRef = useRef(null);
+  const renderTargetPageRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -60,6 +64,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
     let cancelled = false;
     const tasks = [];
     setRendered(false);
+    setRendering(true);
     (async () => {
       try {
         const pdfjs = await import(/* @vite-ignore */ PDF_JS_URL);
@@ -69,7 +74,9 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
         const pdf = await loading.promise;
         const host = pagesRef.current;
         if (!host) return;
-        const canvases = Array.from(host.querySelectorAll("canvas[data-pdf-page]"));
+        const allCanvases = Array.from(host.querySelectorAll("canvas[data-pdf-page]"));
+        const targetPage = renderTargetPageRef.current;
+        const canvases = targetPage == null ? allCanvases : allCanvases.filter(canvas => Number(canvas.dataset.pdfPage) === targetPage);
         for (const canvas of canvases) {
           if (cancelled) break;
           const pageNo = Number(canvas.dataset.pdfPage);
@@ -92,6 +99,8 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
         if (!cancelled) setRendered(true);
       } catch (e) {
         if (!cancelled) setError("PDF पेज दिखाने में समस्या: " + (e?.message || "फिर कोशिश करें।"));
+      } finally {
+        if (!cancelled) setRendering(false);
       }
     })();
     return () => {
@@ -117,7 +126,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   }
 
   function handlePointerDown(event, pageNo) {
-    if (!pdfDoc || saving || tool === "pan") return;
+    if (!pdfDoc || saving || rendering || tool === "pan") return;
     const wrapper = event.currentTarget;
     const point = getPoint(event, wrapper, pageNo);
     if (tool === "text") {
@@ -142,33 +151,60 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
     const stroke = strokeRef.current;
     if (!stroke || !pdfDoc || !pdfLib) return;
     strokeRef.current = null;
-    const page = pdfDoc.getPage(stroke.pageNo - 1);
-    const { rgb } = pdfLib;
-    const hex = String(eraseColor || "#ffffff").replace("#", "");
-    const color = rgb(parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255);
-    const radius = Math.max(2, Number(brushSize) || 16) * page.getWidth() /
-      Math.max(1, canvasMap.current.get(stroke.pageNo)?.clientWidth || page.getWidth()) / 2;
-    const points = stroke.points;
-    if (points.length === 1) {
-      page.drawCircle({ x: points[0].x, y: points[0].y, size: radius, color, borderColor: color });
-    } else {
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1], b = points[i];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const length = Math.hypot(dx, dy);
-        const steps = Math.max(1, Math.ceil(length / Math.max(1, radius * 0.65)));
-        for (let n = 0; n <= steps; n++) {
-          const t = n / steps;
-          page.drawCircle({
-            x: a.x + dx * t, y: a.y + dy * t, size: radius,
-            color, borderColor: color
+    try {
+      // Keep one lightweight undo checkpoint for the most recent erase stroke.
+      const checkpoint = await pdfDoc.save();
+      undoSnapshotRef.current = checkpoint;
+      setCanUndoErase(true);
+      const page = pdfDoc.getPage(stroke.pageNo - 1);
+      const { rgb } = pdfLib;
+      const hex = String(eraseColor || "#ffffff").replace("#", "");
+      const color = rgb(parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255);
+      const rectWidth = canvasMap.current.get(stroke.pageNo)?.clientWidth || page.getWidth();
+      const radius = Math.max(2, Number(brushSize) || 16) * page.getWidth() / Math.max(1, rectWidth) / 2;
+      const points = stroke.points;
+      if (points.length === 1) {
+        page.drawCircle({ x: points[0].x, y: points[0].y, size: radius, color, borderColor: color });
+      } else {
+        // Draw one line per pointer sample instead of thousands of interpolated circles.
+        for (let i = 1; i < points.length; i++) {
+          page.drawLine({
+            start: points[i - 1], end: points[i],
+            thickness: radius * 2, color
           });
         }
+        page.drawCircle({ x: points[0].x, y: points[0].y, size: radius, color, borderColor: color });
+        const last = points[points.length - 1];
+        page.drawCircle({ x: last.x, y: last.y, size: radius, color, borderColor: color });
       }
+      renderTargetPageRef.current = stroke.pageNo;
+      setNotice("Erase/Cover हो गया। पिछला Erase वापस करने के लिए ↶ Undo दबाएँ। Save दबाकर बदलाव स्थायी करें।");
+      setError("");
+      setRenderVersion(v => v + 1);
+    } catch (e) {
+      setError("Erase पूरा नहीं हो पाया: " + (e?.message || "फिर कोशिश करें।"));
     }
-    setNotice("चुने हुए रंग से Erase/Cover किया गया है। ध्यान दें: यह PDF पर रंग की परत लगाता है; मूल PDF के किसी खास रंग को अपने-आप पहचानकर अलग नहीं हटाता। Save दबाकर बदलाव स्थायी करें।");
-    setError("");
-    setRenderVersion(v => v + 1);
+  }
+
+  async function undoLastErase() {
+    if (!undoSnapshotRef.current || !pdfLib || saving || rendering) return;
+    try {
+      setSaving(true);
+      setNotice("पिछला Erase वापस किया जा रहा है…");
+      const restored = await pdfLib.PDFDocument.load(undoSnapshotRef.current);
+      setPdfDoc(restored);
+      setPageCount(restored.getPageCount());
+      undoSnapshotRef.current = null;
+      setCanUndoErase(false);
+      renderTargetPageRef.current = null;
+      setNotice("↶ पिछला Erase वापस हो गया।");
+      setError("");
+      setRenderVersion(v => v + 1);
+    } catch (e) {
+      setError("Undo नहीं हो पाया: " + (e?.message || "फिर कोशिश करें।"));
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function addText() {
@@ -200,6 +236,8 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
       });
       setPendingText(null);
       setTextValue("");
+      undoSnapshotRef.current = null;
+      setCanUndoErase(false);
       setNotice("Text PDF में जोड़ दिया गया है। बदलाव स्थायी करने के लिए Save दबाएँ।");
       setError("");
       setRenderVersion(v => v + 1);
@@ -213,6 +251,9 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
     }
     if (!window.confirm("क्या यह पूरा पेज हटाना चाहते हैं?")) return;
     pdfDoc.removePage(pageNo - 1);
+    undoSnapshotRef.current = null;
+    setCanUndoErase(false);
+    renderTargetPageRef.current = null;
     setPageCount(pdfDoc.getPageCount());
     setPendingText(null);
     setNotice("पेज हटाया गया। बदलाव स्थायी करने के लिए Save दबाएँ।");
@@ -238,6 +279,8 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
         throw new Error("Storage पर नई PDF की पुष्टि नहीं हो सकी। कृपया फिर Save करें।");
       }
       await onSaved?.(item);
+      undoSnapshotRef.current = null;
+      setCanUndoErase(false);
       setNotice("✓ PDF अपडेट और Verify हो गई। यही फ़ाइल सभी जगह खुलेगी।");
     } catch (e) {
       setError("PDF सेव नहीं हुई: " + (e?.message || "Storage Permission जाँचें।"));
@@ -257,6 +300,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
             <button type="button" className={tool === "pan" ? "active" : ""} onClick={() => {setTool("pan");setPendingText(null);}}>🔒 Lock / Scroll</button>
             <button type="button" className={tool === "erase" ? "active" : ""} onClick={() => {setTool("erase");setPendingText(null);}}>🔓 Unlock + 🧽 Erase</button>
             <button type="button" className={tool === "text" ? "active" : ""} onClick={() => setTool("text")}>✏️ Text जोड़ें</button>
+            <button type="button" onClick={undoLastErase} disabled={!canUndoErase || saving || rendering} title="पिछला Erase वापस करें">↶ Undo Erase</button>
             <label>Erase/Cover रंग
               <select value={eraseColor} onChange={e => setEraseColor(e.target.value)} disabled={tool === "pan"}>
                 <option value="#ffffff">White / सफेद</option>
@@ -275,10 +319,11 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
             <label>Size <input type="number" min="6" max="48" value={fontSize} onChange={e => setFontSize(Number(e.target.value))}/></label>
             <label className="owner-pdf-font-pick">Hindi Font <input type="file" accept=".ttf,.otf,font/ttf,font/otf" onChange={e => setFontFile(e.target.files?.[0] || null)}/></label>
             {pendingText && <button type="button" onClick={addText}>यहाँ Text लगाएँ</button>}
-            <button type="button" className="owner-pdf-save-touch" disabled={saving} onClick={savePdf}>{saving ? "सेव हो रही है…" : "💾 Save PDF"}</button>
+            <button type="button" className="owner-pdf-save-touch" disabled={saving || rendering} onClick={savePdf}>{saving ? "सेव हो रही है…" : "💾 Save PDF"}</button>
           </div>
           {error && <div className="owner-pdf-editor-error">{error}</div>}
           {notice && <div className="owner-pdf-editor-notice">{notice}</div>}
+          {rendering && <div className="owner-pdf-editor-status">पेज अपडेट हो रहा है… कृपया थोड़ी देर रुकें।</div>}
           <div className="owner-pdf-scroll" ref={pagesRef}>
             {Array.from({ length: pageCount }, (_, index) => index + 1).map(pageNo => (
               <section className="owner-pdf-page" key={pageNo} data-page={pageNo}>
