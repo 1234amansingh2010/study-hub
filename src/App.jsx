@@ -2369,19 +2369,25 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                       <small style={{display:"block",marginTop:7,opacity:.8}}>कृपया Upload पूरा होने तक पेज बंद न करें।</small>
                     </div>
                   )}
-                  <button
-                    className="primary-btn"
-                    disabled={uploading}
-                    style={{
-                      width: "100%",
-                      justifyContent: "center"
-                    }}
-                  >
-                    {uploading
-                      ? <Loader2 className="spin" />
-                      : <UploadCloud />}
-                    {uploading ? t("uploading") : t("upload")}
-                  </button>
+                  {selectedFiles.length > 0 && (
+                    <button
+                      type="submit"
+                      className="primary-btn"
+                      disabled={uploading}
+                      style={{
+                        width: "100%",
+                        justifyContent: "center",
+                        marginTop: 8
+                      }}
+                    >
+                      {uploading
+                        ? <Loader2 className="spin" />
+                        : <UploadCloud />}
+                      {uploading
+                        ? t("uploading")
+                        : `Upload ${selectedFiles.length} File${selectedFiles.length === 1 ? "" : "s"} / फाइलें Upload करें`}
+                    </button>
+                  )}
                 </form>
                 )}
               </section>
