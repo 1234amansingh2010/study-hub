@@ -3574,7 +3574,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                   <a href="https://t.me/addlist/nOwaKdUH9Aw3NWRl" target="_blank" rel="noreferrer">✦ Study Community</a>
                 </div>
                 <div className="student-terms">
-                  <b>Terms & Conditions</b>
+                  <b>Terms & Conditions</b> · <a href="/privacy-policy.html" target="_blank" rel="noreferrer">Privacy Policy / गोपनीयता नीति</a>
                   <p>STUDY HUB is for personal learning purposes only. Do not share your account or copy, redistribute, or resell any paid study materials without prior permission. All content remains the property of its respective owners. You are responsible for maintaining the security of your account and using the platform responsibly. All purchases of Premium Study Materials are final and non-refundable. No refunds will be issued after purchase. Premium access is subject to the terms displayed on the platform. For assistance, please contact our support team.</p>
                   <small>© {new Date().getFullYear()} STUDY HUB. All rights reserved.</small>
                 </div>
@@ -3810,6 +3810,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </button>
             <button type="button" className="form-reset-mini" disabled={loading} onClick={() => { setEmail(""); setPassword(""); setConfirmPassword(""); setName(""); setMobile(""); setBoard("UP Board"); setClassName("Class 12"); setCourse("Class 11–12 Science"); setMessage(""); const form=document.querySelector(".auth-card form"); if(form) form.reset(); }}>↻ Reset</button>
           </form>
+          <p style={{textAlign:"center",fontSize:12,margin:"12px 0",color:"var(--muted,#cbd5e1)"}}><a href="/privacy-policy.html" target="_blank" rel="noreferrer" style={{color:"inherit",textDecoration:"underline"}}>Privacy Policy / गोपनीयता नीति</a></p>
 
           {portal === "student" && mode === "login" && (
             <button className="open-btn" type="button" onClick={() => { setMode("forgot"); setTurnstileToken(""); setTurnstileResetKey(value => value + 1); setMessage(""); }}>
