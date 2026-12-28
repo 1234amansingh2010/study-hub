@@ -152,7 +152,8 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
     if (!stroke || !pdfDoc || !pdfLib) return;
     strokeRef.current = null;
     try {
-      // Keep one lightweight undo checkpoint for the most recent erase stroke.
+      setSaving(true);
+      // Keep one undo checkpoint for the most recent erase stroke.
       const checkpoint = await pdfDoc.save();
       undoSnapshotRef.current = checkpoint;
       setCanUndoErase(true);
@@ -183,6 +184,8 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
       setRenderVersion(v => v + 1);
     } catch (e) {
       setError("Erase पूरा नहीं हो पाया: " + (e?.message || "फिर कोशिश करें।"));
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -236,6 +239,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
       });
       setPendingText(null);
       setTextValue("");
+      renderTargetPageRef.current = pendingText.pageNo;
       undoSnapshotRef.current = null;
       setCanUndoErase(false);
       setNotice("Text PDF में जोड़ दिया गया है। बदलाव स्थायी करने के लिए Save दबाएँ।");
