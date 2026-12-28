@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const PDF_LIB_URL = "https://esm.sh/pdf-lib@1.17.1";
 
@@ -17,6 +17,7 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
   const [boxWidth, setBoxWidth] = useState("180");
   const [boxHeight, setBoxHeight] = useState("28");
   const [fontSize, setFontSize] = useState("12");
+  const [fontFile, setFontFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [pageCount, setPageCount] = useState(0);
   const [pageSize, setPageSize] = useState(null);
@@ -97,7 +98,17 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
     }
     try {
       const { rgb, StandardFonts } = pdfLib;
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const needsHindi = Array.from(replacement).some(ch => ch.charCodeAt(0) >= 0x0900 && ch.charCodeAt(0) <= 0x097F);
+      let font;
+      if (fontFile) {
+        const fontkitModule = await import(/* @vite-ignore */ "https://esm.sh/@pdf-lib/fontkit@1.1.1");
+        pdfDoc.registerFontkit(fontkitModule.default || fontkitModule);
+        font = await pdfDoc.embedFont(await fontFile.arrayBuffer(), { subset: true });
+      } else if (needsHindi) {
+        throw new Error("Hindi शब्द के लिए Devanagari TTF/OTF Font फ़ाइल चुनें, तभी अक्षर सही दिखेंगे।");
+      } else {
+        font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      }
       page.drawRectangle({ x: px, y: py, width, height, color: rgb(1, 1, 1), borderColor: rgb(1, 1, 1), borderWidth: 0 });
       page.drawText(replacement, { x: px + 3, y: py + Math.max(2, (height - size) / 2), size, font, color: rgb(0, 0, 0), maxWidth: Math.max(1, width - 6) });
       setNotice(oldWord.trim()
@@ -158,13 +169,14 @@ export default function OwnerPdfEditor({ item, supabase, onClose, onSaved }) {
               <label>Box Height<input type="number" value={boxHeight} onChange={e => setBoxHeight(e.target.value)} /></label>
             </div>
             <label>Font Size<input type="number" min="6" max="48" value={fontSize} onChange={e => setFontSize(e.target.value)} /></label>
+            <label>Hindi Font (जरूरत पड़ने पर TTF/OTF चुनें)<input type="file" accept=".ttf,.otf,font/ttf,font/otf" onChange={e => setFontFile(e.target.files?.[0] || null)} /></label>
             <button type="button" className="owner-pdf-editor-primary" onClick={replaceWord}>✏️ Preview में सुधार लगाएँ</button>
             <button type="button" className="owner-pdf-editor-danger" onClick={deletePage}>🗑️ यह Page Delete करें</button>
             <button type="button" className="owner-pdf-editor-save" disabled={saving} onClick={savePdf}>{saving ? "Saving…" : "💾 Save Changes – PDF Update करें"}</button>
             <small>कुल पेज: {pageCount}{pageSize ? " • Page size: " + Math.round(pageSize.width) + " × " + Math.round(pageSize.height) + " pt" : ""}</small>
             {error && <div className="owner-pdf-editor-error">{error}</div>}
             {notice && <div className="owner-pdf-editor-notice">{notice}</div>}
-            <p className="owner-pdf-editor-hint">नोट: यह Editor PDF के ऊपर नया Text रखता है; पुराने embedded text को स्वतः नहीं खोजता। Hindi font की सही rendering PDF के मूल font पर निर्भर कर सकती है। Save करने से पहले Preview जाँचें।</p>
+            <p className="owner-pdf-editor-hint">नोट: यह Editor PDF के ऊपर नया Text रखता है; पुराने embedded text को स्वतः नहीं खोजता। Hindi लिखने के लिए Devanagari TTF/OTF Font चुनें। Save करने से पहले Preview जाँचें।</p>
           </section>
           <section className="owner-pdf-editor-preview">
             {previewUrl ? <iframe title="Edited PDF Preview" src={previewUrl} /> : <div>Preview उपलब्ध नहीं है।</div>}
