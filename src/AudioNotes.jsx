@@ -9,7 +9,7 @@ const BUCKET = "audio-notes";
 const MAX_AUDIO = 100 * 1024 * 1024;
 const MAX_PDF = 50 * 1024 * 1024;
 const MAX_TEXT = 35000;
-const TTS_CHUNK_SIZE = 4200;
+const TTS_CHUNK_SIZE = 2400;
 const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
 const LAME_URL = "https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js";
@@ -464,8 +464,20 @@ export default function AudioNotes({ profile, onBack }) {
     let query = supabase.from("audio_notes").select("*").order("created_at", { ascending: false });
     if (!staff) query = query.eq("status", "published");
     const { data, error: e } = await query;
-    if (e) setError(e.message);
-    else setItems(data || []);
+    if (e) {
+      setError(e.message);
+      setLoading(false);
+      return;
+    }
+    const rows = data || [];
+    // Pre-create signed playback URLs while the library loads, so Play does not wait for a network round-trip.
+    const paths = [...new Set(rows.map(item => item.storage_path).filter(Boolean))];
+    let signedByPath = {};
+    if (paths.length) {
+      const { data: signedRows } = await supabase.storage.from(BUCKET).createSignedUrls(paths, 3600);
+      signedByPath = Object.fromEntries((signedRows || []).filter(row => row.signedUrl).map(row => [row.path, row.signedUrl]));
+    }
+    setItems(rows.map(item => ({ ...item, signedUrl: signedByPath[item.storage_path] || "" })));
     setLoading(false);
   }
 
@@ -656,8 +668,12 @@ export default function AudioNotes({ profile, onBack }) {
       setAudio(file);
       setProgressLabel("Voice तैयार • Cloud Library में सुरक्षित की जा रही है...");
       await saveAudioDraft(file);
-      setNotice(ttsProvider === "mithi" ? "Mithi Tiny Voice तैयार होकर Saved Voice Library में सुरक्षित हो गई।" : "Generated Voice Saved Voice Library में अपने-आप सुरक्षित हो गई।");
+      setNotice(ttsProvider === "mithi" ? "Mithi Tiny Voice तैयार होकर Saved Voice Library में सुरक्षित हो गई। अब नया text डाल सकते हैं।" : "Generated Voice Saved Voice Library में अपने-आप सुरक्षित हो गई। अब नया text डाल सकते हैं।");
       setProgressLabel("Audio तैयार • सभी " + chunks.length + " Parts सुरक्षित और जुड़े हुए हैं");
+      // A completed lecture is already in the cloud library; remove its resume payload and clear the editor for the next lecture.
+      await deleteResumeJob(jobId).catch(() => {});
+      setNotes("");
+      setPdf(null);
     } catch (e) {
       setError(e.message || "Voice generation पूरी नहीं हो सकी।");
       setProgressLabel("");
@@ -755,11 +771,20 @@ export default function AudioNotes({ profile, onBack }) {
     } finally { setBusy(false); setUploadProgress(0); }
   }
 
-  async function play(item) {
-    const { data, error: e } = await supabase.storage.from(BUCKET).createSignedUrl(item.storage_path, 3600);
-    if (e) { setError(e.message); return; }
+  function play(item) {
     const audioEl = document.getElementById("audio-player");
-    if (audioEl) { audioEl.src = data.signedUrl; audioEl.play().catch(() => setError("Play दबाकर Audio चलाएँ।")); }
+    if (!audioEl) return;
+    if (item.signedUrl) {
+      if (audioEl.src !== item.signedUrl) audioEl.src = item.signedUrl;
+      audioEl.play().catch(() => setError("Audio चलाने के लिए दोबारा Play दबाएँ।"));
+      return;
+    }
+    // Fallback for an expired/missing cached URL.
+    supabase.storage.from(BUCKET).createSignedUrl(item.storage_path, 3600).then(({ data, error: e }) => {
+      if (e || !data?.signedUrl) throw e || new Error("Audio link नहीं खुला।");
+      audioEl.src = data.signedUrl;
+      return audioEl.play();
+    }).catch(e => setError(e.message || "Audio नहीं चल सकी।"));
   }
 
   async function download(item) {
@@ -769,7 +794,7 @@ export default function AudioNotes({ profile, onBack }) {
   }
 
   const normalizedSearch = librarySearch.trim().toLocaleLowerCase();
-  const searchTerms = normalizedSearch.split(/\\s+/).filter(Boolean);
+  const searchTerms = normalizedSearch.split(/\s+/).filter(Boolean);
   const visible = items
     .filter(item => staff ? filter === "all" || item.access_tier === filter : true)
     .map(item => {
@@ -850,7 +875,7 @@ export default function AudioNotes({ profile, onBack }) {
     <section className="an-panel">
       <div className="an-library-head"><h2>{staff ? "Saved Voice Library • Draft + Published" : "Available Audio Notes"}</h2><div className="an-library-tools"><input type="search" value={librarySearch} onChange={e=>setLibrarySearch(e.target.value)} placeholder="🔎 Audio lecture खोजें: title, subject, chapter..." aria-label="Search audio lectures"/>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Filter audio access"><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div></div>
       {loading ? <p>Loading...</p> : visible.length === 0 ? <p>{normalizedSearch ? "इससे मिलता-जुलता कोई Audio Lecture नहीं मिला।" : "अभी कोई Audio Note उपलब्ध नहीं है।"}</p> : <div className="an-list">{visible.map(item=><article className="an-item" key={item.id}><div className="an-item-info"><b>{item.title}</b><small>{item.board} • {item.class_name} • {item.subject} • {item.chapter}</small><span>{item.status === "draft" ? "DRAFT • केवल Owner/Admin" : "PUBLISHED"} • {item.access_tier.toUpperCase()} • {item.audio_format.toUpperCase()} • {item.voice}</span></div><div className="an-actions"><button type="button" onClick={()=>play(item)}>▶ Play</button><button type="button" onClick={()=>download(item)}>↓ Download</button>{staff && item.status === "draft" && <button type="button" disabled={busy} onClick={()=>publishSavedVoice(item)}>⬆ Publish</button>}{staff && <button type="button" disabled={busy} onClick={()=>deleteSavedVoice(item)}>🗑 Delete</button>}</div></article>)}</div>}
-      <audio id="audio-player" controls preload="none"/>
+      <audio id="audio-player" controls preload="auto"/>
     </section>
   </main>;
 }
