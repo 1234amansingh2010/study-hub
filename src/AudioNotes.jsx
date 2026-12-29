@@ -100,7 +100,7 @@ async function uploadAudioResumable(file, path, contentType, onProgress) {
   if (sessionError) throw sessionError;
   const token = sessionData?.session?.access_token;
   if (!token) throw new Error("Session समाप्त हो गई है। दोबारा login करके upload करें।");
-  const endpoint = supabase.supabaseUrl.replace(/\\/$/, "") + "/storage/v1/upload/resumable";
+  const endpoint = (supabase.supabaseUrl.endsWith("/") ? supabase.supabaseUrl.slice(0, -1) : supabase.supabaseUrl) + "/storage/v1/upload/resumable";
   const options = {
     endpoint,
     chunkSize: 6 * 1024 * 1024,
