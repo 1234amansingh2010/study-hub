@@ -94,6 +94,36 @@ function loadExternalScript(src, globalName) {
   });
 }
 
+async function uploadAudioResumable(file, path, contentType, onProgress) {
+  const tus = await loadExternalScript("https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js", "tus");
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError) throw sessionError;
+  const token = sessionData?.session?.access_token;
+  if (!token) throw new Error("Session समाप्त हो गई है। दोबारा login करके upload करें।");
+  const endpoint = supabase.supabaseUrl.replace(/\\/$/, "") + "/storage/v1/upload/resumable";
+  const options = {
+    endpoint,
+    chunkSize: 6 * 1024 * 1024,
+    retryDelays: [0, 1000, 3000, 5000, 10000, 20000],
+    headers: { authorization: "Bearer " + token, apikey: supabase.supabaseKey, "x-upsert": "false" },
+    metadata: { bucketName: BUCKET, objectName: path, contentType, cacheControl: "3600" },
+    uploadDataDuringCreation: true,
+    removeFingerprintOnSuccess: true,
+    onProgress(bytesUploaded, bytesTotal) {
+      if (bytesTotal > 0) onProgress(Math.min(99, Math.round((bytesUploaded / bytesTotal) * 100)));
+    }
+  };
+  const upload = new tus.Upload(file, options);
+  const previous = await upload.findPreviousUploads();
+  if (previous.length) upload.resumeFromPreviousUpload(previous[0]);
+  await new Promise((resolve, reject) => {
+    options.onError = reject;
+    options.onSuccess = resolve;
+    upload.start();
+  });
+  onProgress(100);
+}
+
 async function wavToMp3(file) {
   const lamejs = await loadExternalScript(LAME_URL, "lamejs");
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -500,9 +530,7 @@ export default function AudioNotes({ profile, onBack }) {
       if (uploadFile.size > MAX_AUDIO) throw new Error("Compressed Audio भी 50 MB से बड़ी है। इसे छोटा करके फिर upload करें।");
       const id = crypto.randomUUID();
       path = "audio/drafts/" + id + "." + ext;
-      const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, uploadFile, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
-      if (uploadError) throw uploadError;
-      setUploadProgress(70);
+      await uploadAudioResumable(uploadFile, path, ext === "mp3" ? "audio/mpeg" : "audio/wav", value => setUploadProgress(value));
       const { error: insertError } = await supabase.from("audio_notes").insert({
         id, title: (title.trim() || uploadFile.name.replace(/\.(mp3|wav)$/i, "")).slice(0, 180),
         board, course, class_name: className, medium, subject: subject.trim() || "General",
@@ -756,9 +784,7 @@ export default function AudioNotes({ profile, onBack }) {
       if (uploadAudio.size > MAX_AUDIO) throw new Error("Compressed Audio भी 50 MB से बड़ी है। इसे छोटा करके फिर upload करें।");
       const id = crypto.randomUUID();
       audioPath = "audio/" + id + "." + ext;
-      const { error: upErr } = await supabase.storage.from(BUCKET).upload(audioPath, uploadAudio, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
-      if (upErr) throw upErr;
-      setUploadProgress(85);
+      await uploadAudioResumable(uploadAudio, audioPath, ext === "mp3" ? "audio/mpeg" : "audio/wav", value => setUploadProgress(value));
       if (pdf) {
         sourcePath = "sources/" + id + ".pdf";
         const { error: pdfErr } = await supabase.storage.from(BUCKET).upload(sourcePath, pdf, { contentType: "application/pdf", upsert: false });
