@@ -6,7 +6,7 @@ import { synthesizeMithiTiny } from "./lib/mithiTinyTts";
 import "./AudioNotes.css";
 
 const BUCKET = "audio-notes";
-const MAX_AUDIO = 100 * 1024 * 1024;
+const MAX_AUDIO = 45 * 1024 * 1024; // Stay below Supabase Free global 50 MB upload cap.
 const MAX_PDF = 50 * 1024 * 1024;
 const MAX_TEXT = 35000;
 const TTS_CHUNK_SIZE = 2400;
@@ -485,17 +485,26 @@ export default function AudioNotes({ profile, onBack }) {
     if (!staff) throw new Error("केवल Owner/Admin voice save कर सकते हैं।");
     if (!file) throw new Error("पहले Voice Generate करें या MP3/WAV upload करें।");
     if (draftSavedId) { setNotice("यह Voice पहले से Saved Voice Library में सुरक्षित है।"); return draftSavedId; }
-    const ext = file.name.split(".").pop().toLowerCase();
-    if (!["mp3", "wav"].includes(ext) || file.size > MAX_AUDIO) throw new Error("केवल MP3/WAV audio (अधिकतम 100 MB) चुनें।");
+    const sourceExt = file.name.split(".").pop().toLowerCase();
+    if (!["mp3", "wav"].includes(sourceExt)) throw new Error("केवल MP3/WAV audio चुनें।");
     setBusy(true); setUploadProgress(0);
-    const id = crypto.randomUUID();
-    const path = "audio/drafts/" + id + "." + ext;
+    let path = null;
     try {
-      const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
+      let uploadFile = file;
+      let ext = sourceExt;
+      if (ext === "wav" && uploadFile.size > MAX_AUDIO) {
+        setNotice("बड़ी WAV Voice को छोटे MP3 में compress किया जा रहा है...");
+        uploadFile = await wavToMp3(uploadFile);
+        ext = "mp3";
+      }
+      if (uploadFile.size > MAX_AUDIO) throw new Error("Compressed Audio भी 45 MB से बड़ी है। इसे छोटा करके फिर upload करें।");
+      const id = crypto.randomUUID();
+      path = "audio/drafts/" + id + "." + ext;
+      const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, uploadFile, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
       if (uploadError) throw uploadError;
       setUploadProgress(70);
       const { error: insertError } = await supabase.from("audio_notes").insert({
-        id, title: (title.trim() || file.name.replace(/\.(mp3|wav)$/i, "")).slice(0, 180),
+        id, title: (title.trim() || uploadFile.name.replace(/\.(mp3|wav)$/i, "")).slice(0, 180),
         board, course, class_name: className, medium, subject: subject.trim() || "General",
         chapter: chapter.trim() || "General", audio_type: audioType, language,
         related_material_id: relatedMaterialId || null, access_tier: access, voice,
@@ -508,7 +517,9 @@ export default function AudioNotes({ profile, onBack }) {
       setNotice("Voice Saved Voice Library में सुरक्षित हो गई। वेबसाइट बंद करने पर भी यह बनी रहेगी।");
       return id;
     } catch (error) {
-      await supabase.storage.from(BUCKET).remove([path]).catch(() => {});
+      if (path) await supabase.storage.from(BUCKET).remove([path]).catch(() => {});
+      const message = String(error?.message || "");
+      if (/maximum allowed size|payload too large|file size limit/i.test(message)) throw new Error("Supabase की 50 MB upload सीमा के कारण यह Voice upload नहीं हुई। WAV को MP3 में compress करके दोबारा कोशिश करें।");
       throw error;
     } finally { setBusy(false); setUploadProgress(0); }
   }
@@ -728,16 +739,24 @@ export default function AudioNotes({ profile, onBack }) {
     if (!title.trim() || !subject.trim() || !chapter.trim()) { setError("Title, Subject और Chapter भरें।"); return; }
     if (!audio) { setError("पहले Voice Generate करें या MP3/WAV file चुनें।"); return; }
     if (access === "premium" && !relatedMaterialId) { setError("Premium Audio को किसी Premium Study Material से जोड़ें, ताकि सही students को access मिले।"); return; }
-    const ext = audio.name.split(".").pop().toLowerCase();
-    if (!["mp3", "wav"].includes(ext) || audio.size > MAX_AUDIO) { setError("केवल MP3/WAV audio (अधिकतम 100 MB) चुनें।"); return; }
+    const sourceExt = audio.name.split(".").pop().toLowerCase();
+    if (!["mp3", "wav"].includes(sourceExt)) { setError("केवल MP3/WAV audio चुनें।"); return; }
     if (pdf && (pdf.type !== "application/pdf" || pdf.size > MAX_PDF)) { setError("PDF अधिकतम 50 MB की होनी चाहिए।"); return; }
     setBusy(true); setUploadProgress(0);
     let audioPath = null;
     let sourcePath = null;
     try {
+      let uploadAudio = audio;
+      let ext = sourceExt;
+      if (ext === "wav" && uploadAudio.size > MAX_AUDIO) {
+        setNotice("बड़ी WAV Voice को छोटे MP3 में compress किया जा रहा है...");
+        uploadAudio = await wavToMp3(uploadAudio);
+        ext = "mp3";
+      }
+      if (uploadAudio.size > MAX_AUDIO) throw new Error("Compressed Audio भी 45 MB से बड़ी है। इसे छोटा करके फिर upload करें।");
       const id = crypto.randomUUID();
       audioPath = "audio/" + id + "." + ext;
-      const { error: upErr } = await supabase.storage.from(BUCKET).upload(audioPath, audio, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
+      const { error: upErr } = await supabase.storage.from(BUCKET).upload(audioPath, uploadAudio, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
       if (upErr) throw upErr;
       setUploadProgress(85);
       if (pdf) {
@@ -767,7 +786,10 @@ export default function AudioNotes({ profile, onBack }) {
     } catch (e) {
       const paths = [audioPath, sourcePath].filter(Boolean);
       if (paths.length) await supabase.storage.from(BUCKET).remove(paths);
-      setError(e.message || "Publish असफल रहा।");
+      const message = String(e?.message || "");
+      setError(/maximum allowed size|payload too large|file size limit/i.test(message)
+        ? "Supabase की 50 MB upload सीमा पार हो गई। WAV को MP3 में compress करके फिर कोशिश करें।"
+        : (e.message || "Publish असफल रहा।"));
     } finally { setBusy(false); setUploadProgress(0); }
   }
 
