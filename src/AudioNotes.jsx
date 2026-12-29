@@ -388,7 +388,9 @@ export default function AudioNotes({ profile, onBack }) {
   const [medium, setMedium] = useState("Hindi");
   const [subject, setSubject] = useState("Physics");
   const [chapter, setChapter] = useState("");
-  const [audioType, setAudioType] = useState("Complete Chapter Notes");
+  const [chapterOptions, setChapterOptions] = useState([]);
+  const [chapterCatalogReady, setChapterCatalogReady] = useState(false);
+  const [audioType, setAudioType] = useState("Audio Lecture");
   const [language, setLanguage] = useState("Hindi");
   const [ttsProvider, setTtsProvider] = useState("gemini");
   const [relatedMaterialId, setRelatedMaterialId] = useState("");
@@ -403,6 +405,7 @@ export default function AudioNotes({ profile, onBack }) {
   const [volume, setVolume] = useState(100);
   const [processing, setProcessing] = useState(false);
   const [filter, setFilter] = useState("all");
+  const [librarySearch, setLibrarySearch] = useState("");
   const audioPreviewUrl = React.useRef(null);
   const generateLock = React.useRef(false);
   const [apiPartsRequested, setApiPartsRequested] = useState(0);
@@ -411,11 +414,28 @@ export default function AudioNotes({ profile, onBack }) {
   const [draftSavedPath, setDraftSavedPath] = useState("");
 
   const subjects = useMemo(() => getSubjectsForCourse(course, className), [course, className]);
-  const materialTypes = useMemo(() => getMaterialTypesFor(course, subject), [course, subject]);
+  const materialTypes = useMemo(() => [...new Set([...getMaterialTypesFor(course, subject), "Audio Lecture"])], [course, subject]);
 
   useEffect(() => {
     if (!subjects.includes(subject)) setSubject(subjects[0] || "");
   }, [subjects, subject]);
+
+  useEffect(() => {
+    let active = true;
+    setChapterCatalogReady(false);
+    import("./chapterCatalog").then(module => {
+      if (!active) return;
+      const entries = module.getChapterEntries({
+        board: course === "School" ? board : null,
+        course: course === "School" ? null : course,
+        className,
+        subject
+      });
+      setChapterOptions(entries.map(item => ({ value: module.getChapterLabel(item, medium), label: module.getChapterLabel(item, medium) })));
+      setChapterCatalogReady(true);
+    }).catch(() => { if (active) { setChapterOptions([]); setChapterCatalogReady(true); } });
+    return () => { active = false; };
+  }, [course, board, className, subject, medium]);
 
   useEffect(() => {
     if (!materialTypes.includes(audioType)) setAudioType(materialTypes[0] || "Complete Chapter Notes");
@@ -744,7 +764,16 @@ export default function AudioNotes({ profile, onBack }) {
     window.open(data.signedUrl, "_blank", "noopener,noreferrer");
   }
 
-  const visible = items.filter(item => staff ? filter === "all" || item.access_tier === filter : true);
+  const normalizedSearch = librarySearch.trim().toLocaleLowerCase();
+  const visible = items
+    .filter(item => staff ? filter === "all" || item.access_tier === filter : true)
+    .map(item => {
+      const searchable = [item.title, item.subject, item.chapter, item.course, item.board, item.class_name, item.audio_type, item.status, item.access_tier].filter(Boolean).join(" ").toLocaleLowerCase();
+      return { item, searchable, score: !normalizedSearch ? 0 : String(item.title || "").toLocaleLowerCase().startsWith(normalizedSearch) ? 0 : searchable.includes(normalizedSearch) ? 1 : 2 };
+    })
+    .filter(entry => !normalizedSearch || entry.searchable.includes(normalizedSearch))
+    .sort((a, b) => a.score - b.score || String(b.item.created_at || "").localeCompare(String(a.item.created_at || "")))
+    .map(entry => entry.item);
 
   return <main className="audio-notes-page">
     <header className="an-header">
@@ -763,7 +792,8 @@ export default function AudioNotes({ profile, onBack }) {
         <label>Class<select value={className} onChange={e=>setClassName(e.target.value)}>{CLASSES.map(item=><option key={item}>{item}</option>)}</select></label>
         <label>Medium<select value={medium} onChange={e=>setMedium(e.target.value)}>{MEDIUMS.map(item=><option key={item}>{item}</option>)}</select></label>
         <label>Subject<select value={subject} onChange={e=>setSubject(e.target.value)}>{subjects.map(item=><option key={item}>{item}</option>)}</select></label>
-        <label>Chapter<input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय का नाम / Chapter name"/></label>
+        <label>Chapter<select value={chapter} onChange={e=>setChapter(e.target.value)} disabled={!chapterCatalogReady || chapterOptions.length === 0}><option value="">{!chapterCatalogReady ? "अध्याय लोड हो रहे हैं..." : chapterOptions.length ? "अध्याय चुनें..." : "इस Subject के अध्याय उपलब्ध नहीं"}</option>{chapterOptions.map(item=><option key={item.value} value={item.value}>{item.label}</option>)}</select>{chapterOptions.length === 0 && chapterCatalogReady && <small>इस Subject के लिए सूची नहीं मिली। अध्याय का नाम लिखने के लिए नीचे का विकल्प चुनें।</small>}</label>
+        {chapterCatalogReady && chapterOptions.length === 0 && <label>Chapter Name<input value={chapter} onChange={e=>setChapter(e.target.value)} placeholder="अध्याय का नाम लिखें"/></label>}
         <label>Audio Type<select value={audioType} onChange={e=>setAudioType(e.target.value)}>{materialTypes.map(item=><option key={item}>{item}</option>)}</select></label>
         <label>Audio Title<input value={title} onChange={e=>{setTitle(e.target.value);setTitleTouched(true);}} placeholder="Selections से अपने आप बनेगा"/></label>
         <label>Voice Engine<select value={ttsProvider} onChange={e=>setTtsProvider(e.target.value)}><option value="gemini">Gemini TTS • Cloud</option>{MITHI_ASSETS_AVAILABLE && <option value="mithi">Mithi Tiny • On-device</option>}</select></label>
@@ -811,8 +841,8 @@ export default function AudioNotes({ profile, onBack }) {
       <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। {ttsProvider === "mithi" ? "Mithi Tiny में पहली बार लगभग 45 MB browser engine files डाउनलोड हो सकती हैं; उसके बाद browser cache मदद करेगा। Text और generation आपके device पर रहते हैं; Gemini API quota नहीं लगती। कमजोर फोन पर धीमा चल सकता है और voice quality Gemini से अलग हो सकती है।" : "Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क/सीमा हो सकती है।"} Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
     <section className="an-panel">
-      <div className="an-library-head"><h2>{staff ? "Saved Voice Library • Draft + Published" : "Available Audio Notes"}</h2>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div>
-      {loading ? <p>Loading...</p> : visible.length === 0 ? <p>अभी कोई Audio Note उपलब्ध नहीं है।</p> : <div className="an-list">{visible.map(item=><article className="an-item" key={item.id}><div><b>{item.title}</b><small>{item.board} • {item.class_name} • {item.subject} • {item.chapter}</small><span>{item.status === "draft" ? "DRAFT • केवल Owner/Admin" : "PUBLISHED"} • {item.access_tier.toUpperCase()} • {item.audio_format.toUpperCase()} • {item.voice}</span></div><div className="an-actions"><button type="button" onClick={()=>play(item)}>▶ Play</button><button type="button" onClick={()=>download(item)}>↓ Download</button>{staff && item.status === "draft" && <button type="button" disabled={busy} onClick={()=>publishSavedVoice(item)}>⬆ Upload to Students</button>}{staff && <button type="button" disabled={busy} onClick={()=>deleteSavedVoice(item)}>🗑 Delete</button>}</div></article>)}</div>}
+      <div className="an-library-head"><h2>{staff ? "Saved Voice Library • Draft + Published" : "Available Audio Notes"}</h2><div className="an-library-tools"><input type="search" value={librarySearch} onChange={e=>setLibrarySearch(e.target.value)} placeholder="🔎 Audio lecture खोजें: title, subject, chapter..." aria-label="Search audio lectures"/>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Filter audio access"><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div></div>
+      {loading ? <p>Loading...</p> : visible.length === 0 ? <p>{normalizedSearch ? "इससे मिलता-जुलता कोई Audio Lecture नहीं मिला।" : "अभी कोई Audio Note उपलब्ध नहीं है।"}</p> : <div className="an-list">{visible.map(item=><article className="an-item" key={item.id}><div className="an-item-info"><b>{item.title}</b><small>{item.board} • {item.class_name} • {item.subject} • {item.chapter}</small><span>{item.status === "draft" ? "DRAFT • केवल Owner/Admin" : "PUBLISHED"} • {item.access_tier.toUpperCase()} • {item.audio_format.toUpperCase()} • {item.voice}</span></div><div className="an-actions"><button type="button" onClick={()=>play(item)}>▶ Play</button><button type="button" onClick={()=>download(item)}>↓ Download</button>{staff && item.status === "draft" && <button type="button" disabled={busy} onClick={()=>publishSavedVoice(item)}>⬆ Publish</button>}{staff && <button type="button" disabled={busy} onClick={()=>deleteSavedVoice(item)}>🗑 Delete</button>}</div></article>)}</div>}
       <audio id="audio-player" controls preload="none"/>
     </section>
   </main>;
