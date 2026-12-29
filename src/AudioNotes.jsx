@@ -421,6 +421,10 @@ export default function AudioNotes({ profile, onBack }) {
   }, [subjects, subject]);
 
   useEffect(() => {
+    setChapter("");
+  }, [course, board, className, subject, medium]);
+
+  useEffect(() => {
     let active = true;
     setChapterCatalogReady(false);
     import("./chapterCatalog").then(module => {
@@ -765,13 +769,16 @@ export default function AudioNotes({ profile, onBack }) {
   }
 
   const normalizedSearch = librarySearch.trim().toLocaleLowerCase();
+  const searchTerms = normalizedSearch.split(/\\s+/).filter(Boolean);
   const visible = items
     .filter(item => staff ? filter === "all" || item.access_tier === filter : true)
     .map(item => {
       const searchable = [item.title, item.subject, item.chapter, item.course, item.board, item.class_name, item.audio_type, item.status, item.access_tier].filter(Boolean).join(" ").toLocaleLowerCase();
-      return { item, searchable, score: !normalizedSearch ? 0 : String(item.title || "").toLocaleLowerCase().startsWith(normalizedSearch) ? 0 : searchable.includes(normalizedSearch) ? 1 : 2 };
+      const titleText = String(item.title || "").toLocaleLowerCase();
+      const score = !normalizedSearch ? 0 : titleText.startsWith(normalizedSearch) ? 0 : titleText.includes(normalizedSearch) ? 1 : 2;
+      return { item, searchable, score };
     })
-    .filter(entry => !normalizedSearch || entry.searchable.includes(normalizedSearch))
+    .filter(entry => !searchTerms.length || searchTerms.every(term => entry.searchable.includes(term)))
     .sort((a, b) => a.score - b.score || String(b.item.created_at || "").localeCompare(String(a.item.created_at || "")))
     .map(entry => entry.item);
 
