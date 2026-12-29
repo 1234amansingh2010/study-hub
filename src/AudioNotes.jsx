@@ -6,7 +6,7 @@ import { synthesizeMithiTiny } from "./lib/mithiTinyTts";
 import "./AudioNotes.css";
 
 const BUCKET = "audio-notes";
-const MAX_AUDIO = 45 * 1024 * 1024; // Stay below Supabase Free global 50 MB upload cap.
+const MAX_AUDIO = 50 * 1024 * 1024; // Supabase Free global upload cap.
 const MAX_PDF = 50 * 1024 * 1024;
 const MAX_TEXT = 35000;
 const TTS_CHUNK_SIZE = 2400;
@@ -497,7 +497,7 @@ export default function AudioNotes({ profile, onBack }) {
         uploadFile = await wavToMp3(uploadFile);
         ext = "mp3";
       }
-      if (uploadFile.size > MAX_AUDIO) throw new Error("Compressed Audio भी 45 MB से बड़ी है। इसे छोटा करके फिर upload करें।");
+      if (uploadFile.size > MAX_AUDIO) throw new Error("Compressed Audio भी 50 MB से बड़ी है। इसे छोटा करके फिर upload करें।");
       const id = crypto.randomUUID();
       path = "audio/drafts/" + id + "." + ext;
       const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, uploadFile, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
@@ -753,7 +753,7 @@ export default function AudioNotes({ profile, onBack }) {
         uploadAudio = await wavToMp3(uploadAudio);
         ext = "mp3";
       }
-      if (uploadAudio.size > MAX_AUDIO) throw new Error("Compressed Audio भी 45 MB से बड़ी है। इसे छोटा करके फिर upload करें।");
+      if (uploadAudio.size > MAX_AUDIO) throw new Error("Compressed Audio भी 50 MB से बड़ी है। इसे छोटा करके फिर upload करें।");
       const id = crypto.randomUUID();
       audioPath = "audio/" + id + "." + ext;
       const { error: upErr } = await supabase.storage.from(BUCKET).upload(audioPath, uploadAudio, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/wav", upsert: false });
@@ -892,7 +892,7 @@ export default function AudioNotes({ profile, onBack }) {
       {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/><div className="an-actions"><button type="button" onClick={downloadEditedAudio}>↓ Download Edited Audio</button><button type="button" disabled={busy || generating || processing} onClick={() => saveAudioDraft().catch(e => setError(e.message || "Voice save नहीं हो सकी।"))}>{busy ? "Saving..." : draftSavedId ? "✓ Saved to Voice Library" : "⬆ Save Voice to Library"}</button></div></div>}
       <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || processing || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
       {busy && <div className="an-progress-wrap"><div className="an-progress-label"><span>Audio Library में upload</span><b>{uploadProgress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: uploadProgress + "%"}}/></div></div>}
-      <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। {ttsProvider === "mithi" ? "Mithi Tiny में पहली बार लगभग 45 MB browser engine files डाउनलोड हो सकती हैं; उसके बाद browser cache मदद करेगा। Text और generation आपके device पर रहते हैं; Gemini API quota नहीं लगती। कमजोर फोन पर धीमा चल सकता है और voice quality Gemini से अलग हो सकती है।" : "Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क/सीमा हो सकती है।"} Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
+      <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। {ttsProvider === "mithi" ? "Mithi Tiny में पहली बार लगभग 50 MB browser engine files डाउनलोड हो सकती हैं; उसके बाद browser cache मदद करेगा। Text और generation आपके device पर रहते हैं; Gemini API quota नहीं लगती। कमजोर फोन पर धीमा चल सकता है और voice quality Gemini से अलग हो सकती है।" : "Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क/सीमा हो सकती है।"} Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
     <section className="an-panel">
       <div className="an-library-head"><h2>{staff ? "Saved Voice Library • Draft + Published" : "Available Audio Notes"}</h2><div className="an-library-tools"><input type="search" value={librarySearch} onChange={e=>setLibrarySearch(e.target.value)} placeholder="🔎 Audio lecture खोजें: title, subject, chapter..." aria-label="Search audio lectures"/>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Filter audio access"><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div></div>
