@@ -49,3 +49,31 @@
 .an-control input[type=range]{grid-column:1/-1;width:100%;accent-color:#e9bb59}
 .an-control small{grid-column:1/-1}
 @media(max-width:600px){.an-audio-controls{padding:12px}.an-audio-controls-head{align-items:flex-start;flex-direction:column}}
+
+
+/* Compact, tidy Audio Studio and searchable voice library */
+.an-library-head{align-items:center;flex-wrap:wrap;gap:10px}
+.an-library-head h2{margin:0;font-size:clamp(16px,2.5vw,20px)}
+.an-library-tools{display:flex;align-items:center;gap:8px;flex:1 1 320px;max-width:520px;margin-left:auto}
+.an-library-tools input{flex:1 1 220px;min-width:0;width:100%;border:1px solid #3b4a62;border-radius:9px;background:#0c1525;color:#f8fafc;padding:10px 12px}
+.an-library-tools select{flex:0 0 105px;width:auto}
+.an-list{gap:7px}
+.an-item{padding:10px 12px;gap:10px}
+.an-item-info{flex:1 1 260px;min-width:0}
+.an-item-info b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.an-item-info small{font-size:11px;line-height:1.4}
+.an-item-info span{font-size:10px;line-height:1.35}
+.an-item .an-actions{margin:0;gap:6px;justify-content:flex-end}
+.an-item .an-actions button{padding:7px 9px;border-radius:8px;font-size:11px;min-height:34px}
+.audio-notes-page .an-panel{padding:clamp(12px,2vw,16px)}
+.audio-notes-page .an-grid{gap:9px}
+.audio-notes-page .an-grid input,.audio-notes-page .an-grid select{padding:9px 10px}
+.audio-notes-page .an-grid textarea{padding:10px}
+@media(max-width:600px){
+ .an-library-head{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+ .an-library-tools{display:grid;grid-template-columns:minmax(0,1fr) 96px;max-width:none;margin:0;width:100%}
+ .an-library-tools input{font-size:13px;padding:9px}
+ .an-item{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px}
+ .an-item .an-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;margin-top:2px}
+ .an-item .an-actions button{flex:0 1 auto}
+}
