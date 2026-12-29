@@ -461,7 +461,7 @@ export default function AudioNotes({ profile, onBack }) {
 
   async function load() {
     setLoading(true);
-    let query = supabase.from("audio_notes").select("*").order("created_at", { ascending: false });
+    let query = supabase.from("audio_notes").select("*").order("created_at", { ascending: false }).limit(100);
     if (!staff) query = query.eq("status", "published");
     const { data, error: e } = await query;
     if (e) {
