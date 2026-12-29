@@ -2582,3 +2582,10 @@ body[data-studyhub-festival="christmas"]{
 }
 @media(prefers-reduced-motion:reduce){.owner-pdf-toolbar button{transition:none}}
 /* ===== END FULL DOCUMENT TOUCH PDF EDITOR ===== */
+
+
+/* Authentication: keep only the outer auth-panel border; remove the nested form outline. */
+.auth-panel > .category-card {
+  border: 0 !important;
+  box-shadow: 0 12px 32px #0004 !important;
+}
