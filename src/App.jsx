@@ -188,6 +188,9 @@ export default function App() {
   const [course, setCourse] = useState("Class 11–12 Science");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [passkeyBusy, setPasskeyBusy] = useState(false);
+  const [ownerPasskeys, setOwnerPasskeys] = useState([]);
+  const [passkeyNotice, setPasskeyNotice] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [profile, setProfile] = useState(null);
@@ -724,6 +727,73 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
       handles = [];
     };
   }, [profile?.id, profile?.role, profile?.student_access, portal]);
+
+  async function refreshOwnerPasskeys() {
+    if (profile?.role !== "owner") return;
+    try {
+      const { data, error } = await supabase.auth.passkey.list();
+      if (error) throw error;
+      setOwnerPasskeys(Array.isArray(data) ? data : []);
+    } catch (error) {
+      setPasskeyNotice(error?.message || "Passkey status अभी उपलब्ध नहीं है।");
+    }
+  }
+
+  useEffect(() => {
+    if (profile?.role === "owner") refreshOwnerPasskeys();
+    else { setOwnerPasskeys([]); setPasskeyNotice(""); }
+  }, [profile?.id, profile?.role]);
+
+  async function handleOwnerPasskeyLogin() {
+    if (portal !== "owner" || mode !== "login") return;
+    setPasskeyBusy(true);
+    setMessage("");
+    try {
+      sessionStorage.setItem("studyhub-active-portal", "owner");
+      setPortal("owner");
+      const { data, error } = await supabase.auth.signInWithPasskey();
+      if (error) throw error;
+      const user = data?.user;
+      if (!user) throw new Error("Passkey login से account verify नहीं हुआ।");
+      const { data: ownerProfile, error: profileError } = await supabase
+        .from("profiles").select("role").eq("id", user.id).single();
+      if (profileError || ownerProfile?.role !== "owner") {
+        await supabase.auth.signOut();
+        throw new Error("यह Passkey किसी Owner account की नहीं है।");
+      }
+      await loadProfile(user);
+      setMessage("Owner Passkey Login सफल!");
+    } catch (error) {
+      setMessage(error?.message || "Passkey Login असफल रहा। Manual Login करें।");
+    } finally {
+      setPasskeyBusy(false);
+    }
+  }
+
+  async function handleRegisterOwnerPasskey() {
+    if (profile?.role !== "owner") return;
+    setPasskeyBusy(true);
+    setPasskeyNotice("");
+    try {
+      const current = await supabase.auth.getUser();
+      if (current.error || current.data?.user?.id !== profile.id) throw new Error("Owner session verify नहीं हुआ। दोबारा Manual Login करें।");
+      const passwordCheck = window.prompt("Security confirmation: अपना Owner password दोबारा डालें। Password वेबसाइट पर save नहीं होगा।");
+      if (!passwordCheck) return;
+      const { error: reauthError } = await supabase.auth.signInWithPassword({
+        email: current.data.user.email,
+        password: passwordCheck
+      });
+      if (reauthError) throw new Error("Password सही नहीं है। Passkey register नहीं हुई।");
+      const { data, error } = await supabase.auth.registerPasskey();
+      if (error) throw error;
+      setPasskeyNotice("इस Owner account के लिए Passkey सुरक्षित रूप से register हो गई।");
+      await refreshOwnerPasskeys();
+    } catch (error) {
+      setPasskeyNotice(error?.message || "Passkey register नहीं हो सकी।");
+    } finally {
+      setPasskeyBusy(false);
+    }
+  }
 
   async function handleAuth(e) {
     e.preventDefault();
@@ -1851,6 +1921,24 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           </div>
         </header>
 
+        {profile.role === "owner" && (
+          <section aria-label="Owner Passkey Security" style={{margin:"12px 14px",padding:"14px",border:"1px solid #34d39988",borderRadius:14,background:"linear-gradient(120deg,#06281f,#102b25)",color:"#ecfdf5"}}>
+            <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+              <span style={{fontSize:26}}>🔐</span>
+              <div style={{flex:1,minWidth:160}}>
+                <b>OWNER PASSKEY SECURITY</b>
+                <div style={{fontSize:12,opacity:.85}}>केवल Owner account • Fingerprint / Face unlock / Device PIN</div>
+              </div>
+              <button type="button" disabled={passkeyBusy} onClick={handleRegisterOwnerPasskey} style={{border:0,borderRadius:9,padding:"10px 13px",fontWeight:800,background:"#a7f3d0",color:"#052e24"}}>
+                {passkeyBusy ? "Please wait…" : ownerPasskeys.length ? "Add another Passkey" : "Set Fingerprint"}
+              </button>
+            </div>
+            <div style={{fontSize:12,marginTop:8,opacity:.9}}>
+              {ownerPasskeys.length ? `Registered passkeys: ${ownerPasskeys.length}` : "अभी इस account में कोई Passkey register नहीं है।"}
+              {passkeyNotice && <div role="status" style={{marginTop:6}}>{passkeyNotice}</div>}
+            </div>
+          </section>
+        )}
         <main className={profile.role === "owner" ? "owner-main" : ""}>
           {showAudioNotes ? (
             <AudioNotes profile={profile} onBack={() => setShowAudioNotes(false)} />
@@ -3690,6 +3778,12 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             ))}
           </div>}
 
+          {portal === "owner" && mode === "login" && (
+            <button type="button" className="primary-btn" disabled={passkeyBusy || loading} onClick={handleOwnerPasskeyLogin} style={{width:"100%",margin:"0 0 14px",background:"linear-gradient(100deg,#064e3b,#047857)",border:"1px solid #34d399",color:"#ecfdf5",display:"flex",justifyContent:"center",alignItems:"center",gap:10}}>
+              <span aria-hidden="true" style={{fontSize:22}}>◎</span>
+              {passkeyBusy ? "Verifying…" : "OWNER FINGERPRINT / PASSKEY LOGIN"}
+            </button>
+          )}
           <form
             className="category-card"
             onSubmit={handleAuth}
