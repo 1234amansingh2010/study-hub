@@ -777,13 +777,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     try {
       const current = await supabase.auth.getUser();
       if (current.error || current.data?.user?.id !== profile.id) throw new Error("Owner session verify नहीं हुआ। दोबारा Manual Login करें।");
-      const passwordCheck = window.prompt("Security confirmation: अपना Owner password दोबारा डालें। Password वेबसाइट पर save नहीं होगा।");
-      if (!passwordCheck) return;
-      const { error: reauthError } = await supabase.auth.signInWithPassword({
-        email: current.data.user.email,
-        password: passwordCheck
-      });
-      if (reauthError) throw new Error("Password सही नहीं है। Passkey register नहीं हुई।");
+      if (!window.confirm("इस डिवाइस पर Owner account की Passkey/Fingerprint जोड़ें? यह केवल इसी Owner account के लिए होगी।")) return;
       const { data, error } = await supabase.auth.registerPasskey();
       if (error) throw error;
       setPasskeyNotice("इस Owner account के लिए Passkey सुरक्षित रूप से register हो गई।");
