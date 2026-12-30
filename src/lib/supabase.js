@@ -28,6 +28,7 @@ export const supabase = createClient(supabaseUrl, supabaseKey, {
     storageKey: isPWA ? "study-hub-pwa-auth" : "study-hub-web-auth",
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: true
+    detectSessionInUrl: true,
+    experimental: { passkey: true }
   }
 });
