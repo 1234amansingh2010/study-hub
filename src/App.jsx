@@ -746,12 +746,21 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
 
   async function handleOwnerPasskeyLogin() {
     if (portal !== "owner" || mode !== "login") return;
+    if (!turnstileToken) {
+      setMessage("पहले Security Verification / CAPTCHA पूरा करें।");
+      return;
+    }
+    const passkeyCaptchaToken = turnstileToken;
+    setTurnstileToken("");
+    setTurnstileResetKey(value => value + 1);
     setPasskeyBusy(true);
     setMessage("");
     try {
       sessionStorage.setItem("studyhub-active-portal", "owner");
       setPortal("owner");
-      const { data, error } = await supabase.auth.signInWithPasskey();
+      const { data, error } = await supabase.auth.signInWithPasskey({
+        options: { captchaToken: passkeyCaptchaToken }
+      });
       if (error) throw error;
       const user = data?.user;
       if (!user) throw new Error("Passkey login से account verify नहीं हुआ।");
