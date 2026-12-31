@@ -3,6 +3,7 @@ import { Capacitor } from "@capacitor/core";
 import { PushNotifications } from "@capacitor/push-notifications";
 import { supabase } from "./lib/supabase";
 import OwnerPdfEditor from "./OwnerPdfEditor";
+import StudentProfile from "./StudentProfile";
 
 async function uploadStorageFileWithProgress({ bucket, path, file, onProgress }) {
   const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
@@ -368,7 +369,7 @@ const [downloadSavingId, setDownloadSavingId] = useState("");
     }
     const { data, error } = await supabase
       .from("profiles")
-      .select("id,full_name,role,student_access,board,mobile,class_name,course")
+      .select("id,full_name,role,student_access,board,mobile,class_name,course,created_at")
       .eq("id", user.id)
       .single();
 
@@ -2179,6 +2180,8 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             </div>
           </section>
           )}
+
+          {portal === "student" && <StudentProfile profile={profile} language={language} />}
 
           {staff ? (
             <>
