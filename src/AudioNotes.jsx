@@ -577,7 +577,7 @@ export default function AudioNotes({ profile, onBack }) {
   }
 
   async function publishSavedVoice(item) {
-    if (!staff || !item?.id) return;
+    if (profile?.role !== "owner" || !item?.id) return;
     if (item.access_tier === "premium" && !item.related_material_id) { setError("इस Premium Voice को publish करने से पहले संबंधित Premium Study Material जोड़ें।"); return; }
     setBusy(true); setError(""); setNotice("");
     try {
@@ -777,7 +777,7 @@ export default function AudioNotes({ profile, onBack }) {
 
   async function publish() {
     setError(""); setNotice("");
-    if (!staff) return;
+    if (profile?.role !== "owner") { setError("Audio को Students के लिए Publish करने का अधिकार केवल Owner को है।"); return; }
     if (!title.trim() || !subject.trim() || !chapter.trim()) { setError("Title, Subject और Chapter भरें।"); return; }
     if (!audio) { setError("पहले Voice Generate करें या MP3/WAV file चुनें।"); return; }
     if (access === "premium" && !relatedMaterialId) { setError("Premium Audio को किसी Premium Study Material से जोड़ें, ताकि सही students को access मिले।"); return; }
@@ -930,7 +930,7 @@ export default function AudioNotes({ profile, onBack }) {
         <p className="an-hint">Apply Changes के बाद बनी edited WAV ही Preview, MP3 conversion और Publish में इस्तेमाल होगी। Reset से मूल आवाज़ वापस मिलेगी।</p>
       </section>}
       {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/><div className="an-actions"><button type="button" onClick={downloadEditedAudio}>↓ Download Edited Audio</button>{profile?.role === "owner" && <button type="button" disabled={busy || generating || processing} onClick={() => saveAudioDraft().catch(e => setError(e.message || "Voice save नहीं हो सकी।"))}>{busy ? "Saving..." : draftSavedId ? "✓ Saved to Owner Library" : "⬆ Save to Owner Library"}</button>}</div></div>}
-      <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || processing || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
+      {profile?.role === "owner" && <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || processing || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish to Students"}</button></div>}
       {busy && <div className="an-progress-wrap"><div className="an-progress-label"><span>Audio Library में upload</span><b>{uploadProgress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: uploadProgress + "%"}}/></div></div>}
       <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। {ttsProvider === "mithi" ? "Mithi Tiny में पहली बार लगभग 50 MB browser engine files डाउनलोड हो सकती हैं; उसके बाद browser cache मदद करेगा। Text और generation आपके device पर रहते हैं; Gemini API quota नहीं लगती। कमजोर फोन पर धीमा चल सकता है और voice quality Gemini से अलग हो सकती है।" : "Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क/सीमा हो सकती है।"} Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
