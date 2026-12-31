@@ -17,6 +17,7 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState({ full_name: profile?.full_name || "", mobile: profile?.mobile || "", board: profile?.board || "", class_name: profile?.class_name || "", course: profile?.course || "" });
   const [avatarUrl, setAvatarUrl] = useState("");
+  const [avatarLoading, setAvatarLoading] = useState(false);
 
   useEffect(() => {
     if (openSignal > 0 && !viewAsOwner) setOpen(true);
@@ -43,8 +44,13 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
     let active = true;
     const loadAvatar = async () => {
       if (!profile?.avatar_path) { setAvatarUrl(""); return; }
-      const { data, error: avatarError } = await supabase.storage.from("profile-avatars").createSignedUrl(profile.avatar_path, 3600);
-      if (active) setAvatarUrl(avatarError ? "" : (data?.signedUrl || ""));
+      setAvatarLoading(true);
+      const { data, error: avatarError } = await supabase.storage.from("profile-avatars").createSignedUrl(profile.avatar_path, 604800);
+      if (active) {
+        setAvatarUrl(avatarError ? "" : (data?.signedUrl || ""));
+        if (avatarError) setError(hi ? "प्रोफाइल फोटो लोड नहीं हुई। Storage permission जाँचें।" : "Profile photo could not be loaded. Check Storage permissions.");
+        setAvatarLoading(false);
+      }
     };
     loadAvatar();
     return () => { active = false; };
@@ -121,14 +127,26 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
       setError(hi ? "JPG/PNG/WebP फोटो 2 MB से कम चुनें।" : "Choose a JPG/PNG/WebP image under 2 MB."); return;
     }
     setSaving(true); setError("");
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData?.user?.id || authData.user.id !== profile?.id) {
+      setSaving(false);
+      setError(hi ? "सुरक्षा कारणों से फोटो अपलोड नहीं हो सकी। दोबारा लॉगिन करें।" : "For security, the photo could not be uploaded. Please sign in again.");
+      return;
+    }
     const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
     const path = profile.id + "/" + Date.now() + "." + ext;
-    const { error: uploadError } = await supabase.storage.from("profile-avatars").upload(path, file, { upsert: false, contentType: file.type });
+    const { error: uploadError } = await supabase.storage.from("profile-avatars").upload(path, file, { upsert: false, contentType: file.type, cacheControl: "3600" });
     if (uploadError) { setSaving(false); setError(uploadError.message); return; }
     const { error: updateError } = await supabase.from("profiles").update({ avatar_path: path }).eq("id", profile.id);
     if (updateError) { await supabase.storage.from("profile-avatars").remove([path]); setSaving(false); setError(updateError.message); return; }
-    const { data } = await supabase.storage.from("profile-avatars").createSignedUrl(path, 3600);
-    setAvatarUrl(data?.signedUrl || ""); setSaving(false);
+    const { data, error: urlError } = await supabase.storage.from("profile-avatars").createSignedUrl(path, 604800);
+    if (urlError || !data?.signedUrl) {
+      setSaving(false);
+      setError(urlError?.message || (hi ? "फोटो सेव हुई, लेकिन दिखाई नहीं जा सकी।" : "Photo saved, but it could not be displayed."));
+      return;
+    }
+    setAvatarUrl(data.signedUrl);
+    setSaving(false);
     window.location.reload();
   };
 
@@ -158,7 +176,7 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
       {!viewAsOwner && open && <button type="button" onClick={goBackToStudentHome} aria-label={hi ? "स्टूडेंट होम पर वापस जाएँ" : "Back to student home"} style={{ position: "fixed", right: 16, bottom: "calc(18px + env(safe-area-inset-bottom))", zIndex: 1100, display: "flex", alignItems: "center", gap: 7, border: "1px solid #f5d889", borderRadius: 999, padding: "11px 16px", background: "linear-gradient(110deg,#8a5b16,#4b3675)", color: "#fff", fontWeight: 900, fontSize: 13, boxShadow: "0 6px 22px rgba(0,0,0,.4)", cursor: "pointer" }}>← {hi ? "वापस" : "Back"}</button>}
       {open && <div style={{ padding: "0 14px 16px" }}>
         {viewAsOwner && <button type="button" onClick={onBack} style={{ marginBottom: 10, border: "1px solid #e9c46a", borderRadius: 9, padding: "8px 12px", background: "#26334b", color: "#fff", fontWeight: 800 }}>← Back to Student List</button>}
-        {!viewAsOwner && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}><button type="button" onClick={() => setEditing(v => !v)} style={{ border: "1px solid #e9c46a", borderRadius: 9, padding: "9px 12px", background: "#26334b", color: "#fff", fontWeight: 800 }}>{editing ? (hi ? "बंद करें" : "Cancel edit") : (hi ? "✏️ प्रोफाइल एडिट करें" : "✏️ Edit Profile")}</button><label style={{ border: "1px solid #e9c46a", borderRadius: 9, padding: "9px 12px", background: "#26334b", color: "#fff", fontWeight: 800, cursor: "pointer" }}>📷 {hi ? "फोटो बदलें" : "Change photo"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={saving} onChange={e => uploadAvatar(e.target.files?.[0])} style={{display:"none"}}/></label></div>}
+        {!viewAsOwner && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}><button type="button" onClick={() => setEditing(v => !v)} style={{ border: "1px solid #e9c46a", borderRadius: 9, padding: "9px 12px", background: "#26334b", color: "#fff", fontWeight: 800 }}>{editing ? (hi ? "बंद करें" : "Cancel edit") : (hi ? "✏️ प्रोफाइल एडिट करें" : "✏️ Edit Profile")}</button><label style={{ border: "1px solid #e9c46a", borderRadius: 9, padding: "9px 12px", background: "#26334b", color: "#fff", fontWeight: 800, cursor: saving ? "wait" : "pointer", opacity: saving ? .65 : 1 }}>📷 {saving ? (hi ? "फोटो सेव हो रही है…" : "Saving photo…") : (hi ? "फोटो बदलें" : "Change photo")}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={e => { const file = e.target.files?.[0]; if (file) uploadAvatar(file); e.target.value = ""; }} style={{display:"none"}}/></label></div>}
         {editing && !viewAsOwner && <div style={{ ...panel, marginBottom: 12 }}><strong>{hi ? "प्रोफाइल जानकारी अपडेट करें" : "Update profile details"}</strong>{[["full_name",hi?"पूरा नाम":"Full name"],["mobile",hi?"मोबाइल":"Mobile"],["board",hi?"बोर्ड":"Board"],["class_name",hi?"कक्षा":"Class"],["course",hi?"कोर्स":"Course"]].map(([key,label]) => <label key={key} style={{display:"block",fontSize:12,marginTop:9}}>{label}<input value={draft[key]} onChange={e=>setDraft(v=>({...v,[key]:e.target.value}))} style={{display:"block",width:"100%",boxSizing:"border-box",marginTop:4,padding:10,borderRadius:8,border:"1px solid #64748b",background:"#0f172a",color:"white"}}/></label>)}<button type="button" disabled={saving} onClick={saveProfile} style={{marginTop:12,padding:"10px 15px",border:0,borderRadius:9,background:"#d6a83a",color:"#111827",fontWeight:900}}>{saving ? "Saving…" : (hi ? "सेव करें" : "Save profile")}</button></div>}
         <div style={{ ...panel, borderColor: "rgba(212,175,55,.35)", marginBottom: 12 }}>
           <small style={{ color: "#f5d889", display: "block" }}>{hi ? "आपकी यूनिक Student ID" : "Your unique Student ID"}</small>
