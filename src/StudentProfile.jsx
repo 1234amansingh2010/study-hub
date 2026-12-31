@@ -4,7 +4,7 @@ import { supabase } from "./lib/supabase";
 const panel = { background: "rgba(255,255,255,.055)", border: "1px solid rgba(255,255,255,.11)", borderRadius: 13, padding: 12, minWidth: 0 };
 const fmtDate = (value, hi) => value ? new Date(value).toLocaleDateString(hi ? "hi-IN" : "en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—";
 
-export default function StudentProfile({ profile, language = "hi", viewAsOwner = false, onBack }) {
+export default function StudentProfile({ profile, language = "hi", viewAsOwner = false, onBack, openSignal = 0 }) {
   const hi = language === "hi";
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("overview");
@@ -17,6 +17,10 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState({ full_name: profile?.full_name || "", mobile: profile?.mobile || "", board: profile?.board || "", class_name: profile?.class_name || "", course: profile?.course || "" });
   const [avatarUrl, setAvatarUrl] = useState("");
+
+  useEffect(() => {
+    if (openSignal > 0 && !viewAsOwner) setOpen(true);
+  }, [openSignal, viewAsOwner]);
 
   useEffect(() => {
     let active = true;
