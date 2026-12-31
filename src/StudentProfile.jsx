@@ -112,8 +112,12 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
     </div>
   );
 
+  if (!viewAsOwner && !open) return null;
+
   return (
-    <section style={{ margin: "14px", border: "1px solid rgba(212,175,55,.48)", borderRadius: 18, overflow: "hidden", background: "linear-gradient(135deg,rgba(15,23,42,.98),rgba(35,25,55,.98) 58%,rgba(12,55,48,.96))", color: "#f8fafc", boxShadow: "0 12px 32px rgba(0,0,0,.18)" }}>
+    <section style={viewAsOwner
+      ? { margin: "14px", border: "1px solid rgba(212,175,55,.48)", borderRadius: 18, overflow: "hidden", background: "linear-gradient(135deg,rgba(15,23,42,.98),rgba(35,25,55,.98) 58%,rgba(12,55,48,.96))", color: "#f8fafc", boxShadow: "0 12px 32px rgba(0,0,0,.18)" }
+      : { position: "fixed", inset: "12px", zIndex: 1000, margin: 0, border: "1px solid rgba(212,175,55,.65)", borderRadius: 18, overflowY: "auto", background: "linear-gradient(135deg,rgba(15,23,42,.99),rgba(35,25,55,.99) 58%,rgba(12,55,48,.99))", color: "#f8fafc", boxShadow: "0 18px 60px rgba(0,0,0,.65)" }}>
       <button type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} style={{ width: "100%", display: "flex", alignItems: "center", gap: 13, padding: "15px", border: 0, color: "inherit", background: "transparent", textAlign: "left", cursor: "pointer" }}>
         <span aria-hidden="true" style={{ width: 52, height: 52, flex: "0 0 52px", display: "grid", placeItems: "center", overflow: "hidden", borderRadius: "50%", border: "2px solid #e9c46a", background: "linear-gradient(135deg,#6d28d9,#0f766e)", color: "white", fontSize: 22, fontWeight: 900 }}>{avatarUrl ? <img src={avatarUrl} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/> : (profile?.full_name || "S").trim().charAt(0).toUpperCase()}</span>
         <span style={{ flex: 1, minWidth: 0 }}>
