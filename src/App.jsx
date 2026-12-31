@@ -1982,6 +1982,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
             <NotificationManagement profile={profile} language={language} dark={dark} onBack={() => setShowNotificationManagementPage(false)} />
           ) : profile.role === "owner" && showStudentManagementPage ? (
             <section className="student-management-page">
+              {selectedStudentProfile && <StudentProfile profile={selectedStudentProfile} language={language} viewAsOwner onBack={() => setSelectedStudentProfile(null)} />}
               <div className="student-page-header">
                 <button
                   type="button"
@@ -2116,6 +2117,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
                           {s.status === "Blocked" ? "⛔ BLOCKED" : s.status === "Unknown" ? "STATUS UNKNOWN" : "✓ ACTIVE"}
                         </span>
                         <small className="student-id-text">Student ID: {s.id}</small>
+                        <button type="button" className="primary-btn" style={{ width: "100%", margin: "10px 0" }} onClick={() => setSelectedStudentProfile(s)}>👤 View Full Student Profile</button>
                         <div className="student-account-actions">
                           <button type="button" className="primary-btn"
                             disabled={studentActionLoading === `role:${s.id}` || s.status === "Unknown"}
