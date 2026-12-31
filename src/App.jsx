@@ -224,7 +224,7 @@ const [studentClassFilter, setStudentClassFilter] = useState("All");
 const [studentCourseFilter, setStudentCourseFilter] = useState("All");
 const [studentBoardFilter, setStudentBoardFilter] = useState("All");
 const [showRegisteredStudents, setShowRegisteredStudents] = useState(false);
-const [showStudentManagementPage, setShowStudentManagementPage] = useState(false);
+const [showStudentManagementPage, setShowStudentManagementPage] = useState(false);\nconst [selectedStudentProfile, setSelectedStudentProfile] = useState(null);
 const [showNotificationManagementPage, setShowNotificationManagementPage] = useState(false);
 const [showPremiumUnlockReports, setShowPremiumUnlockReports] = useState(false);
 const [showStudentMaterialRequest, setShowStudentMaterialRequest] = useState(false);
