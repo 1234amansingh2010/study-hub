@@ -500,7 +500,8 @@ export default function AudioNotes({ profile, onBack }) {
   async function load() {
     setLoading(true);
     let query = supabase.from("audio_notes").select("*").order("created_at", { ascending: false }).limit(100);
-    if (!staff) query = query.eq("status", "published");
+    // Drafts belong exclusively to the Owner. Admins and students only see published audio.
+    if (profile?.role !== "owner") query = query.eq("status", "published");
     const { data, error: e } = await query;
     if (e) {
       setError(e.message);
@@ -520,7 +521,7 @@ export default function AudioNotes({ profile, onBack }) {
   }
 
   async function saveAudioDraft(file = audio) {
-    if (!staff) throw new Error("केवल Owner/Admin voice save कर सकते हैं।");
+    if (profile?.role !== "owner") throw new Error("Saved Voice Draft केवल Owner Panel में सुरक्षित की जा सकती है।");
     if (!file) throw new Error("पहले Voice Generate करें या MP3/WAV upload करें।");
     if (draftSavedId) { setNotice("यह Voice पहले से Saved Voice Library में सुरक्षित है।"); return draftSavedId; }
     const sourceExt = file.name.split(".").pop().toLowerCase();
@@ -713,9 +714,14 @@ export default function AudioNotes({ profile, onBack }) {
       const file = new File([wavBlob], safeTitle + ".wav", { type: "audio/wav" });
       setOriginalAudio(file);
       setAudio(file);
-      setProgressLabel("Voice तैयार • Cloud Library में सुरक्षित की जा रही है...");
-      await saveAudioDraft(file);
-      setNotice(ttsProvider === "mithi" ? "Mithi Tiny Voice तैयार होकर Saved Voice Library में सुरक्षित हो गई। अब नया text डाल सकते हैं।" : "Generated Voice Saved Voice Library में अपने-आप सुरक्षित हो गई। अब नया text डाल सकते हैं।");
+      if (profile?.role === "owner") {
+        setProgressLabel("Voice तैयार • Owner की Saved Voice Library में सुरक्षित की जा रही है...");
+        await saveAudioDraft(file);
+        setNotice(ttsProvider === "mithi" ? "Mithi Tiny Voice Owner की Saved Voice Library में Draft के रूप में सुरक्षित हो गई। Students इसे नहीं देख सकते।" : "Generated Voice Owner की Saved Voice Library में Draft के रूप में सुरक्षित हो गई। Owner के Publish करने तक Students इसे नहीं देख सकते।");
+      } else {
+        setProgressLabel("Voice तैयार • अभी केवल Preview में उपलब्ध है");
+        setNotice("Voice तैयार है। यह अपने-आप upload या publish नहीं हुई। Owner इसे अपनी Saved Voice Library में सुरक्षित करके Publish कर सकता है।");
+      }
       setProgressLabel("Audio तैयार • सभी " + chunks.length + " Parts सुरक्षित और जुड़े हुए हैं");
       // A completed lecture is already in the cloud library; remove its resume payload and clear the editor for the next lecture.
       await deleteResumeJob(jobId).catch(() => {});
@@ -923,14 +929,14 @@ export default function AudioNotes({ profile, onBack }) {
         </div>
         <p className="an-hint">Apply Changes के बाद बनी edited WAV ही Preview, MP3 conversion और Publish में इस्तेमाल होगी। Reset से मूल आवाज़ वापस मिलेगी।</p>
       </section>}
-      {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/><div className="an-actions"><button type="button" onClick={downloadEditedAudio}>↓ Download Edited Audio</button><button type="button" disabled={busy || generating || processing} onClick={() => saveAudioDraft().catch(e => setError(e.message || "Voice save नहीं हो सकी।"))}>{busy ? "Saving..." : draftSavedId ? "✓ Saved to Voice Library" : "⬆ Save Voice to Library"}</button></div></div>}
+      {audio && <div className="an-preview"><b>🎧 Preview • {audio.name} • {(audio.size / (1024 * 1024)).toFixed(1)} MB</b><audio controls preload="metadata" src={previewUrl}/><div className="an-actions"><button type="button" onClick={downloadEditedAudio}>↓ Download Edited Audio</button>{profile?.role === "owner" && <button type="button" disabled={busy || generating || processing} onClick={() => saveAudioDraft().catch(e => setError(e.message || "Voice save नहीं हो सकी।"))}>{busy ? "Saving..." : draftSavedId ? "✓ Saved to Owner Library" : "⬆ Save to Owner Library"}</button>}</div></div>}
       <div className="an-actions"><button type="button" disabled={busy || generating || extracting || converting || processing || !audio} onClick={publish}>{busy ? "Uploading..." : "⬆ Publish directly to STUDY HUB"}</button></div>
       {busy && <div className="an-progress-wrap"><div className="an-progress-label"><span>Audio Library में upload</span><b>{uploadProgress}%</b></div><div className="an-progress-track"><div className="an-progress-fill" style={{width: uploadProgress + "%"}}/></div></div>}
       <p className="an-hint">लंबे Notes छोटे Parts में बनते हैं। हर पूरा Part इसी browser में सुरक्षित रहता है; Generate दोबारा दबाने पर केवल छूटे हुए Parts बनेंगे। सभी Parts अपने-आप एक WAV में जुड़ेंगे। MP3 conversion browser में होती है। {ttsProvider === "mithi" ? "Mithi Tiny में पहली बार लगभग 50 MB browser engine files डाउनलोड हो सकती हैं; उसके बाद browser cache मदद करेगा। Text और generation आपके device पर रहते हैं; Gemini API quota नहीं लगती। कमजोर फोन पर धीमा चल सकता है और voice quality Gemini से अलग हो सकती है।" : "Gemini TTS के लिए Cloudflare Pages में पहले से configured GEMINI_API_KEY जरूरी है; provider usage के अनुसार शुल्क/सीमा हो सकती है।"} Scanned PDF के लिए OCR अभी उपलब्ध नहीं है।</p>
     </section>}
     <section className="an-panel">
-      <div className="an-library-head"><h2>{staff ? "Saved Voice Library • Draft + Published" : "Available Audio Notes"}</h2><div className="an-library-tools"><input type="search" value={librarySearch} onChange={e=>setLibrarySearch(e.target.value)} placeholder="🔎 Audio lecture खोजें: title, subject, chapter..." aria-label="Search audio lectures"/>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Filter audio access"><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div></div>
-      {loading ? <p>Loading...</p> : visible.length === 0 ? <p>{normalizedSearch ? "इससे मिलता-जुलता कोई Audio Lecture नहीं मिला।" : "अभी कोई Audio Note उपलब्ध नहीं है।"}</p> : <div className="an-list">{visible.map(item=><article className="an-item" key={item.id}><div className="an-item-info"><b>{item.title}</b><small>{item.board} • {item.class_name} • {item.subject} • {item.chapter}</small><span>{item.status === "draft" ? "DRAFT • केवल Owner/Admin" : "PUBLISHED"} • {item.access_tier.toUpperCase()} • {item.audio_format.toUpperCase()} • {item.voice}</span></div><div className="an-actions"><button type="button" onClick={()=>play(item)}>▶ Play</button><button type="button" onClick={()=>download(item)}>↓ Download</button>{staff && item.status === "draft" && <button type="button" disabled={busy} onClick={()=>publishSavedVoice(item)}>⬆ Publish</button>}{staff && <button type="button" disabled={busy} onClick={()=>deleteSavedVoice(item)}>🗑 Delete</button>}</div></article>)}</div>}
+      <div className="an-library-head"><h2>{profile?.role === "owner" ? "Owner Saved Voice Library • Draft + Published" : staff ? "Published Audio Library" : "Available Audio Notes"}</h2><div className="an-library-tools"><input type="search" value={librarySearch} onChange={e=>setLibrarySearch(e.target.value)} placeholder="🔎 Audio lecture खोजें: title, subject, chapter..." aria-label="Search audio lectures"/>{staff && <select value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Filter audio access"><option value="all">All</option><option value="free">Free</option><option value="premium">Premium</option></select>}</div></div>
+      {loading ? <p>Loading...</p> : visible.length === 0 ? <p>{normalizedSearch ? "इससे मिलता-जुलता कोई Audio Lecture नहीं मिला।" : "अभी कोई Audio Note उपलब्ध नहीं है।"}</p> : <div className="an-list">{visible.map(item=><article className="an-item" key={item.id}><div className="an-item-info"><b>{item.title}</b><small>{item.board} • {item.class_name} • {item.subject} • {item.chapter}</small><span>{item.status === "draft" ? "DRAFT • केवल Owner/Admin" : "PUBLISHED"} • {item.access_tier.toUpperCase()} • {item.audio_format.toUpperCase()} • {item.voice}</span></div><div className="an-actions"><button type="button" onClick={()=>play(item)}>▶ Play</button><button type="button" onClick={()=>download(item)}>↓ Download</button>{profile?.role === "owner" && item.status === "draft" && <button type="button" disabled={busy} onClick={()=>publishSavedVoice(item)}>⬆ Publish to Students</button>}{staff && <button type="button" disabled={busy} onClick={()=>deleteSavedVoice(item)}>🗑 Delete</button>}</div></article>)}</div>}
       <audio id="audio-player" controls preload="auto"/>
     </section>
   </main>;
