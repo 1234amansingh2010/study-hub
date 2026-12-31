@@ -6,7 +6,7 @@ const fmtDate = (value, hi) => value ? new Date(value).toLocaleDateString(hi ? "
 
 export default function StudentProfile({ profile, language = "hi", viewAsOwner = false, onBack, openSignal = 0 }) {
   const hi = language === "hi";
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(Boolean(viewAsOwner));
   const [tab, setTab] = useState("overview");
   const [email, setEmail] = useState("");
   const [authCreatedAt, setAuthCreatedAt] = useState(null);
@@ -20,7 +20,8 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
   const [avatarLoading, setAvatarLoading] = useState(false);
 
   useEffect(() => {
-    if (openSignal > 0 && !viewAsOwner) setOpen(true);
+    if (viewAsOwner) setOpen(true);
+    else if (openSignal > 0) setOpen(true);
   }, [openSignal, viewAsOwner]);
 
   // Keep the profile in browser history so Android/browser Back closes it first.
