@@ -1918,7 +1918,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
               <h2>STUDY <span>HUB</span></h2>
               <small>{portal.toUpperCase()} PANEL</small>
             </div>
-            {portal === "student" && <button type="button" aria-label="Open Student Profile" title="Student Profile" onClick={() => { setStudentProfileOpenSignal(value => value + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{ flex: "0 0 32px", width: 32, height: 32, padding: 0, borderRadius: "50%", overflow: "hidden", display: "grid", placeItems: "center", border: "2px solid #e9c46a", background: "linear-gradient(135deg,#6d28d9,#0f766e)", color: "#fff", fontSize: 14, fontWeight: 900, boxShadow: "0 0 10px #e9c46a55", cursor: "pointer" }}>{headerAvatarUrl ? <img src={headerAvatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (profile?.full_name || "S").trim().charAt(0).toUpperCase()}</button>}
+            {portal === "student" && <button type="button" aria-label="Open Student Profile" title="Student Profile" onClick={() => { setStudentProfileOpenSignal(value => value + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{ flex: "0 0 40px", width: 40, height: 40, padding: 0, borderRadius: "50%", overflow: "hidden", display: "grid", placeItems: "center", border: "2px solid #e9c46a", background: "linear-gradient(135deg,#6d28d9,#0f766e)", color: "#fff", fontSize: 17, fontWeight: 900, boxShadow: "0 0 12px #e9c46a66", cursor: "pointer" }}>{headerAvatarUrl ? <img src={headerAvatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (profile?.full_name || "S").trim().charAt(0).toUpperCase()}</button>}
           </div>
 
           <div>
