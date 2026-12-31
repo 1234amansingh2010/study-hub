@@ -113,14 +113,22 @@ async function uploadAudioResumable(file, path, contentType, onProgress) {
       if (bytesTotal > 0) onProgress(Math.min(99, Math.round((bytesUploaded / bytesTotal) * 100)));
     }
   };
+  // Register completion callbacks BEFORE constructing the tus upload.
+  // tus-js-client may capture callback options in its constructor; assigning
+  // them afterwards can leave the UI waiting forever at 99%.
+  let resolveUpload;
+  let rejectUpload;
+  const completed = new Promise((resolve, reject) => {
+    resolveUpload = resolve;
+    rejectUpload = reject;
+  });
+  options.onError = error => rejectUpload(error instanceof Error ? error : new Error(String(error || "Audio upload failed.")));
+  options.onSuccess = () => resolveUpload();
   const upload = new tus.Upload(file, options);
   const previous = await upload.findPreviousUploads();
   if (previous.length) upload.resumeFromPreviousUpload(previous[0]);
-  await new Promise((resolve, reject) => {
-    options.onError = reject;
-    options.onSuccess = resolve;
-    upload.start();
-  });
+  upload.start();
+  await completed;
   onProgress(100);
 }
 
