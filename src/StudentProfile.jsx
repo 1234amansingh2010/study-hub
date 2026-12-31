@@ -22,6 +22,23 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
     if (openSignal > 0 && !viewAsOwner) setOpen(true);
   }, [openSignal, viewAsOwner]);
 
+  // Keep the profile in browser history so Android/browser Back closes it first.
+  useEffect(() => {
+    if (viewAsOwner || !open) return;
+    window.history.pushState({ studyHubStudentProfile: true }, "");
+    const handlePopState = () => setOpen(false);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [open, viewAsOwner]);
+
+  const goBackToStudentHome = () => {
+    if (window.history.state?.studyHubStudentProfile) {
+      window.history.back();
+    } else {
+      setOpen(false);
+    }
+  };
+
   useEffect(() => {
     let active = true;
     const loadAvatar = async () => {
@@ -138,6 +155,7 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
         </span>
         <span style={{ color: "#f5d889", fontWeight: 900 }}>{open ? "▲" : "▼"}</span>
       </button>
+      {!viewAsOwner && open && <button type="button" onClick={goBackToStudentHome} aria-label={hi ? "स्टूडेंट होम पर वापस जाएँ" : "Back to student home"} style={{ position: "fixed", right: 16, bottom: "calc(18px + env(safe-area-inset-bottom))", zIndex: 1100, display: "flex", alignItems: "center", gap: 7, border: "1px solid #f5d889", borderRadius: 999, padding: "11px 16px", background: "linear-gradient(110deg,#8a5b16,#4b3675)", color: "#fff", fontWeight: 900, fontSize: 13, boxShadow: "0 6px 22px rgba(0,0,0,.4)", cursor: "pointer" }}>← {hi ? "वापस" : "Back"}</button>}
       {open && <div style={{ padding: "0 14px 16px" }}>
         {viewAsOwner && <button type="button" onClick={onBack} style={{ marginBottom: 10, border: "1px solid #e9c46a", borderRadius: 9, padding: "8px 12px", background: "#26334b", color: "#fff", fontWeight: 800 }}>← Back to Student List</button>}
         {!viewAsOwner && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}><button type="button" onClick={() => setEditing(v => !v)} style={{ border: "1px solid #e9c46a", borderRadius: 9, padding: "9px 12px", background: "#26334b", color: "#fff", fontWeight: 800 }}>{editing ? (hi ? "बंद करें" : "Cancel edit") : (hi ? "✏️ प्रोफाइल एडिट करें" : "✏️ Edit Profile")}</button><label style={{ border: "1px solid #e9c46a", borderRadius: 9, padding: "9px 12px", background: "#26334b", color: "#fff", fontWeight: 800, cursor: "pointer" }}>📷 {hi ? "फोटो बदलें" : "Change photo"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={saving} onChange={e => uploadAvatar(e.target.files?.[0])} style={{display:"none"}}/></label></div>}
