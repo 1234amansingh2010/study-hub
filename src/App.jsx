@@ -195,6 +195,19 @@ export default function App() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [profile, setProfile] = useState(null);
+  const [studentProfileOpenSignal, setStudentProfileOpenSignal] = useState(0);
+  const [headerAvatarUrl, setHeaderAvatarUrl] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    const loadHeaderAvatar = async () => {
+      if (!profile?.avatar_path || profile.role !== "student") { setHeaderAvatarUrl(""); return; }
+      const { data, error } = await supabase.storage.from("profile-avatars").createSignedUrl(profile.avatar_path, 3600);
+      if (active) setHeaderAvatarUrl(error ? "" : (data?.signedUrl || ""));
+    };
+    loadHeaderAvatar();
+    return () => { active = false; };
+  }, [profile?.avatar_path, profile?.role]);
 const [adminName, setAdminName] = useState("");
 const [adminEmail, setAdminEmail] = useState("");
 const [adminPassword, setAdminPassword] = useState("");
@@ -1897,6 +1910,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
       <div className={dark ? "app dark" : "app light"}>
       <button type="button" className="studyhub-global-back" onClick={handleAppBack} aria-label="Go back" title="Back">‹ <span>Back</span></button>
         <header className="navbar">
+          {portal === "student" && <button type="button" aria-label="Open Student Profile" title="Student Profile" onClick={() => { setStudentProfileOpenSignal(value => value + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{ position: "absolute", right: 14, top: 10, zIndex: 5, width: 43, height: 43, padding: 0, borderRadius: "50%", overflow: "hidden", display: "grid", placeItems: "center", border: "2px solid #e9c46a", background: "linear-gradient(135deg,#6d28d9,#0f766e)", color: "#fff", fontSize: 18, fontWeight: 900, boxShadow: "0 0 14px #e9c46a55", cursor: "pointer" }}>{headerAvatarUrl ? <img src={headerAvatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (profile?.full_name || "S").trim().charAt(0).toUpperCase()}</button>}
           <div className="brand">
             <div className="brand-icon">
               <img src="/brand-logo.svg?v=b23c4fd" alt="STUDY HUB" />
@@ -2184,7 +2198,7 @@ async function updateAdminPermissions(id, can_upload, can_delete, can_view_premi
           </section>
           )}
 
-          {portal === "student" && <StudentProfile profile={profile} language={language} />}
+          {portal === "student" && <StudentProfile profile={profile} language={language} openSignal={studentProfileOpenSignal} />}
 
           {staff ? (
             <>
