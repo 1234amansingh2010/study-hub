@@ -12,7 +12,7 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
   const [authCreatedAt, setAuthCreatedAt] = useState(null);
   const [activity, setActivity] = useState({ wallet: null, transactions: [], purchases: [], downloads: [], requests: [], referrals: [] });
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState("");\n  const [editing, setEditing] = useState(false);\n  const [saving, setSaving] = useState(false);\n  const [draft, setDraft] = useState({ full_name: profile?.full_name || "", mobile: profile?.mobile || "", board: profile?.board || "", class_name: profile?.class_name || "", course: profile?.course || "" });\n  const [avatarUrl, setAvatarUrl] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -23,7 +23,7 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
       }
     });
     return () => { active = false; };
-  }, [profile?.id, profile?.email, viewAsOwner]);
+  }, [profile?.id, profile?.email, profile?.created_at, viewAsOwner]);
 
   useEffect(() => {
     if (!open || !profile?.id) return;
@@ -69,6 +69,33 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
   ];
   const count = useMemo(() => ({ purchases: activity.purchases.length, downloads: activity.downloads.length, requests: activity.requests.length, referrals: activity.referrals.length }), [activity]);
 
+  const saveProfile = async () => {
+    setSaving(true); setError("");
+    const { error: saveError } = await supabase.from("profiles").update({
+      full_name: draft.full_name.trim(), mobile: draft.mobile.trim(), board: draft.board,
+      class_name: draft.class_name, course: draft.course
+    }).eq("id", profile.id);
+    setSaving(false);
+    if (saveError) { setError(saveError.message || "Profile save failed"); return; }
+    setEditing(false);
+    window.location.reload();
+  };
+  const uploadAvatar = async (file) => {
+    if (!file || !file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) {
+      setError(hi ? "JPG/PNG/WebP फोटो 2 MB से कम चुनें।" : "Choose a JPG/PNG/WebP image under 2 MB."); return;
+    }
+    setSaving(true); setError("");
+    const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const path = profile.id + "/" + Date.now() + "." + ext;
+    const { error: uploadError } = await supabase.storage.from("profile-avatars").upload(path, file, { upsert: false, contentType: file.type });
+    if (uploadError) { setSaving(false); setError(uploadError.message); return; }
+    const { error: updateError } = await supabase.from("profiles").update({ avatar_path: path }).eq("id", profile.id);
+    if (updateError) { await supabase.storage.from("profile-avatars").remove([path]); setSaving(false); setError(updateError.message); return; }
+    const { data } = await supabase.storage.from("profile-avatars").createSignedUrl(path, 3600);
+    setAvatarUrl(data?.signedUrl || ""); setSaving(false);
+    window.location.reload();
+  };
+
   const renderMaterial = (item, index, dateKey) => (
     <div key={item.id || index} style={{ ...panel, marginBottom: 8 }}>
       <strong style={{ display: "block", overflowWrap: "anywhere" }}>{item.materials?.title || (hi ? "Material उपलब्ध नहीं" : "Material unavailable")}</strong>
@@ -80,7 +107,7 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
   return (
     <section style={{ margin: "14px", border: "1px solid rgba(212,175,55,.48)", borderRadius: 18, overflow: "hidden", background: "linear-gradient(135deg,rgba(15,23,42,.98),rgba(35,25,55,.98) 58%,rgba(12,55,48,.96))", color: "#f8fafc", boxShadow: "0 12px 32px rgba(0,0,0,.18)" }}>
       <button type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} style={{ width: "100%", display: "flex", alignItems: "center", gap: 13, padding: "15px", border: 0, color: "inherit", background: "transparent", textAlign: "left", cursor: "pointer" }}>
-        <span aria-hidden="true" style={{ width: 52, height: 52, flex: "0 0 52px", display: "grid", placeItems: "center", borderRadius: "50%", border: "2px solid #e9c46a", background: "linear-gradient(135deg,#6d28d9,#0f766e)", color: "white", fontSize: 22, fontWeight: 900 }}>{(profile?.full_name || "S").trim().charAt(0).toUpperCase()}</span>
+        <span aria-hidden="true" style={{ width: 52, height: 52, flex: "0 0 52px", display: "grid", placeItems: "center", overflow: "hidden", borderRadius: "50%", border: "2px solid #e9c46a", background: "linear-gradient(135deg,#6d28d9,#0f766e)", color: "white", fontSize: 22, fontWeight: 900 }}>{avatarUrl ? <img src={avatarUrl} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/> : (profile?.full_name || "S").trim().charAt(0).toUpperCase()}</span>
         <span style={{ flex: 1, minWidth: 0 }}>
           <small style={{ display: "block", color: "#f5d889", fontWeight: 800, letterSpacing: ".08em" }}>✦ STUDENT PROFILE</small>
           <strong style={{ display: "block", fontSize: 17, overflowWrap: "anywhere" }}>{profile?.full_name || (hi ? "विद्यार्थी" : "Student")}</strong>
@@ -89,7 +116,7 @@ export default function StudentProfile({ profile, language = "hi", viewAsOwner =
         <span style={{ color: "#f5d889", fontWeight: 900 }}>{open ? "▲" : "▼"}</span>
       </button>
       {open && <div style={{ padding: "0 14px 16px" }}>\n        {viewAsOwner && <button type="button" onClick={onBack} style={{ marginBottom: 10, border: "1px solid #e9c46a", borderRadius: 9, padding: "8px 12px", background: "#26334b", color: "#fff", fontWeight: 800 }}>← Back to Student List</button>}
-        <div style={{ ...panel, borderColor: "rgba(212,175,55,.35)", marginBottom: 12 }}>
+        {!viewAsOwner && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}><button type="button" onClick={() => setEditing(v => !v)} style={{ border: "1px solid #e9c46a", borderRadius: 9, padding: "9px 12px", background: "#26334b", color: "#fff", fontWeight: 800 }}>{editing ? (hi ? "बंद करें" : "Cancel edit") : (hi ? "✏️ प्रोफाइल एडिट करें" : "✏️ Edit Profile")}</button><label style={{ border: "1px solid #e9c46a", borderRadius: 9, padding: "9px 12px", background: "#26334b", color: "#fff", fontWeight: 800, cursor: "pointer" }}>📷 {hi ? "फोटो बदलें" : "Change photo"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={saving} onChange={e => uploadAvatar(e.target.files?.[0])} style={{display:"none"}}/></label></div>}\n        {editing && !viewAsOwner && <div style={{ ...panel, marginBottom: 12 }}><strong>{hi ? "प्रोफाइल जानकारी अपडेट करें" : "Update profile details"}</strong>{[["full_name",hi?"पूरा नाम":"Full name"],["mobile",hi?"मोबाइल":"Mobile"],["board",hi?"बोर्ड":"Board"],["class_name",hi?"कक्षा":"Class"],["course",hi?"कोर्स":"Course"]].map(([key,label]) => <label key={key} style={{display:"block",fontSize:12,marginTop:9}}>{label}<input value={draft[key]} onChange={e=>setDraft(v=>({...v,[key]:e.target.value}))} style={{display:"block",width:"100%",boxSizing:"border-box",marginTop:4,padding:10,borderRadius:8,border:"1px solid #64748b",background:"#0f172a",color:"white"}}/></label>)}<button type="button" disabled={saving} onClick={saveProfile} style={{marginTop:12,padding:"10px 15px",border:0,borderRadius:9,background:"#d6a83a",color:"#111827",fontWeight:900}}>{saving ? "Saving…" : (hi ? "सेव करें" : "Save profile")}</button></div>}\n        <div style={{ ...panel, borderColor: "rgba(212,175,55,.35)", marginBottom: 12 }}>
           <small style={{ color: "#f5d889", display: "block" }}>{hi ? "आपकी यूनिक Student ID" : "Your unique Student ID"}</small>
           <strong style={{ fontSize: 12, overflowWrap: "anywhere" }}>{profile?.id || "—"}</strong>
         </div>
