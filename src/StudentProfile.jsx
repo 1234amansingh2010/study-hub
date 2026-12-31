@@ -4,7 +4,7 @@ import { supabase } from "./lib/supabase";
 const panel = { background: "rgba(255,255,255,.055)", border: "1px solid rgba(255,255,255,.11)", borderRadius: 13, padding: 12, minWidth: 0 };
 const fmtDate = (value, hi) => value ? new Date(value).toLocaleDateString(hi ? "hi-IN" : "en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—";
 
-export default function StudentProfile({ profile, language = "hi" }) {
+export default function StudentProfile({ profile, language = "hi", viewAsOwner = false, onBack }) {
   const hi = language === "hi";
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("overview");
@@ -23,7 +23,7 @@ export default function StudentProfile({ profile, language = "hi" }) {
       }
     });
     return () => { active = false; };
-  }, [profile?.id]);
+  }, [profile?.id, profile?.email, viewAsOwner]);
 
   useEffect(() => {
     if (!open || !profile?.id) return;
@@ -88,7 +88,7 @@ export default function StudentProfile({ profile, language = "hi" }) {
         </span>
         <span style={{ color: "#f5d889", fontWeight: 900 }}>{open ? "▲" : "▼"}</span>
       </button>
-      {open && <div style={{ padding: "0 14px 16px" }}>
+      {open && <div style={{ padding: "0 14px 16px" }}>\n        {viewAsOwner && <button type="button" onClick={onBack} style={{ marginBottom: 10, border: "1px solid #e9c46a", borderRadius: 9, padding: "8px 12px", background: "#26334b", color: "#fff", fontWeight: 800 }}>← Back to Student List</button>}
         <div style={{ ...panel, borderColor: "rgba(212,175,55,.35)", marginBottom: 12 }}>
           <small style={{ color: "#f5d889", display: "block" }}>{hi ? "आपकी यूनिक Student ID" : "Your unique Student ID"}</small>
           <strong style={{ fontSize: 12, overflowWrap: "anywhere" }}>{profile?.id || "—"}</strong>
@@ -111,7 +111,7 @@ export default function StudentProfile({ profile, language = "hi" }) {
         {tab === "coins" && <><div style={{ ...panel, marginBottom: 10 }}><small style={{ color: "#cbd5e1" }}>{hi ? "वर्तमान कॉइन बैलेंस" : "Current coin balance"}</small><strong style={{ display: "block", fontSize: 28, color: "#f5d889" }}>🪙 {activity.wallet?.balance ?? 0}</strong><small>{hi ? "रेफरल कोड: " : "Referral code: "}{activity.wallet?.referral_code || "—"}</small></div>{activity.transactions.length ? activity.transactions.map(x => <div key={x.id} style={{ ...panel, marginBottom: 7 }}><strong>{x.amount > 0 ? "+" : ""}{x.amount} 🪙</strong><small style={{ display: "block", color: "#cbd5e1" }}>{x.description || x.transaction_type}</small><small style={{ color: "#e9c46a" }}>{fmtDate(x.created_at,hi)}</small></div>) : <p>{hi ? "अभी कोई कॉइन ट्रांजैक्शन नहीं।" : "No coin transactions yet."}</p>}</>}
         {tab === "requests" && (activity.requests.length ? activity.requests.map(x => <div key={x.id} style={{ ...panel, marginBottom: 8 }}><strong>{x.subject} — {x.chapter}</strong><small style={{ display: "block", color: "#cbd5e1" }}>{[x.board,x.class_name,x.course,x.material_type].filter(Boolean).join(" • ")}</small><small style={{ color: "#f5d889" }}>{x.status} • {fmtDate(x.created_at,hi)}</small>{x.details && <p style={{ fontSize: 12, marginBottom: 0 }}>{x.details}</p>}</div>) : <p>{hi ? "अभी कोई material request नहीं।" : "No material requests yet."}</p>)}
         {tab === "referrals" && <><div style={{ ...panel, marginBottom: 10 }}><small>{hi ? "आपका रेफरल कोड" : "Your referral code"}</small><strong style={{ display: "block", color: "#f5d889" }}>{activity.wallet?.referral_code || "—"}</strong></div>{activity.referrals.length ? activity.referrals.map(x => <div key={x.id} style={{ ...panel, marginBottom: 8 }}><strong>+{x.reward_coins} 🪙</strong><small style={{ display: "block", color: "#cbd5e1" }}>{x.status} • {fmtDate(x.created_at,hi)}</small></div>) : <p>{hi ? "अभी कोई सफल रेफरल नहीं।" : "No completed referrals yet."}</p>}</>}
-        <p style={{ margin: "12px 0 0", color: "#cbd5e1", fontSize: 11, lineHeight: 1.5 }}>🔒 {hi ? "यह प्रोफाइल निजी है। इसे केवल आप और STUDY HUB Owner देख सकते हैं।" : "This profile is private and visible only to you and the STUDY HUB Owner."}</p>
+        <p style={{ margin: "12px 0 0", color: "#cbd5e1", fontSize: 11, lineHeight: 1.5 }}>🔒 {viewAsOwner ? (hi ? "यह निजी छात्र प्रोफाइल केवल STUDY HUB Owner को दिखाई जा रही है।" : "This private student profile is visible to the STUDY HUB Owner.") : (hi ? "यह प्रोफाइल निजी है। इसे केवल आप और STUDY HUB Owner देख सकते हैं।" : "This profile is private and visible only to you and the STUDY HUB Owner.")}</p>
       </div>}
     </section>
   );
